@@ -1,0 +1,62 @@
+{
+  "category": "xtrend",
+  "collectedAt": "2026-11-29T09:40",
+  "items": [
+    {
+      "title": "Google AntigravityのOrchestrator、作業の分割方法をカスタマイズ可能に",
+      "url": "https://x.com/antigravity/status/2126722791189660143",
+      "source": "X, @antigravity",
+      "summary": "「設定 > モデル > Orchestrator設定」から、計画の立案、アーキテクチャ設計、レビューを担当するOrchestratorに使うモデルを組み合わせて選べるようになった。",
+      "publishedAt": "2026-11-28T17:00:00Z"
+    },
+    {
+      "title": "エージェントアプリがWebのあちこちでブロックされる、とX幹部が指摘",
+      "url": "https://x.com/nikitabier/status/2126734812371369984",
+      "source": "X, @nikitabier",
+      "summary": "Nikita Bier氏は、ブラックフライデーの買い物、旅行、銀行業務といった普段のブラウジングで、エージェントアプリが次々ブロックされ、インターネットの半分くらいにアクセスできなかったと書いている。",
+      "publishedAt": "2026-11-28T17:47:00Z"
+    },
+    {
+      "title": "公式Gmail MCPはメール送信ツールを公開せず、下書き作成のみ",
+      "url": "https://x.com/thdxr/status/2126728872771072094",
+      "source": "X, @thdxr",
+      "summary": "thdxr氏は、企業がエージェントの安全性を確保しようとやりすぎているフェーズだと批判している。メールを送る権限をどう扱うかは、ツール提供側ではなく利用者が決めることだという主張。",
+      "publishedAt": "2026-11-28T17:24:00Z"
+    },
+    {
+      "title": "「AIに許すエラーの許容範囲は、人間の100分の1」",
+      "url": "https://x.com/trq212/status/2126714525894533192",
+      "source": "X, @trq212",
+      "summary": "Waymoの事故は1件でもニュースになる。コーディングエージェントは、コードをろくに読まない人に対しても、5倍の声量で判断を求めなければならないという見方。",
+      "publishedAt": "2026-11-28T16:27:00Z"
+    },
+    {
+      "title": "Rustの型の恩恵はAIにはリファクタリングの手間になっているので、最近はGoで書かせている",
+      "url": "https://x.com/imos/status/2126631484832588218",
+      "source": "X, @imos",
+      "summary": "Rustの型は、コンテキストが狭く論理的思考能力が低い人間向けの恩恵で、AIにとっては手間になっているように感じるという意見。",
+      "publishedAt": "2026-11-28T10:57:00Z"
+    },
+    {
+      "title": "Neonはコードレビュワーとしては甘すぎ、単独でのレビューはおすすめできない",
+      "url": "https://x.com/kenn/status/2126713111713575099",
+      "source": "X, @kenn",
+      "summary": "Solが書いたコードをNeonが「バッチリ」と評価した後で、Fableが根本的な見直しを推奨する、という場面が今日だけで3回あったという。",
+      "publishedAt": "2026-11-28T16:21:00Z"
+    },
+    {
+      "title": "Cloudflare MCP Portal、「顧客が本当に求めていたもの」かもしれない",
+      "url": "https://x.com/nakasyou0/status/2126655492961513839",
+      "source": "X, @nakasyou0",
+      "summary": "nakasyou0氏が、Cloudflare MCP Portalを高く評価した投稿。詳細はポストの範囲では書かれていない。",
+      "publishedAt": "2026-11-28T12:32:00Z"
+    },
+    {
+      "title": "HTTPやDNSの動きがアニメで見える無料サイト「Protocol Explorer」",
+      "url": "https://x.com/shiba_program/status/2126602568478429238",
+      "source": "X, @shiba_program",
+      "summary": "URLを打ってから画面が出るまでの通信を1ステップずつ追える。日本語表示に対応していて、SSHやTLSを含む39種類のプロトコルを触って学べるとされている。",
+      "publishedAt": "2026-11-28T09:02:00Z"
+    }
+  ]
+}
