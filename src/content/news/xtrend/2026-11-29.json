@@ -1,6 +1,6 @@
 {
   "category": "xtrend",
-  "collectedAt": "2026-11-29T09:40",
+  "collectedAt": "2026-11-29T18:10",
   "items": [
     {
       "title": "Google AntigravityのOrchestrator、作業の分割方法をカスタマイズ可能に",
@@ -57,6 +57,20 @@
       "source": "X, @shiba_program",
       "summary": "URLを打ってから画面が出るまでの通信を1ステップずつ追える。日本語表示に対応していて、SSHやTLSを含む39種類のプロトコルを触って学べるとされている。",
       "publishedAt": "2026-11-28T09:02:00Z"
+    },
+    {
+      "title": "コードベースに潜むステートマシンを、TLA+モデルでバグ探しに使う",
+      "url": "https://x.com/dok2001/status/2126884754423189627",
+      "source": "X, @dok2001",
+      "summary": "tobi氏のアドバイスを試すため、自分のエージェントに、mattzcarey氏が新しく作ったeverystate（Rust製のTLA+モデル）を渡して、暗黙のステートマシンの検出とバグ探しをさせた、という報告。結果の詳細はスレッドにあるとされている。",
+      "publishedAt": "2026-11-28T18:43:00Z"
+    },
+    {
+      "title": "既存プロジェクトでは、AIにコードを書かせる前に、まず消させる",
+      "url": "https://x.com/cu30rry_/status/2126952050135081329",
+      "source": "X, @cu30rry_",
+      "summary": "AIは大量のコードを作れる分、既存のコードベースが悪いと、粗悪なコードや回避策のコメントが大量に残る。pstackの原則にある「Subtract Before You Add」を使い、書く前に削る進め方を勧めている。",
+      "publishedAt": "2026-11-28T23:11:00Z"
     }
   ]
 }
