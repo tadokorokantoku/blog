@@ -1,0 +1,27 @@
+{
+  "category": "xtrend",
+  "collectedAt": "2026-11-30T07:10",
+  "items": [
+    {
+      "title": "DHH氏「Opus 5.5が急に弱体化した？」、AnthropicのAddy Osmani氏が調査を申し出",
+      "url": "https://x.com/dhh/status/2127133986421981644",
+      "source": "X, @dhh",
+      "summary": "DHH氏が、Opus 5.5が突然、今まで見たことのないような単純なミスをし始めたと投稿した。これに対しAddy Osmani氏は、5.5はまだ好調だと返し、弱体化したと感じたセッションで`/feedback`を実行して、フィードバックIDをDMで送ってほしいと呼びかけている。原因は特定されていない。",
+      "publishedAt": "2026-11-29T20:13:00Z"
+    },
+    {
+      "title": "rauchg氏、@uisdkから生まれた創造性に感嘆。入力欄のハイライトデモ",
+      "url": "https://x.com/rauchg/status/2127116788391616847",
+      "source": "X, @rauchg",
+      "summary": "@uisdkを使って作られたhighlight-inputのデモ（kostyniuk00氏の作品）を、Guillermo Rauch氏が、期待を大きく上回ったと紹介した。",
+      "publishedAt": "2026-11-29T19:05:00Z"
+    },
+    {
+      "title": "AIエージェントが銀行口座から直接支払う実証実験に成功、TrueLayerとPapa John's",
+      "url": "https://x.com/HajimariNoKenja/status/2127157044339970317",
+      "source": "X, @HajimariNoKenja",
+      "summary": "英国の金融技術企業TrueLayerが、Papa John'sや銀行各社と協力し、AIエージェントが利用者の銀行口座から直接支払いを行う実証実験に成功したと紹介している。注文だけでなく、支払いまで安全に実行できる仕組みが必要になる、という文脈。",
+      "publishedAt": "2026-11-29T21:45:00Z"
+    }
+  ]
+}
