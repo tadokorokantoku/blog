@@ -3,7 +3,7 @@
   "collectedAt": "2026-11-30T07:10",
   "items": [
     {
-      "title": "DHH氏「Opus 5.5が急に弱体化した？」、AnthropicのAddy Osmani氏が調査を申し出",
+      "title": "DHH氏「Opus 5.5が急に弱体化した？」、Addy Osmani氏がフィードバックを募る",
       "url": "https://x.com/dhh/status/2127133986421981644",
       "source": "X, @dhh",
       "summary": "DHH氏が、Opus 5.5が突然、今まで見たことのないような単純なミスをし始めたと投稿した。これに対しAddy Osmani氏は、5.5はまだ好調だと返し、弱体化したと感じたセッションで`/feedback`を実行して、フィードバックIDをDMで送ってほしいと呼びかけている。原因は特定されていない。",
