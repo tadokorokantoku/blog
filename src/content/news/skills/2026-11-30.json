@@ -1,0 +1,24 @@
+{
+  "category": "skills",
+  "collectedAt": "2026-11-30T08:30",
+  "items": [
+    {
+      "title": "to-tickets が、親の issue が無いチケットで Parent の節を省けるようになった",
+      "url": "https://github.com/mattpocock/skills/commit/255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
+      "source": "GitHub Commits",
+      "tag": "mattpocock-skills",
+      "summary": "engineering の to-tickets で、チケットのテンプレートの Parent の節が省略可能になった。単独の仕様や会話から作る、親の issue を持たないチケットでは、この節を書かずに済む。skill の追加・削除は無い。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>1</strong> 件</span><span>不具合修正 <strong>0</strong> 件</span></p>\n\n- to-tickets のチケットのテンプレートで、見出しが「## Parent (optional)」になり、Parent の節が省略可能になった\n- changeset によると、単独の仕様や会話から作る、親の issue が無いチケットでこの節を省けるようにするための変更（issue #1501）\n\n## 新機能\n\n### to-tickets（engineering）\n\n- `SKILL.md` の `<issue-template>` の見出し「## Parent」が「## Parent (optional)」に変わった。節の説明（親の issue のタイトルと、それに続くトラッカー上の参照）は変わらない\n\n## コミット\n\n- [255351f](https://github.com/mattpocock/skills/commit/255351f0a1d3a3a1b6fcf87200c1110f5e8c5777) to-tickets: omit the Parent section when there is no parent issue (#1505)（11/29）",
+      "publishedAt": "2026-11-29"
+    },
+    {
+      "title": "statechart が Lean 4 の証明を Mermaid の図にできるようになった",
+      "url": "https://github.com/cursor/plugins/commit/4d5593ed7f5d978ab643800443aad3d8c131d289",
+      "source": "GitHub Commits",
+      "tag": "pstack",
+      "summary": "pstack の statechart が、TLA+ のモデルに加えて Lean 4 の証明を扱えるようになった。補題の依存関係と証明の木を Mermaid の図にし、未証明の箇所、失敗している手順、ネイティブのコード、独自の公理を示す。skill の追加・削除は無い。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>1</strong> 件</span><span>不具合修正 <strong>0</strong> 件</span></p>\n\n- statechart に、`.lean` ファイルと定理名を渡して、補題の依存関係の図 `lemmas.mmd` と証明の木 `proof.mmd` を作る Lean 4 のワークフローが加わった\n- 対象は Lean `v4.34.1` に固定されたファイルで、`sorry`、失敗している手順、`native_decide` などのネイティブのコード、独自の公理があると終了コード 1 を返す\n\n## 新機能\n\n### statechart\n\n- 実行方法が `<skill dir>/scripts/statechart FILE.lean THEOREM [--view FILE] [--tactics] [--out DIR]` になり、CLI は最初の引数で TLA+ と Lean 4 を自動で切り替える\n- 1回の実行で、`lemmas.mmd`（定理の依存関係のフローチャート、最大60ノード）、`proof.mmd`（証明の木、最大40ブロック）、`report.md`（監査の結果、未証明の箇所までの最短経路、公理の一覧など）、`facts.json` の最大4つを書き出す\n- `proof.mmd` の各箱は、既定では主張、新しい仮定、使った補題、結果（`Proven`、`Unproven gap (sorry)`、`Failing step` など）を示し、`--tactics` を付けると Lean のタクティクの行も表示する\n- `--view FILE` のモジュールで、タイトル、補題、グループ、分岐の説明を平易な言葉に置き換えられる。ただし対象の定理、`sorry` を含むノード、失敗している手順、独自の公理などは隠せず、隠そうとすると終了コード 2 になる\n- 終了コードは、`propext`、`Classical.choice`、`Quot.sound` だけに依存する閉じた証明で 0、監査で問題が見つかったときに 1、引数の誤りや対応していない Lean のバージョンなどで 2\n- ツールチェーンは `LEAN_SYSROOT`、`PATH` 上の `lean` と `lake`、`mise` で入れた `v4.34.1` の順に探し、バージョンが `v4.34.1` でなければ終了コード 2 で止まる\n- `poteto-help` の一覧で、statechart の説明が「TLA+ のモデルか Lean 4 の証明を Mermaid の図にし、ルール違反や未証明の箇所までの最短経路を示す」内容に変わった\n\n## コミット\n\n- [4d5593e](https://github.com/cursor/plugins/commit/4d5593ed7f5d978ab643800443aad3d8c131d289) feat(pstack): add Lean 4 proof compilation to /statechart (#1366)（11/29）",
+      "publishedAt": "2026-11-29"
+    }
+  ]
+}
