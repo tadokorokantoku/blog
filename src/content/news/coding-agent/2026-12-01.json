@@ -1,0 +1,64 @@
+{
+  "category": "coding-agent",
+  "collectedAt": "2026-12-01T09:40",
+  "items": [
+    {
+      "title": "Claude Code v2.1.333 をリリース、/code-review が REVIEW.md に対応し、/plugin に組み込みプラグインの Built-in タブを追加",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.333",
+      "source": "GitHub Releases",
+      "tag": "claude-code",
+      "summary": "Claude Code v2.1.333 が公開された。/code-review のローカルレビューがリポジトリの REVIEW.md に従うようになり、スピナーの文言や /radio などが /plugin でオフにできる組み込みプラグインに移った。--allowedTools と --tools はリストを1つの値で渡す必要がある。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>3</strong> 件</span><span>新機能 <strong>52</strong> 件</span><span>不具合修正 <strong>163</strong> 件</span></p>\n\n- `/code-review` が REVIEW.md に対応し、ローカルのレビューがリポジトリの既定ブランチのルートにある REVIEW.md に従うようになった\n- ワークフローで実行中のエージェントのうち1つだけを、ほかを動かしたまま Claude が止められるようになった\n- `/plugin` に Built-in タブが加わり、ターミナルの進捗バー、`/radio`、スピナーのヒントや文言などが、`/plugin` でオフにできる組み込みプラグインに移った\n\n<div class=\"note\"><strong>更新時の注意</strong> <code>--allowedTools</code> と <code>--tools</code> は、一部のリストを複数の値に分けて渡すと起動が止まるようになった。<code>--allowedTools \"Read,Edit,Write\"</code> のように1つの値にまとめて渡す。</div>\n\n## 破壊的変更\n\n- `--allowedTools` と `--tools` で、一部のリストを複数の値として渡すと起動が止まるようになった。リストは1つの値にまとめる\n- `/compact` の出力が door `compaction` 経由で `session.append` に届くようになった。door `command` で `/compact` の出力を照合している mod は動かなくなる\n- mod の `$` 呼び出しの `next.origin` に `pluginId`（該当する場合は `isOfficial` も）が加わった。origin を厳密に比較している mod のテストは、新しいフィールドに合わせる必要がある\n\n## 新機能\n\n### レビューとワークフロー\n\n- `/code-review` のローカルレビューが、既定ブランチのルートにある REVIEW.md に従う\n- ワークフローで実行中のエージェントを1つだけ止め、残りを続けられる\n- 別のセッションから届いた保留中のメッセージが応答されないまま期限切れになると、通知が出る\n\n### プラグインと組み込み機能\n\n- `/plugin` に Built-in タブが加わり、組み込みプラグインをグループごとに表示する。組織の設定でオン・オフが固定されたものも示す\n- ターミナルの進捗バー、タブのビジー表示、`/radio`、スピナーのヒント、タブタイトルのビジー表示、スピナーとターン終了時の文言が、`/plugin` でオフにできる組み込みプラグインになった。`/stickers` や `/radio` などは、対応する組み込みプラグインが動いている必要がある（`spinnerTipsOverride` のヒントと `spinnerVerbs` は引き続き表示される）\n- `claude plugin validate` に、プラグインやマーケットプレイスのファイルに記載されたコマンドとサーバーの `Runs` 一覧が加わった。`--json` では mod が登録する名前も出る\n- `/plugin` に、mod が提供する noun を呼び出している mod を並べる `Used by` の行が加わった\n\n### mod の API\n\n- `$.ui.render`（ほかの mod が包む・装飾する・置き換えるコンポーネントの描画）、`$.http.stream`、`$.model.stream`、`$.session.load`（ターン間の resume・clear・branch・rewind）、`$.session.waitUntil`（`claude -p` と SDK の終了時に最大30秒待つ）が加わった\n- `$.fs.remove`、`$.fs.rename`、`$.fs.copy` と、`$.fs.stat` の `version` と `ifVersion` によるファイルの compare-and-set が加わった。`$.store` にも compare-and-set が加わった\n- `$.prompt.submit` に `consent` と `wait: false` が、`$.state.set` に `lasts: \"transcript\"`（resume、fork、rewind、compaction をまたいで値を保つ）が加わった\n- `session.state`（busy、waiting、idle）、`session.load`（mod が拒否できる）、`ui.key` のイベントが加わった。Claude Code の自己再起動時と、プラグインの無効化・アンインストール時（理由 `unload`）にも `session.end` が届く\n- `$.tool.register` で登録するツールに、読み取り専用、並行実行可、破壊的などの性質を付けられるようになった。`$.model.complete` は `schema` と `thinking` を受け付ける\n- mod が自分の記録を `claude_code.plugin_event` として OpenTelemetry のコレクタへ送れるようになった\n\n### そのほか\n\n- Gateway: 利用者の支出上限に達したときの 429 に `error.details.error_code: spend_limit_reached` が付く\n- `CLAUDE_CODE_DISABLE_POWERSHELL_PARSER_OVERLAP=1` で、遅い PowerShell パーサーを再試行の開始前に止められる\n- [VSCode] パネルの新しい見た目を試す `claudeCode.newLook` 設定と、ほかのセッションからの保留中のメッセージに対する Deny、Deliver、Always deliver のボタンが加わった\n\n## 主な変更\n\n- SDK のセッションは、ホストが終了しサブエージェントも動いていない場合、バックグラウンドのコマンド、モニター、ウェイクアップを終了するようになった。`CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0` で無効にできる\n- compaction のあと、アップロードしたファイル、ダウンロード、保存済みのツール結果を再添付しなくなった。必要なときは Claude が読み直す\n- OpenTelemetry のトレースを有効にしたセッションでも Code Mode が使えるようになった\n- Artifact ツールのアセットのアップロード上限が 20 MiB から 32 MiB に上がった\n\n## 注目すべき不具合修正\n\n- macOS と Linux で、`claude -p` の読み手が遅いと、成功した実行のパイプ出力の末尾が失われる問題を修正した。最大30秒待ち、未読の出力があれば警告する\n- `git status` が非常に遅い、または止まる場合に、最初のプロンプト、サブエージェント、`-p` が最大10分待つ問題を修正した。30秒で先に進む\n- トークン数の取得リクエストに応答が無いと、大きなファイルの読み込みや `/context` が10分以上止まる問題を修正した\n- Linux で、ビルドなどがリポジトリ内で多数のファイルを作成・削除すると、メモリが数 GB 増え CPU が 100% のままになる問題を修正した\n- 終了コード 2 ですぐに終わり続ける `asyncRewake` フックが Claude を無限に起こす問題を修正した。連続8回で止まり、`CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` で回数を変えられる",
+      "publishedAt": "2026-12-01"
+    },
+    {
+      "title": "ChatGPT Work と Codex で会話の読み込み・再開のエラーが増える障害、約1時間で解消",
+      "url": "https://status.openai.com/incidents/01M8PEZ6ST0071XMVZ4067FTR0",
+      "source": "OpenAI Status",
+      "tag": "codex",
+      "summary": "11月30日、ChatGPT Work と Codex Web で会話の読み込みや再開のエラーが増える障害が発生した。約59分後に全サービスの復旧が告知された。原因は公表されていない。",
+      "detail": "- 2026年11月30日、ChatGPT Work と Codex で、会話の読み込みと再開のエラーが増える障害が発生した\n- 影響を受けたコンポーネントは、ChatGPT の Conversations と ChatGPT Work、Codex の Codex Web\n- 影響時間は約59分で、現在は解消している。原因は公表されていない\n\n## 時系列（UTC）\n\n- 13:08 Investigating: 対象のサービスで問題を調査していると告知\n- 14:07 Resolved: 影響を受けたすべてのサービスが完全に復旧したと告知\n\n## 影響と原因\n\n- ステータスページ上の区分は Degraded performance（性能低下）\n- 障害ページには原因の記載は無い",
+      "publishedAt": "2026-11-30"
+    },
+    {
+      "title": "GitHub Copilot で Claude Opus 4.8 (fast) が11月30日付で非推奨に",
+      "url": "https://github.blog/changelog/2026-11-30-claude-opus-4-8-fast-deprecated-on-november-30-2026",
+      "source": "GitHub Changelog",
+      "tag": "copilot",
+      "summary": "GitHub Copilot のすべての機能で、Claude Opus 4.8 (fast) が11月30日付で非推奨になり、モデル選択から外れた。Anthropic がこのモデルの提供を終了したためで、代替として最新の Claude Opus モデルが案内されている。",
+      "detail": "- GitHub Copilot のすべての機能で、2026年11月30日付で Claude Opus 4.8 (fast) が非推奨になった\n- Anthropic がこのモデルの提供を終了したことに伴う変更で、Copilot のモデル選択から外れた\n- 代替として、最新の Claude Opus モデルが案内されている\n\n## 対象と代替\n\n- 対象は Copilot Chat、インライン編集、ask モードと agent モード、コード補完を含む Copilot 全体\n- 推奨される代替は最新の Claude Opus モデル。既定のモデル有効化の設定では、Copilot Enterprise と Copilot Business で代替モデルが自動で有効になる。管理者がグローバルの既定をオフにしているか、モデルを明示的に無効にしている場合は除く\n- グローバルの既定をオフにしている場合は、Copilot の設定のモデルポリシーから代替モデルを有効にできる\n- 非推奨のモデルを外す作業は不要\n\n<div class=\"note\"><strong>更新時の注意</strong> Claude Opus 4.8 (fast) を指定しているワークフローや連携は、サポートされているモデルへの切り替えが必要になる。</div>",
+      "image": "https://github.blog/wp-content/uploads/2026/11/723711140-88c7c120-1ea5-460d-8e10-428faad757b1.jpg",
+      "publishedAt": "2026-12-01"
+    },
+    {
+      "title": "Copilot for JetBrains に定期実行の Automation（プレビュー）、Copilot agent で Microsoft Foundry と Azure OpenAI のモデルに対応",
+      "url": "https://github.blog/changelog/2026-11-30-automation-and-more-in-github-copilot-for-jetbrains",
+      "source": "GitHub Changelog",
+      "tag": "copilot",
+      "summary": "GitHub Copilot for JetBrains の更新で、タスクを定期的に実行する Automation がプレビューとして加わり、Copilot agent で Microsoft Foundry と Azure OpenAI のモデルを使えるようになった。JetBrains IDE 2025.2 のサポートは終了した。",
+      "detail": "- GitHub Copilot for JetBrains で、自動化したタスクを定期的に実行する Automation がプレビューとして加わった\n- Copilot agent で Microsoft Foundry と Azure OpenAI のモデルを設定し、思考の量（thinking effort）を選べるようになった\n- 対応する JetBrains IDE は 2025.3 以降になり、2025.2 のサポートが終了した\n\n## 新機能\n\n- **Automation（プレビュー）**: 自動化したタスクを作成し、定期的なスケジュールで実行できる\n- **Copilot agent のモデル**: Microsoft Foundry と Azure OpenAI のモデルを設定でき、thinking effort を選べる。カスタムエージェントは、優先リストの中で最初に使えるモデルを自動で使う\n- **Copilot アプリのセッションの続き**: Copilot アプリからセッションを開くと、IntelliJ IDEA がそのセッションを直接開く\n\n## 使い勝手の改善\n\n- インラインチャットの Copilot Fusion で、モデルとトークンの詳細が分かりやすくなり、モデル選択が安定した。組織の既定のモデルには `org default` のラベルが付く\n- 設定画面の項目が専用のページに分けられた\n- スラッシュコマンドの候補で、コマンドと skill が別のアイコンになった。検索はあいまい一致になり、`#` のピッカーも `@` や `/` と同じく入力に応じて絞り込む\n- プラグインの更新の案内に `View release notes` のリンクが付いた\n\n## 品質の改善と変更\n\n- 保存したチャット履歴が削除される問題、大きなセッションの再開が止まる問題、HTTPS プロキシの環境でサインインできない問題を修正した\n- 組み込みの JetBrains MCP サーバー連携が、JetBrains IDE 2026.1 以降で一般提供になった\n- Maven プロジェクトを開く・インポートするときの脆弱性の自動チェックで、依存関係の座標が再び GitHub Advisory Database に送られるようになった\n\n<div class=\"note\"><strong>更新時の注意</strong> GitHub Copilot は JetBrains IDE 2025.2 をサポートしなくなった。Copilot の更新を受け取り続けるには 2025.3 以降に上げる必要がある。</div>",
+      "image": "https://github.blog/wp-content/themes/github-2021-child/dist/img/social-v3-new-releases.jpg",
+      "publishedAt": "2026-12-01"
+    },
+    {
+      "title": "GitHub、Copilot code review の仕組みを解説　複数モデルのレビュアーを集約する Max の段階を新設",
+      "url": "https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
+      "source": "GitHub Blog",
+      "tag": "copilot",
+      "summary": "GitHub が、独立した複数の AI レビュアーの指摘を1つのレビューにまとめる Copilot code review の仕組みを解説した。この方式で Lite と Balanced の段階を作り直し、GPT-6.1 Sol、Claude Opus 5.5、GPT-6 Astra を組み合わせる Max の段階を新設した。",
+      "detail": "- GitHub が、Copilot code review の仕組みを解説する記事を公開した。独立した複数のレビュアーの指摘を1つのレビューにまとめる方式で、Lite と Balanced の段階を作り直し、新たに Max の段階を設けた\n- Max は GPT-6.1 Sol 4つ、Claude Opus 5.5 2つ、GPT-6 Astra 2つのレビュアーの指摘を、GPT-6.1 Sol がエージェントとして集約する\n- Lite と Balanced はおおむね4分で終わり、Max は中央値で約12分、90パーセンタイルで20分かかる\n\n## 複数のレビュアーを使う理由\n\n- 1回の実行でバグを見つける確率が 60% のレビュアーを独立に2回動かすと、少なくとも1回は見つける確率が 84%、3回で 94% になる。一方でコストは回数に比例し、同じレビュアーの繰り返しは3回目以降で効果が逓減する\n- モデルにはそれぞれ得意な点と見落としやすい点がある。ReviewBench での比較では、1件の pull request あたり $3 の条件で、GPT-6.1 Sol と Claude Opus 5.5 を組み合わせると、重大なバグの検出率が 61.3% から 66.2% に 4.9 ポイント上がった\n\n## 指摘のまとめ方\n\n- **投票（voting）**: 全レビュアーの指摘の重複を除き、指摘したレビュアーの数がしきい値に満たないものを出さない。速くコストが低い\n- **エージェントによる集約（agentic aggregation）**: エージェントが指摘を突き合わせ、誤検知や重要度の低い指摘を取り除く。時間とコストはかかるが、実験では指摘の質が高かった\n\n## 各段階の構成\n\n- **Lite**: GPT-5.6 Luna のレビュアー4つを投票でまとめる\n- **Balanced**: GPT-6.1 Sol のレビュアー3つを、GPT-6 Astra がエージェントとして集約する\n- **Max**: GPT-6.1 Sol 4つ、Claude Opus 5.5 2つ、GPT-6 Astra 2つを、GPT-6.1 Sol がエージェントとして集約する\n\n## 評価と使い分け\n\n- Lite と Balanced の設計には、9月16日から10月7日までの外部を含む 140 万件の pull request を使ったオンライン実験を行った。Max は10月2日から7日に GitHub と Microsoft の社内の 3 万件のレビューで設計・検証した\n- 目標コストは段階ごとにおよそ6倍ずつ上がる。Max は1回のレビューで約2件の指摘を残し、Lite と Balanced は約 1.1〜1.2 件\n- 記事は、繰り返し確認する段階では Lite を使い、マージに近づくにつれて Balanced、Max に移る使い方を挙げている",
+      "image": "https://github.blog/wp-content/uploads/2026/11/85f849f54f3addc4e52244098b988f47a71aa707256a113882161675f9f1f1fe-1920x1080-1.png",
+      "publishedAt": "2026-12-01"
+    },
+    {
+      "title": "Google、Antigravity の Varun Mohan へのインタビューを公開　Orchestrator と /swarm の設計を説明",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/",
+      "source": "Google Blog",
+      "tag": "gemini",
+      "summary": "Google が、Google Antigravity を率いる Varun Mohan へのインタビュー記事を公開した。1つのタスクの中で Gemini 4 Carbon と Hydrogen を切り替える Orchestrator や、並行するエージェントを調整する /swarm の設計と、社内での使われ方を説明している。",
+      "detail": "- Google が、Google Antigravity を率いる Varun Mohan へのインタビュー記事を公開した\n- Antigravity には、ここ数週間で Gemini 4 Neon、Hydrogen、Carbon と、Orchestrator、`/swarm`、Remote Agents などのエージェント機能が加わった\n- Orchestrator は1つのタスクの中で Carbon と Hydrogen を切り替え、Terminal-Bench 4.0 では Carbon に近い成功率のまま、19% 速く、クォータを 24% 少なく使ってタスクを終えたとしている\n\n## モデルの使い分けと Orchestrator\n\n- Gemini 4 Neon は広いコードベースでの日常的な作業、Carbon は重い推論と検証、Hydrogen は4段階の思考レベルを選べる高速な実行を受け持つ\n- Orchestrator は、Carbon が設計を把握して計画を立て、Hydrogen にコードの記述、パッケージの更新、テストの実行を任せる。Hydrogen が想定外の問題にぶつかると Carbon が再び関わる\n\n## /swarm と Remote Agents\n\n- `/swarm` は、数十ファイルにわたる移行のように1つのセッションに収まらないタスクで、隔離されたワークスペースで並行に動くエージェントを調整する。テストを実行して差分を検証するエージェントと組み合わせる\n- Swarm UI には、ライブのメッセージボード、エージェントの一覧、操作できる軌跡のグラフがあり、どの時点でもエージェントを確認・誘導できる。社内での5週間のテストが `/swarm` の設計に反映された\n- Remote Agents はクラウドの仮想マシンで独立して動き、進捗をモバイルやデスクトップのブラウザから確認できる。Plugin Marketplace を通じて、50 を超える開発ツール、クラウドサービス、MCP サーバーから文脈を取り込める\n\n## 社内での利用\n\n- 10 万人を超える Google の社員が、毎日 Antigravity と Gemini 4 を使って大規模な本番のリポジトリで開発しているとしている",
+      "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Varun_Antigravity_Hero_2784x1566.width-1300.png",
+      "publishedAt": "2026-12-01"
+    }
+  ]
+}

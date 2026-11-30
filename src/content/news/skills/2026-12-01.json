@@ -1,0 +1,27 @@
+{
+  "category": "skills",
+  "collectedAt": "2026-12-01T09:00",
+  "items": [
+    {
+      "title": "in-progress に skill perfect-docs が追加され、implement がレビュー前にコミットするようになった",
+      "url": "https://github.com/mattpocock/skills/compare/255351f0a1d3a3a1b6fcf87200c1110f5e8c5777...fe3b143d813e0d9f0b22531e4e4c5f239745d643",
+      "source": "GitHub Commits",
+      "tag": "mattpocock-skills",
+      "summary": "ドキュメントサイトの目標の状態を定める skill perfect-docs が in-progress に追加された。implement は code-review を呼ぶ前に作業をコミットするようになり、domain-modeling にはコードが ADR から離れたときの扱いが加わった。",
+      "skillsAdded": [
+        "perfect-docs"
+      ],
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>1</strong> 件</span><span>新機能 <strong>2</strong> 件</span><span>不具合修正 <strong>1</strong> 件</span></p>\n\n- in-progress に、ライブラリのドキュメントサイトの目標の状態を定める skill `perfect-docs` が追加された\n- `implement` が、`code-review` を呼ぶ前に作業をコミットするようになった\n- `domain-modeling` に、コードが ADR の決定から離れたときの扱いを定めた節「When a decision changes」が加わり、任意の Status 項目が削除された\n\n## 破壊的変更\n\n- skill `perfect-docs` が追加された。ライブラリのドキュメントサイトの目標の状態（クイックスタート、Learn、Guides、Reference、事実ごとに1つの置き場所、学習の順序に沿った概念の説明、ソースと照合したコード例、すべての export の網羅、相互リンク、移動した URL のリダイレクト）を定め、ドキュメントサイトの執筆、再構成、監査に使う。言語やドキュメントツールを問わない。同日のコミットで、利用の形態（mode）ごとにクイックスタートを用意し、ナビゲーションの先頭に Guide の形で置くことが求められるようになった\n\n## 新機能\n\n### implement（engineering）\n\n- 作業を終えたらまず現在のブランチにコミットし、そのあとで `code-review` を呼ぶ順番になった。`code-review` はコミット済みの変更だけを差分として見るためで、レビューでの修正はその上にコミットする\n\n### domain-modeling（engineering）\n\n- `ADR-FORMAT.md` に「When a decision changes」の節が加わった。アプリが何をするかの正はコードとし、コードが ADR から離れたときは新しい決定の ADR を書いて、旧来の方法を Considered Options に記したうえで古い ADR を削除する\n- 任意項目だった Status の frontmatter（`proposed | accepted | deprecated | superseded by ADR-NNNN`）が削除された。changeset によると、内容が古くなるため（issue #822）\n\n## 不具合修正\n\n### setup-matt-pocock-skills（engineering）\n\n- GitHub の frontier クエリが、`gh issue list` ではなく API でマップの sub-issue を読むようになった。`gh issue list` はマップ単位に絞れず、30 件で打ち切られていた（issue #1490）\n\n## コミット\n\n- [8755a4c](https://github.com/mattpocock/skills/commit/8755a4c96542ff9da36645553da16948ca9f77f1) domain-modeling: say what happens to an ADR when the code moves on (#1507)（11/30）\n- [9d775f4](https://github.com/mattpocock/skills/commit/9d775f407fb793553675fbe2c12749c89263825d) setup-matt-pocock-skills: GitHub frontier query reads the map's sub-issues (#1508)（11/30）\n- [4bf7591](https://github.com/mattpocock/skills/commit/4bf7591fb2a5645c31b01f8035037f02d2631acb) perfect-docs: in-progress skill for the target state of a docs site (#1510)（11/30）\n- [adadb05](https://github.com/mattpocock/skills/commit/adadb05629fd2a12717e1db6b4aa698116b6c3c9) perfect-docs: a quick start for each mode of use (#1511)（11/30）\n- [fe3b143](https://github.com/mattpocock/skills/commit/fe3b143d813e0d9f0b22531e4e4c5f239745d643) implement: commit before calling code-review (#1478)（12/1）",
+      "publishedAt": "2026-12-01"
+    },
+    {
+      "title": "statechart の SKILL.md の文章を簡潔に書き直した",
+      "url": "https://github.com/cursor/plugins/commit/eb55343ae3a4756eb49fee9367d1e870992414b4",
+      "source": "GitHub Commits",
+      "tag": "pstack",
+      "summary": "pstack の statechart で、SKILL.md と参照ファイルの説明文を短くまとめ直すコミットが入った。skill の追加・削除は無い。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>0</strong> 件</span><span>不具合修正 <strong>0</strong> 件</span></p>\n\n- `statechart` の `SKILL.md` と `references/render.md` の文章を簡潔に書き直すコミットが1件入った\n- skill の追加・削除は無い\n\n## 変更の内容\n\n- コミットメッセージは「tighten statechart skill prose」で、TLA+ のモデル検査と Lean 4 の証明を Mermaid で描く `statechart` の説明文を短くまとめ直した\n- `description` も書き直され、TLA+ では最短のバグ経路、Lean 4 では補題のグラフ、証明木、未証明の箇所、失敗したステップ、ネイティブコード、独自の公理を報告すると整理された\n- Lean 4 の実行の節では、Lake パッケージで実行すると `lake setup-file` が `.lake/` を書き込むため、先にパッケージを一時フォルダへコピーするよう案内する記述になった\n\n## コミット\n\n- [eb55343](https://github.com/cursor/plugins/commit/eb55343ae3a4756eb49fee9367d1e870992414b4) docs(pstack): tighten statechart skill prose (#1389)（12/1）",
+      "publishedAt": "2026-12-01"
+    }
+  ]
+}
