@@ -1,6 +1,6 @@
 {
   "category": "xtrend",
-  "collectedAt": "2026-11-30T07:10",
+  "collectedAt": "2026-11-30T18:10",
   "items": [
     {
       "title": "DHH氏「Opus 5.5が急に弱体化した？」、Addy Osmani氏がフィードバックを募る",
@@ -22,6 +22,27 @@
       "source": "X, @HajimariNoKenja",
       "summary": "英国の金融技術企業TrueLayerが、Papa John'sや銀行各社と協力し、AIエージェントが利用者の銀行口座から直接支払いを行う実証実験に成功したと紹介している。注文だけでなく、支払いまで安全に実行できる仕組みが必要になる、という文脈。",
       "publishedAt": "2026-11-29T21:45:00Z"
+    },
+    {
+      "title": "Godotで日本の里山（10万本の杉と桜）を描画、板1枚から8ストリップで19.5→29.6fps",
+      "url": "https://x.com/KanaWorks_AI/status/2127178787620307256",
+      "source": "X, @KanaWorks_AI",
+      "summary": "GTA 6で使われている技術に着想を得て試した。木を板ポリ1枚で描く方式から、8本のストリップに変えると、無駄に描いていた透明ピクセルがほぼ半分になり、フレームレートが上がったという。投稿をAIエージェントにそのまま渡して試せる形にしている。",
+      "publishedAt": "2026-11-29T23:11:00Z"
+    },
+    {
+      "title": "「ソフトウェアだけ作っていればいい仕事は急速に減る」とcatnose99氏",
+      "url": "https://x.com/catnose99/status/2127255081825501274",
+      "source": "X, @catnose99",
+      "summary": "ソフトウェア自体は優位性ではなくなる、という見方。エンジニアの役割の変化をめぐる議論の一つで、いいねは約1,400。",
+      "publishedAt": "2026-11-30T04:15:00Z"
+    },
+    {
+      "title": "pstackでやるべきこと10選：/in-your-own-wordsで読み違いを1往復で見つける",
+      "url": "https://x.com/cu30rry_/status/2127305592855523369",
+      "source": "X, @cu30rry_",
+      "summary": "質問を受けて、自分がよくやっている使い方10個を紹介するスレッド。たとえば/in-your-own-wordsは、タスク実施前に自分の言葉で言い直させて読み違いを防ぐ。/reframeと/sharpenも挙げている。",
+      "publishedAt": "2026-11-30T07:35:00Z"
     }
   ]
 }
