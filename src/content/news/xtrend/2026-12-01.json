@@ -1,0 +1,41 @@
+{
+  "category": "xtrend",
+  "collectedAt": "2026-12-01T07:10",
+  "items": [
+    {
+      "title": "CursorがGrok Buildに生まれ変わる、一から書き直して処理速度3〜10倍",
+      "url": "https://x.com/build/status/2127470300136964424",
+      "source": "X, @build",
+      "summary": "公式アカウントによると、CursorはGrok Buildとして一から書き直され、処理速度は3〜10倍になり、メモリ使用量も減ったという。poteto氏は、数か月前にProjectsでエージェントの群れを一気に立ち上げ、1人で概念実証を作ったのがきっかけだったと紹介している。",
+      "publishedAt": "2026-11-30T18:30:00Z"
+    },
+    {
+      "title": "Claude Code Projectsのパブリックベータ、TeamとEnterpriseに拡大",
+      "url": "https://x.com/ClaudeDevs/status/2127508383783903626",
+      "source": "X, @ClaudeDevs",
+      "summary": "利用開始には、オーナーが組織で有効にする必要がある（Organization settings > Projectsで「Project coordinator」をオンにする）。大きな作業をスレッドに分割して並行実行し、RFP回答やコード移行などを任せられるとclaudeaiも紹介している。",
+      "publishedAt": "2026-11-30T21:01:00Z"
+    },
+    {
+      "title": "エージェントへの「直して」に「empirically」を足すとワンショットで終わる",
+      "url": "https://x.com/cu30rry_/status/2127363762952798260",
+      "source": "X, @cu30rry_",
+      "summary": "ログを渡して「直して」とだけ頼むと、場当たり的な対処や、調べる前の当てずっぽうの修正になりがち。「be empirical」「prove」のように実証を求める一言を足すのがコツという。",
+      "publishedAt": "2026-11-30T11:27:00Z"
+    },
+    {
+      "title": "113KBの純粋なx86-64アセンブリのOS、25億パラメータのLLMがベアメタルで動くとされている",
+      "url": "https://x.com/superalesha/status/2127470584405565897",
+      "source": "X, @superalesha",
+      "summary": "Linuxと、その上のアプリをすべて取り除いて作ったOSで、ディスク容量0GBで起動し、LLMを動かして、生のアセンブリでFlappy Birdを書き、実行時にアセンブルする、という紹介。投稿者本人の主張で、こちらでは動作を確認していない。",
+      "publishedAt": "2026-11-30T18:31:00Z"
+    },
+    {
+      "title": "「PHP開発者」「Rust開発者」と名乗るのはもう終わっている、とTaylor Otwell氏",
+      "url": "https://x.com/taylorotwell/status/2127479933954150505",
+      "source": "X, @taylorotwell",
+      "summary": "言語で自分の職種を名乗り続ける人を見ると、ちょっと危ういと感じるという、エンジニアの肩書きに関する意見。",
+      "publishedAt": "2026-11-30T19:08:00Z"
+    }
+  ]
+}
