@@ -1,0 +1,41 @@
+{
+  "category": "xtrend",
+  "collectedAt": "2026-12-02T07:10",
+  "items": [
+    {
+      "title": "Claudeが自動接続の信頼できる発行元になる機能、TeamとEnterpriseで一般提供",
+      "url": "https://x.com/ClaudeDevs/status/2127839008151736748",
+      "source": "X, @ClaudeDevs",
+      "summary": "プラグインに対応を追加すると、チームがClaudeにログインした際に、自動的に接続できるようになる。",
+      "publishedAt": "2026-12-01T18:55:00Z"
+    },
+    {
+      "title": "Laravel Rust、Taylor Otwell氏が開発する新しいオープンソースフレームワーク",
+      "url": "https://x.com/laravel/status/2127835529156719011",
+      "source": "X, @laravel",
+      "summary": "Laravelの使い勝手はそのままに、モデル、キュー、メール、認証などが揃っていて、しかも本当に速いという。ベンチマークは@samwhoo氏が担当したとされている。",
+      "publishedAt": "2026-12-01T18:41:00Z"
+    },
+    {
+      "title": "Hugging Face、オープンソースAIの最新レポートを公開",
+      "url": "https://x.com/ClementDelangue/status/2127775213890744673",
+      "source": "X, @ClementDelangue",
+      "summary": "Clement Delangue氏によると、Hugging Faceには公開モデルが300万以上、データセットが100万以上ある。オープンソースAIはこの10年で最も重要な動きの一つかもしれないとしている。",
+      "publishedAt": "2026-12-01T14:41:00Z"
+    },
+    {
+      "title": "pstackの/no-commentsは、pstackを使わなくても全プロジェクトに入れるべき",
+      "url": "https://x.com/cu30rry_/status/2127742508855902644",
+      "source": "X, @cu30rry_",
+      "summary": "pstackなしで進めたプロジェクトでも、数万行のコメントを置き換えられたという体験談を挙げて、コメントを置き換えるスキルの導入を勧めている。",
+      "publishedAt": "2026-12-01T12:32:00Z"
+    },
+    {
+      "title": "CrowLLM、18歳の個人開発者による格安LLM APIアグリゲーターとされる",
+      "url": "https://x.com/AM09_21/status/2127712512225464386",
+      "source": "X, @AM09_21",
+      "summary": "誠実なstatusページが売りで、ユーザーが10万人を超えるまでは法人化の予定がないとされている。dev.toの記事を紹介する投稿。",
+      "publishedAt": "2026-12-01T10:32:00Z"
+    }
+  ]
+}
