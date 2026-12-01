@@ -1,0 +1,35 @@
+{
+  "category": "ade",
+  "collectedAt": "2026-12-02T08:40",
+  "items": [
+    {
+      "title": "v1.4.285: Rust 製のファイル監視を既定で有効に、Orca に MCP サーバーを直接追加",
+      "url": "https://github.com/stablyai/orca/releases/tag/v1.4.285",
+      "source": "GitHub Releases",
+      "tag": "orca",
+      "summary": "Orca v1.4.285 が公開された。Rust 製のファイル監視（orca-sidecar）がすべてのプラットフォームで既定になり、Orca に MCP サーバーを直接追加できるようになった。リモートのブラウザページでの注釈や、横のポップオーバーから Bot の項目へ回答する機能にも対応した。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>38</strong> 件</span><span>不具合修正 <strong>63</strong> 件</span></p>\n\n- ネイティブの `orca-sidecar` による Rust 製のファイル監視が全プラットフォームで既定になり、負荷が下がり、監視の復旧がなめらかになった\n- Orca に MCP サーバーを直接追加でき、共有の Codex サーバーが Orca の再起動や更新のあとも残る\n- 一度開いたチャットを読み込んだままにして、再表示を速くした\n\n## 新機能\n\n### Bot と接続\n\n- 保留中の Bot の項目に、アクティビティの横のポップオーバーから直接回答できる\n- エージェントの自動化で、`except=` で特定の人の操作を除外し、`project=` で Linear のルールを1つのプロジェクトに絞れる\n- Bot に Slack のスレッドから抜けるよう指示すると、そのスレッドでの返信が止まる\n- バックグラウンドのジョブが終わると、それを始めた Bot のチャットが再開する\n- デスクトップで、Bot の項目の質問に複数選択で答えられる\n- サイドバーの Bots のオンボーディングカードを、カードの操作か右クリックのメニューからスキップ・非表示にできる\n\n### チャットとエージェント\n\n- Orca で MCP サーバーを有効にでき、ログインの切れたサーバーが遅いときもエージェントのツールをすぐに表示する\n- 共有の Codex サーバーが Orca の再起動と更新のあとも残る\n- `/compact` が使え、コンテキストの使用量が更新される\n- Antigravity のセッションを削除できる。agy の `/goal` から Goal の入力欄を開ける\n- 使用量の上限の通知が1つのドックのカードにまとまり、画像のカルーセルがインラインで表示される\n\n### ブラウザ\n\n- リモートのブラウザページで、Annotate、Grab、Draw のパレットが使える\n- Shift+Cmd+クリックでリンクをシステムのブラウザで開く\n- 拡張機能が This-device のページでタブを開いて管理できる\n\n### スマートフォンとリモートホスト\n\n- スマートフォンのサインインを、そのスマートフォンのブラウザで完了できる\n- ターミナルの More をインラインのキーのドックとして開く\n- ペアリングしたクライアントから、リモートサーバーのターミナルのテーマを設定できる\n\n### ワークスペース、ターミナル、ソース管理\n\n- macOS の Dock アイコンに未読数を表示する設定を追加した（既定はオフ）\n- Status でまとめたときに、フォルダの行にプロジェクトのチップを表示する\n- ターミナルのフォントサイズの欄に値を直接入力できる\n- Source Control のヘッダーのボタンで、一覧表示とツリー表示を切り替えられる\n- Rust 製の PTY デーモン（`native/orca-terminal-host`）の第1段階を追加した",
+      "image": "https://opengraph.githubassets.com/1/stablyai/orca",
+      "publishedAt": "2026-12-01"
+    },
+    {
+      "title": "v1.4.286: グループチャットの項目チップを Items パネルで開く、自動化で小文字の RRULE を受け付ける",
+      "url": "https://github.com/stablyai/orca/releases/tag/v1.4.286",
+      "source": "GitHub Releases",
+      "tag": "orca",
+      "summary": "Orca v1.4.286 が公開された。グループチャットの項目チップがそのグループの Items パネルで開くようになり、エージェントの自動化が小文字の RRULE のキーワードを受け付ける。ホバー時にワークスペースのサイドバーがずれる問題も修正した。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>4</strong> 件</span><span>不具合修正 <strong>16</strong> 件</span></p>\n\n- グループチャットで項目のチップを押すと、そのグループの Items パネルの中で開くようになった\n- エージェントの自動化が、`FREQ=weekly` や `BYDAY=mo` のような小文字の RRULE のキーワードを受け付ける\n- `orca calendar update --where \"\"` で、予定の場所を消せるようになった\n\n## 新機能\n\n- グループチャットの項目のチップを、そのグループの Items パネルで開く\n- エージェントの自動化で、小文字の RRULE の値を受け付ける\n- `orca calendar update --where \"\"` で予定の場所を消せる\n- OpenCode の設定ファイルが変わると、OpenCode のモデルの一覧を読み込み直す",
+      "image": "https://opengraph.githubassets.com/1/stablyai/orca",
+      "publishedAt": "2026-12-01"
+    },
+    {
+      "title": "11月30日のリリースノート: All Bots のページをカードのキャンバスに、公開リポジトリのレビューに利用者のポリシーを適用",
+      "url": "https://docs.devin.ai/release-notes/overview",
+      "source": "Devin Release Notes",
+      "tag": "devin",
+      "summary": "Devin の11月30日のリリースノートが公開された。All Bots のページが Bot のカードを並べるキャンバスになり、公開リポジトリでの Devin Review はサインインした利用者のアカウントのモデルポリシーで動くようになった。Local Hands は外部の人が触れられる Bot があると実行を拒否する。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>1</strong> 件</span><span>新機能 <strong>7</strong> 件</span><span>不具合修正 <strong>2</strong> 件</span></p>\n\n- All Bots のページが Bot のカードを並べるキャンバスになり、各 Bot のセッションがフォルダごとにまとまる。Canvas、List、Gallery の表示を選べる\n- サインインした利用者による公開リポジトリの Devin Review が、その利用者のアカウントのモデルポリシーと使用量の計上で動くようになった\n- Local Hands の Smart と Bypass が、外部の人が触れられる Bot があると実行を拒否するようになった\n\n## 破壊的変更\n\n- Local Hands の Smart と Bypass は、この Bot を持つ Bot のいずれかが外部の人から到達できる場合に実行を拒否し、トーストで理由を説明する\n\n## 新機能\n\n### Bots\n\n- All Bots のページが Bot のカードのキャンバスになり、レイアウトの切り替えで Canvas、List、Gallery を選べる\n\n### Devin Review\n\n- サインインした利用者が公開リポジトリで行う Devin Review は、その利用者のアカウントのモデルポリシーと使用量の計上で動く。エンタープライズのメンバーの場合はエンタープライズのポリシーに従う。匿名の公開レビューは変わらない\n\n### Security\n\n- Security の概要ページを再設計した\n\n### Enterprise と設定\n\n- My Analytics をタブに分け、Bots の使用量のタブを加えた\n- Overview と Cloud のドリルダウンを予算で絞り込め、表に予算を展開できるツリーで示す Budgets タブが加わった\n- エンタープライズに属さない組織では、マシンサイズの選択肢の先頭に Auto が既定として表示される。サイズを選ぶと上書きになる\n\n### Slack と Microsoft Teams\n\n- 折りたたんだ Slack と Teams のスレッドに「N more messages」と表示し、展開すると投稿者が変わる箇所で名前を示す",
+      "publishedAt": "2026-11-30"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "category": "coding-agent",
+  "collectedAt": "2026-12-02T08:40",
+  "items": [
+    {
+      "title": "Claude Code v2.1.334 をリリース、/model に検索欄、1M モデルの自動コンパクトを約400K に変更",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.334",
+      "source": "GitHub Releases",
+      "tag": "claude-code",
+      "summary": "Claude Code v2.1.334 が公開された。/model の一覧が25件を超えると検索欄が出るようになり、現行の多くの 1M モデルでは自動コンパクトの既定が約400K に変わった。/code-review は変更の上位フォルダにある REVIEW.md にも従う。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>2</strong> 件</span><span>新機能 <strong>29</strong> 件</span><span>不具合修正 <strong>201</strong> 件</span></p>\n\n- `/model` の一覧が25件を超えると検索欄が表示され、モデル名とモデル ID で絞り込めるようになった\n- 現行の多くの 1M モデルで、自動コンパクトのモデルごとの既定が約400K に変わった。`-p` と SDK の実行も対象で、段階的に展開している\n- `/code-review` のローカルレビューが、コミットした変更の上位フォルダにある REVIEW.md にも従うようになった\n\n<div class=\"note\"><strong>更新時の注意</strong> 管理された <code>PostToolUse</code> フックで、ツールが書き換え結果を使えない場合に Claude へエラーが返るようになった。書き換えを有効にするには、ツール本来の出力の形で返す必要がある。</div>\n\n## 破壊的変更\n\n- 管理された `PostToolUse` フックで、ツールが書き換え結果を使えないときは、そのことを伝えるエラーが Claude に返る。書き換えを有効にするには、ツール本来の出力の形で返す\n- Claude Tag に接続していないワークスペースで、以前の Claude in Slack アプリが返していた残りの応答が削除された。Pro と Max のアカウントも対象で、多くの利用者には代わりに通知が表示される\n\n## 新機能\n\n### CLI\n\n- `/model` の一覧が25件を超えると検索欄が出る。名前とモデル ID で照合し、↓ で `s` と数字キーに移る\n- Windows の Arm 搭載機で `/desktop` と `claude --desktop` が使える\n- `/config` に Auto-compact window の行が加わり、`/autocompact` が設定するサイズを確認・変更できる\n- `/code-review` がフォルダ単位の REVIEW.md に対応した\n- mod のペインが `placement: \"full\"` と `Client` の `autoFocus` で、Esc を押すまでフルスクリーンでターミナル全体を使える\n- `modelPricing` に `cacheWrite5m`、`cacheWrite1h`、Haiku 5.5 向けの `longPrompt` が、ゲートウェイの `pricing.overrides` に `cache_write_5m`、`cache_write_1h`、`long_prompt` が加わった。旧来のキーも引き続き使える\n\n### ゲートウェイとセルフホストランナー\n\n- `claude gateway --config <file> --check config` で、起動せずに設定ファイルを検査できる。起動時は Postgres に接続する前に不正な管理ポリシーを報告する\n- セルフホストランナーのオーケストレーターに `--health-host 127.0.0.1` が加わり、ヘルスとメトリクスのページの待ち受け先を指定できる\n\n### VS Code 拡張（新しい見た目）\n\n- キューに入ったメッセージの削除、編集、即時送信\n- サーバーエラーや過負荷、接続断で失敗した応答の下に Try again ボタン\n- 応答中の Mermaid 図の表示、ソースの表示、エディタタブで開くボタン\n- チャットのヘッダーに変更行数を表示し、「Review Session Changes」コマンドでセッション中に編集したファイルを1つの差分タブで開ける\n- 選択したテキストの Quote と Side question、入力待ちのセッションを示す履歴の印と「Needs input」ラベル\n- 権限の確認で「allow more」を選ぶ Ctrl+Shift+Enter（macOS では Cmd+Shift+Enter）\n\n### Claude Code on the web\n\n- Team と Enterprise の Owner が、組織に接続できる GitHub の組織と個人アカウントを制限できる Git providers の設定（既定はオフ）\n- スケジュールタスクの頻度に One-time と Custom が加わり、クラウドのタスクを1回だけ、または cron の形式で実行できる\n- Undo の無いクラウドセッションで Rewind の前に確認を表示する\n- セルフホスト環境の `/status` に環境とマシンの名前と ID を表示する\n\n### Claude Tag\n\n- Slack のチャンネルやワークスペースのページの「Copy settings to…」で、付与したアクセスバンドルをほかのワークスペースやチャンネルに共有できる\n- 管理設定の先頭に Slack の接続を示す Connected apps の節が加わった\n\n## 主な変更\n\n- Grep が一部のセッションで適用する ignore ファイルが減り、これまで隠れていたファイルが表示される場合がある\n- Bedrock、Agent Platform、Foundry、ゲートウェイなどで、`--system-prompt` の `__SYSTEM_PROMPT_DYNAMIC_BOUNDARY__` の行より上のテキストに専用のキャッシュブレークポイントが付く\n- アカウントのメールアドレスの確認において、クライアントの身元として git のメールアドレスも拒否されるようになった。API キー、Bedrock、Google Cloud の Agent Platform でも動き、Privacy プラグインを無効にすると止められる\n\n## 注目すべき不具合修正\n\n- 思考をオフにできないモデルで、思考をオフにしたリクエストが失敗する問題を修正した。その設定を外して再送するため、それらのリクエストではモデルが思考する場合がある\n- mTLS のクライアント証明書を使うセッションが、一時的な HTTP 400 の証明書エラー1回で、期限切れや使えない証明書ファイルに切り替わる問題を修正した\n- クラウドセッションで、ネットワークシークレットを使う API 呼び出しが、応答の開始に30秒を超えると 502 エラーになる問題を修正した。待ち時間は最大5分になった",
+      "image": "https://opengraph.githubassets.com/1/anthropics/claude-code",
+      "publishedAt": "2026-12-01"
+    },
+    {
+      "title": "ChatGPT の会話と Codex のスレッド作成・再開でエラーが増える障害、約35分で解消",
+      "url": "https://status.openai.com/incidents/01M8S0Z6V5Y4DN225ZCHTWNE3Z",
+      "source": "OpenAI Status",
+      "tag": "codex",
+      "summary": "12月1日、ChatGPT の会話の開始・継続と、Codex のスレッドの作成・再開でエラーが増える障害が発生した。緩和策の適用後、約35分で復旧が告知された。原因は公表されていない。",
+      "detail": "- 2026年12月1日、ChatGPT の会話の開始と継続、Codex のスレッドの作成と再開でエラーが増える障害が発生した\n- 影響を受けたコンポーネントは ChatGPT の Conversations で、全プランの利用者が対象だった\n- 影響時間は約35分で、現在は解消している。原因は公表されていない\n\n## 時系列（UTC）\n\n- 14:43 Identified: 対象のサービスでエラーが増えていることを特定し、緩和策を実施中と告知\n- 15:05 Identified: 全プランで ChatGPT の会話の開始・継続と、Codex のスレッドの作成・再開にエラーが出ていると告知\n- 15:07 Monitoring: 緩和策を適用し、復旧を監視していると告知\n- 15:18 Resolved: 影響を受けたすべてのサービスが通常どおり動作していると告知\n\n## 影響と原因\n\n- ステータスページ上の区分は Degraded performance（性能低下）\n- 障害ページには原因の記載は無い",
+      "publishedAt": "2026-12-01"
+    },
+    {
+      "title": "ChatGPT の Chat と Dots で性能が低下、ChatGPT デスクトップの Codex も影響",
+      "url": "https://status.openai.com/incidents/01M8SCPQM8AA90GBT7FDYV7M0Q",
+      "source": "OpenAI Status",
+      "tag": "codex",
+      "summary": "12月1日、ChatGPT の Chat と Dots で一部の利用者に性能の低下が起きた。影響したコンポーネントには ChatGPT デスクトップ版の Codex も含まれる。修正の適用後、約55分で解消した。",
+      "detail": "- 2026年12月1日、ChatGPT の Chat と Dots で、一部の利用者に性能の低下が起きた\n- 影響を受けたコンポーネントは Conversations、Codex in ChatGPT Desktop、dots の3つ\n- 影響時間は約55分で、修正の適用により解消した。原因は公表されていない\n\n## 時系列（UTC）\n\n- 18:08 Investigating: Chat と Dots で問題の可能性を調査中と告知\n- 18:22 Monitoring: 緩和策を適用し、復旧を監視していると告知\n- 19:03 Resolved: 修正を適用し、影響を受けたすべてのサービスが通常どおり動作していると告知\n\n## 影響と原因\n\n- ステータスページ上の区分は Degraded performance（性能低下）\n- 障害ページには原因の記載は無い",
+      "publishedAt": "2026-12-01"
+    },
+    {
+      "title": "OpenAI と AWS が提携を拡大、AWS Continuum の脆弱性の調査結果を Daybreak 経由で Codex に",
+      "url": "https://openai.com/index/openai-aws-reinvent-2026",
+      "source": "OpenAI News",
+      "tag": "codex",
+      "summary": "OpenAI は re:Invent で AWS との提携拡大を発表した。Amazon Bedrock での Cyber モデルの提供や AWS クレジットに加え、AWS Continuum の脆弱性の調査結果と根拠を Daybreak を通じて Codex に持ち込めるようにする。",
+      "detail": "- AWS Continuum を利用できる開発者は、脆弱性の調査結果とその根拠を Daybreak を通じて Codex に持ち込み、Continuum が提案したパッチを対象のコードに合わせて修正し、脆弱性が塞がるかをテストできる\n- Amazon Bedrock では Codex と OpenAI のフロンティアモデルを利用でき、Amazon Bedrock Managed Agents for OpenAI がパブリックプレビューで提供されている\n- GPT‑6.2 Cyber が近く Bedrock で提供される予定で、対象業種の AWS 顧客に総額最大2,500万ドルの AWS クレジットを提供する\n\n## Codex と AWS Continuum の連携\n\n- AWS Continuum は、ネットワーク経路やアクセス権限など顧客の AWS 環境の情報をもとに、どの脆弱性が実際に悪用できるかを確かめてから優先度を付ける\n- 開発者は調査結果を Codex に持ち込み、Continuum のパッチを修正したうえで、顧客が依存する挙動を保ったまま脆弱性が塞がるかをテストできる。マージの判断の前に、修正が必要な理由とテストの結果を確認できる\n- AWS のエンジニアリングチームは、社内ツールの開発やコード変更のレビューに Codex を使っている\n\n## Bedrock での提供とクレジット\n\n- Bedrock での提供開始から6か月足らずで、OpenAI のモデルはほかのどのプロバイダよりも速く利用が伸びたとしている\n- 不可欠なサービスの業種の対象顧客には、1社あたり5万ドル、総額最大2,500万ドルの AWS クレジットを、Bedrock 上の Daybreak の対象モデル向けに提供する。期限は2027年3月31日\n\n## 共同エンジニアリングプログラム\n\n- AWS、OpenAI、OpenAI Deployment Company の Forward Deployed Engineer が、顧客の AWS 環境の中で AI の本番導入を支援するプログラムを始める",
+      "image": "https://images.ctfassets.net/kftzwdyauwt9/3LqS85T7rW62goNRkfPevN/f46756085ee4c5f743e775af131f55de/openai-and-aws-expand-partnership-at-re-invent-social.png?w=1600&h=900&fit=fill",
+      "publishedAt": "2026-12-01"
+    },
+    {
+      "title": "Antigravity CLI 1.5.21 をリリース、/diff のマウス操作と PostToolUse フックでの出力の書き換えに対応",
+      "url": "https://antigravity.google/docs/changelog#v1.5.21",
+      "source": "Antigravity Changelog",
+      "tag": "gemini",
+      "summary": "Antigravity CLI 1.5.21 が公開された。/diff でマウス操作ができるようになり、PostToolUse フックがツールの出力を書き換えたり伏せ字にしたりできる。起動とサインインの速度と安定性も改善し、18件の不具合を修正した。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>2</strong> 件</span><span>不具合修正 <strong>18</strong> 件</span></p>\n\n- `/diff` と、ファイル編集の確認で f を押して開く全画面の差分で、マウスでタブやファイル、コミット、行を選び、ホイールやドラッグでスクロールできるようになった\n- `hooks.json` の PostToolUse フックが `overwriteResult` を返すことで、モデルに渡る前のツールの出力を置き換えたり伏せたりできるようになった\n- ユーザーのプロフィール、モデルの設定、アカウントの状態を並行して取得し、起動とサインインの待ち時間を短くした\n\n## 新機能\n\n- `/diff` のマウス操作。Copy on Select が有効なときは、ファイルの差分をドラッグして、行番号や差分記号の無いコードとしてコピーできる。Shift を押しながらドラッグするとターミナル本来の選択になる\n- PostToolUse フックの `overwriteResult`。Agent Plugins の PostToolUse フックが返す `additional_context` も、取り除かれずに反映されるようになった\n\n## 主な改善\n\n- ブラウザでの OAuth の完了直後に起きた一時的なネットワークエラーを自動で再試行し、サインインの失敗を減らした\n- バージョン付きの skill のディレクトリ（`<package>/<version>/SKILL.md`）では、すべてのバージョンを別々の skill として読み込まず、stable か SemVer で最も高いバージョンの1つだけを読み込む\n\n## 注目すべき不具合修正\n\n- 会話の途中でモデルを切り替えたあと（Gemini と Claude の間など）、コンテキストの圧縮が HTTP 400 Invalid signature in thinking block で失敗したり、プロンプトキャッシュが再利用されなくなったりする問題\n- 企業のプロキシの 407 応答やキャプティブポータルの HTML ページで、保存済みの OAuth トークンが消えてサインアウトされる問題\n- ユーザーのプロンプトからゼロ幅非接合子（U+200C）とゼロ幅接合子（U+200D）が取り除かれ、絵文字やペルシア語、ヒンディー語などの文字が崩れる問題",
+      "publishedAt": "2026-12-01"
+    },
+    {
+      "title": "Gemini API で gemini-2.5-pro と gemini-2.5-flash が後継モデルへ自動転送に、Gemini 4 Carbon と Argon は通常料金へ",
+      "url": "https://ai.google.dev/gemini-api/docs/changelog#12-01-2026",
+      "source": "Gemini API Changelog",
+      "tag": "gemini",
+      "summary": "Gemini API で、非推奨となった gemini-2.5-pro と gemini-2.5-flash へのリクエストが12月1日から後継モデルに自動で転送され、転送先の料金で課金されるようになった。Gemini 4 Carbon と Gemini 4 Argon の導入時の価格は11月30日で終わった。",
+      "detail": "- 12月1日から、`gemini-2.5-pro` へのリクエストは `gemini-3.8-flash` に、`gemini-2.5-flash` へのリクエストは `gemini-3.5-flash-lite` に自動で転送され、転送先のモデルの料金が適用される\n- `gemini-2.5-flash-lite` は非推奨ではなく、引き続き API で使える\n- Gemini 4 Carbon（`gemini-4-carbon`）と Gemini 4 Argon（`gemini-4-argon`）の導入時の価格が11月30日で終わり、通常の有料枠の料金になった\n\n<div class=\"note\"><strong>更新時の注意</strong> 転送先のモデルには API の破壊的変更がある。モデル名を <code>gemini-3.8-flash</code> または <code>gemini-3.5-flash-lite</code> に書き換え、それぞれの移行ガイドを確認する必要がある。</div>\n\n## Gemini 2.5 Pro と 2.5 Flash の自動転送\n\n- `gemini-2.5-pro` は非推奨となり、リクエストは Gemini 3.8 Flash の料金で `gemini-3.8-flash` に転送される。モデル名の更新と、Gemini 3.8 Flash の移行ガイドの確認が求められている\n- `gemini-2.5-flash` は非推奨となり、リクエストは Gemini 3.5 Flash-Lite の料金で `gemini-3.5-flash-lite` に転送される。こちらも移行ガイドの確認が求められている\n\n## Gemini 4 Carbon と Gemini 4 Argon の通常料金\n\n- 有料枠の通常料金は、入力 100万トークンあたり4.00ドル、出力（思考トークンを含む）100万トークンあたり20.00ドル、キャッシュされた入力 100万トークンあたり0.20ドル\n- Batch、Flex、Priority にもそれぞれに対応する料金が設定されている",
+      "publishedAt": "2026-12-01"
+    },
+    {
+      "title": "Copilot CLI v1.0.118 をリリース、トランスクリプトを既定で折りたたみ表示に、子プロセスの起動を禁止する環境変数を追加",
+      "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.118",
+      "source": "GitHub Releases",
+      "tag": "copilot",
+      "summary": "GitHub Copilot CLI v1.0.118 が公開された。連続するツール呼び出しを1行にまとめる簡潔なトランスクリプトが既定になり、COPILOT_ALLOW_PROCESS_SPAWN=0 でシェルコマンドや Git を含む子プロセスの起動を禁止できる。/after、/every、/loop は自然言語のスケジュールを受け付ける。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>9</strong> 件</span><span>不具合修正 <strong>81</strong> 件</span></p>\n\n- トランスクリプトが既定で簡潔な表示になり、連続するツール呼び出しが1行にまとまる。Ctrl+O で折りたたみ、グループ、詳細の表示を切り替え、`/settings timelineExpansion` で固定できる\n- 起動前に `COPILOT_ALLOW_PROCESS_SPAWN=0` を設定すると、ランタイムがシェルコマンドや Git を含む子プロセスを起動しなくなる\n- Auto を選んでいるとき、`/after`、`/every`、`/loop` が最初のプロンプトを送る前から自然言語のスケジュールを受け付ける\n\n## 新機能\n\n- 簡潔なトランスクリプトの既定化と、Ctrl+O による表示の切り替え\n- SDK のセッションオプションで、ほかの拡張の読み込み元を残したまま、セッションが持つ拡張だけを除外できる\n- `COPILOT_ALLOW_PROCESS_SPAWN=0` による子プロセスの起動の禁止\n- `/after`、`/every`、`/loop` の自然言語のスケジュール\n- モデルが providers.json 由来の場合も、カスタムのステータスラインのコマンドが現在のモデルのトークン使用量（`context_window.current_usage`）を受け取る\n- `COPILOT_OFFLINE=true` のとき、キャッシュが古くてもリモートに接続せずに、キャッシュ済みのプラグインマーケットプレイスのカタログを閲覧できる\n- Assisted Permissions で、変更の無い Git 管理下のファイルの削除と、セッションのリポジトリの既定以外の対象ブランチへの force でない push の確認を省ける\n- `/tasks` のフッターに、自らサブエージェントを起動するサブエージェントの推論レベルとコンテキストの段階を表示する\n- `/sandbox policy` に、管理設定によるものを含め、サンドボックスが信頼する追加の CA 証明書のパスを表示する\n\n## 主な改善\n\n- 組織のレジストリポリシーでブロックされた MCP サーバーについて、起動時にサーバー名と理由をまとめた警告を1つだけ表示する\n- 多数のコマンドレットを実行する PowerShell のフックが速く終わり、フックのタイムアウトに達しにくくなった\n\n## 注目すべき不具合修正\n\n- LF と CRLF が混在するファイルを編集するとき、変更していない行の改行コードを保つようになった\n- 別のプロセスで開いたままのセッションを修復するときに、セッションの履歴が失われる危険を減らした\n- `/logout` のあと、ほかの利用可能な認証情報で自動的にサインインし直さず、サインアウトしたままにする",
+      "image": "https://opengraph.githubassets.com/1/github/copilot-cli",
+      "publishedAt": "2026-12-01"
+    },
+    {
+      "title": "Copilot のターゲット指定の組織モデルルールのプレビューが終了へ、2027年1月12日に移行して削除",
+      "url": "https://github.blog/changelog/2026-12-01-deprecation-of-org-model-targeting-rules-preview/",
+      "source": "GitHub Changelog",
+      "tag": "copilot",
+      "summary": "GitHub は、Copilot Business と Copilot Enterprise のターゲット指定の組織モデルルールのプレビューを終了すると発表した。12月1日から新たに使い始めることはできず、2027年1月12日に残ったルールを移行したうえで機能を削除する。",
+      "detail": "- 12月1日から、ターゲット指定のモデルルールを使っていない Enterprise は、新たに使い始めることができない\n- 2027年1月12日に、GitHub が残ったルールを移行し、機能を削除する\n- 対象は github.com と GHE.com の Copilot Business と Copilot Enterprise\n\n<div class=\"note\"><strong>更新時の注意</strong> 2027年1月12日より前に自分で移行する場合は、各組織のモデル設定か Enterprise のモデル設定でモデルを設定してから、ルールを削除する。</div>\n\n## 2027年1月12日に GitHub が行う移行\n\n- モデルを有効にするルールごとに、そのルールが指定する各組織でそのモデルを Enabled にする\n- Enterprise がそのモデルを無効にしている場合は、Enterprise の設定を「Let organizations decide」にし、ほかのすべての組織でそのモデルを Disabled にする\n- そのあと、モデルを任意にするルールも含め、すべてのルールを削除する\n\n## enterprise teams mode を使っている場合\n\n- モデルポリシーに enterprise teams mode のプレビューを使っている Enterprise では、ターゲット指定のモデルルールは現在も効いておらず、対応は不要\n- 既存のルールを自分で移行できるのは、2027年1月12日より前に enterprise teams mode をオフにした場合だけ。その日以降にオフにした場合、GitHub はモデルへのアクセスの復元をベストエフォートで行う",
+      "image": "https://blog.github.com/changelog-social/deprecations.jpg",
+      "publishedAt": "2026-12-01"
+    },
+    {
+      "title": "Copilot Connectors（パブリックプレビュー）でエラーが発生、上流プロバイダの問題で約41分",
+      "url": "https://www.githubstatus.com/incidents/q0dkk20h8d4g",
+      "source": "GitHub Status",
+      "tag": "copilot",
+      "summary": "12月1日、パブリックプレビュー中の Copilot Connectors でエラーが出る障害が発生した。GitHub は上流プロバイダの問題を調べ、約41分後に解消を告知した。詳しい根本原因の分析は後日公表するとしている。",
+      "detail": "- 2026年12月1日、パブリックプレビュー中の Copilot Connectors を使うとエラーが出る場合がある障害が発生した\n- GitHub は上流プロバイダの問題として調査し、緩和策を実施した\n- 影響時間は約41分で、現在は解消している。詳しい根本原因の分析は、まとまり次第公表するとしている\n\n## 時系列（UTC）\n\n- 16:18 Investigating: 一部の GitHub のサービスで性能に影響が出ているという報告を調査中と告知\n- 16:32 Investigating: Copilot Connectors の利用時にエラーが出る場合があり、上流プロバイダの問題を調べ、緩和の方法を検討していると告知\n- 16:55 Monitoring: 性能の低下を緩和し、安定を確認していると告知\n- 16:59 Resolved: 障害の解消を告知\n\n## 影響と原因\n\n- 影響範囲は Copilot Connectors（パブリックプレビュー）\n- 原因は上流プロバイダの問題とされ、詳細な根本原因は現時点で公表されていない",
+      "publishedAt": "2026-12-01"
+    }
+  ]
+}
