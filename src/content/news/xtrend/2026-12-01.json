@@ -1,6 +1,6 @@
 {
   "category": "xtrend",
-  "collectedAt": "2026-12-01T07:10",
+  "collectedAt": "2026-12-01T18:10",
   "items": [
     {
       "title": "CursorがGrok Buildに生まれ変わる、一から書き直して処理速度3〜10倍",
@@ -36,6 +36,20 @@
       "source": "X, @taylorotwell",
       "summary": "言語で自分の職種を名乗り続ける人を見ると、ちょっと危ういと感じるという、エンジニアの肩書きに関する意見。",
       "publishedAt": "2026-11-30T19:08:00Z"
+    },
+    {
+      "title": "Codex、Codex Cloudのブラウザとデスクトップで機能開発・テスト・バグ再現が可能に",
+      "url": "https://x.com/OpenAIDevs/status/2127535412822659537",
+      "source": "X, @OpenAIDevs",
+      "summary": "非公開プレビューのリンクからアプリを直接試したり、SSHで接続したりできる。いいねは約2,700。",
+      "publishedAt": "2026-11-30T22:49:00Z"
+    },
+    {
+      "title": "Claudeの「Projects」は、複雑な作業を進めるお気に入りの方法とEthan Mollick氏",
+      "url": "https://x.com/emollick/status/2127639667273244939",
+      "source": "X, @emollick",
+      "summary": "名前は最初から「Projects」と呼ぶべきではなかった（Claudeにはすでに別のProjectsがある）としつつ、Claudeの中で複雑な作業を進めるお気に入りの方法だと書いている。25,000体のエージェントが関わった「Portals」など、最近の大規模な作業はすべてこの機能を使ったとされている。",
+      "publishedAt": "2026-12-01T05:43:00Z"
     }
   ]
 }
