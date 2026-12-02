@@ -1,6 +1,6 @@
 {
   "category": "xtrend",
-  "collectedAt": "2026-12-02T07:10",
+  "collectedAt": "2026-12-02T18:10",
   "items": [
     {
       "title": "Claudeが自動接続の信頼できる発行元になる機能、TeamとEnterpriseで一般提供",
@@ -36,6 +36,34 @@
       "source": "X, @AM09_21",
       "summary": "誠実なstatusページが売りで、ユーザーが10万人を超えるまでは法人化の予定がないとされている。dev.toの記事を紹介する投稿。",
       "publishedAt": "2026-12-01T10:32:00Z"
+    },
+    {
+      "title": "Claude Codeのauto compactが、約400Kでコンテキストを自動圧縮する仕様に変更",
+      "url": "https://x.com/oikon48/status/2127961452015468773",
+      "source": "X, @oikon48",
+      "summary": "現行の100万トークン級のモデルの多くで、auto-compactのモデルごとの自動設定が400K付近に変わったとのリリースノートを引用して、注意を促している。",
+      "publishedAt": "2026-12-02T03:02:00Z"
+    },
+    {
+      "title": "Anime.jsをタイムラインで編集できる、Web向けのアニメーションツール",
+      "url": "https://x.com/clockmaker/status/2127998653885558833",
+      "source": "X, @clockmaker",
+      "summary": "clockmaker氏が試した感想として、動作が軽く直感的で、Viteと簡単に連携でき、サンプルの動きも良いと紹介している。",
+      "publishedAt": "2026-12-02T05:29:00Z"
+    },
+    {
+      "title": "JavaScriptのORMは、なぜコールバックにtxを渡すのか",
+      "url": "https://x.com/saltyAom/status/2127901781690921023",
+      "source": "X, @saltyAom",
+      "summary": "コールバックをAsyncLocalStorageでラップすれば、中の実装を変えずに、コールバック内の処理をすべてトランザクションにできるはず、という問いかけ。",
+      "publishedAt": "2026-12-01T23:04:00Z"
+    },
+    {
+      "title": "Sakana AI、初のモバイルアプリ（iOS・Android）を公開",
+      "url": "https://x.com/SakanaAILabs/status/2127928209354445249",
+      "source": "X, @SakanaAILabs",
+      "summary": "日本や米国を含む複数の国と地域で、無料で利用できる。詳細はブログにあるとされている。いいねは約2,600。",
+      "publishedAt": "2026-12-02T00:49:00Z"
     }
   ]
 }
