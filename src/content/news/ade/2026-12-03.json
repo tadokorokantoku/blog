@@ -1,0 +1,24 @@
+{
+  "category": "ade",
+  "collectedAt": "2026-12-03T08:37",
+  "items": [
+    {
+      "title": "v1.4.287: Antigravity の利用量メーターをオプトインで復活、更新の Off/Check/Install 設定を追加",
+      "url": "https://github.com/stablyai/orca/releases/tag/v1.4.287",
+      "source": "GitHub Releases",
+      "tag": "orca",
+      "summary": "Orca v1.4.287 が公開された。Antigravity の利用量メーターが、既定で無効のトグルで有効化できる形で復活し、アップデートを Off・Check・Install から選べるようになった。チャットを Orca のセッション ID で指定する `orca agent send` と `orca agent wait` も加わった。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>15</strong> 件</span><span>不具合修正 <strong>312</strong> 件</span></p>\n\n- Antigravity の利用量メーターが、明示的なトグル（既定は無効）で切り替える形で復活した。利用量のポップオーバーか、Settings → Accounts → Antigravity から有効にできる\n- アップデートの動作を Off・Check・Install から選べるようになり、エージェントの CLI の更新を確認する設定も加わった。チームの更新ポリシーの下でも、必須の更新は適用される\n- Orca のセッション ID でチャットを指定する `orca agent send` と `orca agent wait` が追加された\n\n## 新機能\n\n### エージェントとチャット\n\n- `orca agent send` と `orca agent wait` で、Orca のセッション ID を使ってチャットに送信し、応答を待てる\n- チャットのワーカーに `send --interrupt` で、ターンだけを中断する割り込みを送れる\n- 既存のワークスペースでワーカーを起動できるようになった\n- Codex の動的なツール呼び出しとその結果を、ツールの行として表示する\n- 止まったワーカーを `worker-show` と `worker-list` で stalled と表示する\n- セッションのメニューからチャットの名前を変更できる\n- デスクトップのチャットが、右から左に書く言語と双方向テキスト（RTL と BiDi）のレイアウトに対応した\n- チャットと差分から、変更された HTML と Markdown のファイルを直接開ける\n\n### Bot\n\n- Bot のチャットで、項目のコメントに添付された画像を表示する\n\n### 設定とアカウント\n\n- Antigravity の利用量メーターを、リスクの説明を確認したうえで有効にするオプトイン方式で復活した。Antigravity のアカウントの切り替えと自動切り替えは今後対応するとしている\n- アップデートの Off/Check/Install の切り替え、チームの `disableUpdates` ポリシー、エージェントの CLI の更新確認の設定を追加した。必須の `minimumVersion` の更新は `disableUpdates` のポリシーの下でも適用される\n\n### ターミナル、モバイル、オンボーディング\n\n- Rust 製の `orca-terminal-host` を macOS と Linux で既定で有効にした\n- モバイルで、ファイルのタブを長押しして出るシートに Copy path を追加した\n- オンボーディングのチャット UI のカードのデザインを新しくした\n\n## 主な改善\n\n- Windows で、画面の描画後にモジュールを読み込むことで起きていた停止を無くし、起動を速くした\n- アップデート後のネイティブチャットの再表示がすぐ終わるようになり、巻き戻しのロックはチャットごとに分かれた\n- モバイルの一覧、シート、プルリクエストのコメントの表示を統一した",
+      "publishedAt": "2026-12-02"
+    },
+    {
+      "title": "12月1日のリリースノート: セッションのスラッシュメニューで skill を短い名前とフォルダで表示",
+      "url": "https://docs.devin.ai/release-notes/overview",
+      "source": "Devin Release Notes",
+      "tag": "devin",
+      "summary": "Devin の12月1日のリリースノートが公開された。セッションの入力欄のスラッシュメニューで、skill が長いファイルパスではなく、短い名前とワークスペースのフォルダで表示されるようになった。",
+      "detail": "- セッションの入力欄のスラッシュメニューで、skill が長いファイルパスの代わりに、短い名前とワークスペースのフォルダで表示されるようになった\n- 完全なパスは、項目にカーソルを合わせると確認できる",
+      "publishedAt": "2026-12-01"
+    }
+  ]
+}

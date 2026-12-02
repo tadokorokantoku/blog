@@ -1,0 +1,89 @@
+{
+  "category": "coding-agent",
+  "collectedAt": "2026-12-03T08:37",
+  "items": [
+    {
+      "title": "Codex CLI 0.173.0 をリリース、ステータスラインの配置指定と、フックの失敗時にツールを止める onFailure を追加",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.173.0",
+      "source": "GitHub Releases",
+      "tag": "codex",
+      "summary": "Codex CLI 0.173.0 が公開された。カスタムのステータスラインで項目を左寄せ・中央・右寄せにできるようになり、同期実行のフックで `onFailure` を `block` にすると、`PreToolUse` の失敗時にツールの実行を止められる。MCP の接続は既定で共有されるようになった。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>6</strong> 件</span><span>不具合修正 <strong>6</strong> 件</span></p>\n\n- 同期実行のコマンドフックと MCP ツールのフックで `onFailure` を `block` に設定できるようになった。`PreToolUse` のチェックが失敗すると、ツールは実行されない\n- MCP の接続を既定で共有するようになり、最初のリクエストに `initialize` を必要とする古いローカルサーバーにも対応した\n- 管理者が、管理用の `requirements.toml` またはローカルの MDM ポリシーで `features.daemon_updates = false` を設定すると、デーモンの定期更新と手動更新の両方を止められる\n\n## 新機能\n\n- カスタムのステータスラインで、項目を左寄せ・中央・右寄せにしたり、ターミナルの幅いっぱいに広げて並べたりできる\n- ターミナルの Markdown 表示が、Mermaid のフローチャートの矢印に付いた複数行のラベル、数式のラベル付きアンダーブレース、1文字にかかる `\\widetilde` を描画するようになった\n- MCP の接続を既定で共有する。最初のリクエストとして `initialize` を求める古いローカルサーバーにも対応した\n- フックの `onFailure: block`。同期実行のコマンドフックと MCP ツールのフックのうち対応しているものが対象\n- `features.daemon_updates = false` によるデーモン更新の停止\n- `config_server.oauth` を省いたときに、設定サーバーが公開している OAuth のエンドポイントを自動で見つける\n\n## 主な不具合修正\n\n- サイドバーで開いているプレビューが、ディスク上のファイルの変更に合わせて更新される。保存時にファイルを置き換えるエディタにも対応した\n- 画像のパスを貼り付けると非公開のコピーを作るようになり、送信前に元のファイルを移動・削除しても添付が残る\n- 実行中のスレッドが、設定の再読み込みやサインイン・サインアウトのときに、更新された承認の要件と Guardian のポリシーを反映するようになった\n- WebSocket のリクエストをサーバーが拒否した理由（サイズ超過など）を、アップロードが止まったり失敗したりした場合でも表示できるようになった\n\nnpm パッケージは小さくなり、インストールと更新のダウンロード量が減った。",
+      "publishedAt": "2026-12-02"
+    },
+    {
+      "title": "Copilot CLI v1.0.119 をリリース、セッション中に作業ディレクトリを移すツールと、端末再起動時のセッション自動再開を追加",
+      "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.119",
+      "source": "GitHub Releases",
+      "tag": "copilot",
+      "summary": "GitHub Copilot CLI v1.0.119 が公開された。設定で有効にすると、エージェントがセッションの途中で別のディレクトリに作業場所を移せるようになり、Program Resume Protocol に対応した端末では再起動時に保存済みのセッションが自動で再開される。Assisted Permissions は、企業の `permissions.ask` ルールに当たる操作を自動承認しなくなった。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>10</strong> 件</span><span>不具合修正 <strong>55</strong> 件</span></p>\n\n- Settings で Change session directory ツールを有効にすると、エージェントがプロジェクトの設定を読み直さずに、セッションのツールを既存の別ディレクトリへ移せる\n- Program Resume Protocol（OSC 7577）に対応した端末が再起動したとき、保存済みのローカルセッションを自動で再開する\n- Assisted Permissions が、企業の明示的な `permissions.ask` ルールに当たる操作を自動承認しなくなり、人の承認が必要になった\n\n<div class=\"note\"><strong>更新時の注意</strong> Assisted Permissions を使っている場合、企業の <code>permissions.ask</code> ルールに当たる操作は自動承認されず、人の承認が必要になる。</div>\n\n## 新機能\n\n- Change session directory ツール（Settings で有効化）\n- OSC 7577 に対応した端末での、セッションの自動再開\n- プラグインの更新で、変わったプラグインと最新のままのプラグインを表示し、変わっていないものは再インストールしない\n- Enter で送信して Ctrl+C で取り消したプロンプトを、上キーで新しい順に呼び出せる\n- `/settings` を保存したあと、MCP サーバーの再接続を待たずに Esc で閉じられる。`/mcp` に再起動中のサーバーが表示される\n- 拡張機能が有効なとき、`copilot -p --agent` で CLI 拡張が提供するカスタムエージェントを選べる\n- ACP モードで `--max-ai-credits` に従い、セッションが AI クレジットの上限に達するとモデルへのリクエストを止める\n- 権限の確認やエージェントの質問が `/tasks` などの開いたダイアログの後ろで待機していることを表示する\n- Assisted Permissions は、現在のセッションで Copilot のファイルツールが加えた変更だけを含む、条件を満たすローカルの Git コミットの確認を省略できる\n- Mission Control のセッションで、Assisted Permissions が Copilot の質問への回答を後の操作の審査に反映する\n\n## 主な不具合修正\n\n- `/move` で、Git ディレクトリがワークツリーの中にあるときにリポジトリと未追跡のファイルが削除される問題を修正した\n- `/move` が、移動したファイルやディレクトリの Unix のパーミッションを広げなくなった\n- UTF-8 以外のファイルで、編集やパッチが変更していない文字を壊す問題を修正した\n- `/clear` や `/reset` でセッションを閉じたときに、プロンプトフックの実行中だった未送信のプロンプトが失われず、復元されるようになった\n- `copilot -p` から、設定したファイルや OTLP/HTTP のコレクタへの OpenTelemetry のトレースとメトリクスの出力が復旧した",
+      "publishedAt": "2026-12-02"
+    },
+    {
+      "title": "VS Code 1.149 をリリース、Dev Containers のエージェントセッションで Git の認証情報を使用、/security-review でパスワードなども検出",
+      "url": "https://code.visualstudio.com/updates",
+      "source": "VS Code Release Notes",
+      "tag": "copilot",
+      "summary": "Visual Studio Code 1.149 が公開された。Dev Containers で動くエージェントのセッションに Git の設定と認証情報が渡されるようになり、Agents ウィンドウでは比較対象のベースブランチを変えられる。`/security-review` は、形式の決まっていないパスワードなどの認証情報も検出できるようになった（プレビュー）。",
+      "detail": "- Dev Containers のエージェントセッションに Git の設定、認証情報、SSH と GPG のエージェントが自動で渡され、再サインインせずにプッシュや署名ができる\n- Agents ウィンドウの Branch Changes で、比較に使うベースブランチを変更できるようになった\n- Copilot のハーネスのセッションで `/security-review` を実行するとき、GitHub の秘密情報検出モデルでパスワードのような形式の決まっていない認証情報も検出できる（プレビュー）\n\n## エージェント\n\n### Dev Containers でのエージェント\n\n- `chat.agentHost.devContainer.credentialForwarding.enabled`: Dev Container のセッションに Git の設定、認証情報、SSH と GPG のエージェントを渡す。エージェントはサインインし直さずに、プッシュ、非公開リポジトリへのアクセス、コミットの署名ができる。ターミナルのサンドボックスを使うセッションには、Git のユーザー名とメールアドレスだけが渡される\n- Dev Container のエディタウィンドウで Chat ビューの「...」メニューから Open in Agents Window を選ぶと、新しいチャットを始めずに今のチャットを続けられる。実験的な設定 `chat.agentHost.devContainer.discovery.enabled` を有効にすると、これらのチャットが Agents ウィンドウにも一覧表示される\n- `chat.agentHost.devContainer.containerEngine`（実験的）: Windows では、Agents ウィンドウの Dev Containers を Docker の代わりに WSL コンテナ（`wslc`、WSL 2.9.3 以降）で動かせる。`ask` にすると両方あるときに選べる。Docker が無い場合は WSL コンテナが自動で使われる\n\n### Agents ウィンドウ\n\n- Branch Changes の比較対象のベースブランチを、Changes ビューのドロップダウンで Branch の行にあるペンのアイコンから変更できる\n- 並べたセッションを、エディタグループと同じキーボードショートカット（Ctrl+K と矢印キーなど）で入れ替えたり、サイズをそろえたりできる。`sessions.splitSizing` を `distribute` にすると、開閉のたびにサイズがそろう\n- 実験的な設定 `chat.experimental.agentsWindowPRComments` と `chat.experimental.agentsWindowEditorComments` を有効にすると、Agents ウィンドウのプルリクエストの差分の行にコメントし、Add PR Comment でプルリクエストに投稿できる\n- Changes ビューで、テストファイルを Test Files の節に分けて表示できる。対象のパターンは `sessions.changes.testFilePatterns` で変えられる\n\n## チャット\n\n- モデルルーター（実験的、`chat.copilot.modelRouter.enabled`）がモデルピッカーの Routers タブにまとまり、New Router から YAML を書かずにフォームで作れるようになった。応答の上のルーティングの行から、ルーターがどのルートとモデルを選んだかを確認できる\n- `chat.copilot.securityReview.secretDetection.enabled`（プレビュー）: `/security-review` で形式の決まっていない認証情報も検出する。既定では無効で、Secret Protection AI Credit SKU の AI クレジットを消費する\n- `chat.responseStats` と `chat.responseStatsTokens`（実験的）: 応答の実行中に、作業時間と出力トークン数、または毎秒のトークン数を表示する\n\n## エディタ\n\n- PDF ファイルを PDF.js による読み取り専用のプレビューで開けるようになった。検索、ページ移動、アウトライン、ズームに対応し、Source Control から開くと変更前後を並べて表示する\n- 実験的な設定 `editor.textMateWebAssembly` で、Rust 版から作った WebAssembly 版の `vscode-textmate` を使える。多くの言語で構文の色付けが2〜3倍速くなり、1行あたりのメモリは約半分になる\n\n## 今後の非推奨\n\n- Local ハーネスは非推奨となり、2027年2月に削除される予定",
+      "publishedAt": "2026-12-02"
+    },
+    {
+      "title": "GitHub Copilot で MAI-Code-2 へのリクエストが断続的に失敗、上流のスロットリングが原因で約16分",
+      "url": "https://www.githubstatus.com/incidents/4vb3myg6142y",
+      "source": "GitHub Status",
+      "tag": "copilot",
+      "summary": "2026年12月2日、GitHub Copilot で MAI-Code-2 モデルへのリクエストのエラー率が上がり、一部の利用者でリクエストが断続的に失敗した。上流のサービスプロバイダによるスロットリングで HTTP 503 が返っていたとしている。",
+      "detail": "- 2026年12月2日 12:18〜12:34（UTC）、MAI-Code-2 モデルへのリクエストのエラー率が上がり、一部の GitHub Copilot の利用者でリクエストが断続的に失敗した\n- 影響を受けたコンポーネントは Copilot AI Model Providers\n- 原因は上流のサービスプロバイダによるリクエストのスロットリングで、一部のリクエストに HTTP 503 が返った。スロットリングが起きた根本の原因は調査中としている\n\n## 時系列（UTC）\n\n- 12:18 エラー率の上昇が始まる\n- 12:34 エラー率が通常の水準に戻る\n- 12:53 復旧と安定を確認し、Resolved とした\n\n## 影響と原因\n\n- ステータスページ上の区分は Degraded performance（性能低下）\n- エラーが出ていた時間は約16分。GitHub は今後の再発防止に向けて、スロットリングの原因の調査を続けるとしている",
+      "publishedAt": "2026-12-02"
+    },
+    {
+      "title": "GitHub の AI 利用量 REST API が、AI クレジットのモデル別トークン数を返すように",
+      "url": "https://github.blog/changelog/2026-12-02-per-model-token-breakdown-in-the-ai-usage-rest-api/",
+      "source": "GitHub Changelog",
+      "tag": "copilot",
+      "summary": "GitHub の REST API で、AI クレジットの利用量をモデル別のトークン数に分けて取得できるようになった。Enterprise、Organization、ユーザーの3つのエンドポイントで、入力・出力・画像・キャッシュの6種類のトークン数が返る。",
+      "detail": "- AI クレジットの利用量のエンドポイントが、利用項目ごとに6種類のトークン数を返すようになった\n- 既存のエンドポイントのレスポンスに項目が加わる形で、権限の変更は無い\n- トークン数は原則として2026年12月1日の利用分から記録される\n\n## 対象のエンドポイント\n\n- Enterprise: `GET /enterprises/{enterprise}/settings/billing/ai_credit/usage`\n- Organization: `GET /organizations/{org}/settings/billing/ai_credit/usage`\n- ユーザー: `GET /users/{username}/settings/billing/ai_credit/usage`\n\n## 返るトークン数\n\n価格や割引を反映しない生のトークン数で、AI usage report と同じ定義を使う。期間、ユーザー、モデルなどの既存のフィルターも効く。\n\n- `tokenInput`: モデルに送った入力トークン\n- `tokenOutput`: モデルが生成した出力トークン\n- `tokenImageInput` / `tokenImageOutput`: 画像の入力・出力トークン\n- `tokenCacheRead`: キャッシュから読んだトークン\n- `tokenCacheWrite`: キャッシュに書いたトークン（拡張キャッシュの作成分は除く）\n\n## 対象と期間\n\n- Copilot Business と Copilot Enterprise では管理者が、Copilot for individuals では全員がトークン数を取得できる\n- 記録の開始より前の期間では、トークンの項目は `0` を返す。早期アクセスの利用者は、それ以前の一部のデータを持っている場合がある。過去の利用分は、課金設定の AI usage ページから AI usage report をダウンロードして確認する",
+      "image": "https://blog.github.com/changelog-social/improvements.jpg",
+      "publishedAt": "2026-12-02"
+    },
+    {
+      "title": "Claude Managed Agents for Amazon Bedrock がパブリックプレビューに、AWS が運用しツールは利用者の AWS アカウントで実行",
+      "url": "https://claude.com/resources/articles/claude-managed-agents-for-amazon-bedrock",
+      "source": "Claude Blog",
+      "tag": "claude-code",
+      "summary": "Anthropic は、エージェントを構築・運用する API 群 Claude Managed Agents を Amazon Bedrock でパブリックプレビューとして提供し始めた。AWS が運用し、プロンプトや出力、エージェントのメモリは AWS の中に、コードを実行するツールと環境は利用者の AWS アカウントの中にとどまる。",
+      "detail": "- Claude Managed Agents for Amazon Bedrock がパブリックプレビューになり、Bedrock の利用者が AWS 管理の基盤でエージェントを作れるようになった\n- エージェントのツールは、利用者の AWS アカウント内の AgentCore Runtime のサンドボックスで、セッションごとに1つのコンテナとして動く\n- Claude Platform on AWS と並ぶ、AWS で Claude Managed Agents を使うもう1つの手段と位置づけられている\n\n## Claude Managed Agents とは\n\n大規模にエージェントを構築・デプロイするための、組み合わせて使える API 群。長時間動くエージェントを本番で動かすためのハーネス、セキュリティ制御、基盤を備える。ハーネスは Claude に合わせて調整されており、ツール呼び出し、コンテキストの扱い、再試行がモデルの振る舞いに合う。\n\n## Bedrock のガバナンス\n\n- AWS が Claude Managed Agents for Amazon Bedrock を運用する\n- プロンプト、出力、エージェントのメモリ、セッション履歴は AWS の中にとどまり、エージェントがコードの実行に使うツールと環境は利用者の AWS アカウントの中にとどまる\n- 保存時の暗号化、IAM ポリシー、CloudTrail が含まれ、通常の Bedrock の審査とポリシーでエージェントを管理できる\n\n## AWS の基盤との連携\n\n- ツールは利用者の AWS アカウント内の AgentCore Runtime のサンドボックスで動き、セッションごとに1つのコンテナを使う\n- Amazon S3 のバケットからマウントしたファイルを使える\n- MCP のツールや社内システムには AgentCore Gateway を通じて接続する。Gateway が認証情報を保持し、利用者が定めた IAM ロールを適用する\n\n## 想定する用途と早期利用企業\n\n記事は、レガシーシステムのコードの別言語への書き換えや古い API の置き換え、インシデント対応と脆弱性の修正、実験の実行と分析、監査での証跡の収集などを用途に挙げている。早期利用企業として Above Security、Ripple、野村総合研究所、KnowBe4 が紹介された。Above Security は、エージェントの Discovery を数日で移行し、同じ精度のままモデルのコストを41%下げたとしている。",
+      "image": "https://claude.com/resources/articles/claude-managed-agents-for-amazon-bedrock/opengraph-image/og",
+      "publishedAt": "2026-12-02"
+    },
+    {
+      "title": "claude.ai と Claude Console で購入したクレジットの反映が遅れる障害、約3時間半",
+      "url": "https://status.claude.com/incidents/fm226sc92blq",
+      "source": "Claude Status",
+      "tag": "claude-code",
+      "summary": "2026年12月2日、claude.ai と Claude Console（platform.claude.com）で、購入したクレジットの反映が遅れる障害が起きた。一部の利用者は購入後も利用できない状態が続き、影響は 01:00〜04:30（UTC）の約3時間半だった。",
+      "detail": "- claude.ai と Claude Console（platform.claude.com）で、購入したクレジットの反映が遅れた\n- 一部の利用者は、クレジットを購入したあとも利用できない状態が続いた\n- 影響は 2026年12月2日 01:00〜04:30（UTC）の約3時間半。原因は公表されていない\n\n## 時系列（UTC）\n\n- 01:00 影響が始まる（太平洋時間では12月1日 17:00）\n- 03:56 Investigating: 購入したクレジットの反映が遅れているという報告を調査中と告知\n- 04:30 影響が終わる\n- 05:10 Resolved: 解消したと告知\n\n## 影響と原因\n\n- 影響を受けたのは claude.ai と Claude Console（platform.claude.com）\n- 障害ページには原因の記載は無い",
+      "publishedAt": "2026-12-02"
+    },
+    {
+      "title": "Antigravity CLI 1.5.22 をリリース、クォータを確認する agy usage と、edit_file の複数箇所の一括編集を追加",
+      "url": "https://antigravity.google/docs/changelog#v1.5.22",
+      "source": "Antigravity Changelog",
+      "tag": "gemini",
+      "summary": "Antigravity CLI（agy）1.5.22 が公開された。会話を始めずにアカウントのクォータを確認する `agy usage` サブコマンドが加わり、組み込みの `edit_file` ツールは重ならない複数の編集を1回の呼び出しでまとめて適用できるようになった。サブエージェントやワークフローまわりなど23件の不具合も修正した。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>2</strong> 件</span><span>不具合修正 <strong>23</strong> 件</span></p>\n\n- `agy usage` サブコマンドで、会話を始めずにコマンドラインからアカウントのクォータを確認できる\n- 組み込みの `edit_file` ツールが、重ならない複数の編集を1回の呼び出しで原子的に適用するようになり、途中までの書き込みが残らない\n- PowerShell 7 以降が無い Windows で、Windows PowerShell 5.1 向けのコマンドを使うようエージェントを誘導する\n\n## 新機能\n\n- `agy usage`: `agy -p \"/usage\"` と同じ内容を、ターミナル、パイプ、構造化出力で返す。`--output-format`（`text`、`json`、`stream-json`）と `--json` に対応する\n- `edit_file` の複数編集: 重ならない複数の編集を1回で適用する。あわせて `agy acp` の権限の確認で、編集のハンクごとに差分を1つずつ表示するようになった\n\n## 主な改善\n\n- Windows PowerShell 5.1 しか無い環境では、`&&` や `||` でつなぐ書き方や POSIX のユーティリティではなく、PowerShell のコマンドレットと `;`、`$LASTEXITCODE` または `$?` を使うようエージェントを誘導する\n- 長い会話で、追い出したステップのサイズをメモリに残し、ステップごとにディスクからデータ全体を読み直さないようにして、応答を速くした\n\n## 主な不具合修正\n\n- サブエージェントが子や他のエージェントにメッセージを送ったあと、親の会話に報告しないまま止まる問題\n- 動的に定義したサブエージェントが stop フックの継続上限（既定は10）を無視して、繰り返し続ける問題\n- Orchestrator（plan-and-execute）のセッションの中で `run_workflow` の子エージェントがデッドロックしたり、読み取り専用で動いたり、初期化に失敗したりする問題\n- 長いセッションで、終わったシェルコマンドとその出力全体がメモリに残り続ける問題。簡潔な要約だけを保持するようにした\n- `read_file` や `write_file` の権限ルールに相対パスや未対応のパターンがあると、サンドボックスのシェルコマンドが起動しない問題\n- `hooks.json` のコマンドフックの入力に、`rootConversationId` と PostToolUse の結果の項目が入っていなかった問題",
+      "publishedAt": "2026-12-02"
+    },
+    {
+      "title": "Gemini API で Gemini 4 Live と Gemini 4 Live Translate を公開、思考レベルの指定と70以上の言語の同時翻訳に対応",
+      "url": "https://ai.google.dev/gemini-api/docs/changelog#12-02-2026",
+      "source": "Gemini API Changelog",
+      "tag": "gemini",
+      "summary": "Google は Gemini Live API で、新しいモデル Gemini 4 Live（`gemini-4-live`）と Gemini 4 Live Translate（`gemini-4-live-translate`）を公開した。Gemini 4 Live は速い対話と深い推論を1つのエンドポイントで扱い、`thinking_level` で切り替える。トークン料金は従来のモデルと同じで、有料枠のレート制限は引き上げられた。",
+      "detail": "- Gemini 4 Live（`gemini-4-live`）は、`thinking_level` を省くか `MINIMAL` にすると、最初の音声が返るまでの時間が Gemini 3.8 Live の3倍以上速くなる\n- Gemini 4 Live Translate（`gemini-4-live-translate`）は、70以上の言語（4,900以上の言語の組み合わせ）で音声から音声への同時翻訳を行う\n- どちらもトークン料金は従来のモデルと同じで、レート制限は引き上げられた\n\n## Gemini 4 Live\n\n- 速い通常の対話と、背後での深い推論を1つのエンドポイントにまとめた\n- `thinking_level` を `LOW`、`MEDIUM`、`HIGH` にすると、複数段階の推論と非同期のツール利用を行う\n- 2,000以上のプリセット音声を持つ拡張音声ライブラリ、Tier 3 のプロジェクト向けのカスタム音声の複製（デザインした音声は対象外）、Proactive Video に対応した\n- `send_context_update` で、セッションの途中に指示とツールを更新できる\n- 電話向けの VAD（音声区間検出）を改良した\n- トークン料金は Gemini 3.8 Live と同じで、有料枠のレート制限が引き上げられた\n\n## Gemini 4 Live Translate\n\n- 最初の待ち時間は Gemini 3.5 Live Translate のおよそ半分になり、2秒未満で翻訳が始まる\n- 難しい言語の組み合わせでの精度と日常的な言い回し、話者のエコーの扱いを改善した\n- `speechConfig` で拡張音声ライブラリを選べる。既定は話者の声に合わせる即時の音声複製のまま。Voices API で作った音声には対応しない\n- トークン料金は Gemini 3.5 Live Translate と同じで、Tier 2 と Tier 3 のレート制限が引き上げられた",
+      "publishedAt": "2026-12-02"
+    }
+  ]
+}
