@@ -1,0 +1,34 @@
+{
+  "category": "xtrend",
+  "collectedAt": "2026-12-03T07:10",
+  "items": [
+    {
+      "title": "Next.js 16.5リリース、Turbopackのコールドコンパイルが76%高速化",
+      "url": "https://x.com/nextjs/status/2128180315495751734",
+      "source": "X, @nextjs",
+      "summary": "メモリ使用量が38%減り、デプロイ間でのキャッシュ共有、リンクごとのナビゲーションプリフェッチ、CIでのエージェントによるアップグレードのスケジュール設定が加わった。実験的な機能も含まれる。",
+      "publishedAt": "2026-12-02T17:31:00Z"
+    },
+    {
+      "title": "Laravel for Go、Taylor Otwell氏がLaravelをGoに移植",
+      "url": "https://x.com/taylorotwell/status/2128190652580352275",
+      "source": "X, @taylorotwell",
+      "summary": "Laravelを別の言語に移植するにあたり、RustとGoが最有力候補だったという。どちらも極めて高速で型安全なコンパイル言語で、AI時代にそうした言語で書かない理由はない、という考え。いいねは約3,100。",
+      "publishedAt": "2026-12-02T18:12:00Z"
+    },
+    {
+      "title": "レガシーシステムのER図を、Claude Codeで動的に見やすくする",
+      "url": "https://x.com/kinopee_ai/status/2128077567009972464",
+      "source": "X, @kinopee_ai",
+      "summary": "元の環境では判読できない蜘蛛の巣だったER図を、Claude Codeに任せたら、業務ごとに並べ直された動的なER図になったという。テーブルにカーソルを合わせると、関係するリレーション先だけが浮かび上がる。",
+      "publishedAt": "2026-12-02T10:43:00Z"
+    },
+    {
+      "title": "Firecrawl Localにクローラー機能、100ページを550ミリ秒でクロール",
+      "url": "https://x.com/firecrawl/status/2128169597937266930",
+      "source": "X, @firecrawl",
+      "summary": "Rust製のクローラーで、セルフホスト版と比べて20倍速く、ピーク時のメモリ使用量を1/9に減らしたとしている。数字はFirecrawl自身の発表で、こちらでは検証していない。",
+      "publishedAt": "2026-12-02T16:49:00Z"
+    }
+  ]
+}
