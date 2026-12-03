@@ -1,0 +1,24 @@
+{
+  "category": "ade",
+  "collectedAt": "2026-12-04T08:38",
+  "items": [
+    {
+      "title": "release/2026-12-03: Web パネルにメモをピン留めして送る機能と、メールを見張る Email watcher を追加",
+      "url": "https://threadbear.mikecann.app/changelog",
+      "source": "Threadbear Changelog",
+      "tag": "threadbear",
+      "summary": "Threadbear の 2026年12月3日版が公開された。Web パネル上の要素にメモをピン留めし、ページの画像と一緒にメッセージ欄へ送れるようになった。Recipes から追加する Email watcher は、受信したメールで待機中のスレッドを起こし、そのほかの対応が必要なものを1日2回の一覧で知らせる。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>2</strong> 件</span><span>不具合修正 <strong>6</strong> 件</span></p>\n\n- Web パネルのバーにあるピンを押し、ページ上の要素をクリックしてメモを入力できる。Send を押すと、メモがページの画像と一緒にメッセージ欄に入り、それぞれのメモに何にピン留めしたかが示される\n- Recipes から Email watcher を追加すると、エージェントが受信箱に接続する。メールが届くと、そのメールを待っているスレッドが動き出し、ほかに対応が必要なものは1日2回、一覧で届く\n\n## 新機能\n\n- Web パネルへのメモのピン留め\n- Email watcher\n\n## そのほかの変更\n\nこの版には、ほかに変更7件と不具合修正6件が含まれる。個別の内容は changelog には載っていない。",
+      "publishedAt": "2026-12-03"
+    },
+    {
+      "title": "12月2日のリリースノート: セッションの Progress タブに Devin の思考を表示、Autoapprover にルールごとの Shadow モード",
+      "url": "https://docs.devin.ai/release-notes/overview",
+      "source": "Devin Release Notes",
+      "tag": "devin",
+      "summary": "Devin の12月2日のリリースノートが公開された。セッションの Progress タブに Devin が書いた思考が表示されるようになり、Devin Review の Autoapprover ではルールごとに承認せず判定のコメントだけを残す Shadow モードを選べる。プラグインを CI から公開できるベータ版の v3 API も加わった。",
+      "detail": "- セッションの Progress タブに、ツールの呼び出しと並んで Devin が書いた思考が表示される。Thoughts の種類で絞り込め、詳細のドロワーで全文を読める\n- Devin Review の Autoapprover で、ルールごとに Shadow モードを設定できる。そのルールは承認をせず、判定のコメントだけを投稿する\n- ファイルの一覧からプラグインをアップロード・置き換えるベータ版の v3 API が加わり、CI からプラグインを公開できる\n\n<div class=\"note\"><strong>更新時の注意</strong> 送信する Webhook は HTTP のリダイレクトを追わず、3xx の応答を恒久的な配信失敗として扱うようになった。Webhook の URL は最終的な宛先を指す必要がある。v3 API の一覧系のエンドポイントは、総件数を最初のページでだけ返し、以降のページでは <code>total</code> が null になる。</div>\n\n## セッションとワークスペース\n\n- Devin のマシンで開いたファイルのコピーメニューに「Copy content」が加わり、保存していない編集を含むエディタの内容をコピーできる\n- スリープ中のセッション内をクリックするかフォーカスすると、セッションが復帰する\n- 完了にしたセッションの入力欄の上に「You marked this session done.」のバナーと Mark not done ボタンが表示される\n- チャット欄で文字を打つと、自動で入力欄にフォーカスが移る\n- 作業中の更新が、別々の項目ではなく1つのグループにまとめて表示される\n- 表示倍率が100%以外のクラウドの Windows セッションで、コンピューター操作のクリックやドラッグの位置がずれる問題を修正した\n\n## セキュリティ\n\n- コードスキャンの検出結果の API は、総件数を最初のページでだけ返す\n- Security の概要の「From signal to resolution」の図が、スキャナーの数に合わせて大きくなる\n- 独自の特別な指示付きでペンテストを始めたり再テストしたりするとき、スキャンの前に指示を審査し、範囲や安全の制限を超える依頼を拒否する\n- Security の区分に専用の Security Plugins のページができ、複数のスキャンで使い回す指示を設定できる。既存のプロファイルはプラグインに自動で移行した\n\n## Enterprise と設定\n\n- ベータ版の v3 API で、組織またはエンタープライズのプラグインをファイルの一覧からアップロード・置き換えできる\n- 外部の v3 API の一覧系のエンドポイントは、総件数を最初のページでだけ返す\n- プラグインの公開範囲の選択がエディタの中に移った。独自のストレージを持つエンタープライズ組織で組織のプラグイン API から書いたプラグインは、その組織のストレージに保存される\n- Devin に組み込みの Knowledge、Playbooks、System Skills のプラグインでは、組織の対象を選ぶ欄が表示されなくなった\n\n## 連携と MCP\n\n- プラグインが宣言した MCP は、設定で「Uninstall」ではなく「Disconnect MCP」と表示し、保存した認証情報と設定だけが消えることを説明する\n- MCP サーバー接続時の OAuth の state を短いランダムなトークンにし、state の長さを制限する認可サーバー（Portkey の MCP Gateway など）でもサインインできる\n- 送信する Webhook がリダイレクトを追わなくなった\n- 厳選したプラグインのマーケットプレイスに Nothing Phone のプラグインが加わった\n\n## 自動化と Slack・Teams\n\n- セッションの記録にある「Reminder set」の行をクリックすると、リマインダーの名前、スケジュール、指示を Progress ペインでプレビューできる\n- Slack のメッセージとスレッドの返信で、貼り付けたスレッドのリンク、表、Block Kit だけの内容などを保つ\n- セッションが見ている Slack のスレッドに投稿された返信が、セッションに届くようになった",
+      "publishedAt": "2026-12-02"
+    }
+  ]
+}

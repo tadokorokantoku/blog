@@ -1,0 +1,15 @@
+{
+  "category": "skills",
+  "collectedAt": "2026-12-04T08:38",
+  "items": [
+    {
+      "title": "code-review が未コミットの変更もレビューするように、implement-spec はレビュー結果を PR にコメント",
+      "url": "https://github.com/mattpocock/skills/compare/fe3b143d813e0d9f0b22531e4e4c5f239745d643...58af1d77d729302e277e034758973e42561a63f8",
+      "source": "GitHub Commits",
+      "tag": "mattpocock-skills",
+      "summary": "mattpocock/skills に4件のコミットが入った。`code-review` がステージ済み・未ステージの変更と新しいファイルもレビューするようになり、`implement-spec` は PR を Ready にする前にコードレビューの報告を PR にコメントする。`setup-matt-pocock-skills` は GitLab のリポジトリでマージリクエストの説明を `pr` skill で書くよう案内するようになった。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>3</strong> 件</span><span>不具合修正 <strong>1</strong> 件</span></p>\n\n- `code-review` が、コミット済みの差分に加えて、ステージ済みと未ステージの変更、追跡されていない新しいファイルもレビューする\n- `implement-spec` が、下書きの PR を Ready にする前に、コードレビューの報告をその PR にコメントする\n- `setup-matt-pocock-skills` が、GitLab のリポジトリではマージリクエスト（MR）の説明を `pr` skill で書くようエージェントに案内する\n\n## 新機能\n\n- `code-review`: 差分の取り方を `git diff <fixed-point>...HEAD` から `git diff --merge-base <fixed-point>` と、`git ls-files --others --exclude-standard` で得る追跡されていないファイルに変えた。Standards と Spec の2つのサブエージェントにも、両方の差分のコマンドを渡す\n- `implement-spec`: すべてのチケットが終わったあとの手順で、下書きの PR があればコードレビューの報告をコメントしてから Ready にする\n- `setup-matt-pocock-skills`: GitLab では、`### Issue tracker` の要約の最後に「Write merge request (MR) descriptions with the `pr` skill.」と書く\n\n## 不具合修正\n\n- `setup-matt-pocock-skills`: セットアップの最後に、設定ファイルを読む skill の一覧を伝えるのをやめた。エージェントが一覧を推測で書いていたため\n\n## コミット\n\n- [12634f6](https://github.com/mattpocock/skills/commit/12634f63ac25e60a32869116a6e3c06032cf1e17) setup-matt-pocock-skills: point GitLab repos at pr for merge requests (#1530)（12/3）\n- [793bb19](https://github.com/mattpocock/skills/commit/793bb190af8077b579b3d0e1b6dcfc5f41c21f6f) code-review: review uncommitted work too (#1532)（12/3）\n- [1f8d61c](https://github.com/mattpocock/skills/commit/1f8d61cb8488f474a657391d7d7bdb78a36642d7) setup-matt-pocock-skills: stop listing the skills that read the config (#1535)（12/3）\n- [58af1d7](https://github.com/mattpocock/skills/commit/58af1d77d729302e277e034758973e42561a63f8) implement-spec: comment the review reports on the PR (#1537)（12/4）",
+      "publishedAt": "2026-12-04"
+    }
+  ]
+}
