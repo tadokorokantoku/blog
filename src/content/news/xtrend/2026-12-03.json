@@ -1,6 +1,6 @@
 {
   "category": "xtrend",
-  "collectedAt": "2026-12-03T07:10",
+  "collectedAt": "2026-12-03T18:10",
   "items": [
     {
       "title": "Next.js 16.5リリース、Turbopackのコールドコンパイルが76%高速化",
@@ -29,6 +29,34 @@
       "source": "X, @firecrawl",
       "summary": "Rust製のクローラーで、セルフホスト版と比べて20倍速く、ピーク時のメモリ使用量を1/9に減らしたとしている。数字はFirecrawl自身の発表で、こちらでは検証していない。",
       "publishedAt": "2026-12-02T16:49:00Z"
+    },
+    {
+      "title": "Cloudflare CEO「暗号をポスト量子（ポストAI）基準へ移行する」、重大な問題だが詳細はまだ話せない",
+      "url": "https://x.com/eastdakota/status/2128329678633287903",
+      "source": "X, @eastdakota",
+      "summary": "Matthew Prince氏は、何らかの説明を受けたうえで、これを無視したり軽く見たりしないでほしいと呼びかけた。重大な問題だとしつつ、詳細はまだ話せないとしている。別のポストでは、NSAの警告やAnthropicやOpenAIなどの共同声明があったとされているが、こちらでは確認していない。いいねは約18,600。",
+      "publishedAt": "2026-12-02T18:25:00Z"
+    },
+    {
+      "title": "OpenAIのモデルがGrok Buildで利用可能に、GPT 6ファミリー全体が対象",
+      "url": "https://x.com/build/status/2128274521883054094",
+      "source": "X, @build",
+      "summary": "AstraやSol 6.2を含む。今後、さまざまなサードパーティ製モデルに対応し、ユーザーがモデルを選べるようにすると約束している。theo氏は、Grok Build（旧Cursor）のサブスクにはGrok以外のモデルがもう含まれず、他社モデルにはクレジットの別途購入が必要になったと指摘している。",
+      "publishedAt": "2026-12-02T23:46:00Z"
+    },
+    {
+      "title": "Claude Codeにハーネスを見直す`/claude-api harness-audit`コマンドが追加",
+      "url": "https://x.com/oikon48/status/2128310660668997983",
+      "source": "X, @oikon48",
+      "summary": "Claude APIを利用しているプロジェクトで実行すると、ハーネスを見直してくれるとのこと。",
+      "publishedAt": "2026-12-03T02:09:00Z"
+    },
+    {
+      "title": "Rust製・非Electronの、YouTube Musicクライアント「ytm-rs」",
+      "url": "https://x.com/nolozy/status/2128291118135771188",
+      "source": "X, @nolozy",
+      "summary": "ブラウザ不要のオープンソースで、メモリ使用量を90%削減し、起動も速いとされている。ゲーム中の音楽用におすすめとして紹介されている。",
+      "publishedAt": "2026-12-03T00:51:00Z"
     }
   ]
 }
