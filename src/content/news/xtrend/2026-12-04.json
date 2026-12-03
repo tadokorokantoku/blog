@@ -1,0 +1,34 @@
+{
+  "category": "xtrend",
+  "collectedAt": "2026-12-04T07:10",
+  "items": [
+    {
+      "title": "MiniMax M4が登場、MiniMax Codeで提供開始",
+      "url": "https://x.com/MiniMax_Code/status/2128480966150885869",
+      "source": "X, @MiniMax_Code",
+      "summary": "OpenCode Goでも利用可能になった。OpenCodeの投稿によると、総パラメータ2.74T・アクティブ66B、100万トークンのコンテキスト、マルチモーダル対応。AM09_21氏は、技術レポートがLLMのほぼ全分野を網羅していて教材になると勧めている。",
+      "publishedAt": "2026-12-03T13:26:00Z"
+    },
+    {
+      "title": "コードベースの自由形式テキストは、負債になりつつある",
+      "url": "https://x.com/poteto/status/2128593148456898836",
+      "source": "X, @poteto",
+      "summary": "poteto氏は、すべてとは言わないが大半のフリーテキストが負債になりつつあると感じている。きちんと管理しているなら評価を実行すべきで、モデルの性能を下げていることがあると知って驚くかもしれない、という指摘。",
+      "publishedAt": "2026-12-03T20:52:00Z"
+    },
+    {
+      "title": "RustCord、45MBのRAMで動くDiscordクライアントをオープンソース公開",
+      "url": "https://x.com/vr_officialx/status/2128519634122912187",
+      "source": "X, @vr_officialx",
+      "summary": "Rust製でネイティブUI、Electronは使わない。140万回の再生を経てGitHubで公開した。WindowsとLinuxに対応しているとされている。",
+      "publishedAt": "2026-12-03T16:00:00Z"
+    },
+    {
+      "title": "セルビアの14歳が、RTX 3060 Ti 1枚と約57kWhでゼロから対話AI「Lyra-326M」を作ったとされる",
+      "url": "https://x.com/kalipusitkk/status/2128458937691496500",
+      "source": "X, @kalipusitkk",
+      "summary": "自宅の8GBのRTX 3060 Ti 1枚と、電気代約1,800円分の電力だけで学習したという紹介。投稿者側の説明で、こちらでは検証していない。",
+      "publishedAt": "2026-12-03T11:58:00Z"
+    }
+  ]
+}
