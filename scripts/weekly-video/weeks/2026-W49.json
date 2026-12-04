@@ -1,0 +1,185 @@
+{
+  "readings": {
+    "inok.dev": "イノック ドット デブ",
+    "Grok Build": "グロック ビルド",
+    "Grok": "グロック",
+    "Cursor": "カーソル",
+    "GPT 6": "ジーピーティー シックス",
+    "Antigravity": "アンチグラビティ",
+    "Gemini": "ジェミニ",
+    "TPU": "ティーピーユー",
+    "/teamwork": "チームワーク",
+    "Projects": "プロジェクツ",
+    "Team": "チーム",
+    "Enterprise": "エンタープライズ",
+    "Amazon Bedrock": "アマゾン ベッドロック",
+    "Managed Agents": "マネージド エージェンツ",
+    "REVIEW.md": "レビュー エムディー",
+    "/code-review": "コードレビュー",
+    "ADE": "エーディーイー",
+    "Hacker News": "ハッカーニュース",
+    "担う": "になう"
+  },
+  "teaser": [
+    "Cursor が Grok Build に生まれ変わる",
+    "Claude Code Projects が Team と Enterprise へ",
+    "Antigravity がコードの最適化を自律で"
+  ],
+  "scenes": [
+    {
+      "id": "scene_01_intro",
+      "type": "intro",
+      "badge": "WEEKLY AI DIGEST",
+      "title": "週刊 AI ニュースまとめ",
+      "subtitle": "{week} ({period})",
+      "narration": "{year}年第{weekNo}週のAIニュースダイジェストです。",
+      "subtitles": [
+        "{year}年 第{weekNo}週 AIニュースまとめ"
+      ]
+    },
+    {
+      "id": "scene_02_numbers",
+      "type": "stats",
+      "badge": "DATA OVERVIEW",
+      "title": "今週の数字まとめ",
+      "caption": "{periodLong}の収集データ概要",
+      "stats": [
+        {
+          "category": "coding-agent",
+          "label": "Coding Agent",
+          "unit": "件",
+          "desc": "エージェント新機能・運用"
+        },
+        {
+          "category": "ade",
+          "label": "ADE (開発環境)",
+          "unit": "件",
+          "desc": "開発連携ツール"
+        },
+        {
+          "category": "xtrend",
+          "label": "X トレンド",
+          "unit": "件",
+          "desc": "注目の技術トピック"
+        },
+        {
+          "category": "hackernews",
+          "label": "Hacker News",
+          "unit": "件",
+          "desc": "毎日のトップ記事"
+        }
+      ],
+      "narration": "今週はCoding Agent{coding-agent}件、ADE{ade}件、Xトレンド{xtrend}件でした。",
+      "subtitles": [
+        "Coding Agent {coding-agent}件、ADE {ade}件、Xトレンド {xtrend}件"
+      ],
+      "note": "ℹ️ 件数は公開日がこの週に入る記事の数"
+    },
+    {
+      "id": "scene_03_topic_grokbuild",
+      "type": "topic_deepdive",
+      "category": "Coding Agent",
+      "badge": "TOPIC 1",
+      "title": "Cursor が Grok Build に",
+      "cards": [
+        {
+          "step": "何が起きたか",
+          "heading": "一から書き直して処理速度3〜10倍",
+          "detail": "Cursor は Grok Build として作り直され、メモリ使用量も減った。GPT 6 ファミリーも使えるように。"
+        },
+        {
+          "step": "なぜ大事か",
+          "heading": "エディタとモデルの組み合わせが変わる",
+          "detail": "サブスクに Grok 以外のモデルが含まれず、他社モデルはクレジットの別途購入が要るという指摘も。"
+        },
+        {
+          "step": "次に何を見ておくか",
+          "heading": "他社モデルの扱いと料金",
+          "detail": "約束したサードパーティのモデル対応がどこまで進むか、料金がどうなるかが焦点。"
+        }
+      ],
+      "narration": "CursorがGrok Buildとして一から書き直され、処理速度は3から10倍になったとされます。GPT 6ファミリーも使えるようになりました。ただ、サブスクにGrok以外のモデルが含まれなくなったという指摘もあり、ツールとモデルの組み合わせ方が変わりつつあるのが大事な点です。今後は他社モデルの扱いと料金に注目です。",
+      "subtitles": [
+        "【何が起きたか】CursorがGrok Buildとして一から書き直し、速度3〜10倍",
+        "GPT 6 ファミリーも使えるように",
+        "【なぜ大事か】サブスクはGrokのみ、ツールとモデルの組み合わせが変わる",
+        "【次に注目】他社モデルの扱いと料金"
+      ]
+    },
+    {
+      "id": "scene_04_topic_projects",
+      "type": "topic_deepdive",
+      "category": "Coding Agent",
+      "badge": "TOPIC 2",
+      "title": "Claude Code Projects が Team と Enterprise へ",
+      "cards": [
+        {
+          "step": "何が起きたか",
+          "heading": "Projects のパブリックベータが拡大",
+          "detail": "大きな作業をスレッドに分けて並行に進める機能。Managed Agents も Amazon Bedrock でプレビュー。"
+        },
+        {
+          "step": "なぜ大事か",
+          "heading": "大きな作業を組織で任せられる",
+          "detail": "2.1.333〜2.1.336 では /code-review が REVIEW.md に従い、組織でフックを配布できるように。"
+        },
+        {
+          "step": "次に何を見ておくか",
+          "heading": "組織での設定と運用の型",
+          "detail": "Project coordinator の有効化やフックの配布など、管理者側の使い方が焦点。"
+        }
+      ],
+      "narration": "Claude CodeのProjectsのパブリックベータが、TeamとEnterpriseに広がりました。大きな作業をスレッドに分けて並行に進められます。リリースも4回あり、コードレビューがリポジトリのREVIEW.mdに従うようになりました。大きな作業を組織として任せる準備が進んでいるのが大事な点です。管理者側の設定と運用の型に注目です。",
+      "subtitles": [
+        "【何が起きたか】Claude Code Projects のパブリックベータが Team と Enterprise に",
+        "大きな作業をスレッドに分けて並行に進める",
+        "2.1.333〜2.1.336 で /code-review が REVIEW.md に従うように",
+        "【なぜ大事か】大きな作業を組織として任せる準備が進む",
+        "【次に注目】管理者側の設定と運用の型"
+      ]
+    },
+    {
+      "id": "scene_05_topic_antigravity",
+      "type": "topic_deepdive",
+      "category": "ADE",
+      "badge": "TOPIC 3",
+      "title": "Antigravity がコードの最適化を自律で",
+      "cards": [
+        {
+          "step": "何が起きたか",
+          "heading": "TPU カーネルを最大2.69倍高速化",
+          "detail": "Gemini で動くエージェントに最適化を任せ、Borg のスケジューラでは中断を55.1%減らす候補も。"
+        },
+        {
+          "step": "なぜ大事か",
+          "heading": "評価に時間がかかる作業も任せられる",
+          "detail": "試して測るのを繰り返す最適化を、エージェントが自分で回せることを示した。"
+        },
+        {
+          "step": "次に何を見ておくか",
+          "heading": "/teamwork への搭載",
+          "detail": "次のアップデートで /teamwork に順次入る。手元のコードでどこまで効くかが焦点。"
+        }
+      ],
+      "narration": "Antigravityは、Geminiで動くエージェントにコードベースの最適化を任せ、TPUカーネルを最大2.69倍速くした結果を公開しました。試して測るのを繰り返す時間のかかる作業を、エージェントが自分で回せると示したのが大事な点です。この機能が/teamworkに入り、手元のコードでどこまで効くかに注目です。",
+      "subtitles": [
+        "【何が起きたか】Antigravity のエージェントが TPU カーネルを最大2.69倍高速化",
+        "【なぜ大事か】試して測る最適化をエージェントが自分で回せる",
+        "【次に注目】/teamwork への搭載と手元のコードでの効き目"
+      ]
+    },
+    {
+      "id": "scene_06_outro",
+      "type": "outro",
+      "badge": "WEEKLY DIGEST",
+      "title": "今週のまとめ",
+      "subtitle": "各記事の詳細・リンクはブログで公開中",
+      "site": "inok.dev/news/weekly/{week}/",
+      "narration": "以上、今週の注目トピックでした。詳細はブログ inok.dev をご覧ください。",
+      "subtitles": [
+        "以上、今週の注目トピックでした",
+        "詳細はブログ inok.dev/news/weekly/ をチェック！"
+      ]
+    }
+  ]
+}
