@@ -1,0 +1,27 @@
+{
+  "category": "skills",
+  "collectedAt": "2026-12-05T08:36",
+  "items": [
+    {
+      "title": "grilling がサブエージェントの調査中に質問しないように、implement はチケットと一緒に仕様も取得",
+      "url": "https://github.com/mattpocock/skills/compare/58af1d77d729302e277e034758973e42561a63f8...72188b29f453b07d5759c56e303e1542cb1cea92",
+      "source": "GitHub Commits",
+      "tag": "mattpocock-skills",
+      "summary": "mattpocock/skills に11件のコミットが入った。`grilling` はサブエージェントが調査している間に質問しなくなり、`implement` はチケットと一緒にその仕様も取得する。`setup-matt-pocock-skills` は、リポジトリに複数の bounded context があるときに `GLOSSARY-MAP.md` を提案するようになった。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>6</strong> 件</span><span>不具合修正 <strong>3</strong> 件</span></p>\n\n- `grilling` が、サブエージェントの調査が終わる前に質問しなくなった。先に出した質問が回答中に変わったり、追加で届いたりすることがあったため\n- `implement` がチケットと一緒にその仕様（spec）も取得し、`to-spec` で合意したテストの境目を参照する\n- `setup-matt-pocock-skills` が、JavaScript のワークスペースのファイルではなく bounded context の数で判断し、複数あるときに `GLOSSARY-MAP.md` を提案する\n\n## 新機能\n\n- `grilling`: 調査中のサブエージェントを待たずに残りの質問を出す、という指示を削除した\n- `implement`: チケットの参照を渡すと、チケットと仕様を課題管理ツールから取得する。`ask-matt` の説明も、各実行はチケットと仕様だけを使う形に改めた\n- `setup-matt-pocock-skills`: `pnpm-workspace.yaml` などのモノレポの手がかりの代わりに、DDD の意味での bounded context が複数あるかを見て、ルートの `GLOSSARY-MAP.md` と context ごとの `GLOSSARY.md` の構成を提案する\n- `implement-spec`: 下書きの PR を Ready にする前に、PR の本文を書き直す。閉じる対象の参照は残す\n- `improve-codebase-architecture`: grilling のループの最初に `grilling` と `domain-modeling` の両方を読み込み、ADR を提案すべき場面を判断できるようにした\n- `retro`: `writing-for-agents` のスタイルガイドは steering files 向けだと明記し、利用者への報告は読みやすい文章のままにする\n\n## 不具合修正\n\n- `prototype`: 各分岐の要約を削り、エージェントが作る前に `LOGIC.md` か `UI.md` を必ず読むようにした。1行の要約だけで作っていたため\n- `wayfinder`: Prototype のチケットが `prototype` skill の手順に従う。wayfinder 側の要約で作っていたため\n- `wizard`: macOS で薄い文字（dim）に対応しないターミナルでは、スクリプトが何も表示せずに終了していた問題を修正した\n\n## コミット\n\n- [1429e4d](https://github.com/mattpocock/skills/commit/1429e4df7b36da88b03123bbe70dd62bb512bc18) improve-codebase-architecture: load domain-modeling before grilling (#1539)（12/4）\n- [e4d08bb](https://github.com/mattpocock/skills/commit/e4d08bbd9e963d9c2ffabefe892a6b2e7f3d1ed1) wizard: survive terminals without dim text (#1540)（12/4）\n- [328fd0e](https://github.com/mattpocock/skills/commit/328fd0e646d0e2dc2dc3ed9cbee6d88bf99be9c7) prototype: cut the branch summaries so the agent reads the branch file (#1545)（12/5）\n- [bc50b96](https://github.com/mattpocock/skills/commit/bc50b96f580a93cca116eb00f8ccba17e9c97ab4) implement-spec: rewrite the PR body before marking it ready (#1546)（12/5）\n- [b6bfc4e](https://github.com/mattpocock/skills/commit/b6bfc4e8dc8520259ea3f8a396e37a36bc85deb6) retro: scope the style guide to steering files (#1547)（12/5）\n- [f56eded](https://github.com/mattpocock/skills/commit/f56ededbf47d58775d2f18985744a6b0b7b06cb9) implement: fetch a ticket's spec along with the ticket (#1548)（12/5）\n- [e007eb3](https://github.com/mattpocock/skills/commit/e007eb33b5fe650cfbadfac8568a49e453a6204a) wayfinder: let the prototype skill define prototype tickets (#1549)（12/5）\n- [3de4df8](https://github.com/mattpocock/skills/commit/3de4df8e14780aa3dfac669b27d0cc432766d1ef) setup-matt-pocock-skills: offer GLOSSARY-MAP by bounded context (#1550)（12/5）\n- [64dedfb](https://github.com/mattpocock/skills/commit/64dedfb8f9e7fa11ecdac4d0a3d11f26feabb390) domain-modeling, setup: link to Fowler's bounded context page (#1551)（12/5）\n- [5da0a43](https://github.com/mattpocock/skills/commit/5da0a4333732cf4228a9a8cdb3559d0032ae96ef) docs: say when to use a GLOSSARY-MAP (#1552)（12/5）\n- [72188b2](https://github.com/mattpocock/skills/commit/72188b29f453b07d5759c56e303e1542cb1cea92) grilling: stop asking questions while sub-agents explore (#1553)（12/5）",
+      "publishedAt": "2026-12-05"
+    },
+    {
+      "title": "skill no-prose を追加、poteto-mode の Eval の手順に対照群やアブレーションを追加",
+      "url": "https://github.com/cursor/plugins/commit/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb",
+      "source": "GitHub Commits",
+      "tag": "pstack",
+      "summary": "pstack に、エージェント向けの文章を監査して、コードやチェックで強制できる規則を置き換える skill `no-prose` が追加された。`poteto-mode` の Eval のプレイブックには、事前登録、対照群、アブレーション、順序を入れ替えた比較などの手順が加わった。",
+      "skillsAdded": [
+        "no-prose"
+      ],
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>1</strong> 件</span><span>新機能 <strong>2</strong> 件</span><span>不具合修正 <strong>0</strong> 件</span></p>\n\n- skill `no-prose` が追加された（pstack 0.15.51）\n- `poteto-mode` の Eval のプレイブックが、変更の規模に応じた評価、事前登録、対照群、アブレーション、決定的なチェックの優先を求めるようになった\n- `poteto-help` の案内に `/no-prose` が加わり、レシピに `/reframe` が追加された\n\n## 破壊的変更\n\n- skill `no-prose` が追加された。エージェント向けの構造化されていない文章（`AGENTS.md`、`CLAUDE.md`、`.cursor/rules/**` など）を監査し、強制できる規則を型、lint、テストに置き換えたうえで、残った文章を盲検化したアブレーションで評価して削る。`/no-prose` で呼び出す\n\n## 新機能\n\n- `poteto-mode` の Eval のプレイブック: 機械的な修正では評価を省くなど設計を変更の規模に合わせる。手順の1つ目は「Frame and preregister」になり、実行前に variant、タスク、採点のチェック、採用の基準を固定し、変更していない対照群と同じ `(task, model)` で比べる。必要に応じて negative control のタスクとアブレーションを加える。ペアでの判定では A/B の順序を入れ替えて2回採点し、長い出力が勝っていないか（verbosity bias）も確かめる。ばらつきが結論を変えうるときは各セルで `k >= 2` 回試行する。決定的なチェックで結論が出れば、別ベンダーのモデルによる判定は省く\n- `poteto-help`: 用途の表に `/no-prose` を加え、`/correct` との違いを説明した。`references/recipes.md` に `/reframe` と `/no-prose` のレシピを追加した\n\n## コミット\n\n- [aa9d1df](https://github.com/cursor/plugins/commit/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb) feat(pstack): add /no-prose skill, eval playbook controls, and /reframe recipe (#1422)（12/4）",
+      "publishedAt": "2026-12-04"
+    }
+  ]
+}

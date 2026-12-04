@@ -1,0 +1,96 @@
+{
+  "category": "githubtrend",
+  "collectedAt": "2026-12-05T08:31",
+  "items": [
+    {
+      "title": "mattpocock/skills",
+      "url": "https://github.com/mattpocock/skills",
+      "source": "GitHub, Shell",
+      "summary": "作者自身のエージェント環境（.agents ディレクトリ）から取り出した、エンジニア向けの実用的なスキルのコレクション。",
+      "image": "https://opengraph.githubassets.com/1/mattpocock/skills",
+      "rank": 1,
+      "stars": 946
+    },
+    {
+      "title": "bitcoin/bitcoin",
+      "url": "https://github.com/bitcoin/bitcoin",
+      "source": "GitHub, C++",
+      "summary": "Bitcoin Core の統合・ステージング用リポジトリ。Bitcoin の P2P ネットワークに接続してブロックと取引を完全に検証するソフトウェアで、ウォレットと GUI も含む。",
+      "image": "https://opengraph.githubassets.com/1/bitcoin/bitcoin",
+      "rank": 2,
+      "stars": 47
+    },
+    {
+      "title": "thesysdev/openui",
+      "url": "https://github.com/thesysdev/openui",
+      "source": "GitHub, TypeScript",
+      "summary": "生成 UI のためのオープン標準を掲げるフルスタックのフレームワーク。ストリーミング前提の言語 OpenUI Lang を中心に、React、Vue、Svelte、Angular 向けのランタイムを提供する。",
+      "image": "https://opengraph.githubassets.com/1/thesysdev/openui",
+      "rank": 3,
+      "stars": 222
+    },
+    {
+      "title": "andrewyng/openworker",
+      "url": "https://github.com/andrewyng/openworker",
+      "source": "GitHub, Python",
+      "summary": "調査、執筆、コードレビューなどを手元のツールをまたいで行う AI コワーカーのデスクトップアプリと、エージェント型アプリを作るための OpenWorker Harness SDK。クラウドとローカルのモデルを選べ、操作ごとに承認の要否を設定できる。",
+      "image": "https://opengraph.githubassets.com/1/andrewyng/openworker",
+      "rank": 4,
+      "stars": 291
+    },
+    {
+      "title": "Universidade-Livre/ciencia-da-computacao",
+      "url": "https://github.com/Universidade-Livre/ciencia-da-computacao",
+      "source": "GitHub",
+      "summary": "コンピューターサイエンスを独学で学ぶための道筋をまとめたポルトガル語のカリキュラム。",
+      "image": "https://opengraph.githubassets.com/1/Universidade-Livre/ciencia-da-computacao",
+      "rank": 5,
+      "stars": 58
+    },
+    {
+      "title": "ravindu644/Droidspaces-OSS",
+      "url": "https://github.com/ravindu644/Droidspaces-OSS",
+      "source": "GitHub, Kotlin",
+      "summary": "root 化した Android や Linux PC で、Linux ディストリビューションをコンテナとしてネイティブ速度で動かす軽量なランタイム。エミュレーションや VM を使わず、各コンテナが systemd などの init を PID 1 で起動する。",
+      "image": "https://opengraph.githubassets.com/1/ravindu644/Droidspaces-OSS",
+      "rank": 6,
+      "stars": 134
+    },
+    {
+      "title": "Infisical/infisical",
+      "url": "https://github.com/Infisical/infisical",
+      "source": "GitHub, TypeScript",
+      "summary": "シークレット、証明書、特権アクセス管理、AI エージェントのアクセスを扱うオープンソースのセキュリティ基盤プラットフォーム。",
+      "image": "https://opengraph.githubassets.com/1/Infisical/infisical",
+      "rank": 7,
+      "stars": 102
+    },
+    {
+      "title": "cursor/plugins",
+      "url": "https://github.com/cursor/plugins",
+      "source": "GitHub, TypeScript",
+      "summary": "Cursor のプラグイン仕様と、公式のプラグイン群をまとめたリポジトリ。",
+      "image": "https://opengraph.githubassets.com/1/cursor/plugins",
+      "rank": 8,
+      "stars": 279
+    },
+    {
+      "title": "ChromeDevTools/chrome-devtools-mcp",
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "source": "GitHub, TypeScript",
+      "summary": "コーディングエージェント向けの Chrome DevTools。MCP 経由でエージェントがブラウザの検査やデバッグを行えるようにする。",
+      "image": "https://opengraph.githubassets.com/1/ChromeDevTools/chrome-devtools-mcp",
+      "rank": 9,
+      "stars": 156
+    },
+    {
+      "title": "TauricResearch/TradingAgents",
+      "url": "https://github.com/TauricResearch/TradingAgents",
+      "source": "GitHub, TypeScript",
+      "summary": "エージェントによる金融リサーチを目指すフレームワーク TradingAgents。CLI の `tradingagents` をインストールして使う。",
+      "image": "https://opengraph.githubassets.com/1/TauricResearch/TradingAgents",
+      "rank": 10,
+      "stars": 212
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "category": "coding-agent",
+  "collectedAt": "2026-12-05T08:36",
+  "items": [
+    {
+      "title": "Claude Code v2.1.337 をリリース、/plugin install で git のアドレスから直接インストール、実行中の skill をバックグラウンドへ",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.337",
+      "source": "GitHub Releases",
+      "tag": "claude-code",
+      "summary": "Claude Code v2.1.337 が公開された。ターミナルの `/plugin install` に git のアドレスを渡してプラグインをその場で入れられるようになり、Desktop やクラウドなどのセッションでは実行中の skill をバックグラウンドに回せる。`claude -p` と SDK は、auto モードが操作を確認できなかったときに終了コード 1 で終わるよう変わった。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>1</strong> 件</span><span>新機能 <strong>6</strong> 件</span><span>不具合修正 <strong>85</strong> 件</span></p>\n\n- ターミナルの `/plugin install` に `git@`、`https://`、`owner/repo` の形のアドレスを入力すると、プラグインをインストールしてすぐ使える\n- Desktop、クラウド、Remote Control のセッションで、実行中の skill を「Run in background」でバックグラウンドに回せる（サードパーティのプロバイダは対象外）。frontmatter に `background: false` を書くと会話の中に残る\n- `claude -p` と SDK の実行が、auto モードで操作を確認できなかったときに `is_error: true` と終了コード 1 で終わるようになった\n\n<div class=\"note\"><strong>更新時の注意</strong> <code>claude -p</code> と SDK の実行は、auto モードが操作を確認できなかった場合に <code>is_error: true</code> を返し、終了コード 1 で終わる。従来の挙動に戻すには <code>CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1</code> を設定する。</div>\n\n## 破壊的変更\n\n- `claude -p` と SDK の実行は、auto モードが操作を確認できなかったとき `is_error: true` を返して終了コード 1 で終わる。`CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1` で無効にできる\n\n## 新機能\n\n- `/plugin install <git のアドレス>` でプラグインを直接インストールできる\n- 実行中の skill の「Run in background」。frontmatter の `background: false` で会話の中に残せる\n- フックが受け取る MCP サーバーの情報に `built_in` を追加した。Claude Desktop が自身のサーバーに設定し、その一部はコマンドの実行やコンピューターの操作を行う\n- mod 向けに、ペインの `overflowY=\"scroll\"`、`ui.key` の未割り当てのコード、実行中の `Progress` のスピナー、mod の Markdown 内のクリックできるファイルパスを追加した\n- mod の画像付きカード。ターミナルで、`Button` の中に `Box` と `Image` を入れて1つの操作部品にできる\n- VS Code 拡張で、同じパネルで別のセッションの後ろで待機しているセッションの通知に View ボタンを追加した\n\n## 挙動の変更と改善\n\n- 会話内の警告、エラー、通知の多くが ∷ の印で始まり、Claude の返答と見分けやすくなった\n- `allowedMcpServers` が Claude Code 自身の Artifacts サーバーをブロックしなくなった。`deniedMcpServers` と組織の Artifacts の設定は引き続き有効\n- `claude plugin configure`、`claude plugin install --config`、`/plugin install` は、組織がブロックしているプラグインのオプションを受け付けない\n- 保存済みのログインが別の組織のものであるとき、シェルの `CLAUDE_CODE_OAUTH_TOKEN` を使うセッションを `←` と `/background` が拒否する\n- 別のターミナルの `claude plugin install` や SessionStart フックで入れたプラグインを、開いているセッションが `/reload-plugins` なしで読み込める\n- ゲートウェイ、クラウドプロバイダ、自己ホストのランナーで auto モードの安全確認が拒否される、またはブロックされる可能性があるとき、その旨と誰が対処できるかを表示する\n- ターミナル、デスクトップアプリ、VS Code のセッションと `claude -p` のメモリ使用量を改善した\n- 自己ホストのランナーで、実行するものが無い状態で再び開かれたセッションを、`--release-idle-session-min` の方が早ければその時点で解放する。こうしたセッションの数は `ready_idle_sessions` の指標で数える\n\n## 主な不具合修正\n\n- `git status` が遅いフォルダで、コンパクション後に git のブランチと状態が失われる問題を修正した\n- worktree のセッションとサブエージェントが、`tests/eval` や `x/source` のようなパスやブランチ名を含むコマンドを拒否する問題を修正した\n- 開いたままのセッションをフォークすると、`/loop` などのセッション限定の定期タスクが2回実行される問題を修正した\n- `--allowedTools` や `--tools` に古いツール名や単独の `*` が含まれると起動が止まる問題を修正した（2.1.333 での退行）\n- git の `color.ui` や `color.diff` が `always` のとき、`/diff` が「No diff content」と表示する問題を修正した\n- `/code-review` が、150,000 バイトを超える部分や、名前に括弧を含むフォルダなどで REVIEW.md のルールを読み飛ばす問題を修正した\n- VS Code、Claude Desktop、Remote Control から MCP サーバーにサインインすると、別のセッションが保存した有効なサインインが消える問題を修正した\n- VS Code 拡張で、Windows でログインの更新中にウィンドウやタブを再読み込みしたり閉じたりするとサインアウトされる問題の多くを修正した",
+      "publishedAt": "2026-12-05"
+    },
+    {
+      "title": "Codex CLI 0.174.0 をリリース、codex --cloud でターミナルからクラウドのチャットを開始",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.174.0",
+      "source": "GitHub Releases",
+      "tag": "codex",
+      "summary": "Codex CLI 0.174.0 が公開された。`codex --cloud` でターミナルからクラウドのチャットを始められ、Agent Command Center ではローカルとクラウドのタスクをまとめて一覧できる。`/status` は使用量やレート制限を表示するタブ形式のレポートになった。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>6</strong> 件</span><span>不具合修正 <strong>6</strong> 件</span></p>\n\n- `codex --cloud` でクラウドのチャットを始め、`codex resume --cloud` で再開できる。新しいチャットの環境は `--env <ENV_ID>` で選び、ターミナルは選んだ環境をプロジェクトごとに記憶する\n- Agent Command Center で、ローカルのタスクと接続済みのクラウドのタスクをまとめて表示する。`features.tui_workspace` を有効にすると、広いターミナルでタスクの一覧を全画面の会話の横に固定し、幅を変えられる\n- `/status` が、リアルタイムの使用量、レート制限、実行中のチャットで確定した権限をタブで表示するレポートになった。項目ごと、またはレポート全体をコピーできる\n\n## 新機能\n\n- `codex --cloud` と `codex resume --cloud` によるクラウドのチャット。`--env <ENV_ID>` で環境を選べる\n- Agent Command Center でのローカルとクラウドのタスクの一覧（`features.tui_workspace` で横に固定）\n- `/diff` をチャットの横に表示し、ファイルの引用を開くと引用した行の範囲全体を強調表示する。対応するターミナルでは、返答内のローカルの Markdown 画像をその場でプレビューする\n- `/config` の **Sessions** で、新しいチャットの推論の要約を Auto、Concise、Detailed、None から選べる。ターミナルでの OpenAI のモデルの既定は Auto\n- ターミナルのサインインで、Google Cloud Vertex AI と独自のゲートウェイの設定を案内する。互換性のある HTTPS のゲートウェイは、`/models` エンドポイントからモデルの選択肢を読み込める\n- タブ形式の `/status` のレポート\n\n## 不具合修正\n\n- クラウドとの接続が切れたあと、長いチャットでも受け取れなかった返答を取り戻し、下書きを保ち、履歴が追いつくまでキューのメッセージを送らない。自動の再接続に失敗したときは `Ctrl+R` を押す\n- 読み取り専用のチャットが、再開を繰り返しても制限を保つ。Linux と Windows のサンドボックスは、シンボリックリンクやジャンクションで同じディレクトリを指す場合もファイルシステムの制限を適用する\n- `codex exec` が新しいチャットで設定済みの承認に従い、再開やフォークでは保存済みのポリシーとレビュアーを引き継ぐ。人のレビュアーが必要な場合は警告し、対話での承認が必要な要求は断る\n- 1文字ずつ送る方式のターミナルで、複数行の貼り付けが改行とインデントを保ち、途中の改行でプロンプトが送信されなくなった\n\n## そのほかの変更\n\n- リモートのプラグインのインストールと更新で、署名付きアーカイブのダイジェストと署名を展開前に検証する\n- ファイル検索に使う ripgrep を 16.0.0 にした",
+      "publishedAt": "2026-12-04"
+    },
+    {
+      "title": "Codex Cloud のタスクの開始と再開で断続的なエラー、約30分後に監視段階へ",
+      "url": "https://status.openai.com/incidents/01M917EE0Y1DMFPWYC5PNV4KP1",
+      "source": "OpenAI Status",
+      "tag": "codex",
+      "summary": "Codex Cloud で、クラウドのタスクを開始・再開するときに断続的なエラーが起きた。OpenAI は調査開始から約30分後に正常に動作していると発表し、再発の監視に移った。",
+      "detail": "- 影響範囲: Codex Cloud のタスクの開始と再開\n- 状態: 監視中（Monitoring）。Codex Cloud は正常に動作している\n- 原因: 公表されていない\n\n## 時系列（日本時間）\n\n- 12月5日 04:10 調査中。Codex Cloud のタスクの開始や再開で断続的なエラーが起きていると発表した\n- 12月5日 04:40 監視中。Codex Cloud は正常に動作しており、開始と再開に影響したエラーの再発を監視していると発表した\n\n## 今後の対応\n\nOpenAI は、再発の可能性と再発したときの影響を減らすための変更に取り組んでいるとしている。影響を受けたコンポーネントは指定されていない。",
+      "publishedAt": "2026-12-05"
+    },
+    {
+      "title": "OpenAI の Agents API でエラー率が上昇、調査中",
+      "url": "https://status.openai.com/incidents/01M91KSA0G2CSC3N9HSRBXSWJC",
+      "source": "OpenAI Status",
+      "tag": "codex",
+      "summary": "OpenAI の Agents API へのリクエストでエラー率が上昇した。12月5日 08:16（日本時間）の時点で調査が続いており、Agents のコンポーネントは性能低下の状態とされている。",
+      "detail": "- 影響範囲: Agents API へのリクエスト（APIs の Agents が性能低下）\n- 状態: 調査中（12月5日 08:16 時点）\n- 原因: 公表されていない\n\n## 時系列（日本時間）\n\n- 12月5日 07:46 調査中。Agents API へのリクエストに影響するエラー率の上昇を調べていると発表した\n- 12月5日 08:16 調査を継続していると発表した\n\n収集時点で影響は続いており、終了時刻は示されていない。",
+      "publishedAt": "2026-12-05"
+    },
+    {
+      "title": "Sierra、Codex の app server で社内の AI 基盤を構築、アクセス制御の改修を2日で完了",
+      "url": "https://openai.com/business/customer-stories/sierra-internal-ai-codex",
+      "source": "OpenAI News",
+      "tag": "codex",
+      "summary": "OpenAI が、Sierra が Codex を使って社内の AI 基盤 Pinecone を構築した事例を公開した。Codex の app server を使ってクラウドのエージェントを1週間で動かし、見積もりで3か月かかるとしていたロールベースのアクセス制御の改修を2日で終えた。",
+      "detail": "- Sierra は社内向けの AI 基盤 Pinecone を Codex で構築し、Pinecone の中で従業員の作業にも Codex を使っている\n- Codex の app server を通じて Codex のエージェントハーネスに接続し、クラウドのエージェントを1週間で動かした\n- ロールベースのアクセス制御の改修を2日で終えた。Codex なしでは3か月かかると見積もっていた\n\n## Codex の app server の使い方\n\nSierra は、顧客向けにエージェントハーネスを開発してきた経験から、その構築に時間がかかることを把握していた。そこで既存のハーネスを使い、データの分離やエージェントのテスト・評価のツールなど、Sierra 固有の機能に人員を回した。Pinecone は Codex の app server に、ツール、MCP の接続、skill の管理、スレッドの開始と停止、サイドスレッドの作成、進行中の作業の誘導を任せている。\n\n## 社内での利用\n\nPinecone は社内公開から3か月で Sierra の90%以上の従業員が使うようになった。営業、人事、財務、エージェント開発などの部門が、社内の製品やデータに関する質問への回答、会議のメモや議題の作成、コードレビューや Slack のメッセージの確認に使っている。\n\n## アクセス制御の改修\n\nAI Acceleration チームのエンジニア Allen Chen 氏は、Pinecone と Codex でアーキテクチャの図と数百の手順を作成した。計画を承認したあと、Codex はサブエージェントに作業を割り振り、プルリクエストを並行して作成した。各プルリクエストは、Codex のオーケストレーターが Sierra の開発環境でブラウザのツールを使って検証し、確認したシナリオをテストの表にまとめて報告した。改修は80の権限、アクセスの申請と管理のツール、テスト、社内への展開を含み、2日間で100件を超えるプルリクエストと5万行のコードを出力したとしている。",
+      "image": "https://images.ctfassets.net/kftzwdyauwt9/5mpKOX08Mu3GehDy7Tc9Ts/67d3138e9e55851fb909c1ff4a566710/Sierra-SEO-1920.png?w=1600&h=900&fit=fill",
+      "publishedAt": "2026-12-04"
+    },
+    {
+      "title": "Antigravity CLI 1.5.24 をリリース、/theme コマンドとリモートのエージェントでの音声入力を追加",
+      "url": "https://antigravity.google/docs/changelog#v1.5.24",
+      "source": "Antigravity Changelog",
+      "tag": "gemini",
+      "summary": "Antigravity CLI（agy）1.5.24 が公開された。配色を切り替える `/theme` コマンドと、`--remote-agent` のセッションでの音声入力が加わった。default、accept-edits、auto のモードで、`.env` などの保護対象パスに対する組み込みの保護が効かない問題も修正された。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>3</strong> 件</span><span>不具合修正 <strong>28</strong> 件</span></p>\n\n- `/theme` で配色の選択画面をライブプレビュー付きで開ける。`/theme <scheme>` で配色をすぐに切り替えられ、タブ補完が効く\n- `--remote-agent` のセッションで音声入力（`/voice`、`/record`、入力のショートカット）が使える\n- default、accept-edits、auto のモードで、ファイルの読み書きが `.env`、`.git`、`.vscode`、`~/.gemini` などのパスに対する組み込みの保護、利用者の Ask ルール、`force_ask` フックを迂回する問題を修正した\n\n## 新機能\n\n- `/theme` コマンド\n- `--remote-agent` のセッションでの音声入力\n- Rex ターミナルエミュレーターで Kitty のグラフィックスプロトコル（インライン画像）と 24 ビットのトゥルーカラーに対応した。`COLORTERM` が未設定の SSH 経由や `/swarm` のボードの中でも使える\n\n## 主な改善\n\n- `--remote-agent` のセッションで、スラッシュコマンドと skill をローカルにフォールバックさせず、すべてリモートのエージェントに送る。`/skills` はリモートのワークスペース、個人、クラウドのプラグイン、リモート、組み込みに分けて表示する\n- SSH 経由での起動で、ターミナルの識別の問い合わせを1回のキャッシュ付きのやり取りにまとめ、起動の遅延を減らした\n- ルール、skill、ワークフロー、エージェント、MCP のツールがプロンプトの予算を超えたとき、優先度の低いグローバル（`~/.gemini`）の項目をワークスペースの項目より先に外す\n- 長い会話を開く、再開する、ポーリングするときのメモリ使用量と応答性を改善した\n\n## 主な不具合修正\n\n- 対話モードと `-p` での起動時に、以前のセッションの無関係な中断済みの会話をバックグラウンドで自動再開する問題を修正した。再起動時の自動再開はヘッドレスのサーバーモードだけで行う\n- 企業の管理者が設定する MCP の許可リスト（`mcp_allowlist`）が、`serverUrl` や `server_url` で設定したリモートのサーバーを無視する問題と、JSON が不正なときに拒否せず許可していた問題を修正した\n- `--force` を付けない `agy plugin import` が、取り込み済みかを確認する前に既存のローカルのプラグインのファイルを上書きする問題を修正した\n- ファイルに OAuth のトークンを保存する設定で、アカウント情報の更新時に旧形式のトークンファイルの認証情報が消える問題を修正した\n- 終了時にマウスのイベントなどのエスケープシーケンスがシェルのプロンプトに漏れる問題を修正した",
+      "publishedAt": "2026-12-04"
+    },
+    {
+      "title": "Gemini API、Gemini 4 の暗黙的キャッシュを SSD に最大12時間保持",
+      "url": "https://ai.google.dev/gemini-api/docs/changelog#12-04-2026",
+      "source": "Gemini API Changelog",
+      "tag": "gemini",
+      "summary": "Gemini API の Gemini 4 のモデルで、暗黙的キャッシュから追い出されたプレフィックスを暗号化した永続ストレージ（SSD）に最大12時間保存するようになった。追加のストレージ料金はかからない。",
+      "detail": "- Gemini 4 のモデルで、暗黙的キャッシュ（implicit caching）から追い出されたプレフィックスを、暗号化した永続ストレージ（SSD）に最大12時間保存する\n- キャッシュのヒット率を上げるための変更で、追加のストレージ料金はかからない\n- データ保持ゼロ（ZDR）の例外が承認されたプロジェクトは、従来どおりメモリ上のキャッシュを使う",
+      "publishedAt": "2026-12-04"
+    },
+    {
+      "title": "Copilot CLI v1.0.121 をリリース、HTTPS の ZIP からプラグインをインストール、Git のブランチ操作を承認の対象に",
+      "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.121",
+      "source": "GitHub Releases",
+      "tag": "copilot",
+      "summary": "GitHub Copilot CLI v1.0.121 が公開された。マーケットプレイスのプラグインを HTTPS の ZIP アーカイブからインストールできるようになり、GitHub テーマでターミナルの背景を保つ `transparentBackground` 設定が加わった。Git のブランチやタグを作成・変更・削除するコマンドは、読み取り専用として扱われず通常の承認の対象になった。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>5</strong> 件</span><span>不具合修正 <strong>43</strong> 件</span></p>\n\n- マーケットプレイスのプラグインを HTTPS の ZIP アーカイブからインストールできる。SHA-256 による検証も指定できる\n- `/settings` に `transparentBackground` を追加した。GitHub テーマを使いながら、ターミナルの背景と透過を保てる\n- Git のブランチやタグを作成・変更・削除するコマンドが、読み取り専用として扱われず、通常のシェルの承認ルールに従うようになった\n\n## 新機能\n\n- HTTPS の ZIP アーカイブからのプラグインのインストール（SHA-256 の検証は任意）\n- `transparentBackground` 設定\n- MCP の認証に失敗した画面から、OAuth のクライアントシークレットを入力・差し替えて再度サインインできる\n- 展開できるタイムラインの行に山形の印が付き、キーボードで操作できる。Ctrl+X のあと R で、フォーカスしたタイムラインと時系列の全文の表示を切り替える\n- 応答の生成中でも `/share` と `/export` を実行できる\n\n## 権限と承認に関わる変更\n\n- Git のブランチやタグを作成・変更・削除するコマンドは、通常のシェルの承認ルールに従う\n- 保存済みの MCP のツールの承認を、サンプリングの承認として扱わなくなった。未承認のサンプリングは確認を求め、Autopilot では断る\n- plan モードの Assisted Permissions で、Git のブランチ作成などの変更の依頼を、作業を進める承認として扱わなくなった\n\n## 主な改善\n\n- 24時間以上先のレート制限の解除時刻を、UTC ではなく利用者のタイムゾーンで表示する\n- `/settings` と `/config` がセッション間で1つのダッシュボードを共有する。`/settings theme` と `/config theme` はライブプレビュー付きの選択画面を開く\n- Linux で、サンドボックス内のシェルのコマンドが `COPILOT_CHILD_OOM_SCORE_ADJ` とその既定値に従い、メモリ不足のときに CLI のセッションが残りやすくなった\n- 選んだモデルが高い解像度に対応している場合、添付した画像の細部をより多く保つ\n\n## 主な不具合修正\n\n- Mac がスリープから復帰したあと、`/every` の定期実行の予定がずれる問題を修正した\n- `copilot skill remove <name>` が、`.agents/skills` や `.claude/skills` などにあるプロジェクトの skill の削除に失敗する問題を修正した\n- ホストされたセッションに接続しているあいだに、CLI が固まったりメモリ不足になったりする問題を修正した\n- 大きな PDF やスキャンした PDF で、会話のコンパクションが早く始まりすぎる問題を修正した。デコード後のサイズで見積もる",
+      "publishedAt": "2026-12-05"
+    },
+    {
+      "title": "VS Code の11月の Copilot の更新、エージェントが既存のブラウザを操作する Browser Use と Inbox モード",
+      "url": "https://github.blog/changelog/2026-12-04-github-copilot-in-visual-studio-code-november-2026-releases/",
+      "source": "GitHub Changelog",
+      "tag": "copilot",
+      "summary": "GitHub が、11月に出た VS Code v1.145〜v1.148 の Copilot の主な更新をまとめた。エージェントが Chrome や Edge を操作する Browser Use（プレビュー）、対応が必要なセッションを上に並べる Inbox モード、チャットを別ウィンドウで開く機能などが加わった。",
+      "detail": "- Browser Use（プレビュー）で、Copilot が既定の Chrome や Edge を、サインイン済みのセッションを含めて直接操作できる\n- Agents ウィンドウの Inbox モードで、対応が必要なセッションを一覧の上に並べる（実験的機能）\n- チャットを別のウィンドウで開け、ウィンドウごとにチャット、エディタ、ターミナルを並べられる（プレビュー）\n\n## ブラウザの操作とリモートの HTML のプレビュー\n\nBrowser Use を使うには、GitHub Copilot のブラウザ拡張を入れ、Node.js 22 以降を `PATH` に置き、`chat.agentHost.browserUse.enabled` を有効にして VS Code を再起動する。ローカルの Copilot ハーネスのセッションでは `/plugin enable browser-use` を入力する。サイトへのアクセスは求められたときに承認し、サインインや機密性の高い手順は手動で行う。\n\n統合ブラウザは、リモートのエージェントホストで動くアプリや、SSH、WSL、Dev Containers のリモートのワークスペースにある HTML ファイルを、ローカルにコピーせずにプレビューできる。`workbench.browser.enableRemoteProxy` を有効にし、Explorer で HTML ファイルを右クリックして Open in Integrated Browser を選ぶ。\n\n## Inbox モードとチャットのウィンドウ\n\nInbox モードは `sessions.list.inboxEnabled` で有効にする。Acknowledge で対応の要らないセッションを脇に置き、Put on Hold や Snooze で後回しにできる。新しい動きや通知があると Acknowledge は解除される。Acknowledge してもエージェントは止まらず、アーカイブもされない。\n\nチャットのウィンドウは Stable では `sessions.chatWindows.enabled` で有効にし、チャットやセッションを右クリックして Open in > New Window を選ぶ。ウィンドウは VS Code を再起動してもチャットとエディタごと復元される。\n\n## リモートの環境と Dev Containers\n\nAgents ウィンドウの Remote Environments エディタを作り直し、接続状態、最後の動作、OS を一覧できるようにした。接続に失敗したときは Troubleshoot から原因の確認、再接続、診断レポートの収集ができる。接続中の SSH ホスト、WSL、Dev Tunnel で Share as GitHub Environment を選ぶと、そのエージェントのセッションに別の端末や対応する Copilot のクライアントからアクセスできる。`chat.agentHost.devContainer.environments.enabled` を有効にすると、Docker のあるホストでエージェントのセッション用の Dev Container を作れる（実験的機能）。\n\n## サンドボックスの権限とパスワードの入力\n\nファイルやフォルダの制限でコマンドがブロックされたとき、Copilot は権限を更新してサンドボックス内で再実行できる。`sudo -A`、`ssh`、`git` がパスワードや確認を求めた場合はチャットで入力でき、接続が対応していれば答えはモデルには渡らず、要求したプログラムにだけ届く。",
+      "image": "https://blog.github.com/media/changelog/github-copilot-in-visual-studio-code-november-2026-releases/social.jpg",
+      "publishedAt": "2026-12-05"
+    },
+    {
+      "title": "Copilot のコードレビューに依存関係の脆弱性とライセンスの検査、パブリックプレビューで提供",
+      "url": "https://github.blog/changelog/2026-12-03-copilot-code-review-dependency-scans/",
+      "source": "GitHub Changelog",
+      "tag": "copilot",
+      "summary": "Copilot のコードレビューが、プルリクエストで追加・更新されたパッケージの脆弱性とライセンスを検査し、コメントで指摘するようになった。どちらもパブリックプレビューで既定ではオフになっており、組織やリポジトリの設定で有効にする。",
+      "detail": "- プルリクエストで追加・更新したパッケージを GitHub Advisory Database のレビュー済みのアドバイザリと照合し、アドバイザリ名、深刻度、修正済みの最初のバージョンをコメントする。深刻度が低いものは報告しない\n- パッケージのライセンスを、よく許可されるオープンソースのライセンスの組み込みの一覧と照合し、一覧に無い場合にコメントする\n- 対象は Copilot Pro、Pro+、Max、Business、Enterprise のプラン。レビューで使う AI クレジットに加算される\n\n## 有効にする方法\n\nどちらの検査も既定ではオフ。組織かリポジトリの Settings で Copilot、Code review の順に開き、Dependency vulnerabilities と License compliance のどちらか、または両方をオンにする。リポジトリの設定は組織の既定より優先される。\n\n## ライセンスの検査の制限\n\nライセンスの情報が無いパッケージは指摘しない。この検査は企業のライセンスポリシーを使わないため、ポリシーを強制するには別のオープンソースのライセンスコンプライアンスの機能を使う。ルールセットでマージ前にその結果が必須になっているブランチでは、この検査は実行されない。",
+      "image": "https://blog.github.com/media/changelog/copilot-code-review-dependency-scans/header.jpeg",
+      "publishedAt": "2026-12-04"
+    },
+    {
+      "title": "Copilot の使用状況の指標 API、利用者ごとのレポートにプルリクエストの活動を追加",
+      "url": "https://github.blog/changelog/2026-12-04-copilot-usage-metrics-api-adds-pull-request-activity-to-user-reports/",
+      "source": "GitHub Changelog",
+      "tag": "copilot",
+      "summary": "Copilot の使用状況の指標 API で、企業と組織の利用者ごとの1日と28日のレポートにプルリクエストの活動が加わった。利用者が作成、レビュー、マージした件数と、そのうち Copilot cloud agent や Copilot のコードレビューが関わった件数を見られる。",
+      "detail": "- 利用者ごとの1日と28日のレポートの各行に `pull_requests` オブジェクトが加わった\n- 作成、レビュー、マージの件数と、そのうち Copilot cloud agent が作成した件数や Copilot のコードレビューを受けた件数が分かる\n- これまでプルリクエストの指標は、企業、組織、リポジトリ単位の集計レポートでしか得られなかった\n\n## 追加されたフィールド\n\n- `total_created`: その日に作成したプルリクエスト。Copilot cloud agent が作成したものは、エージェントを起動した利用者に数える\n- `total_created_by_copilot`: `total_created` のうち Copilot cloud agent が作成したもの\n- `total_reviewed`: その日にレビューしたプルリクエスト（自分のものを除く）\n- `total_reviewed_by_copilot`: 利用者のプルリクエストのうち、その日に Copilot のコードレビューを受けたもの\n- `total_merged`、`total_merged_created_by_copilot`、`total_merged_reviewed_by_copilot`: マージされたものと、そのうち Copilot cloud agent が作成したもの、Copilot のコードレビューを受けたもの\n\n## 注意点\n\n利用できるのは企業のオーナーと請求管理者、組織のオーナー、View Organization Copilot Metrics または View Enterprise Copilot Metrics の権限を持つカスタムロールで、Copilot の使用状況の指標のポリシーが有効である必要がある。レポートに出るのは Copilot を使った日の利用者だけのため、利用者の合計は企業や組織の合計より小さくなる場合がある。レビュアーが2人いるプルリクエストはそれぞれに数えるので、`total_reviewed` の合計は集計値を超える場合がある。マージまでの時間の中央値は集計レポートでしか得られない。",
+      "image": "https://blog.github.com/changelog-social/improvements.jpg",
+      "publishedAt": "2026-12-05"
+    },
+    {
+      "title": "GitHub Copilot のサーバー間認証が一般提供に、Copilot SDK のサービスが組織として要求可能",
+      "url": "https://github.blog/changelog/2026-12-03-github-copilot-server-to-server-authentication-is-now-generally-available/",
+      "source": "GitHub Changelog",
+      "tag": "copilot",
+      "summary": "GitHub Copilot のサーバー間認証が一般提供になった。Copilot SDK で作ったサービスやエージェントが、GitHub App のインストールトークンを使い、サインインした利用者の資格情報なしで組織として要求を送れる。",
+      "detail": "- Copilot SDK で作ったサービスやエージェントが、有効期間の短い GitHub App のインストールトークンで、組織に代わって要求を送れる。サインインした利用者の資格情報は不要\n- 利用量は App をインストールした組織に帰属して請求され、組織のモデルのポリシー、予算、支出の制御が引き続き適用される\n- 10月にパブリックプレビューとして公開された機能で、プレビューを使っている場合は設定の変更は不要\n\n## 組織のオーナーができること\n\n組織のオーナーは、AI の使用量の CSV レポートで App に帰属する使用量を確認できる。App のアクセスは、App の一時停止かアンインストールで止められる。",
+      "image": "https://blog.github.com/changelog-social/improvements.jpg",
+      "publishedAt": "2026-12-04"
+    }
+  ]
+}
