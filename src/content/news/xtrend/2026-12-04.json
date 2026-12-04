@@ -1,6 +1,6 @@
 {
   "category": "xtrend",
-  "collectedAt": "2026-12-04T07:10",
+  "collectedAt": "2026-12-04T18:10",
   "items": [
     {
       "title": "MiniMax M4が登場、MiniMax Codeで提供開始",
@@ -29,6 +29,27 @@
       "source": "X, @kalipusitkk",
       "summary": "自宅の8GBのRTX 3060 Ti 1枚と、電気代約1,800円分の電力だけで学習したという紹介。投稿者側の説明で、こちらでは検証していない。",
       "publishedAt": "2026-12-03T11:58:00Z"
+    },
+    {
+      "title": "Qwen4-35B-A3BがApache 2.0のオープンウェイトで公開",
+      "url": "https://x.com/Alibaba_Qwen/status/2128672205282435077",
+      "source": "X, @Alibaba_Qwen",
+      "summary": "ネイティブマルチモーダルのMoEモデルで、総パラメータ35B、アクティブ3B。実世界のタスクに取り組む準備ができたとして公開された。いいねは約15,700。",
+      "publishedAt": "2026-12-04T02:06:00Z"
+    },
+    {
+      "title": "Anthropic Terraformプロバイダーがパブリックベータに",
+      "url": "https://x.com/ClaudeDevs/status/2128621163396088106",
+      "source": "X, @ClaudeDevs",
+      "summary": "Claude Managed Agents、ワークスペース、メンバーをコードで定義し、インフラの他の部分と一緒にバージョン管理して、terraform planで変更内容を1つずつ確認できる。",
+      "publishedAt": "2026-12-03T22:43:00Z"
+    },
+    {
+      "title": "国産のフルスクラッチLLM「PHOTON 35B A3B」、Gemma 4 26B A4Bを26種中21種のベンチマークで上回るとされる",
+      "url": "https://x.com/yuma_1_or/status/2128663396082221446",
+      "source": "X, @yuma_1_or",
+      "summary": "10月から約2か月かけて作ったとされ、推論速度は約8倍だという。数字は開発者側の発表で、こちらでは検証していない。いいねは約4,400。",
+      "publishedAt": "2026-12-04T01:31:00Z"
     }
   ]
 }
