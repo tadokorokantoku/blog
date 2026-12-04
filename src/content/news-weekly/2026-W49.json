@@ -1,0 +1,41 @@
+{
+  "week": "2026-W49",
+  "highlights": [
+    "Cursor は一から書き直されて Grok Build になり、処理速度が3〜10倍になったとされる。GPT 6 ファミリーも使えるようになった一方、サブスクには Grok 以外のモデルが含まれなくなったという指摘も出た。",
+    "Claude Code の Projects のパブリックベータが Team と Enterprise に広がり、Claude Managed Agents も Amazon Bedrock でパブリックプレビューになった。",
+    "Claude Code は v2.1.333 から v2.1.336 まで出し、/code-review が REVIEW.md に従うようになったほか、1M モデルの自動コンパクトの既定が約400K に変わった。",
+    "Antigravity はエージェントにコードベースの最適化を自律的に行わせ、TPU カーネルを最大2.69倍速くした結果を公開し、この機能を /teamwork に順次入れるとした。",
+    "GitHub トレンドは elementalsouls/Claude-BugHunter が今週も毎日1位で、上位5件の顔ぶれは先週から変わらなかった。"
+  ],
+  "topics": [
+    {
+      "title": "Claude Code 2.1.333〜2.1.336 と Projects",
+      "body": "Projects は大きな作業をスレッドに分けて並行に進める機能で、Team と Enterprise ではオーナーが Organization settings の Projects で「Project coordinator」をオンにすると使える。\n\n- 2.1.333: /code-review のローカルレビューがリポジトリの REVIEW.md に従う。スピナーの文言や /radio などが /plugin でオフにできる組み込みプラグインに移った\n- 2.1.334: /model に検索欄。現行の多くの 1M モデルで自動コンパクトの既定が約400K に\n- 2.1.335: `claude mcp add --web` でリモートの MCP サーバーを claude.ai のコネクタとして追加できる。ターンの中断で発火する `Interrupt` フックが加わった\n- 2.1.336: Enterprise Admin Console で管理する組織がフックとステータスラインを配布できる",
+      "links": [
+        "https://x.com/ClaudeDevs/status/2127508383783903626",
+        "https://github.com/anthropics/claude-code/releases/tag/v2.1.333",
+        "https://github.com/anthropics/claude-code/releases/tag/v2.1.334",
+        "https://github.com/anthropics/claude-code/releases/tag/v2.1.335",
+        "https://github.com/anthropics/claude-code/releases/tag/v2.1.336"
+      ]
+    },
+    {
+      "title": "Cursor が Grok Build に",
+      "body": "公式アカウントによると、Cursor は Grok Build として一から書き直され、処理速度が3〜10倍になり、メモリ使用量も減った。その後 GPT 6 ファミリー全体が使えるようになり、今後もサードパーティのモデルに対応するとしている。ただ theo 氏は、サブスクに Grok 以外のモデルが含まれなくなり、他社のモデルにはクレジットの別途購入が要るようになったと指摘している。",
+      "links": [
+        "https://x.com/build/status/2127470300136964424",
+        "https://x.com/build/status/2128274521883054094"
+      ]
+    },
+    {
+      "title": "Antigravity はエージェントによる最適化と CLI の小刻みな更新",
+      "body": "Antigravity と Google Research のチームは、Gemini で動くエージェントにコードベースの最適化を任せ、DeepSeek-V4 の TPU カーネルで最大2.69倍の高速化、Borg のスケジューラで中断を55.1%減らす候補の変更などを得たと公開した。この機能は次のアップデートで /teamwork に順次入る。CLI は 1.5.21 から 1.5.23 まで出し、PostToolUse フックでツールの出力を書き換えられるようになったほか、クォータを確認する `agy usage` や ACP の `session/fork` に対応した。",
+      "links": [
+        "https://antigravity.google/blog/autonomous-codebase-optimization-with-teamwork",
+        "https://antigravity.google/docs/changelog#v1.5.21",
+        "https://antigravity.google/docs/changelog#v1.5.22",
+        "https://antigravity.google/docs/changelog#v1.5.23"
+      ]
+    }
+  ]
+}
