@@ -1,0 +1,41 @@
+{
+  "category": "xtrend",
+  "collectedAt": "2026-12-05T07:10",
+  "items": [
+    {
+      "title": "Anthropic、24時間365日自律で働くエージェントを作るための公式ガイドを公開とされる",
+      "url": "https://x.com/n0tisma/status/2128851457843577175",
+      "source": "X, @n0tisma",
+      "summary": "必要な5つの要素をまとめた、claude.comのブログ記事（building-always-on-agents）の紹介。Anthropic自社チームが書いた無料のガイドとされている。紹介アカウントのポストで、こちらでは記事の中身を確認していない。",
+      "publishedAt": "2026-12-04T13:58:00Z"
+    },
+    {
+      "title": "Vercel Racing：モデルがサンドボックスでドライバーを訓練するレースゲーム",
+      "url": "https://x.com/vercel/status/2128920994689454100",
+      "source": "X, @vercel",
+      "summary": "訓練の実行にはfx、Workflow、AI Gatewayを使い、ドライバーはRustからWASMにコンパイルして、ブラウザ上のレースに参加する。",
+      "publishedAt": "2026-12-04T18:34:00Z"
+    },
+    {
+      "title": "Iris + ORM、既存のコードとデータベースのままクエリにリアクティビティを追加",
+      "url": "https://x.com/saltyAom/status/2128943766149165170",
+      "source": "X, @saltyAom",
+      "summary": "新規デプロイ、サイドカー、スキーマ変更は不要。ORMをIrisプロキシでラップし、Elysiaに「ライブ」と伝えるだけで、スコープ、述語、ページネーション、リレーションなどが対象になるという。",
+      "publishedAt": "2026-12-04T20:05:00Z"
+    },
+    {
+      "title": "T3 Codeが「PRを開くのにgh CLIを使うな」という指示を注入し、複数のGitHubアカウントで困るという報告",
+      "url": "https://x.com/meowkoteeq/status/2128924915944329499",
+      "source": "X, @meowkoteeq",
+      "summary": "t3ツールはghアカウント1つでしか動かないらしく、2つ持っている投稿者は困ったという。これに対してTheo氏は「まずい」と返し、解決方法を探ると応じている。",
+      "publishedAt": "2026-12-04T18:50:00Z"
+    },
+    {
+      "title": "Claude Codeのデスクトップアプリに、さまざまな小さな改善",
+      "url": "https://x.com/ClaudeDevs/status/2128934718662172914",
+      "source": "X, @ClaudeDevs",
+      "summary": "新機能を紹介するスレッド。個々の内容はポストの範囲では分からない。いいねは約2,800。",
+      "publishedAt": "2026-12-04T19:29:00Z"
+    }
+  ]
+}
