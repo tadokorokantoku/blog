@@ -1,6 +1,6 @@
 {
   "category": "xtrend",
-  "collectedAt": "2026-12-05T07:10",
+  "collectedAt": "2026-12-05T18:10",
   "items": [
     {
       "title": "Anthropic、24時間365日自律で働くエージェントを作るための公式ガイドを公開とされる",
@@ -36,6 +36,27 @@
       "source": "X, @ClaudeDevs",
       "summary": "新機能を紹介するスレッド。個々の内容はポストの範囲では分からない。いいねは約2,800。",
       "publishedAt": "2026-12-04T19:29:00Z"
+    },
+    {
+      "title": "発表スライド「AIで失敗しがちなHTMLコーディング」が公開（MTDDC）",
+      "url": "https://x.com/clockmaker/status/2129126392529084729",
+      "source": "X, @clockmaker",
+      "summary": "AI SlopなウェブデザインやHTML/CSS/JavaScriptを見抜けるようになろう、という内容。",
+      "publishedAt": "2026-12-05T08:11:00Z"
+    },
+    {
+      "title": "TypeScriptで作る高速なターミナルアプリ用ライブラリ「tui」",
+      "url": "https://x.com/ctatedev/status/2129033440440017207",
+      "source": "X, @ctatedev",
+      "summary": "`npm i tui`で入り、起動は約2ミリ秒。同じコードがNodeでも動き、scriptcでネイティブコードにコンパイルできる。エージェント向けに設計され、1行でMCPを公開できるという。数字は作者側の主張。",
+      "publishedAt": "2026-12-05T02:01:00Z"
+    },
+    {
+      "title": "OpenAIがmcpfsをオープンソース化、MCPサーバーをファイルシステムとしてマウントする",
+      "url": "https://x.com/mathieu_brglt/status/2128986533965525300",
+      "source": "X, @mathieu_brglt",
+      "summary": "すべてのツール定義を最初からエージェントに見せる代わりに、MCPサーバーを普通のディレクトリのようにマウントするというアイデア。",
+      "publishedAt": "2026-12-04T22:55:00Z"
     }
   ]
 }
