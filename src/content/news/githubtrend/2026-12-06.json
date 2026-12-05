@@ -1,0 +1,96 @@
+{
+  "category": "githubtrend",
+  "collectedAt": "2026-12-06T08:39",
+  "items": [
+    {
+      "title": "Infisical/infisical",
+      "url": "https://github.com/Infisical/infisical",
+      "source": "GitHub, TypeScript",
+      "summary": "シークレット、証明書、特権アクセス管理、AI エージェントのアクセスを扱うオープンソースのセキュリティ基盤プラットフォーム。",
+      "image": "https://opengraph.githubassets.com/1/Infisical/infisical",
+      "rank": 1,
+      "stars": 513
+    },
+    {
+      "title": "jundot/omlx",
+      "url": "https://github.com/jundot/omlx",
+      "source": "GitHub, Python",
+      "summary": "Apple Silicon 向けの LLM 推論サーバー。連続バッチ処理と、メモリと SSD の2層に KV キャッシュを保持する仕組みを持ち、macOS のメニューバーからモデルの常駐や切り替えを管理できる。",
+      "image": "https://opengraph.githubassets.com/1/jundot/omlx",
+      "rank": 2,
+      "stars": 75
+    },
+    {
+      "title": "unslothai/unsloth",
+      "url": "https://github.com/unslothai/unsloth",
+      "source": "GitHub, Python",
+      "summary": "LLM と拡散モデルをローカルで実行・学習するデスクトップアプリ。GGUF、MLX、Qwen4、DeepSeek-V4.1、Gemma 4、FLUX などに対応し、Windows、macOS、Linux 向けに配布されている。",
+      "image": "https://opengraph.githubassets.com/1/unslothai/unsloth",
+      "rank": 3,
+      "stars": 175
+    },
+    {
+      "title": "mattpocock/skills",
+      "url": "https://github.com/mattpocock/skills",
+      "source": "GitHub, Shell",
+      "summary": "作者自身のエージェント環境（.agents ディレクトリ）から取り出した、エンジニア向けの実用的なスキルのコレクション。",
+      "image": "https://opengraph.githubassets.com/1/mattpocock/skills",
+      "rank": 4,
+      "stars": 1117
+    },
+    {
+      "title": "bitcoin/bitcoin",
+      "url": "https://github.com/bitcoin/bitcoin",
+      "source": "GitHub, C++",
+      "summary": "Bitcoin Core の統合・ステージング用リポジトリ。Bitcoin の P2P ネットワークに接続してブロックと取引を完全に検証するソフトウェアで、ウォレットと GUI も含む。",
+      "image": "https://opengraph.githubassets.com/1/bitcoin/bitcoin",
+      "rank": 5,
+      "stars": 309
+    },
+    {
+      "title": "Niko1221/Strata",
+      "url": "https://github.com/Niko1221/Strata",
+      "source": "GitHub, C++",
+      "summary": "大きな AI モデルを一般向けのハードウェアで動かす推論エンジン。Windows、Linux、Mac にワンクリックでインストールでき、Intel、AMD、Nvidia、Apple のハードウェアに対応する。",
+      "image": "https://opengraph.githubassets.com/1/Niko1221/Strata",
+      "rank": 6,
+      "stars": 787
+    },
+    {
+      "title": "ggml-org/llama.cpp",
+      "url": "https://github.com/ggml-org/llama.cpp",
+      "source": "GitHub, C++",
+      "summary": "C/C++ で書かれた LLM の推論エンジン。最小限のセットアップで、ローカルとクラウドの幅広いハードウェア上で高速に推論することを目標とし、ggml ライブラリの上に作られている。",
+      "image": "https://opengraph.githubassets.com/1/ggml-org/llama.cpp",
+      "rank": 7,
+      "stars": 169
+    },
+    {
+      "title": "cursor/plugins",
+      "url": "https://github.com/cursor/plugins",
+      "source": "GitHub, TypeScript",
+      "summary": "Cursor のプラグイン仕様と、公式のプラグイン群をまとめたリポジトリ。",
+      "image": "https://opengraph.githubassets.com/1/cursor/plugins",
+      "rank": 8,
+      "stars": 276
+    },
+    {
+      "title": "thesysdev/openui",
+      "url": "https://github.com/thesysdev/openui",
+      "source": "GitHub, TypeScript",
+      "summary": "生成 UI のためのオープン標準を掲げるフルスタックのフレームワーク。ストリーミング前提の言語 OpenUI Lang を中心に、React、Vue、Svelte、Angular 向けのランタイムを提供する。",
+      "image": "https://opengraph.githubassets.com/1/thesysdev/openui",
+      "rank": 9,
+      "stars": 969
+    },
+    {
+      "title": "Alishahryar1/free-claude-code",
+      "url": "https://github.com/Alishahryar1/free-claude-code",
+      "source": "GitHub, Python",
+      "summary": "Claude Code、Codex、OpenCode など12種類のハーネスから、61のプロバイダのモデルを使えるようにする非公式のプロキシ。Anthropic Messages と OpenAI 互換の API で中継し、無料、有料、サブスクリプション、ローカルのプロバイダに対応する。",
+      "image": "https://opengraph.githubassets.com/1/Alishahryar1/free-claude-code",
+      "rank": 10,
+      "stars": 388
+    }
+  ]
+}

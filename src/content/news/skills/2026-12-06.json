@@ -1,0 +1,15 @@
+{
+  "category": "skills",
+  "collectedAt": "2026-12-06T08:39",
+  "items": [
+    {
+      "title": "handoff が文書の先頭に作成日時を入れるように、implement-spec はデバッグも含めて作業をサブエージェントに任せる",
+      "url": "https://github.com/mattpocock/skills/compare/72188b29f453b07d5759c56e303e1542cb1cea92...f72828b1963140a33111a18bb3c4c64ebac305bc",
+      "source": "GitHub Commits",
+      "tag": "mattpocock-skills",
+      "summary": "mattpocock/skills に2件のコミットが入った。`handoff` が書く文書は作成日時から始まり、次のエージェントにブランチや PR、issue の状態を確かめてから動くよう伝える。`implement-spec` では、親のエージェントがデバッグを含む実作業をすべてサブエージェントに任せるようになった。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>2</strong> 件</span><span>不具合修正 <strong>0</strong> 件</span></p>\n\n- `handoff` の文書が作成日時から始まり、記載内容は書いた時点のもので変わっている可能性があると次のエージェントに伝える\n- `implement-spec` の親のエージェントが、デバッグを含む実作業をすべてサブエージェントに任せ、自身のコンテキストを仕様全体の実装の間もたせる\n\n## 新機能\n\n- `handoff`: 文書の先頭に書いた日時を入れ、すべての記載はその時点では正しかったが変わっている可能性があるので、ブランチ、PR、issue などの状態を確認してから動くよう次のエージェントに伝える。docs の説明もあわせて更新した\n- `implement-spec`: 「各サブエージェントを新しいコンテキストで始める」という指示を、「デバッグを含む実作業はすべてサブエージェントに任せ、それぞれを新しいコンテキストで始める」に改めた\n\n## コミット\n\n- [4536c43](https://github.com/mattpocock/skills/commit/4536c43243015826ff5a107fa6379f3f2419ae6c) handoff: date the document and warn that its claims may be stale (#1554)（12/5）\n- [f72828b](https://github.com/mattpocock/skills/commit/f72828b1963140a33111a18bb3c4c64ebac305bc) implement-spec: delegate all hands-on work, including debugging (#1556)（12/5）",
+      "publishedAt": "2026-12-05"
+    }
+  ]
+}

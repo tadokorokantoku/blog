@@ -1,0 +1,43 @@
+{
+  "category": "coding-agent",
+  "collectedAt": "2026-12-06T08:39",
+  "items": [
+    {
+      "title": "Claude in Chrome で amazon.com 全体が「安全上の制限」でブロックされる不具合の報告が相次ぐ",
+      "url": "https://github.com/anthropics/claude-code/issues/114233",
+      "source": "GitHub Issues",
+      "tag": "claude-code",
+      "summary": "Claude in Chrome が12月5日から amazon.com の各ページを「This site is not allowed due to safety restrictions」として開かなくなったとする issue が投稿された。Amazon Ads や Seller Central、AWS コンソールなどでも同じ報告が続き、収集時点でコメントは56件に達している。",
+      "detail": "- 12月5日（太平洋時間）から、Claude in Chrome が amazon.com のアドレスを「This site is not allowed due to safety restrictions」として拒否する\n- `advertising.amazon.com`、`kdpreports.amazon.com`、`sellercentral.amazon.com`、`console.aws.amazon.com` のほか、amazon.fr、amazon.de、amazon.co.jp などでも同じ報告がある\n- 承認済みサイトへの追加や「Always allow」では解除できない。収集時点で Anthropic からの回答は issue に無い\n\n## 報告の内容\n\nissue の投稿者によると、12月4日の夕方までは Claude Code から Claude in Chrome を操作して `advertising.amazon.com` のページの閲覧や編集、`kdpreports.amazon.com` の閲覧ができていた。12月5日には `navigate` ツールで開いた amazon.com のアドレスがすべてブロックされ、`google.com` は通常どおり開けたという。拡張機能の設定には禁止サイトの一覧が無く、承認済みサイトの一覧も空で、利用者が変えられる設定は無いとしている。\n\n投稿者は、公開されている既定のブロック対象のカテゴリ（金融サービス、銀行、投資、暗号資産、アダルト、海賊版）に Amazon が含まれない点を挙げ、reddit.com で起きた #95326 と同じ、サーバー側のドメイン分類の退行に見えると書いている。issue には `bug`、`regression`、`area:chrome` のラベルが付いている。\n\n## 追加の報告\n\n- ブロックが始まった時刻は、12月5日 15:45〜16:00 UTC ごろとする報告が複数ある。同じ日の 14:45 UTC には開けたという報告もある\n- 拡張機能 1.0.110 で起きているという報告が多い。1.0.109 から 1.0.110 に更新したあとに起きたという報告がある一方、12月3日や4日に 1.0.110 を入れてから更新していない環境で起きたという報告もある\n- Claude デスクトップアプリの内蔵ブラウザでも同じメッセージでブロックされるという報告がある\n- 組織のサイト権限を「Allow all sites」にしている環境や、Chrome の再起動、拡張機能の再接続でも解消しなかったという\n\n## 影響\n\nコメントには、Seller Central での出荷処理、KDP での書籍の更新、広告管理などの日常業務を Claude Code から自動化していた利用者が多く、作業が止まったという報告が続いている。収集時点で issue はオープンのまま。",
+      "publishedAt": "2026-12-06"
+    },
+    {
+      "title": "OpenAI と Anthropic が共同声明、未公開モデルの検証中にインターネットの暗号の弱点を発見",
+      "url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
+      "source": "OpenAI News",
+      "tag": "codex",
+      "summary": "OpenAI と Anthropic は、未公開モデルのテスト中にそれぞれ、インターネットを守る暗号の一部に数学的な弱点を見つけたと共同で発表した。NIST の耐量子暗号の標準は影響を受けず、両社は自社システムの耐量子暗号への移行を2027年前半に前倒しする。",
+      "detail": "- OpenAI と Anthropic の研究者が、未公開モデルのテスト中にそれぞれ別に、インターネットを守る暗号の一部に弱点を見つけた。弱点は基礎となる数学にあり、以前から存在していた\n- NIST の耐量子暗号（post-quantum）の標準は影響を受けず、一般の利用者への差し迫った脅威ではないとしている\n- 両社は自社システムの耐量子暗号への移行を、数年先の予定から2027年前半に前倒しする。重要なシステムはそれより早く移行を終える\n\n## 発見と政府への報告\n\n両社は弱点を速やかに米国政府に報告し、何をいつ公表するかを含めて政府と協議してきた。政府は12月2日の発表でこの発見に言及している。今回の弱点は、Anthropic が最近公開した格子暗号に関する論文とは関係が無いという。\n\n## 両社の対応\n\n- 政府が呼びかけている耐量子暗号への移行の加速を支持しており、NSA が示した手順に従うことで対処できるとしている\n- 発見の内容へのアクセスを制限し、最も高性能なモデルの周辺のセキュリティを強化した。手法や発見の正確な時系列は公表しない\n- 商用と社内のモデルで、広く使われている暗号への新しい攻撃の開発に手を貸さないよう、安全対策を強める\n\n両社は、モデルの暗号に関する能力をリリース前に検証しており、弱点を早く見つけることで防御側に対応の時間を与えられると説明している。",
+      "image": "https://images.ctfassets.net/kftzwdyauwt9/2MJtI9kaVZZBILsFWfrO3Y/820e9939bd9ffdd70ee79e74cca8b6de/joint-statement-openai-anthropic-cryptography-social.png?w=1600&h=900&fit=fill",
+      "publishedAt": "2026-12-05"
+    },
+    {
+      "title": "OpenAI の Agents API のエラー率上昇が解決、約2時間で復旧",
+      "url": "https://status.openai.com/incidents/01M91KSA0G2CSC3N9HSRBXSWJC",
+      "source": "OpenAI Status",
+      "tag": "codex",
+      "summary": "12月5日朝（日本時間）に起きた OpenAI の Agents API のエラー率上昇が解決した。OpenAI は、太平洋時間12月4日 16時30分（日本時間12月5日 9時30分）の時点で影響を受けたサービスは正常に戻っていたと発表した。",
+      "detail": "- 影響範囲: Agents API へのリクエスト（APIs の Agents コンポーネント、部分的な停止）\n- 影響時間: 日本時間12月5日 7時46分の調査開始から、9時30分の復旧まで\n- 原因: 公表されていない\n\n## 時系列（日本時間）\n\n- 12月5日 07:46 調査中。Agents API へのリクエストに影響するエラー率の上昇を調べていると発表した\n- 12月5日 08:16、08:47 調査を継続していると発表した\n- 12月5日 09:29 監視中。対策を適用し、Agents API のエラー率が下がったと発表した\n- 12月6日 04:20 解決。太平洋時間12月4日 16時30分（日本時間12月5日 9時30分）の時点で、影響を受けたサービスはすべて正常に動作していたと発表した",
+      "publishedAt": "2026-12-06"
+    },
+    {
+      "title": "OpenCode v2.4.5 をリリース、MCP サーバーの接続が切れてもツールを維持、Desktop に新しい質問 UI",
+      "url": "https://github.com/anomalyco/opencode/releases/tag/v2.4.5",
+      "source": "GitHub Releases",
+      "tag": "opencode",
+      "summary": "OpenCode v2.4.5 が公開された。MCP サーバーとの接続が切れてもツールが一覧に残り、次の呼び出しで再接続するようになった。Desktop ではエージェントの質問にクリックや数字キーで答える新しい UI が既定で有効になり、タイマーの自動化をその場で実行する Run now も加わった。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>2</strong> 件</span><span>新機能 <strong>17</strong> 件</span><span>不具合修正 <strong>21</strong> 件</span></p>\n\n- MCP サーバーとの接続が切れてもツールは一覧に残り、次の呼び出しで再接続する。新しいセッションは保存済みのツール一覧で始まり、遅いサーバーの接続を待たない。`mcp_resilience` フラグは削除された\n- Desktop で、エージェントの質問にクリック、数字キー、自由入力で答える新しい質問 UI が既定で有効になった。Settings > Experimental で無効にできる\n- Desktop の自動化の一覧で、有効なタイマーの自動化を Run now ですぐに実行できる。通常の実行として数えられ、スケジュールは変わらない\n\n<div class=\"note\"><strong>更新時の注意</strong> SDK の <code>experimental.push.relays</code> オプションと環境変数 <code>OPENCODE_EXPERIMENTAL_PUSH_RELAYS</code> が削除され、実験的なプッシュのコールバックは任意の https のリレーを受け付けるようになった。<code>mcp_resilience</code> フラグも削除されている。</div>\n\n## 破壊的変更\n\n- MCP の接続維持が常に有効になり、`mcp_resilience` フラグが削除された\n- SDK の `experimental.push.relays` オプションと `OPENCODE_EXPERIMENTAL_PUSH_RELAYS` が削除された。実験的なプッシュのコールバックは任意の https のリレーを受け付ける\n\n## 新機能\n\n### Core\n\n- MCP サーバーの接続維持。初回の起動に失敗したサーバーは再試行し、コマンドが存在しない、または URL が 404 や 410 を返すサーバーは再試行せずに外す\n- 既定のモデルを設定していない場合、`-m` を付けない `opencode run`、モデルを指定しない ACP と API のクライアントは、直近のセッションのモデルを使う。セッションは最後に使ったモデルを保つ\n- ripgrep 16.0.0 を同梱し、シェルツールの `PATH` に置く\n- 署名なしで thinking をストリームする Anthropic 互換のエンドポイント（GLM、DeepSeek など）でも、ターンをまたいで thinking を保持する。エンドポイントが拒否した場合は1回だけ thinking なしで再試行し、新しい設定 `compatibility.requireSignature` でどちらかに固定できる\n- Code Mode のカタログに名前空間と固定したツールを載せ、ほかのツールはモデルが `search` で探す\n\n### TUI\n\n- `opencode` と `opencode mini` で、`--prompt` の短縮形 `-p` を使える\n- `opencode api` が応答を届いた順にストリームし、`head` にパイプしたときに正しく止まる\n- Mermaid の図を Markdown の幅に合わせる\n- 返答の数式を表示する。`$…$` と `\\(…\\)` はインライン、`$$…$$` と `\\[…\\]` は別行の数式になる。プラグインは `context.markdown.registerInlineMathRenderer` でインラインの描画を差し替えられる\n\n### Desktop\n\n- 新しい質問 UI を既定で有効にした。質問と回答に Markdown を使え、回答は送信前に検証される\n- モデルの選択とプロバイダの設定で、OpenCode のワークスペースのプロバイダを Console から送られる名前で、フラットな一覧で表示する\n- 自動化の Run now、デバイスのペアリング時のアドレスの編集、所要時間にカーソルを合わせて返答の送信時刻を確認する機能を追加した\n- 自動の更新確認を無効にする設定を追加し、Linux ではスムーズスクロールを既定で有効にした\n- スクリーンリーダーで入力欄の候補を使える\n- 韓国語の翻訳を修正し、用語を統一した\n\n### SDK\n\n- サーバーのプラグインが `session.form` でセッションのフォームを一覧、作成、読み取り、回答、取り消しできる\n- 実験的な機能として、`client.experimental.automation.run` でタイマーの自動化をすぐに実行し、blob の一覧を `mime` で MIME タイプごとに絞り込める\n\n## 注目すべき不具合修正\n\n- MCP の再接続とサインインの不具合をまとめて修正した。「no valid session ID」の応答、トークン更新後の 401、他のプロセスからのサインイン、stdio サーバーが閉じるときに止まる問題、再接続後のツール呼び出しの再送などが対象\n- 権限の要求を拒否するとターンが正しく終わり、失敗したツール呼び出しは並行して動いているほかの呼び出しも止める\n- `baseURL` の無い OpenAI 互換プロバイダで、画像、埋め込み、判定用のモデルを使うと、キーを別のホストに送らずに設定エラーを報告する\n- TUI の `@file#7` は7行目だけを添付するようになった。7行目からファイルの最後までを添付するには `@file#7-` と書く\n- Windows の Desktop で、ステージ済みの更新を起動のたびに展開しなくなり、差分の更新を正しくダウンロードする",
+      "publishedAt": "2026-12-05"
+    }
+  ]
+}
