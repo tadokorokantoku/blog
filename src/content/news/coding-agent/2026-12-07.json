@@ -1,0 +1,15 @@
+{
+  "category": "coding-agent",
+  "collectedAt": "2026-12-07T08:30",
+  "items": [
+    {
+      "title": "Antigravity CLI 1.5.25 をリリース、tmux 内の Kitty グラフィックスとクラウドプロジェクトのセットアップスクリプトに対応",
+      "url": "https://antigravity.google/docs/changelog#v1.5.25",
+      "source": "Antigravity Changelog",
+      "tag": "gemini",
+      "summary": "Google は Antigravity CLI（agy）1.5.25 を公開した。tmux 内での Kitty グラフィックスの表示、クラウドプロジェクトのセットアップスクリプト、ACP の autoReview メタデータが加わった。PreToolUse フックは実行エラー時にツール呼び出しを通す動作へ変わり、グラフィックスの環境変数は `AGY_CLI_GRAPHICS` に改名された。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>2</strong> 件</span><span>新機能 <strong>3</strong> 件</span><span>不具合修正 <strong>20</strong> 件</span></p>\n\n- tmux（3.3 以降）の中で Kitty グラフィックスプロトコルを通せるようになった。`AGY_CLI_GRAPHICS=kitty` を設定すると、成果物の画像、図、数式、`/swarm` のボードの画像をローカルでも SSH 越しでもインライン表示する\n- `hooks.json` のユーザーとワークスペースの PreToolUse フックが、実行エラー時にツール呼び出しを止めずに通す（fail open）動作に変わった\n- `--remote-agent` のセッションで、クラウドプロジェクトの作成・編集時に任意のセットアップスクリプトを設定できるようになった\n\n<div class=\"note\"><strong>更新時の注意</strong> PreToolUse フックで安全のために拒否を行っている場合、終了コード 0 で <code>{\"decision\": \"deny\"}</code> を返す形に変更する必要がある。グラフィックスの指定は <code>CLI_GRAPHICS</code> が読み込まれなくなり、<code>AGY_CLI_GRAPHICS</code> に置き換わった。</div>\n\n## 破壊的変更\n\n- ユーザーとワークスペースの `hooks.json` にある PreToolUse フックは、バイナリが無い、タイムアウト、不正な JSON、認識できない判定といった実行エラーのとき、該当するツール呼び出しをすべて止める動作から、止めずに通す動作に変わった。安全のために拒否を行う場合は、終了コード 0 で `{\"decision\": \"deny\"}` を返す必要がある。明示的なポリシーの判定と、組織が必須にしたフックは引き続きエラー時に止める（fail closed）\n- 端末のグラフィックスを指定する環境変数が `CLI_GRAPHICS` から `AGY_CLI_GRAPHICS` に変わった。値は `kitty`、`iterm2`、または `off` / `none` / `false` / `0` で、`CLI_GRAPHICS` は読み込まれなくなった\n\n## 新機能\n\n- tmux 3.3 以降で `set -g allow-passthrough on` を設定し、`AGY_CLI_GRAPHICS=kitty` を指定すると、Kitty グラフィックスプロトコルを tmux の中でも使える（オプトイン）\n- `--remote-agent` のセッションで `/projects` からクラウドプロジェクトを作成・編集するときに、任意の Setup Script の手順が加わった。`setup.sh` を設定済みのエディタでプレビュー・編集したり、既存のプロジェクト設定を保ったままスクリプトを消したりできる\n- `agy acp` に autoReview のメタデータを追加した。initialize の `agentCapabilities._meta.antigravity.autoReview` で通知し、auto と accept-edits のモードでは `tool_call` 通知と `session/request_permission` リクエストに付ける。ACP クライアントは自動で承認されたツール呼び出しと、承認を求められたものを区別し、そのきっかけを確認できる\n\n## 主な改善\n\n- `/theme` で選択肢を移動すると、CLI 全体で配色をその場でプレビューする。ディスクには保存せず、Esc で元の配色に戻る\n- SSH 越しの端末の判定を改善した。`COLORTERM` が未設定でも 24 ビットカラーを判定できる端末を15種類に広げ（iTerm2、WezTerm、Alacritty、Konsole、foot、Warp、VTE 系を追加）、macOS の `/dev/tty` 判定の失敗と、起動時のキー入力が失われる問題も修正した\n- `agy plugin validate` が、プラグインの MCP サーバーのツール名の接頭辞（`mcp_<plugin>_<server>_`）を64文字の上限と使える文字の制限に照らして検査する\n- `/swarm` の投稿や指示で、引用符の無い `@mention` などのプレースホルダーを拒否し、存在しない・停止したメンバーへの @ メンションに警告を出す\n\n## 主な不具合修正\n\n- 環境変数 `HTTP_PROXY` / `HTTPS_PROXY` を設定せず OS のシステムプロキシだけを設定している Windows と macOS で、OAuth のサインインと API リクエストがタイムアウトしていた問題を直した\n- ルーターやネットワークの短い切断のあと、Remote Control の接続が最大15分止まる問題を直した。HTTP/2 のキープアライブを有効にしたことで、約1分で復旧するようになった\n- 5時間の利用上限のエラーが一時的なエラーとして再試行されていた問題を直し、「5-hour usage limit reached」と「Select another model」を表示するようにした\n- 対話的な keyring のトークン更新が予備の OAuth トークンファイルを削除していた問題を直した。OS の keyring がロックされているとき、バックグラウンドの `agy remote-control` デーモンがサインアウトし、SSH のセッションが止まっていた",
+      "publishedAt": "2026-12-05"
+    }
+  ]
+}
