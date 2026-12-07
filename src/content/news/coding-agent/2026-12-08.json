@@ -1,0 +1,62 @@
+{
+  "category": "coding-agent",
+  "collectedAt": "2026-12-08T08:30",
+  "items": [
+    {
+      "title": "Claude Code v2.1.339 をリリース、Haiku 5.5 のクラウド対応と別アカウントでの続行確認を追加",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.339",
+      "source": "GitHub Releases",
+      "tag": "claude-code",
+      "summary": "Anthropic は Claude Code v2.1.339 を公開した。Bedrock、Vertex、Foundry の `/model` に Haiku 5.5 が加わり、会話が開始時と別のアカウントや組織で継続される前に確認画面が表示されるようになった。セルフホストランナーには2件の破壊的変更があり、VS Code 拡張は新規インストールで新しい外観が既定になる。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>11</strong> 件</span><span>新機能 <strong>16</strong> 件</span><span>不具合修正 <strong>69</strong> 件</span></p>\n\n- Bedrock、Vertex、Foundry で `/model` から Haiku 5.5 を選べるようになった\n- 会話が開始時と別のアカウントや組織で継続される前に、終了、ログインの変更、コピーして続行から選ぶ確認が端末に表示される\n- セルフホストランナーの `--trust-workspace false` と、Kubernetes の ConfigMap や Secret から読み取り専用でマウントした設定の読み込み方法が変わった（破壊的変更）\n\n<div class=\"note\"><strong>更新時の注意</strong> セルフホストランナーで <code>--trust-workspace false</code> を使う場合は、更新前にセッションが必要とする許可ルール、フォルダ（フルパス）、サンドボックスのホスト、モデルをホストの <code>settings.json</code> に記述する必要がある。<code>disableRemoteControl: true</code> で Remote Control を無効にしていた環境で元に戻すには、設定ファイルからこの行を削除する。</div>\n\n## 破壊的変更\n\n- セルフホストランナー: `--trust-workspace false` の動作が変わった。更新前に、セッションが必要とする許可ルール、フォルダ（フルパス）、サンドボックスのホスト、モデルをホストの `settings.json` に記述する必要がある\n- セルフホストランナー: Kubernetes の ConfigMap や Secret から読み取り専用でマウントした設定の読み込み方法が変わった。更新前に設定、ルール、フック、`env` を見直す必要がある\n- セルフホストランナー: Kubernetes でマウントした設定のフックスクリプトには `defaultMode: 0755` が必要になった。設定をセッションにリンクまたはコピーする手順では、存在しないファイルだけを追加する形にする必要がある\n- セルフホストランナー: ラッパースクリプトが固定の一覧で変数を渡している場合、`SESSION_INGRESS_URL`、`CLAUDE_RUNNER_API_BASE_URL`、`CLAUDE_CODE_RUNNER_FORWARDER_ORIGIN` も渡す必要がある\n- Bash サンドボックスを有効にした状態での HTTP フックの送信方法が、企業プロキシ配下と、ランナーの `--proxy-authorization-*` 使用時の両方で変わった。各フックのホストを `sandbox.network.allowedDomains` に列挙する必要がある\n- `disableRemoteControl` の読み込み方法が変わった。Remote Control が無効になった環境で元に戻すには、設定ファイルから `disableRemoteControl: true` を削除する\n- Windows で `%TEMP%` が短い（8.3 形式の）名前の場合、一時ファイルのパスが長い名前になった。短いパスを指定しているフックや権限ルールは長いパスも指定する必要がある\n- Windows の VS Code でワークツリーがメインのチェックアウトの信頼設定、自動メモリ、MCP サーバーを使うようになり、ワークツリーで追加した MCP サーバーは追加し直す必要がある\n- auto モードで作業ディレクトリ外を初めて読む前の一度きりの確認を削除した。`permissions.blockReadsOutsideWorkingDirectories` は引き続きそうした読み取りを止める\n- 端末で Claude が出す質問から、選択肢のプレビューと「Chat about this」の行を削除した\n\n## 新機能\n\n- Bedrock、Vertex、Foundry の `/model` に Haiku 5.5 を追加した\n- 会話が別のアカウントや組織で継続される前の確認を追加した。「This session belongs to another account」のダイアログには「次から表示しない」の選択肢が加わり、`CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1` で無効にできる\n- Code Mode で Remote Control、`/background`、`/fork` が使えるようになった。Remote Control のセッションでは実行中のコマンドの出力を見られる\n- auto モードに組み込まれた安全チェックが終了することを知らせる警告を、Anthropic に直接またはゲートウェイ経由で接続するセッションに表示する。ツール入力を書き換えるフックへの影響も警告する\n- Mods の `$.model.complete` と `$.model.stream` に messages、tools、`from` オプションが加わった。`from` はキャッシュ済みのプレフィックスから会話を続ける\n- VS Code 拡張の新しい外観に、後続タスクの提案、チャット内検索（Ctrl+F / Cmd+F）、Claude によるセッション名の変更、MCP サーバーの入力フォーム、セッションやプロンプト間の移動コマンドを追加した\n- claude.ai/code の Remote Control で、`claude remote-control` を実行したフォルダのサブフォルダを選んで新しいセッションを始められる（Claude Code v2.1.334 以降）\n\n## 主な変更と改善\n\n- すべてのプラットフォームのバイナリが事前コンパイルになり、`BUN_INSPECT` と大半の `BUN_OPTIONS` を無視する。Linux と macOS では 540 KB 以上のスタック上限が必要になる。Linux では `vm.overcommit_memory=2` や 7 GB 未満の一部の `ulimit -d` で起動できない場合がある\n- Remote Control を既定で有効にする前に端末で確認するようになった。管理者は MDM や `managed-settings.json` の `remoteControlAtStartup` で有効にできる\n- auto モードの安全チェックが実行できないとき、拒否する代わりに確認を求める場面が増えた\n- `/plugin install <name>@<marketplace>` が詳細画面を開かず、すぐにユーザースコープでインストールする。開いているセッションは新しくインストールしたプラグインを自動で読み込む\n- 未送信のメッセージがある間は、権限の確認や質問が保留される。送信、消去、または Ctrl+S で退避すると応答できる\n- macOS の computer use は macOS 14 以降が必要になった\n- VS Code 拡張は新規インストールで新しい外観から始まる。元に戻すには `claudeCode.newLook` をオフにする\n- サブエージェントの起動時に、指示が無い限りセッションより高価なモデルを選びにくくなった。ホームフォルダなどファイルの多いフォルダでのメモリ使用量も減った\n\n## 主な不具合修正\n\n- 作業を保存した直後やワークフローの実行中、あるいはそこで起動したセッションにおいて、ワークツリーが削除される問題を直した\n- CRLF と LF が混在するファイルで Edit がすべての改行を書き換える問題を直した\n- 一時停止や再開の後の最初のメッセージがまれに二重に送られ、使用量も二重に数えられる問題を直した\n- 休憩後の `/btw` で次のメッセージが会話全体の料金を払い直す問題を直した。`subagentPromptCacheTtl` ではなく `promptCacheTtl` に従う\n- 権限の確認で日本語、中国語、韓国語を貼り付けたり、音声入力や直接入力を行ったりしたときに文字が失われる問題を直した\n- 数値の環境変数で単位が欠落する問題を直した。`64k` は 64000 になり、`60s` のような期間は 60 と読まずに無視する\n- 2.1.337 で入れた、利用上限に達したクラウドセッションで拒否されたリクエストが繰り返される問題の修正を取り消した。Stop を押した後に Claude が再び動き出す場合があったため",
+      "publishedAt": "2026-12-08"
+    },
+    {
+      "title": "Claude の複数モデルでエラー率が上昇、claude.ai、API、Claude Code に約53分の影響",
+      "url": "https://status.claude.com/incidents/ghh37vs48662",
+      "source": "Claude Status",
+      "tag": "claude-code",
+      "summary": "Anthropic のステータスページによると、12月7日に複数の Claude モデルへのリクエストでエラー率が上昇した。claude.ai、Claude API、Claude Code、Claude Cowork に影響が及び、発生時間は 07:16〜08:09 UTC だった。原因は特定したとしているが、内容は公表されていない。",
+      "detail": "- 影響範囲: claude.ai、Claude API、Claude Code、Claude Cowork。複数のモデルへのリクエストでエラーが増えた\n- 影響時間: 2026年12月7日 07:16〜08:09 UTC（太平洋時間 12月6日 23:16〜12月7日 00:09）\n- 原因: 特定済みと報告されているが、内容は公表されていない\n\n## 時系列（UTC）\n\n- 12月7日 07:30 調査を開始した（Investigating）\n- 12月7日 08:03 複数の Claude モデルでのエラー率上昇の原因を特定し、大半のモデルは回復したと報告した（Identified）\n- 12月7日 08:21 解決を報告した（Resolved）。影響は 07:16 から 08:09 までだったとしている",
+      "publishedAt": "2026-12-07"
+    },
+    {
+      "title": "Anthropic、社会科学の研究者に Claude Code を無作為に提供した比較試験の結果を公表",
+      "url": "https://www.anthropic.com/research/social-science-rct",
+      "source": "Anthropic Research",
+      "tag": "claude-code",
+      "summary": "Anthropic は、量的社会科学の研究者400人に Claude Code を無作為に提供し、6か月間追跡したランダム化比較試験の結果を公表した。提供群は対照群より実証研究のプロジェクトを14%多く始めたが、投稿・公開した論文の数と、LLM による品質評価には差が出なかった。",
+      "detail": "- 2026年3月に始めた試験で、コーディングエージェントを使っていない研究者960人のうち400人に Claude Code（Claude Max 2か月分の無料アカウント）を提供し、560人を対照群とした\n- 提供群は実証研究のプロジェクトを14%多く始めたが、6か月の時点で投稿・公開した論文の数と、自動評価による品質は対照群と差が無かった\n- 無料期間の終了後に Claude Max を有料で契約したのは、提供群の31%、対照群の14%だった\n\n## 試験の設計\n\n研究は Thomas Lyttelton、Maxim Massenkoff、Nathan Wilmers の3人によるもので、Wilmers と Lyttelton が MIT の研究として始め、Anthropic がアカウントとトークンを提供した。米国とカナダで研究を行う量的社会科学者を対象に、条件を満たした1,208人のうち、すでにコーディングエージェントを使っていた248人は無作為割り付けから外し、追跡調査だけに含めた。成果指標とモデルは事前登録した。6か月後の調査の回答率は、提供群82%、対照群79%、早期導入者70%だった。\n\n## 普及の速さ\n\n- 試験の影響を受けない回答者では、コーディングエージェントを日常的に使う割合が3月の20%から10月初めには40%に増えた\n- 提供群の利用率は無料期間中に80%まで上がり、無料期間が終わった後の10月時点でも46%だった\n- 早期導入者は経済学者、上位大学の研究者、男性に多い名前の研究者に偏っており、普及が進んでもこの差は縮まらなかった。経済学者の利用率は39%から72%に上がった\n\n## 研究への使われ方と成果\n\n- 提供群は対照群より、データの整形（34% 対 25%）、分析（42% 対 35%）、頑健性チェック（39% 対 28%）に AI を使う割合が高かった。アイデア出しや研究設計での利用には差が無かった\n- 早期導入者は対照群より多くのプロジェクトを始め、より多くの論文を投稿・公開し、Claude Opus 5.5 による自動評価でも品質と労力の点数が高かった\n- 研究者が挙げた主な制約は、コーディングやデータ管理よりも、適切なデータの入手と論文の執筆だった。著者らは、品質と論文数に差が出なかったのは、提供群がコーディングエージェントを使った作業の範囲が狭かったためである可能性を挙げている\n\n## 研究者の見通し\n\n2030年までに AI が最も優れた研究者に並ぶと考える割合は、データ分析で89%、データ収集で73%、執筆で70%だった一方、研究の全工程では36%、画期的な発見では29%にとどまった。提供群は対照群に比べ、終身在職権のある教員の解雇や博士課程のコーディング・統計の授業の廃止といった、人の仕事を置き換える制度変化を予想する割合がやや低かった。",
+      "image": "https://assets.claude.com/01e815051b3b115d141746f140dfbfedf31cf49f.jpg",
+      "publishedAt": "2026-12-07"
+    },
+    {
+      "title": "Codex Cloud のタスク開始・再開時の断続的なエラー、解決済みに",
+      "url": "https://status.openai.com/incidents/01M917EE0Y1DMFPWYC5PNV4KP1",
+      "source": "OpenAI Status",
+      "tag": "codex",
+      "summary": "OpenAI のステータスページによると、Codex Cloud のタスクを開始・再開する際に断続的にエラーが発生していた障害は、日本時間12月8日 02:38 に解決済みとなった。OpenAI は12月5日に障害を報告し、その後は再発を監視していた。原因は公表されていない。",
+      "detail": "- 影響範囲: Codex Cloud のタスクの開始と再開で、断続的にエラーが発生した。ステータスページ上で影響を受けたコンポーネントは指定されていない\n- 状態: 日本時間12月8日 02:38 に解決済み（Resolved）となった\n- 原因: 公表されていない\n\n## 時系列（日本時間）\n\n- 12月5日 04:10 Codex Cloud のタスクの開始・再開時の断続的なエラーについて調査を始めた（Investigating）\n- 12月5日 04:40 Codex Cloud は通常どおり動作しているとして、再発の監視に移った（Monitoring）。再発の可能性と影響を減らすための変更に取り組んでいると説明した\n- 12月8日 02:38 すべてのサービスが通常どおり動作しているとして、解決とした（Resolved）",
+      "publishedAt": "2026-12-08"
+    },
+    {
+      "title": "Copilot CLI v1.0.122 をリリース、組織による許可の制御と MCP ツールの読み込み高速化",
+      "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.122",
+      "source": "GitHub Releases",
+      "tag": "copilot",
+      "summary": "GitHub は Copilot CLI v1.0.122 を公開した。組織はサンドボックスの強制を必須とした場合に限り allow-all モードを許可できるようになり、MCP の設定に `workspaceIndependent: true` を書くとローカルの MCP サーバーのツールをワークスペースをまたいで速く使える。Microsoft（Entra）のサインインが期限前に拒否された際の自動更新など、多数の不具合修正も含まれる。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>5</strong> 件</span><span>不具合修正 <strong>46</strong> 件</span></p>\n\n- 組織は allow-all モードを、サンドボックスの強制を必須にした場合に限って許可できるようになった。外部ツールは別に承認を求める\n- MCP の設定に `workspaceIndependent: true` を書くと、対象となるローカル MCP サーバーのツールがワークスペースをまたいで速く使える\n- Microsoft（Entra）のサインインが期限前に GitHub から拒否された場合、次のリクエストで自動的に更新され、`/login` を実行し直す必要が無くなった\n\n## 新機能\n\n- 組織が allow-all モードを、サンドボックスの強制を必須とする条件付きで許可できるようになった\n- MCP の設定の `workspaceIndependent: true` で、対象のローカル MCP サーバーのツールをワークスペース間で速く使えるようにした\n- `COPILOT_OTEL_FILE_EXPORTER_MAX_BYTES` を設定すると、ローカルの OpenTelemetry の出力をサイズで切り替える。古いアーカイブは自動では削除されない\n- Browser Use を 0.3.0 に更新した。プロンプトにブラウザのプロファイル名が入り、iframe とスクリーンショットの扱いが安定し、戻る・進むの移動が直った\n- 再接続中や、しばらく応答が無いときに状態を表示し、リクエストがまだ実行中かどうかを分かるようにした\n\n## 主な不具合修正\n\n- `gh auth token` が一時的に遅いとき、「GitHub CLI token lookup timed out after 5 seconds」で失敗せず、リクエストを再試行する\n- GPT モデルのセッションで、ツール検索で読み込み済みの MCP ツールが後で使えないように見える問題を直した\n- `/restart` が、最初のプロンプトの前に `/limits` で設定・解除した AI クレジットの上限を保つようになり、設定済みの MCP サーバーを一度だけ起動する\n- managed settings の必須の更新に失敗した場合や、ローカルにポリシーのキャッシュが無い場合でも、ポリシーで制限された操作を止めたままにする\n- プラグインのマニフェストのエスケープシーケンスで `/model` のピッカーの見た目を変えたり、リンクを加えたりできないよう、プロバイダー名を平文で描画する\n- 時刻を指定した `/after` のリマインダーが予定時刻に実行され、スリープ中に時刻を過ぎた場合は復帰直後に実行されるようにした",
+      "publishedAt": "2026-12-07"
+    },
+    {
+      "title": "GitHub、ターンごとにモデルを選ぶ Copilot Fusion を全プランで一般提供",
+      "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+      "source": "GitHub Blog",
+      "tag": "copilot",
+      "summary": "GitHub は、エージェントによるコーディングの各ターンでモデル、ワークフロー、推論の強さを選ぶ Copilot Fusion を、すべての Copilot プランで一般提供した。Artificial Analysis の Coding Agent Index v2.1 では Fusion Max が17のエージェント中1位となり、1タスクあたりの費用は Claude Code と Claude Opus 5.5（max）の組み合わせより67%低かったとしている。",
+      "detail": "- Copilot Fusion が研究プレビューから一般提供になり、すべての Copilot プランで使える。利用者は Standard、High、Max の3段階の effort を選ぶ\n- Artificial Analysis の Coding Agent Index v2.1（2026年12月4日時点）で、Copilot Fusion Max が17のエージェント中1位（スコア60）となった\n- 料金は Copilot Fusion が使った各モデルの通常料金で請求され、2026年12月31日までは有料プランでそのモデル費用が30%引きになる\n\n## 仕組み\n\nCopilot Fusion は、ターンごとに1つのモデルを選ぶのではなく、ワークフローの型と、その中の役割ごとのモデルと推論の強さを組み合わせた「プラン」を選ぶ。ワークフローには、1つのモデルで処理する Single のほか、効率の良いモデルが下書きし、読み取り専用の判定役が1〜5で採点して3未満なら強いモデルが修正する cascade と、別系統のモデルによる最大3つの批評役がレビューして元のモデルが直す critique がある。\n\n- 組み合わせは数万通りあり、effort の段階ごとに使えるプランを絞る。Fusion Standard は少数の効率的なプラン、Fusion Max は最強のモデルを最大の推論で使うものを含む150以上のプランを使う\n- 使い分けの目安として、日常の編集や質問は Standard、機能開発やデバッグの大半は High、大規模なリファクタリングや移行、難しい端末作業は Max を挙げている\n- 各段階の判定表はバージョン付きのファイルで、コードを変えずに方針の変更や巻き戻しができる。プランを出す前に各モデルの利用権限、エンドポイント、エラー率などを確認し、問題があれば単一の健全なモデルに切り替える。管理者は使えるモデルを制限できる\n\n## プロンプトキャッシュへの配慮\n\nモデルを切り替えると会話の履歴全体が改めて課金されるため、キャッシュの安定を設計上の制約にした。判定役や批評役は結果を返すだけで主のコンテキストを引き継がない。続くターンでは今のルートモデルとワークフローの形を保つプランを優先し、オンラインの実験ではルートモデルが変わるターンの割合が52%から37%に下がった。Artificial Analysis のインデックスでの Fusion Max のキャッシュヒット率は95%だった。\n\n## ベンチマーク\n\n- Coding Agent Index v2.1 は Terminal-Bench 4.1、FrontierCode-AA 2.0、SWE-Atlas-QnA-AA を均等に重み付けし、1タスクあたりの費用も示す。Fusion Max は上位5つの中で1タスクあたりの費用が最も低かった\n- Claude Code と Claude Opus 5.5（max）の組み合わせと比べ、Fusion Max は1タスクあたりの費用が67%低く、トークン数は約半分、所要時間は半分未満だった\n- Terminal-Bench 4.1 の公式リーダーボードでは解決率71.2%で1位となり、Claude Opus 5.5（max）または Claude Fable 5.2（max）を使った Claude Code を5.4ポイント上回った。評価の総費用は2.0千ドルで、比較対象は4.7千ドルと16.5千ドルだった",
+      "image": "https://blog.github.com/media/blog/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/header.png",
+      "publishedAt": "2026-12-08"
+    }
+  ]
+}

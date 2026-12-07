@@ -1,0 +1,96 @@
+{
+  "category": "githubtrend",
+  "collectedAt": "2026-12-08T08:30",
+  "items": [
+    {
+      "title": "RinDig/icm-architect",
+      "url": "https://github.com/RinDig/icm-architect",
+      "source": "GitHub, Python",
+      "summary": "作業の手順やアイデアを、フォルダ構造をエージェントの設計として使う ICM ワークスペースに落とし込むエージェントスキル。既存のフォルダを ICM の形に組み直すこともでき、SKILL.md を読む各種エージェントで使える。",
+      "image": "https://opengraph.githubassets.com/1/RinDig/icm-architect",
+      "rank": 1,
+      "stars": 1292
+    },
+    {
+      "title": "Niko1221/Strata",
+      "url": "https://github.com/Niko1221/Strata",
+      "source": "GitHub, C++",
+      "summary": "大きな AI モデルを一般向けのハードウェアで動かす推論エンジン。Windows、Linux、Mac にワンクリックでインストールでき、Intel、AMD、Nvidia、Apple のハードウェアに対応する。",
+      "image": "https://opengraph.githubassets.com/1/Niko1221/Strata",
+      "rank": 2,
+      "stars": 2847
+    },
+    {
+      "title": "bitcoin/bitcoin",
+      "url": "https://github.com/bitcoin/bitcoin",
+      "source": "GitHub, C++",
+      "summary": "Bitcoin Core の統合・ステージング用リポジトリ。Bitcoin の P2P ネットワークに接続してブロックと取引を完全に検証するソフトウェアで、ウォレットと GUI も含む。",
+      "image": "https://opengraph.githubassets.com/1/bitcoin/bitcoin",
+      "rank": 3,
+      "stars": 573
+    },
+    {
+      "title": "thesysdev/openui",
+      "url": "https://github.com/thesysdev/openui",
+      "source": "GitHub, TypeScript",
+      "summary": "生成 UI のためのオープン標準を掲げるフルスタックのフレームワーク。ストリーミング前提の言語 OpenUI Lang を中心に、React、Vue、Svelte、Angular 向けのランタイムを提供する。",
+      "image": "https://opengraph.githubassets.com/1/thesysdev/openui",
+      "rank": 4,
+      "stars": 1306
+    },
+    {
+      "title": "Infisical/infisical",
+      "url": "https://github.com/Infisical/infisical",
+      "source": "GitHub, TypeScript",
+      "summary": "シークレット、証明書、特権アクセス管理、AI エージェントのアクセスを扱うオープンソースのセキュリティ基盤プラットフォーム。",
+      "image": "https://opengraph.githubassets.com/1/Infisical/infisical",
+      "rank": 5,
+      "stars": 582
+    },
+    {
+      "title": "jesdga95/basalt",
+      "url": "https://github.com/jesdga95/basalt",
+      "source": "GitHub, C++",
+      "summary": "NVIDIA Blackwell の GPU 向けに最適化したローカルの LLM 推論エンジン。VRAM に収まらない MoE モデルのエキスパートをシステムメモリに置いて動かし、OpenAI と Anthropic の API 互換のサーバーを提供する。",
+      "image": "https://opengraph.githubassets.com/1/jesdga95/basalt",
+      "rank": 6,
+      "stars": 622
+    },
+    {
+      "title": "magnitudedev/magnitude",
+      "url": "https://github.com/magnitudedev/magnitude",
+      "source": "GitHub, Rust",
+      "summary": "モデルを GPU、RAM、SSD に分散して配置し、一般的な Mac や PC で動かすオープンソースの推論エンジン。Apple Silicon、NVIDIA、AMD、Intel、CPU のみの環境に対応し、OpenCode や Codex などのエージェントにワンクリックで接続できる。",
+      "image": "https://opengraph.githubassets.com/1/magnitudedev/magnitude",
+      "rank": 7,
+      "stars": 1026
+    },
+    {
+      "title": "unslothai/unsloth",
+      "url": "https://github.com/unslothai/unsloth",
+      "source": "GitHub, Python",
+      "summary": "LLM と拡散モデルをローカルで実行・学習するデスクトップアプリ。GGUF、MLX、Qwen4、DeepSeek-V4.1、Gemma 4、FLUX などに対応し、Windows、macOS、Linux 向けに配布されている。",
+      "image": "https://opengraph.githubassets.com/1/unslothai/unsloth",
+      "rank": 8,
+      "stars": 483
+    },
+    {
+      "title": "jundot/omlx",
+      "url": "https://github.com/jundot/omlx",
+      "source": "GitHub, Python",
+      "summary": "Apple Silicon 向けの LLM 推論サーバー。連続バッチ処理に加え、メモリと SSD の2層に KV キャッシュを保持する仕組みを備え、macOS のメニューバーからモデルの常駐や切り替えを管理できる。",
+      "image": "https://opengraph.githubassets.com/1/jundot/omlx",
+      "rank": 9,
+      "stars": 305
+    },
+    {
+      "title": "lukasz-madon/awesome-remote-job",
+      "url": "https://github.com/lukasz-madon/awesome-remote-job",
+      "source": "GitHub",
+      "summary": "リモートワークに関する求人サイトや情報源を集めたキュレーションリスト。awesome-python に倣った形式で、英語のほかスペイン語、フランス語、中国語、日本語などの版がある。",
+      "image": "https://opengraph.githubassets.com/1/lukasz-madon/awesome-remote-job",
+      "rank": 10,
+      "stars": 1076
+    }
+  ]
+}

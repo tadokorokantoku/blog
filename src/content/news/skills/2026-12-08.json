@@ -1,0 +1,15 @@
+{
+  "category": "skills",
+  "collectedAt": "2026-12-08T08:30",
+  "items": [
+    {
+      "title": "setup-ts-deep-modules が型だけの深い import を検出するように修正",
+      "url": "https://github.com/mattpocock/skills/compare/3e16bfae7f8810fc16e49adce5e7fe0773c79762...b2fb44151ea2afdfc7a15b5928eff495285e2dc4",
+      "source": "GitHub Commits",
+      "tag": "mattpocock-skills",
+      "summary": "mattpocock/skills に3件のコミットが入った。`setup-ts-deep-modules` は型だけの深い import を境界のルールで検出するようになり、`setup-matt-pocock-skills` は検査ツールに誤検知される文言を外した。ドキュメントでは、Claude Code の組み込み skill と名前が衝突する場合に `disableBundledSkills` を使うよう勧めている。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>0</strong> 件</span><span>不具合修正 <strong>2</strong> 件</span></p>\n\n- `setup-ts-deep-modules` の dependency-cruiser の設定が `import type` も検査するようになり、型だけの深い import が境界のルールをすり抜けなくなった\n- `setup-matt-pocock-skills` の SKILL.md から「don't raise it」の文言を外した。動作は変わらず、skills.sh での Snyk のプロンプトインジェクション検査で検出されないようにするための変更である\n\n## 不具合修正\n\n- `setup-ts-deep-modules`: 設定に `tsPreCompilationDeps: true` を加え、型だけの深い import も境界のルールで検出する。循環依存のルールは `viaOnly: { dependencyTypesNot: [\"type-only\"] }` を指定し、型だけの循環は指摘しない。検証の手順には、0 個のモジュールしか走査されない場合は dependency-cruiser がプロジェクトの TypeScript のバージョンを解析できていないこと、`npx depcruise --info` で対応範囲を確認できることを書き加えた\n- `setup-matt-pocock-skills`: GitHub と GitLab のテンプレートにある「PRs as a request surface」フラグ（既定はオフ）についての一文から「and don't raise it」を削除した\n\n## コミット\n\n- [0cd50eb](https://github.com/mattpocock/skills/commit/0cd50ebe0d89e84c0473c6f01a7874c44305149a) setup-matt-pocock-skills: drop \"don't raise it\" from the request-surface line (#1566)（12/7）\n- [3744ea9](https://github.com/mattpocock/skills/commit/3744ea927a04433bce380acf70dcb4e7aa18c217) docs: recommend disableBundledSkills for harness name collisions (#1567)（12/7）\n- [b2fb441](https://github.com/mattpocock/skills/commit/b2fb44151ea2afdfc7a15b5928eff495285e2dc4) setup-ts-deep-modules: catch type-only deep imports, explain 0-module runs (#1568)（12/7）",
+      "publishedAt": "2026-12-07"
+    }
+  ]
+}
