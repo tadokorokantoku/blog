@@ -1,0 +1,92 @@
+{
+  "category": "coding-agent",
+  "collectedAt": "2026-12-09T08:36",
+  "items": [
+    {
+      "title": "Claude Code v2.1.340 をリリース、管理者による effort レベルの固定と Vertex AI 向けの Google サインインを追加",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.340",
+      "source": "GitHub Releases",
+      "tag": "claude-code",
+      "summary": "Anthropic は Claude Code v2.1.340 を公開した。管理者が組織の effort レベルを固定できる `lockedEffortLevel` や、Vertex AI を使う組織向けの Google サインインが加わった。accept edits モードで `mv` の前に確認が入るようになり、セルフホストランナーには破壊的変更が1件ある。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>3</strong> 件</span><span>新機能 <strong>8</strong> 件</span><span>不具合修正 <strong>44</strong> 件</span></p>\n\n- managed settings に `lockedEffortLevel` を追加し、管理者が組織の effort レベルを固定できるようになった\n- Anthropic の Enterprise Admin Console で管理され Vertex AI を使う組織では、`/login` で Google サインインを使えるようになった。各自の gcloud の認証情報の代わりに使われる\n- accept edits モードで `mv` の前に毎回確認が入るようになり、ヘッドレス、バックグラウンド、スケジュール実行では `Bash(mv *)` などの許可ルールが必要になった\n\n<div class=\"note\"><strong>更新時の注意</strong> セルフホストランナーでは、セッションが <code>managed-settings.json</code> にあるクラウドプロバイダーとサインインコマンドを使い、クラウドの請求に計上されるようになった。更新前に、利用を望まない設定を同ファイルから削除する必要がある。accept edits モードで無人実行している場合は <code>Bash(mv *)</code> などの許可ルールを追加する。</div>\n\n## 破壊的変更\n\n- セルフホストランナー: セッションが `managed-settings.json` のクラウドプロバイダーとサインインコマンドを使い、クラウドの請求に計上されるようになった（breaking と明記）\n- accept edits モードで `mv` の前に毎回確認するようになった。ヘッドレス、バックグラウンド、スケジュール実行のこのモードでは `Bash(mv *)` のような許可ルールが必要になる\n- Windows で Bash コマンドのバックスラッシュの扱いを Git Bash に合わせた。バックスラッシュが2つ続くコマンドを含む skill や指示は見直す必要がある\n\n## 新機能\n\n- managed settings の `lockedEffortLevel` で、組織の effort レベルを固定できる\n- Vertex AI を使い Enterprise Admin Console で管理される組織向けに、`/login` で Google サインインを使える\n- 組織が設定したプラグインをインストールできないときと、`claude -p` がトランスクリプトを保存できないときに警告を出す\n- Gateway: `managed.require_loaded_settings` を追加し、組織の設定を読み込んでいない Claude Code からのリクエストを拒否できるようにした\n- Gateway: 監査イベントにサインインと、各リクエストの IP アドレスとユーザーエージェントを追加した\n- Gateway: Claude Desktop が2026年12月17日に受け付けなくなる4つの設定（`chatTabEnabled` など）について、起動時に警告を出す\n- Claude Code on the web: 一部のクラウドセッションで、より多くのコマンドの出力を実行中に表示する\n- Claude Tag: Enterprise プランで、Claude が Slack のチャンネルに初めて追加・使用されたときの記録を Slack の ID とともに Compliance API に残す\n\n## 主な変更と改善\n\n- auto モードは、安全チェックが問題を検出した場合、許可ルールがあっても Playwright のクリックなど MCP サーバー経由のブラウザやシミュレーターの操作をブロックする\n- macOS 15 以降の computer use はバックグラウンドで動き、動作中も Mac を使える。元に戻すには `/config` の「How Claude uses the apps you allow」を変更する\n- Team や Enterprise のログインが期限切れになると、保存済みの Console のサインインで続行せず、通常は停止するようになった\n- プロジェクトやプラグインの skill、コマンド、エージェントは、ファイル先頭の frontmatter が 64 KB を超えると読み込まれない。`/status` に該当ファイルが表示される\n- サードパーティのマーケットプレイスのプラグインは、掲載情報の変更の大半が新しいバージョンか再インストールでしか反映されなくなった\n- Windows でセッションあたりのメモリ使用量を約4分の1減らした\n\n## 主な不具合修正\n\n- Apple シリコンの Mac 上の Intel（x64）Linux コンテナで Claude Code がクラッシュする問題を直した\n- 応答の途中で Claude Code が強制終了された後、再開した会話でメッセージが欠ける場合がある問題を直した\n- git が応答しないとき、終了、セッションの再開、ワークツリーの使用で Claude Code が止まる問題を直した\n- Code Mode でファイルの読み書きに20秒以上かかると停止する問題を直し、最大5分待つようにした\n- 2.1.339 で一部のプラグインが更新によって無効になった問題を直した",
+      "publishedAt": "2026-12-08"
+    },
+    {
+      "title": "Claude Tag が Slack で一般提供に、Team と Enterprise プランで利用可能",
+      "url": "https://claude.com/resources/articles/claude-tag-generally-available-in-slack",
+      "source": "Claude Blog",
+      "tag": "claude-code",
+      "summary": "Anthropic は、Slack のスレッドで @Claude をタグ付けして作業を任せられる Claude Tag を、パブリックベータから一般提供に移行した。Team と Enterprise プランで使え、毎週100か国以上の2万を超える組織が利用しているという。",
+      "detail": "- Claude Tag が Slack で一般提供になった。Team と Enterprise プランで利用でき、組織のオーナーが設定する\n- 6月のベータ以降、個人のコネクタの利用、グループ DM への追加、Slack Connect チャンネルでの有効化が加わり、Enterprise では委任管理と Claude Tag API（ベータ）も使える\n- Slack への追加にシートごとの料金は無く、チャンネルとグループ DM での作業は利用上限の範囲で使用量に応じて課金される\n\n## スレッドでできること\n\nClaude はチャンネルの最近のメッセージ、メモリ、チームからの指示をもとに、いつ参加するかを判断する。チャンネルごとにメンバーが修正できるメモを持ち、タグが無くても参加するかどうかの判断に使う。これを止めるにはチャンネルを「Only when @-mentioned」に設定する。\n\n- GitHub を接続したエンジニアリングチームは、バグを報告してドラフトのプルリクエストを受け取れる\n- Snowflake などのデータウェアハウスを接続すると、チャンネルの誰もが自然言語で質問し、クエリとグラフを得られる\n- オンコールのアラートやバグ報告の一次対応に使われており、インシデント調査の約5件に4件は誰もタグを付けずに始まる。アラートを拾うと通常1分以内に返信する\n- Carvana では、リテールサイエンスのチャンネルのアラート件数が56%減ったとしている\n\n## 管理と可視性\n\n- Claude は初期状態で外部システムへのアクセスを持たず、管理者が追加したコネクタを共有するチャンネルを選ぶ。メンバーは自分のカレンダーや CRM などのアカウントも接続できる\n- 独自のサービスアカウントで動かすと、各ツールの監査ログに記録される。メンバー自身のコネクタでの操作は、そのメンバーの名前で記録される\n- Anthropic がホストするチャンネルのセッションはサンドボックスで動き、管理者が追加した認証情報はサンドボックスに置かれない。ゲストと Slack Connect のチャンネルでは、管理者が有効にするまで無効のまま\n- 1対1の DM は接続したアカウントのシートに課金され、利用上限の対象外になる\n\n## 利用条件\n\nTeam プランは先に使用量のクレジットを購入する。ゼロデータ保持、顧客管理の暗号鍵、Claude Code と Cowork の HIPAA 構成を使う組織では利用できず、データレジデンシーにも対応しない。BAA の対象外のため、保護対象の医療情報を扱う作業には使えない。",
+      "image": "https://claude.com/resources/articles/claude-tag-generally-available-in-slack/opengraph-image/og",
+      "publishedAt": "2026-12-08"
+    },
+    {
+      "title": "Anthropic、エージェント向けの認可方式 Workload Authorization Grant に対応、Claude Tag と Managed Agents でベータ提供",
+      "url": "https://claude.com/resources/articles/workload-authorization-grant",
+      "source": "Claude Blog",
+      "tag": "claude-code",
+      "summary": "Anthropic は、エージェントが固有の ID と絞った権限でツールやシステムにアクセスするための OAuth ベースのオープン標準 Workload Authorization Grant（WAG）への対応を発表した。Claude Tag ではパブリックベータ、Claude Managed Agents ではプライベートベータとして使える。",
+      "detail": "- WAG は OAuth を基にしたオープン標準で、Anthropic が共同執筆した。IETF のドラフトとして提案されており、Anthropic、Defakto、Okta、OpenAI、Ping Identity のエンジニアが共著者になっている\n- エージェントは共有の API キーやサービスアカウントを使わず、プラットフォームから短期間有効な固有の認証情報を受け取る\n- Claude Tag ではパブリックベータ、Claude Managed Agents ではホスト型とセルフホスト型の両方でプライベートベータとして提供する\n\n## 仕組み\n\nエージェントは Claude Tag や Claude Managed Agents などのプラットフォームから受け取った認証情報を、システムの認可サーバーに提示する。認可サーバーは信頼できるプラットフォームから発行されたものかを確かめ、アクセストークンを返す。アクセスはエージェントの権限の範囲に限られ、共有キーが無いため、1つのエージェントのアクセスを他に影響を与えずに取り消せる。\n\n## 対応状況\n\n- Claude Managed Agents は認証情報の保管庫から WAG を発行し、長時間動くエージェントが API キーを保存せずに MCP サーバーへ接続できる。Claude Tag では、管理者がどの Slack チャンネルからシステムへアクセスできるかを選べる\n- Datadog と PostHog は MCP サーバーで WAG を受け付ける。Datadog のエージェントは Claude Managed Agents 上で動き、WAG で自社の MCP サーバーにサインインする\n- ID プロバイダーでは Defakto が対応済みで、Okta が対応を進めている\n- CVS Health は、Claude Managed Agents で作ったエージェントを社内の MCP サーバーにつなぐために WAG を使っている",
+      "image": "https://claude.com/resources/articles/workload-authorization-grant/opengraph-image/og",
+      "publishedAt": "2026-12-08"
+    },
+    {
+      "title": "Anthropic、暗号の解読手法の開発を利用規約で禁止し、Opus 5.5 などにサイバーセーフガードを追加",
+      "url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis",
+      "source": "Claude Changelog",
+      "tag": "claude-code",
+      "summary": "Anthropic は利用規約を更新し、広く使われている暗号を破る新しい手法や改良した手法の開発に Claude を使うことを禁止した。あわせて Claude Opus 5.5、Fable 5.2、Mythos 5.2 でサイバーセーフガードを拡大し、Cyber Verification Program の参加者を含むすべての顧客に適用する。",
+      "detail": "- 利用規約で、広く使われている暗号を破る新しい手法や改良した手法の開発、またはその安全性の基になっている数学的な問題を解くことに Claude を使うのを禁止した\n- 拡大したセーフガードは Claude Opus 5.5、Fable 5.2、Mythos 5.2 で有効になっており、Opus のセッションの0.006%未満に影響すると見込んでいる\n- 誤検知は Claude Code の `/feedback` から報告できる\n\n## 対象になるもの\n\n現在の標準アルゴリズムやポスト量子暗号の後継アルゴリズム、安全な通信プロトコルの設計に対する攻撃など、広く使われている暗号を破る新たな方法を探る研究が対象になる。影響を受けたリクエストは、近く「cryptanalysis」の区分で表示される。セーフガードは Cyber Verification Program の参加者を含むすべての顧客に適用される。\n\n## 対象にならないもの\n\nアプリへの暗号化の追加、暗号以外の量子アルゴリズムの開発、暗号コードのバグ探しは制限しないとしている。古い暗号スイートや弱い乱数シードなどの欠陥の修正や、現在のベストプラクティスに沿ったコードの更新も引き続き行える。一方で、新しい暗号の設計や、整数論や計算量理論など重なる数学研究のように、違反ではない作業がブロックされる場合があり、許可された作業を誤って検知する場合もあるとしている。",
+      "image": "https://assets.claude.com/7284704a25ab92d2f45c2614f21f3f8f4c9b70af.png?w=2400&h=1260&fit=crop",
+      "publishedAt": "2026-12-08"
+    },
+    {
+      "title": "OpenAI、Codex で .NET の脆弱性 NemesIIS の影響範囲を調べた協調対応の事例を公表",
+      "url": "https://openai.com/index/vulnerability-response-with-ai",
+      "source": "OpenAI News",
+      "tag": "codex",
+      "summary": "OpenAI は、Searchlight Cyber が Codex と Daybreak のモデルで見つけた Windows 上の .NET の脆弱性 NemesIIS について、Codex を使って影響範囲を調べ、修正前の一時的な防御策を検証した経緯を公表した。Microsoft はすでにセキュリティ更新を公開している。",
+      "detail": "- Searchlight Cyber の Adam Kues 氏が、Codex と OpenAI の Daybreak のモデルを使って Windows 上の .NET の脆弱性 NemesIIS を発見した\n- OpenAI は Codex で Microsoft Exchange Server と SharePoint Server のバイナリを分析し、自社の検証環境で影響を確かめた\n- Microsoft のセキュリティ更新は、脆弱性が Exchange と SharePoint 以外にも及ぶことを示しており、影響を受ける .NET Framework の確認と更新の適用が求められている\n\n## 影響範囲の調査\n\nNemesIIS は、Exchange Server と SharePoint Server が共有するソフトウェアの論理的な欠陥の連鎖による脆弱性である。両製品はこのソフトウェアの使い方が異なるため、一方が脆弱だと確認しても、もう一方のリスクはほとんど分からない。検証した Exchange Server では認証なしでリモートからコードを実行でき、SharePoint Server ではサイトのコンテンツを追加・編集する権限を持つアカウントが必要だった。\n\nOpenAI は Searchlight Cyber と共同で Microsoft に報告し、米国のサイバーセキュリティ・社会基盤安全保障庁（CISA）にも通知した。Microsoft が修正を開発している間、Codex を使って一時的な防御策を設計し、検証環境で試した。\n\n## 防御側への提供\n\nOpenAI は、信頼できるセキュリティ研究者、セキュリティ企業、オープンソースのメンテナー、重要なサービスを守る組織への Daybreak の提供を広げている。Patch the Planet を通じて、オープンソースのメンテナーによる脆弱性の調査とパッチの開発・検証も支援している。10月には、Calif の研究者が OpenAI のモデルで見つけた PHP の重大な脆弱性への対応を、Wiz や Cloudflare などと調整した。",
+      "image": "https://images.ctfassets.net/kftzwdyauwt9/3CVU88rLjMFTtBOWozIHvQ/1b46d9532542cbe2c7d68a33cef7df8c/vulnerability-response-with-ai-social.png?w=1600&h=900&fit=fill",
+      "publishedAt": "2026-12-08"
+    },
+    {
+      "title": "Google、画像モデル Nano Banana 3 を発表、Gemini アプリ、Gemini API、Antigravity で利用可能に",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+      "source": "Google Blog",
+      "tag": "gemini",
+      "summary": "Google DeepMind は、画像内の物体を個別に切り出して編集できる画像モデル Nano Banana 3 を発表した。レイヤーへの分解、透過背景、最大 8K へのアップスケールに対応し、Gemini アプリ、Google Flow、Gemini API の有料枠、Google Antigravity などで提供を始めた。",
+      "detail": "- 画像内の物体をタップ、手描き、プロンプトで指定して切り出し、周囲を変えずにその物体だけを編集できる\n- 平面の画像を背景、物体、テキストのレイヤーに分け、隠れていた部分を補う。透過背景の画像や、API と Google Flow では編集可能な SVG も出力できる\n- Gemini API では `gemini-nano-banana-3` として有料枠で一般提供になり、無料枠は無い\n\n## 主な機能\n\n- 16進のカラーコードでの色の指定や、フォント名を指定した文字のスタイル変更\n- 複数ターンにわたる編集で構図を保ち、人物や製品を画像をまたいで一貫させる\n- 画像内の文字の描画や翻訳、ネイティブの 1K と 2K 出力、4K と 8K へのアップスケール\n- 複数の参照画像でスタイルをそろえるブランド管理、Gemini の知識とウェブ検索に基づく描画\n- 生成・編集した画像には SynthID の電子透かしと C2PA の Content Credentials が付く\n\n## Gemini API\n\nGemini API の変更履歴によると、`gemini-nano-banana-3` は Interactions API と `generateContent` で使える。ネイティブのアルファ透過、3〜6 枚のレイヤーへの分解、物体のセグメンテーション、深度や法線のマップ生成、2K・4K・8K へのアップサンプリング、マスクによる編集範囲の制限に対応する。思考レベルは `minimal`、`medium`（既定）、`high` から選べる。\n\n## 提供先\n\n一般向けには Gemini アプリ、Google 検索、Gemini Notebook で使え、Google AI Pro や Ultra などの契約者は Google Docs、Slides、Drive でも使える。開発者向けには Google Antigravity、Gemini API の有料枠、Google AI Studio で提供する。Adobe、Figma Weave、Comfy、Unreal Engine などとの連携も始まっている。",
+      "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/nano-banana__blog-header__light__16-9.width-1300.png",
+      "publishedAt": "2026-12-08"
+    },
+    {
+      "title": "Antigravity CLI v1.5.26 をリリース、ACP での HTTP MCP 対応とリモートエージェントの /credentials を追加",
+      "url": "https://antigravity.google/changelog",
+      "source": "Antigravity Changelog",
+      "tag": "gemini",
+      "summary": "Google は Antigravity CLI（agy）v1.5.26 を公開した。`agy acp` の既定の単一プロセスモードで HTTP の MCP サーバーに対応し、リモートエージェントのセッションで認証情報を管理する `/credentials` を加えた。ACP の MCP ツールは既定で遅延読み込みになった。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>2</strong> 件</span><span>新機能 <strong>4</strong> 件</span><span>不具合修正 <strong>14</strong> 件</span></p>\n\n- `agy acp` の既定の単一プロセスモードで HTTP の MCP サーバー（`mcpCapabilities.http`）に対応した。これまでは `--process-per-session` でしか使えなかった\n- `--remote-agent` のセッションに `/credentials`（別名 `/creds`）を追加し、クラウドの認証情報を一覧、追加、更新、削除できるようにした\n- `agy acp` でクライアントが設定した MCP サーバーのツールを、既定で `call_mcp_tool` 経由の遅延読み込みにした\n\n## 破壊的変更\n\n- `agy acp` でクライアントが設定した MCP サーバーのツールは、すべてのスキーマをプロンプトに読み込まず、既定で遅延読み込みになった。スキーマを先に読み込む必要があるエディタは `_meta.antigravity.eagerMcpServers`、`_meta.antigravity.forceAllToolsEager`、ツールごとの `_meta[\"antigravity/alwaysLoad\"]` で指定する\n- `--remote-agent` のセッションの `/config` にある Remote Agent タブの権限プリセットを、サンドボックス内で進める設定と常に進める設定（turbo）の2つに絞り、request review のプリセットを廃止した\n\n## 新機能\n\n- `agy acp` の単一プロセスモードでの HTTP MCP 対応。同名で URL やヘッダーが異なるサーバーをセッションごとに分け、明示した Authorization ヘッダーを共有の OAuth トークンと分けて扱う\n- `/credentials` で、マスクされた対話パネルから認証情報を管理できる。シークレットはプロンプト履歴やトランスクリプトに保存されない\n- `--remote-agent` のセッションで、`/resume` と `@conversation:` の補完からリモートの会話を検索できる。切断後の要約ストリームの自動再接続も加わった\n- `run_workflow` の Python スクリプトの `agent()` ハンドルに、読み取り専用の `conversation_id` を追加した\n\n## 主な不具合修正\n\n- `agy acp` が、クライアントから渡された MCP サーバーの環境変数、HTTP ヘッダー、トークンを保存した会話やフォークに残していた問題を直した\n- 6分で切断する企業のプロキシ環境で長い生成が止まり再試行を繰り返す問題に対し、モデルのストリームの無通信タイムアウトを10分から5分に戻した\n- ディスクが一杯のときにトランスクリプトのログへの書き込みが途中で失敗し、検索や `/fork` が壊れる問題を直した",
+      "publishedAt": "2026-12-08"
+    },
+    {
+      "title": "Copilot CLI v1.0.123 をリリース、プログラムによるツール呼び出しをオプトインで追加",
+      "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.123",
+      "source": "GitHub Releases",
+      "tag": "copilot",
+      "summary": "GitHub は Copilot CLI v1.0.123 を公開した。`/settings` でプログラムによるツール呼び出しを有効にできるようになり、skill の情報がプロンプトの上限で省かれたときに警告を出す。Assisted Permissions の判定の見直しを含む多数の修正が入った。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>6</strong> 件</span><span>不具合修正 <strong>98</strong> 件</span></p>\n\n- `/settings` でプログラムによるツール呼び出しを有効にできる。既定では無効で、変更は Copilot CLI の再起動後に反映される\n- skill の情報がプロンプトの上限を超えて短縮・省略されたときに警告を出し、上限を調整する `SKILL_CHAR_BUDGET` を案内する\n- Assisted Permissions が、名前を挙げていないリモートホストでのコマンド実行やファイル転送の前に、読み取り専用のコマンドでも承認を求めるようになった\n\n## 新機能\n\n- プログラムによるツール呼び出しのオプトイン設定\n- skill の情報が上限で省かれたときの警告と `SKILL_CHAR_BUDGET` の案内\n- Copilot Fusion のフィードバック、セッションのフィードバック、Auto のおすすめ表示を Ctrl+X のあと X で閉じられる\n- エージェントが Session Log Viewer のキャンバスを読み込み、調べ、設定し、操作できる\n- Copilot Free の利用者が月のチャット回数を使い切ったとき、リセット日とアップグレードのリンクを表示する\n- 別のセッションで Autopilot に入るとき、権限ポリシーでツール呼び出しが自動的に拒否される可能性があれば警告する\n\n## 権限と承認に関わる変更\n\n- Assisted Permissions は、依頼されていない秘密鍵の検索や個人の認証情報ストアの一覧・読み取りを、承認せずにレビューに回す\n- ワークスペース内にとどまる読み取り専用のシェルコマンドをつないだりパイプしたりする場合は、承認を求める回数を減らした\n- Copilot が内部のセッションファイルにアクセスするとき、ワークスペースのファイルとして自動で信頼せず、通常の権限チェックを適用する\n- パスへのアクセスの確認で、シェルコマンド全体とその目的を承認前に表示する\n\n## 主な不具合修正\n\n- メインの会話に指示を出すと、サブエージェントがシェルコマンドの終了を待たずに止まる問題を直した\n- ホストモード、セッション共有、SDK のホストで、出力が速く届くとセッションがオフラインになる問題を直した\n- `/cd` の後のプロンプトが、起動の遅い MCP サーバーを待たずに30秒で失敗する問題を直した\n- 長時間のセッションでメモリ使用量を減らし、古い履歴は必要なときに読み込むようにした",
+      "publishedAt": "2026-12-08"
+    },
+    {
+      "title": "OpenCode v2.4.6 をリリース、Gemini での音声・動画ファイルの読み込みとリモートアクセスを止める管理ポリシーを追加",
+      "url": "https://github.com/anomalyco/opencode/releases/tag/v2.4.6",
+      "source": "GitHub Releases",
+      "tag": "opencode",
+      "summary": "anomalyco は OpenCode v2.4.6 を公開した。Gemini のネイティブ API で `read` ツールが音声と動画のファイルを読めるようになり、企業の管理者がリモートアクセスを止める管理ポリシーが加わった。試験的な `/speed` と `/fast` のコマンドは削除された。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>1</strong> 件</span><span>新機能 <strong>25</strong> 件</span><span>不具合修正 <strong>25</strong> 件</span></p>\n\n- Gemini のネイティブ API（`generate-content` と `interactions`）で、`read` ツールが対応する15形式の音声と動画のファイルを直接読めるようになった\n- プロバイダーが添付の数やリクエストのサイズで拒否したとき、古いインラインのメディアを削ってから圧縮に切り替え、セッションを自動で回復する\n- 管理ポリシー `experimental.server.pair` で、ペアリングのリンク、ペアのセッション、ループバック以外のリクエスト、リモートトンネルの起動を止められる\n\n## 破壊的変更\n\n- 試験的な `model_speeds` フラグ、`/speed` と `/fast` コマンド、速度の選択を削除した\n\n## 新機能\n\n- 音声と動画の読み込みは、最大 60 MiB・4 クリップから 30 MiB・2 クリップまでの範囲で予算を管理し、圧縮時のトークン数もサイズから見積もる\n- `experimental.server.pair` の管理ポリシーで、ローカルのアクセスを残したままリモートアクセスを止められる\n- 判定用のモデルがあるとき Code Mode に `classify` ツールを追加し、`opencode.models` に `\"decision\"` を加えた。Code Mode の JavaScript エンジン `psychoscript` は 0.11.0 から 0.15.0 に上がった\n- サブエージェントのプロンプト自動化で、使うモデルを `providerID/modelID[#variant]` の形で指定できる\n- TUI の `/usage` に OpenCode Go の5時間、週、月の利用枠を表示する。`prompt.hints` 設定で入力欄の下のショートカットのヒントを隠せる\n- Desktop で、画像を貼り付けると入力欄に `@filename` のメンションが入り、`@` で添付の一覧をサムネイル付きで選べる。`Alt+Click` でもメンションを入れられる\n- SDK に `@opencode/sdk/environment` と `@opencode/sdk/environment/effect` のサブパスを追加し、独自の `WorkspaceProvider` などを組み込めるようにした\n\n## 主な不具合修正\n\n- パスワードで保護された PDF を送信前にエラー通知に置き換え、以降のターンが失敗しないようにした\n- OpenCode Go の購読が停止・失効したことによる 403 を認証エラーとして扱わず、ACP のエディタが再ログインを求め続けないようにした\n- ツールの出力とモデルへのリクエストで画像のマジックバイトを確かめ、MIME タイプの誤りを直し、空や壊れた画像を拒否する",
+      "publishedAt": "2026-12-08"
+    }
+  ]
+}

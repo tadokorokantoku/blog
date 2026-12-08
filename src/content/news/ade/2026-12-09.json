@@ -1,0 +1,51 @@
+{
+  "category": "ade",
+  "collectedAt": "2026-12-09T08:36",
+  "items": [
+    {
+      "title": "v1.4.299: Orca、設定画面に Claude と Codex のアカウントの使用量を表示、WSL のプロジェクト移動に対応",
+      "url": "https://github.com/stablyai/orca/releases/tag/v1.4.299",
+      "source": "GitHub Releases",
+      "tag": "orca",
+      "summary": "Orca v1.4.299 では、保存した Claude と Codex のアカウントの使用量が設定画面に表示されるようになった。Windows では `\\\\wsl.localhost` のプロジェクトを WSL ホストへ移せるようになり、Antigravity との会話では応答中に送ったメッセージがすぐに届く。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>10</strong> 件</span><span>不具合修正 <strong>9</strong> 件</span></p>\n\n- 設定画面の Claude と Codex のアカウントカードに使用量のゲージが付き、値が古いときは Refresh ボタンが出る\n- ディストリビューションの `\\\\wsl.localhost` 上のプロジェクトを WSL ホストへ移すよう提案し、移動を妨げていたワークツリーのリンクも修復できる\n- Antigravity の応答中に送ったメッセージがすぐに届き、ステップの一覧が Claude や Codex と同じ Tasks カードで表示される\n\n## 新機能\n\n- アカウントの使用量表示。アカウント名は `⋯` のメニューからその場で変更でき、「Use reset」はリセットで回復できる上限に達したときだけ表示される\n- 自動のアカウント切り替えで、切り替え先のログインが有効かを事前に確かめ、サインアウトしたアカウントは再びサインインするまで使わない\n- WSL のプロジェクトを WSL ホストへ移す機能\n- Antigravity との会話で、応答中のメッセージをすぐに送り、会話を開き直しても位置を保つ\n- ボットが、終わったタスクのサイドチャットをアイドルかつ画面外になった時点で閉じる（履歴は残る）。メモだけの Waiting 項目は3日後に確認し、既定の待機は30日ではなく7日でボットを起こす\n- フローティングのワークスペースが通常のワークスペースと同じタブの行と分割ペインを使う\n- リモートサーバーや SSH ホストでワークツリーやフォルダのワークスペースを作るとき、ローカルと同じエージェントの選択画面（モデル、effort、引数、Chat か Terminal）が出る\n- 右パネルの Files タブで `Cmd+F`（Windows と Linux は `Ctrl+F`）を押すとファイルエクスプローラーの検索に移る\n- Project Settings で `orca.yaml` のスクリプトが承認済みかを表示し、承認と取り消しができる\n- 左サイドバーのプロジェクトのボタンの表示や、新しいワークツリーのエージェント選択の操作性を改善した",
+      "publishedAt": "2026-12-08"
+    },
+    {
+      "title": "v1.4.298: Orca、エージェントの選択画面を整理、ファイルエクスプローラーの検索をアイコンの後ろに収納",
+      "url": "https://github.com/stablyai/orca/releases/tag/v1.4.298",
+      "source": "GitHub Releases",
+      "tag": "orca",
+      "summary": "Orca v1.4.298 は v1.4.297 の小規模な更新で、新しいエージェントの選択画面には有効で使えるエージェントだけが並ぶようになった。ファイルエクスプローラーの検索欄はツールバーの検索アイコンの後ろに収まり、スマートフォンのアプリでセッションのフィードが表示されない問題も直った。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>2</strong> 件</span><span>不具合修正 <strong>3</strong> 件</span></p>\n\n- 新しいエージェントの選択画面に、有効で使えるエージェントだけが並ぶ。effort の設定がモデル一覧の横に移り、Open in の切り替えが加わった\n- ファイルエクスプローラーの検索欄がツールバーの検索アイコンの後ろに収まり、アイコンを押すか入力を始めると検索できる\n\n## 新機能\n\n- エージェントの選択画面の整理。検索欄で Enter を押すと一番上の候補を選ぶ\n- ファイルエクスプローラーの検索をツールバーのアイコンにまとめた",
+      "publishedAt": "2026-12-08"
+    },
+    {
+      "title": "v1.4.297: Orca、自動のアカウント切り替えを強化、ブラウザに Chrome の拡張機能や履歴を取り込み可能に",
+      "url": "https://github.com/stablyai/orca/releases/tag/v1.4.297",
+      "source": "GitHub Releases",
+      "tag": "orca",
+      "summary": "Orca v1.4.297 では、自動のアカウント切り替えが上限のリセット後にも会話を続けるようになった。Orca のブラウザは Chrome などから拡張機能と閲覧履歴を取り込めるようになり、ペアリングしたホストへの添付ファイルはバックグラウンドでアップロードされる。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>7</strong> 件</span><span>不具合修正 <strong>8</strong> 件</span></p>\n\n- 自動のアカウント切り替えが、上限のリセット後にも会話を続ける。上限の通知から切り替えと待機を選べ、サインアウトした Claude や Codex のアカウントには切り替えない\n- Orca のブラウザが Chrome などの Chromium 系ブラウザから拡張機能を、Chrome、Brave、Edge、Arc、Vivaldi、Firefox、Safari などから閲覧履歴を取り込める\n- ペアリングしたホストでの会話の添付ファイルをバックグラウンドでアップロードし、送信をすぐに行える\n\n## 新機能\n\n- 自動のアカウント切り替えの強化。切り替えられずに会話が止まった場合はその理由を表示する\n- 拡張機能、閲覧履歴、Cookie の取り込み。履歴は最大1,000件を保持する。Cookie の取り込みでは Google のサインインも引き継げるようになった\n- App rail を使わない場合、アクティビティの通知ベルがサイドバーのヘッダーで新規ワークスペースのボタンの横に並ぶ\n- 添付ファイルのバックグラウンドアップロード。サムネイルに進行状況が表示され、失敗したときは Retry で再送できる\n- Linear、GitHub、ボットのツールのサインインで、普段のブラウザか Orca のブラウザかを選べる。ペアリングしたコンピューターでは手元でサインインし、最後のアドレスを貼り付ける\n- グループルームでボットが長いターンを終えたとき、終わり方と所要時間を表示する\n- Tasks ページの幅の広い Jira ボードで、横スクロールバーが画面下に固定され、レーンごとにスクロールできる",
+      "publishedAt": "2026-12-08"
+    },
+    {
+      "title": "v0.1.15: T3 Code、Welcome 画面から Claude Code、Codex、Antigravity をインストール・サインイン可能に",
+      "url": "https://github.com/pingdotgg/t3code/releases/tag/v0.1.15",
+      "source": "GitHub Releases",
+      "tag": "t3code",
+      "summary": "T3 Code v0.1.15 では、Welcome 画面から Claude Code、Codex、Antigravity をインストールしてサインインできるようになった。環境の名前の変更やお気に入りのピン留め、署名済みの端末からのヘッドレスホストの承認、読み上げ機能などが加わった。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>24</strong> 件</span><span>不具合修正 <strong>424</strong> 件</span></p>\n\n- Welcome 画面から Claude Code、Codex、Antigravity をインストールしてサインインできる\n- 環境の名前を設定画面か CLI で一度変えると全端末に反映され、お気に入りの環境を上部にピン留めできる\n- サインイン済みの端末からヘッドレスのホストを承認でき、既定でアカウントのすべてのマシンに接続する\n\n## 新機能\n\n- Web: `Cmd+Enter` で送信して次のスレッドへ移る。`Ctrl+Enter` を Send now に割り当て、キーの表示を入れた\n- Web: Settings → Tools の MCP サーバーを簡潔な表にまとめた。スレッドの詳細で合計のストレージ量とディスクごとの内訳を表示する\n- Web: フルアクセスで添付が上限を超えたとき、ローカルのファイルパスを挿入する\n- `t3code://new` のリンクで Bitbucket などのホストのリポジトリやプルリクエストを開ける\n- オフラインになりがちなマシンを待たないようにした。スクロールに合わせて古いスレッド履歴を先読みする\n- サーバーが PATH 上の agy CLI を優先し、更新を一元化して管理版にフォールバックする\n- 読み上げ（音声再生）の機能を各クライアントに任意で追加した\n- モバイル: 複数のスレッドを選んで一括で処理、スヌーズ、振り分けできる。添付メニューから写真を撮れる。プロジェクトのフォルダをサイドバーに追加し、ストリーミング中の触覚フィードバックは既定で無効にした\n- `check:changed` スクリプトに簡潔な出力、任意の整形、キャッシュの変更の報告を追加した",
+      "publishedAt": "2026-12-08"
+    },
+    {
+      "title": "Devin、セッションの IDE で画像や PDF などのメディアを直接表示、カスタムレビュアーがプラグインの参照ファイルを読めるように",
+      "url": "https://docs.devin.ai/release-notes/overview",
+      "source": "Devin Release Notes",
+      "tag": "devin",
+      "summary": "Devin の12月7日のリリースノートで、セッションのワークスペースの IDE が画像、SVG、PDF、動画、音声を直接表示するようになった。Devin Review のカスタムレビュアーはプラグインの他のテキストファイルを参照でき、Security のスキャンでは1時間ごとの設定が選べなくなった。",
+      "detail": "- セッションのワークスペースの IDE タブで、画像、SVG、PDF、動画、音声のファイルを直接表示する。その他のバイナリはダウンロードでき、テキストとしても開ける\n- Devin Review で、プラグインの skill に従うカスタムレビュアーが、そのプラグインの他のテキストファイルを参照資料として読める\n- Security のスキャンのスケジュールで1時間ごとの頻度が選べなくなり、最短は1日ごとになった\n\n## セッションとワークスペース\n\n- トランスクリプトに添付された音声ファイルを、添付ビューアーの音声プレーヤーで再生できる。期限付きの URL が更新されても再生位置を保つ\n- 環境のセットアップのビルドで、各コマンドの終了を待たずに出力をビルドログに書き出す\n\n## Devin Review\n\n- カスタムレビュアーが読むプラグインのファイルは、skill、ルール、フック、MCP サーバーとして実行されず、参照資料としてだけ扱われる\n- 組織単位の Review の設定が、Enterprise 設定の Devin Review の画面にまとめられた\n\n## Security と設定\n\n- 脅威の詳細画面に、公開されている参考リンクを表示する\n- 個人設定に Celebration effects を追加し、紙吹雪などの演出を止められる\n- 外部コンテンツの読み込みに承認が必要なセキュリティプロファイルでは、トランスクリプト、Inbox、成果物、リンクのプレビューにある外部の画像や動画もクリックするまで読み込まない\n\n## Slack と Microsoft Teams\n\nSlack の `!ask` と Microsoft Teams の `ask` が、モデルの推論を流さずに回答だけを表示するようになった。Devin のアカウントを連携していない Slack の利用者には、質問の前に連携を求める。",
+      "publishedAt": "2026-12-07"
+    }
+  ]
+}

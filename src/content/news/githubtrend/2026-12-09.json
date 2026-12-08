@@ -1,0 +1,96 @@
+{
+  "category": "githubtrend",
+  "collectedAt": "2026-12-09T08:31",
+  "items": [
+    {
+      "title": "ChromeDevTools/chrome-devtools-mcp",
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "source": "GitHub, TypeScript",
+      "summary": "コーディングエージェントから実際に動いている Chrome を操作・調査できるようにするツール。MCP サーバーと CLI の形で提供され、パフォーマンスのトレース記録、ネットワークやコンソールの調査、puppeteer による自動操作に対応する。",
+      "image": "https://opengraph.githubassets.com/1/ChromeDevTools/chrome-devtools-mcp",
+      "rank": 1,
+      "stars": 400
+    },
+    {
+      "title": "helm/helm",
+      "url": "https://github.com/helm/helm",
+      "source": "GitHub, Go",
+      "summary": "Kubernetes のパッケージマネージャー。設定済みの Kubernetes リソースをまとめた Chart を使い、アプリケーションのインストール、共有、リリース管理を行う。",
+      "image": "https://opengraph.githubassets.com/1/helm/helm",
+      "rank": 2,
+      "stars": 60
+    },
+    {
+      "title": "RinDig/icm-architect",
+      "url": "https://github.com/RinDig/icm-architect",
+      "source": "GitHub, Python",
+      "summary": "フォルダ構造をエージェントの設計として使う ICM ワークスペースに、作業の手順やアイデアを落とし込むエージェントスキル。既存のフォルダを ICM の形に組み直すこともでき、SKILL.md を読む各種エージェントで使える。",
+      "image": "https://opengraph.githubassets.com/1/RinDig/icm-architect",
+      "rank": 3,
+      "stars": 1704
+    },
+    {
+      "title": "ruvnet/ruflo",
+      "url": "https://github.com/ruvnet/ruflo",
+      "source": "GitHub, TypeScript",
+      "summary": "Claude Code や Codex 向けのエージェントのメタハーネス。`npx ruflo@latest init` でエージェント、フック、メモリ、MCP サーバーをプロジェクトに追加し、複数エージェントのスウォームで作業を進められる。",
+      "image": "https://opengraph.githubassets.com/1/ruvnet/ruflo",
+      "rank": 4,
+      "stars": 222
+    },
+    {
+      "title": "prettier/prettier",
+      "url": "https://github.com/prettier/prettier",
+      "source": "GitHub, JavaScript",
+      "summary": "コードの書式を一定のルールで整えるコードフォーマッター。JavaScript をはじめとする多くの言語に対応する。",
+      "image": "https://opengraph.githubassets.com/1/prettier/prettier",
+      "rank": 5,
+      "stars": 17
+    },
+    {
+      "title": "fluxcd/flux2",
+      "url": "https://github.com/fluxcd/flux2",
+      "source": "GitHub, Go",
+      "summary": "Kubernetes クラスタを Git リポジトリや OCI アーティファクトの設定と同期させる、GitOps による継続的デリバリーのツール。GitOps Toolkit で構成され、CNCF の卒業プロジェクトになっている。",
+      "image": "https://opengraph.githubassets.com/1/fluxcd/flux2",
+      "rank": 6,
+      "stars": 58
+    },
+    {
+      "title": "rohitg00/ai-engineering-from-scratch",
+      "url": "https://github.com/rohitg00/ai-engineering-from-scratch",
+      "source": "GitHub, Python",
+      "summary": "モデルの内部、検索パイプライン、エージェントの実行環境を自分で実装しながら学ぶ AI エンジニアリングの教材。20 フェーズ 542 レッスンで、Python、TypeScript、Rust、Julia、Go を使う。",
+      "image": "https://opengraph.githubassets.com/1/rohitg00/ai-engineering-from-scratch",
+      "rank": 7,
+      "stars": 219
+    },
+    {
+      "title": "thesysdev/openui",
+      "url": "https://github.com/thesysdev/openui",
+      "source": "GitHub, TypeScript",
+      "summary": "生成 UI のためのオープン標準を掲げるフルスタックのフレームワーク。ストリーミング前提の言語 OpenUI Lang を中心に、React、Vue、Svelte、Angular 向けのランタイムを提供する。",
+      "image": "https://opengraph.githubassets.com/1/thesysdev/openui",
+      "rank": 8,
+      "stars": 1182
+    },
+    {
+      "title": "elastic/elasticsearch",
+      "url": "https://github.com/elastic/elasticsearch",
+      "source": "GitHub, Java",
+      "summary": "オープンソースの分散型検索エンジン Elasticsearch の本体リポジトリ。RESTful な API で全文検索や分析を行う。",
+      "image": "https://opengraph.githubassets.com/1/elastic/elasticsearch",
+      "rank": 9,
+      "stars": 71
+    },
+    {
+      "title": "nodejs/node",
+      "url": "https://github.com/nodejs/node",
+      "source": "GitHub, JavaScript",
+      "summary": "JavaScript ランタイム Node.js の本体リポジトリ。",
+      "image": "https://opengraph.githubassets.com/1/nodejs/node",
+      "rank": 10,
+      "stars": 79
+    }
+  ]
+}
