@@ -1,0 +1,96 @@
+{
+  "category": "githubtrend",
+  "collectedAt": "2026-12-10T08:33",
+  "items": [
+    {
+      "title": "magnitudedev/magnitude",
+      "url": "https://github.com/magnitudedev/magnitude",
+      "source": "GitHub, Rust",
+      "summary": "モデルを GPU、RAM、SSD に分散して配置し、一般的な Mac や PC で動かすオープンソースの推論エンジン。Apple Silicon、NVIDIA、AMD、Intel、CPU のみの環境に対応し、Pi、OpenCode、Hermes、Codex などのエージェントにワンクリックで接続できる。",
+      "image": "https://opengraph.githubassets.com/1/magnitudedev/magnitude",
+      "rank": 1,
+      "stars": 1585
+    },
+    {
+      "title": "BitterSecurity/Decepticon",
+      "url": "https://github.com/BitterSecurity/Decepticon",
+      "source": "GitHub, Python",
+      "summary": "レッドチーム向けの自律型ハッキングエージェント。現在は全体を Rust に移植中で、ターミナル、ブラウザ、Ghidra、BloodHound をまとめて扱うセルフホスト型の Web ワークスペースを無料の Docker イメージとして公開する予定としている。",
+      "image": "https://opengraph.githubassets.com/1/BitterSecurity/Decepticon",
+      "rank": 2,
+      "stars": 602
+    },
+    {
+      "title": "unslothai/unsloth",
+      "url": "https://github.com/unslothai/unsloth",
+      "source": "GitHub, Python",
+      "summary": "LLM や拡散モデルをローカルで実行・学習するためのデスクトップアプリ。GGUF や MLX 形式に対応し、Qwen4、DeepSeek-V4.1、MiniMax-H3、Gemma 4、FLUX などのモデルを扱える。",
+      "image": "https://opengraph.githubassets.com/1/unslothai/unsloth",
+      "rank": 3,
+      "stars": 344
+    },
+    {
+      "title": "hindsightai/hindsight",
+      "url": "https://github.com/hindsightai/hindsight",
+      "source": "GitHub, Python",
+      "summary": "会話履歴の想起にとどまらず、時間とともに学習するエージェントを作るためのメモリシステム。LongMemEval ベンチマークで最高水準の性能を記録したとしており、LLM ラッパーや MCP サーバー、コーディングエージェントとの連携を用意する。",
+      "image": "https://opengraph.githubassets.com/1/hindsightai/hindsight",
+      "rank": 4,
+      "stars": 1563
+    },
+    {
+      "title": "ruvnet/ruflo",
+      "url": "https://github.com/ruvnet/ruflo",
+      "source": "GitHub, TypeScript",
+      "summary": "Claude Code と Codex 向けのエージェントのメタハーネス。`npx ruflo@latest init` でエージェント、フック、メモリ、MCP サーバーをプロジェクトに追加し、複数エージェントのスウォームで作業を進められる。",
+      "image": "https://opengraph.githubassets.com/1/ruvnet/ruflo",
+      "rank": 5,
+      "stars": 470
+    },
+    {
+      "title": "mksglu/context-mode",
+      "url": "https://github.com/mksglu/context-mode",
+      "source": "GitHub, JavaScript",
+      "summary": "コーディングエージェントのツール出力をコンテキストウィンドウの外に置く、ローカルで動く無料のプラグイン。出力をローカルのサンドボックスで処理して SQLite に索引化し、必要な部分だけを渡す。Claude Code、Codex、OpenCode など11のエージェントに対応する。",
+      "image": "https://opengraph.githubassets.com/1/mksglu/context-mode",
+      "rank": 6,
+      "stars": 175
+    },
+    {
+      "title": "PurpleDoubleD/locally-uncensored",
+      "url": "https://github.com/PurpleDoubleD/locally-uncensored",
+      "source": "GitHub, TypeScript",
+      "summary": "チャット、画像・動画生成、コーディングエージェントを1つにまとめたデスクトップ向けのローカル AI アプリ。Docker やターミナル、設定ファイルを使わずに動かせ、Windows、macOS、Linux、Android 向けのビルドを配布している。",
+      "image": "https://opengraph.githubassets.com/1/PurpleDoubleD/locally-uncensored",
+      "rank": 7,
+      "stars": 463
+    },
+    {
+      "title": "langbot-app/LangBot",
+      "url": "https://github.com/langbot-app/LangBot",
+      "source": "GitHub, Python",
+      "summary": "LLM を Discord、Telegram、Slack、LINE、WeChat、Lark などのチャットサービスにつなぎ、AI ボットを構築するためのオープンソースの基盤。Dify や n8n などとの連携、ワークフロー、プラグイン、Web の管理画面を備える。",
+      "image": "https://opengraph.githubassets.com/1/langbot-app/LangBot",
+      "rank": 8,
+      "stars": 387
+    },
+    {
+      "title": "ethanplusai/sellbird",
+      "url": "https://github.com/ethanplusai/sellbird",
+      "source": "GitHub, Python",
+      "summary": "営業先の企業と意思決定者を探し、メールアドレスを確認したうえで個別のコールドメールを作成・送信し、返信にも対応するオープンソースの営業支援ツール。旧称は Harvey で、手元の Claude や ChatGPT のプランで動き、既定では承認するまで何も送信しない。",
+      "image": "https://opengraph.githubassets.com/1/ethanplusai/sellbird",
+      "rank": 9,
+      "stars": 241
+    },
+    {
+      "title": "rancher/rancher",
+      "url": "https://github.com/rancher/rancher",
+      "source": "GitHub, Go",
+      "summary": "本番環境でコンテナを運用する組織向けの、オープンソースのコンテナ管理プラットフォーム。あらゆる環境での Kubernetes の運用を支援し、最新の安定版は v2.16.0。",
+      "image": "https://opengraph.githubassets.com/1/rancher/rancher",
+      "rank": 10,
+      "stars": 168
+    }
+  ]
+}

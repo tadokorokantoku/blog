@@ -1,0 +1,110 @@
+{
+  "category": "coding-agent",
+  "collectedAt": "2026-12-10T08:33",
+  "items": [
+    {
+      "title": "Claude Code v2.1.341 をリリース、ゲートウェイ向けの `customHeadersHelper` を追加し、サンドボックスが保存済みログインを既定で読まなくなる",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.341",
+      "source": "GitHub Releases",
+      "tag": "claude-code",
+      "summary": "Anthropic は Claude Code v2.1.341 を公開した。短期トークンが必要なゲートウェイ向けに、モデルへのリクエストに HTTP ヘッダーを付けるコマンドを指定する `customHeadersHelper` が加わった。サンドボックス内のコマンドが SSH やクラウドの保存済みログインを既定で読まなくなるなど、再設定が必要な変更が複数あり、不具合修正は56件に上る。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>8</strong> 件</span><span>新機能 <strong>6</strong> 件</span><span>不具合修正 <strong>56</strong> 件</span></p>\n\n- 設定 `customHeadersHelper` を追加した。モデルへのリクエストに HTTP ヘッダーを付けるコマンドを指定でき、短期トークンが必要なゲートウェイで使う\n- サンドボックス内のコマンドは、保存済みの SSH やクラウドなどのログイン情報を既定で読まなくなった。個別に許可するには `sandbox.filesystem.allowRead`、すべて許可するには `sandbox.credentials.preset` を `\"none\"` にする\n- `claude -p` は、別のアカウントや API キーのセッションを続ける前に停止するようになった（段階的に展開）\n\n<div class=\"note\"><strong>更新時の注意</strong> サンドボックスで SSH やクラウドのログイン情報を使っている場合は <code>sandbox.filesystem.allowRead</code> か <code>sandbox.credentials.preset</code> の設定が要る。ダイアログのキーヒントが小文字（<code>enter to confirm</code> など）になったため、旧表記を探すスクリプトは更新する。セルフホストランナーで <code>git</code> のラッパーやラッパースクリプトを使っている場合は、新しい git コマンドと引数を通すよう変更が必要になる。</div>\n\n## 破壊的変更\n\n- サンドボックス内のコマンドが保存済みの SSH、クラウドなどのログイン情報を既定で読まなくなった。`sandbox.filesystem.allowRead` で個別に、`sandbox.credentials.preset` を `\"none\"` にするとすべてを許可できる\n- Claude Desktop の管理者向け: アクセスを保つには managed settings で `sandbox.credentials.preset` を `\"none\"` にする。`parentSettingsBehavior: \"merge\"` が無い場合、managed settings に設定があるだけでサンドボックスが無効になる\n- デモモード（`IS_DEMO`）とバックグラウンドセッションでフォルダーの信頼を確認するようになった。省略するには `~/.claude.json` の `projects[\"<path>\"].hasTrustDialogAccepted` を `true` にする\n- `claude -p` は別のアカウントや API キーのセッションを続ける前に停止する（段階的に展開）。`--allow-account-switch` か `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1` で続行できる\n- ダイアログのキーヒントを `enter to confirm` のような小文字に変えた。旧表記を探すスクリプトは更新が必要\n- Windows: `PreToolUse` フックによってバックスラッシュが二重になったコマンドの大半を Bash が拒否するようになった。2.1.340 以降このフックは不要で、`rm` が別のファイルを消す原因になりうるため削除するよう求めている\n- セルフホストランナー: セッション開始時の git コマンドが変わり、`git` のラッパーは `symbolic-ref`、`for-each-ref`、`version`、`refs/worktree/` への fetch などを許可する必要がある\n- セルフホストランナー: ツール一覧が非常に長いセッションの開始方法が変わり、ラッパースクリプトは `--session-args-file`、`--sdk-url`、`CLAUDE_CONFIG_DIR` を渡し、このバージョン以降を起動する必要がある\n\n## 新機能\n\n- `customHeadersHelper`: モデルへのリクエストに HTTP ヘッダーを付けるコマンドを設定できる\n- Claude Code on the web: クラウドセッションの再起動後、サブエージェントを自動で再開する。権限の確認にはその後も応答できる\n- Remote Control: claude.ai/code のセッションの Changes ペインに「Compare against」を追加し、プッシュ済みのコミットを別の GitHub ブランチと比較できる\n- Claude Tag: 管理設定に github.com リポジトリの読み取り専用レベルを追加した。Slack からリポジトリを読めるが、プッシュやコメントはできない\n- セルフホストランナー: `--health-host 127.0.0.1`、オーケストレーターの `/readyz` ページ、拒否されたモデルリクエストとセッション解放のメトリクスを追加した\n- セルフホストランナー: 実行できないフックと読み込めないホスト設定について起動時に警告を出す\n\n## 主な変更と改善\n\n- `/compact`、自動コンパクト、`/rewind` が下書きを経ずに要約を直接書くようになり、コンパクトが速くなった\n- agents view を開いている間、完了したエージェントは1時間ではなく最大4時間すぐ使える状態で残る\n- 組織で auto モードを無効にすると、実行中のセッションにも、次に auto モードに入った後まもなく適用される\n- auto モードでは、ユーザーが求めない限り、Claude が自分で起動したプログラムだけを止めるよう指示する\n- 組織が制限する claude.ai のコネクタで、個別の設定が無いツールは毎回使用前に確認する\n- サブモジュールなど、信頼していない別リポジトリのワークツリーを使う前に確認する\n- MCP のサインインで使うローカルポートの選び方を変えた。プロバイダーが1つのポートしか受け付けない場合は `--callback-port` で指定する\n- Windows: ショートカット（`.lnk`）やシステムファイルへの書き込み、移動、削除の前に確認する\n- VS Code 拡張: ホームフォルダーを含め、信頼したフォルダーでのみチャットを開始する\n\n## 主な不具合修正\n\n- managed settings やユーザー設定の最上位に `\"defaultMode\": \"default\"` があるとセッションが auto モードで始まる問題を直した。手動モードで始まるようになった\n- MDM や `managed-settings.json` のルールが、サーバー設定に有効な値が無いと `cleanupPeriodDays` 以外が無視される問題を直した\n- 2.1.340 以降、認証情報ファイルが独自のトークンサービスを指していると Vertex へのリクエストが拒否される問題を直した。解消しない場合は環境変数 `CLAUDE_CODE_GOOGLE_CREDENTIAL_HOSTS` にそのホストを設定する\n- 1ターンで大きなファイルを何度も編集すると、デスクトップアプリ、VS Code、`claude -p` でメモリが1GB以上増える問題を直した\n- スケジュールタスクが複数のセッションで同時に実行されたり、再起動したバックグラウンドセッションで実行されなかったりする問題を直した\n- auto モードが Sonnet 5.5 や Haiku 5.5 などのモデルで一部の操作を拒否する問題を直した\n- npm や git が応答しないとき、`claude doctor`、`claude update`、`/status`、プラグインのインストールが最大10分止まる問題を直した",
+      "publishedAt": "2026-12-10"
+    },
+    {
+      "title": "Codex CLI 0.175.0 をリリース、`codex exec --cloud` でスクリプトから Cloud タスクを実行可能に",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0",
+      "source": "GitHub Releases",
+      "tag": "codex",
+      "summary": "OpenAI は Codex CLI 0.175.0 を公開した。`codex exec --cloud` でスクリプトから Cloud タスクを実行し、結果を JSON でストリームできるようになった。従来の `codex cloud` と `codex apply` は削除され、`-c` と `--config` は非推奨になった。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>2</strong> 件</span><span>新機能 <strong>6</strong> 件</span><span>不具合修正 <strong>6</strong> 件</span></p>\n\n- `codex exec --cloud` で Cloud タスクをスクリプトから実行し、既存の Cloud スレッドを再開して結果を JSON でストリームできる\n- `/diff` がサブディレクトリからでもワークツリー全体のステージ済み、未ステージ、未追跡の変更を表示する\n- 従来の `codex cloud` と `codex apply` コマンドを削除し、`-c` と `--config` を非推奨にした\n\n<div class=\"note\"><strong>更新時の注意</strong> <code>codex cloud</code> と <code>codex apply</code> は削除されたため、非対話の Cloud 実行には <code>codex exec --cloud</code> を使う。<code>-c</code> と <code>--config</code> は従来の設定キーに限られるため、それ以外の設定は専用のフラグか <code>config.toml</code> で指定する。</div>\n\n## 破壊的変更\n\n- `codex cloud` と `codex apply` を削除した。非対話の Cloud 実行は `codex exec --cloud` を使う\n- `-c` と `--config` を非推奨にし、従来の設定キーに限定した\n\n## 新機能\n\n- `codex exec --cloud` で Cloud タスクをスクリプトから実行し、既存の Cloud スレッドの再開と JSON でのストリーム出力ができる\n- `/diff` がワークツリー全体を対象にし、サブディレクトリからでもステージ済み、未ステージ、未追跡の変更を表示する\n- `config.toml` の `tui.max_conversation_width` で、横長のターミナルでの会話とプロンプト欄の幅を制限できる\n- Unicode のキーボードショートカットを設定でき、ショートカットガイドで修飾キーの組み合わせと操作名を確認できる\n- カスタムモデルプロバイダーが報告するレート制限を `/status` で表示する\n- Agent Plugins が、既存のフック承認フローのもとで `plugin.json` にフックを宣言できる\n\n## 主な不具合修正\n\n- 画像プレビューの読み込み中や、WSL で Windows のクリップボードから画像を貼り付ける間も TUI が応答するようにした\n- 非 ASCII のキーボード配列で Ctrl+C と Ctrl+D が効かない問題を直した\n- `--approve-for-me` が `/new` や `/resume` で開いた後の会話に引き継がれないようにした\n- Unix でローカルの `codex exec` を、出力パイプが詰まっていても中断できるようにした",
+      "publishedAt": "2026-12-09"
+    },
+    {
+      "title": "Anthropic、Messages API で非同期ツールを一般提供、ツールの完了を待つ間も Claude が作業を続行",
+      "url": "https://claude.com/resources/articles/async-tools",
+      "source": "Claude Blog",
+      "tag": "claude-code",
+      "summary": "Anthropic は、ツールの結果を後から送れる非同期ツールを Messages API で一般提供し、Claude Managed Agents でもパブリックベータとして使えるようにした。ビルドやテストの完了を待つ間も、Claude はほかの作業を進められる。",
+      "detail": "- アプリケーションは、ツールの結果が後で届くことを Claude に伝え、完了後に結果を送れる。その間 Claude はほかの作業に移る\n- Messages API で一般提供、Claude Managed Agents ではパブリックベータ。Claude Opus 4.8 以降のモデルで使える\n- 既存のツール定義はそのまま使え、どの結果を後で送るかは呼び出しごとに決められる\n\n## 仕組み\n\n非同期ツールが無い場合、Claude はツール呼び出しのたびに結果を待ってから先に進む。記事では、20分かかるテストスイートの実行と無関係なリリースノートの作成を頼む例を挙げている。アプリケーションがテストの実行中であることを伝えると Claude はリリースノートの作成に移り、テスト完了後に結果を受け取って失敗を調べられる。テストの実行、大きなデータセットの分析、多数の文書の検索などが、Claude にほかの作業がある場合の用途として挙げられている。\n\nClaude Managed Agents では、セッション作成時に非同期ツールを有効にすると、Claude とサブエージェントがツールの実行中も作業を続け、その間にユーザーのメッセージにも応答できる。\n\n## 提供範囲\n\nMessages API と Claude Managed Agents の両方で使えるのは、Claude Platform、Claude Platform on AWS、Claude Models on Google Cloud（Anthropic 管理）。Claude Models on Google Cloud（Google 管理）と Microsoft Foundry では Messages API のみで使える。",
+      "image": "https://claude.com/resources/articles/async-tools/opengraph-image/og",
+      "publishedAt": "2026-12-09"
+    },
+    {
+      "title": "Claude Enterprise の Security Center が一般提供に、Claude Code などのセキュリティ設定を1ページで確認",
+      "url": "https://claude.com/changelog/security-center-is-generally-available",
+      "source": "Claude Changelog",
+      "tag": "claude-code",
+      "summary": "Anthropic は Claude Enterprise で Security Center を一般提供した。オーナーと指定したメンバーが、チャット、Cowork、Claude Code のセキュリティ設定の状態を1ページで確認できる。",
+      "detail": "- 各コントロールの現在の値と、明らかに望ましい構成がある場合は推奨値を表示する\n- 基準を満たさないコントロールは、その重要性と変更場所を確認できる\n- オーナー、プライマリオーナー、およびカスタムロールで「Security posture」のアクセス権を持つメンバーが、ウェブの Organization settings > Security posture から開ける\n\n## 位置付け\n\nSecurity Center は Anthropic の構成上のベストプラクティスに基づくガイダンスで、認証や法令・規格への準拠を保証するものではないとしている。HIPAA 対応の組織では初期状態で無効になる。",
+      "image": "https://assets.claude.com/47dba7188689c799718ed3c8cbf1ca51d0864961.png?rect=0%2C36%2C1920%2C1008&w=1920&h=1008&fit=crop",
+      "publishedAt": "2026-12-09"
+    },
+    {
+      "title": "Google、Google AI Ultra の個人プランを Amp や OpenCode などのコーディングエージェントで使える試験提供を開始",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
+      "source": "Google Blog",
+      "tag": "gemini",
+      "summary": "Google は、Google AI Ultra の個人契約者が対象のサードパーティ製コーディングエージェントで Gemini 4 のモデルを使える試験提供を始めた。対象は Amp、fx from Vercel、Hermes Agent、omp、OpenClaw、OpenCode、Pi で、期間は2027年1月9日まで。Antigravity などの既存の利用枠とは別に、月ごとの利用枠が付与される。",
+      "detail": "- Google AI Ultra の個人プランを、Amp、fx from Vercel、Hermes Agent、omp、OpenClaw、OpenCode、Pi の7つのコーディングエージェントにつなげるようになった\n- Google Antigravity、Gemini アプリ、Google AI Studio の利用上限とは別に、月ごとの利用枠が付く。Google からの追加料金は無い\n- 期間は2027年1月9日までの30日間の試験提供で、結果を見て延長や対象アプリの追加を検討する\n\n## 使い方\n\n対象のエージェントのモデルプロバイダー設定で「Google AI Ultra plan」を選ぶとブラウザが開き、Ultra を契約している個人の Google アカウントを選んで Connect を押す。アプリに戻って Gemini 4 のモデルを選べば使える。接続はアプリの設定か Google アカウントからいつでも解除できる。\n\n## 使えるモデル\n\n- Gemini 4 Neon: ソフトウェア開発、ナレッジワーク、科学分野で、深い推論と速い処理を両立する\n- Gemini 4 Carbon: 長期にわたる難しいプロジェクト、深いデバッグ、複雑な調査向けの最も高性能な推論モデル\n- Gemini 4 Hydrogen: 日常の対話的なコーディングやエージェントの作業向けの速さと効率を重視したモデル\n- Gemini 3.5 Flash-Lite: 高速な検索や軽いバックグラウンド作業向けの低遅延モデル\n\n## 対象と条件\n\n- Google AI Ultra と Gemini API の両方が提供されている国と地域で使える\n- 対象は個人の Google アカウント（@gmail.com）で契約する Ultra の個人契約者とファミリープランの管理者。ファミリーグループのメンバー、Google AI Pro と Plus、Google Workspace、Education、Google AI Ultra for Business のアカウントは対象外で、業務や商用のコードには有料の Gemini API キーを使うよう案内している\n- 接続したアプリに与えられるのは推論の実行権限だけで、Gmail、Google ドライブ、Google Chat、Gemini アプリのチャット、Cloud Billing、Gemini API キーにはアクセスできない\n- 月の枠を使い切った場合は Gemini API キーをつないで続けられ、Ultra の個人契約に含まれる月ごとの API クレジットも受け取れる\n- 日常的な大量のコーディングには引き続き Google Antigravity を主な利用先としている\n\n<div class=\"note\"><strong>更新時の注意</strong> 公式に対象と記載されたアプリの組み込みの「Google AI Ultra plan」の選択肢からのみ接続する。Antigravity のログインや非公式のプラグインをサードパーティのアプリで使い回すことは、引き続き Antigravity の利用規約違反になる。</div>",
+      "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/google-ai-ultra-3p-hero-2784x1566_UAm5GAB.width-1300.png",
+      "publishedAt": "2026-12-10"
+    },
+    {
+      "title": "Antigravity CLI v1.5.27 をリリース、ACP で音声、動画、PDF のプロンプトに対応",
+      "url": "https://antigravity.google/changelog",
+      "source": "Antigravity Changelog",
+      "tag": "gemini",
+      "summary": "Google は Antigravity CLI（agy）v1.5.27 を公開した。`agy acp` のプロンプトで音声、動画、PDF を受け付けるようになり、`/plugin`、`/resume`、`/diff` や Remote Control のブラウザ画面の応答が速くなった。認証、企業向けポリシー、表示まわりなど29件の不具合を直した。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>1</strong> 件</span><span>不具合修正 <strong>29</strong> 件</span></p>\n\n- `agy acp` が音声、動画、PDF のプロンプトに対応した。`initialize` で `promptCapabilities.audio` を示し、`session/prompt` でインラインの音声ブロックと `audio/*`、`video/*`、`application/pdf` の埋め込みリソースを受け付ける\n- `/plugin`、`/resume`（`--remote-agent` を含む）、`/diff`、Remote Control のブラウザ画面の応答を速くした\n- シェルコマンドやプラグインのサイドカーが、CLI のローカルサーバーにあるサインイン、プランやプロジェクトの選択、ユーザーデータの削除の操作を呼べないようにした\n\n<div class=\"note\"><strong>更新時の注意</strong> <code>hooks.json</code> の PreToolUse フックが <code>ask</code>、<code>force_ask</code>、<code>deny_unless_prior_grant</code>、<code>deny</code> を返しても、静的な権限リソースを持たないツールでは素通りしていた問題が直った。対話セッションでは1回限りの承認を求め、ヘッドレス（<code>-p</code>）や自律実行では拒否されるようになる。</div>\n\n## 新機能\n\n- ACP の音声、動画、PDF 対応。形式の誤りやサイズ超過のメディアは、最初の段階で JSON-RPC の `-32602` として拒否する\n\n## 主な改善\n\n- `/plugin` は有効期限内ならキャッシュしたマーケットプレイスのカタログを使い、インストール済みのプラグインを取得完了前に表示する\n- `/diff` は行のレイアウトのオフセットをキャッシュし、大きな差分でのスクロールとカーソル移動を速くした\n- Remote Control のブラウザ画面では、数 MB のインラインのツール出力を表示上 64 KiB で打ち切り、メモリ使用量を減らした。保存される会話履歴とターミナルの全出力はそのまま残る\n\n## 主な不具合修正\n\n- `~/.gemini/config/projects/default-cli-project.json` が起動時に上書きされ、保存したワークスペースのフォルダーと権限の許可が消える問題を直した\n- 64ステップを超える長い会話が `tool call id ... not found in map` のエラーで止まり、`/compact` も失敗する問題を直した\n- OS のキーリングが使えない環境でファイルに保存する OAuth の認証情報が同時更新で壊れ、0バイトのトークンファイルが残ってサインアウトされる問題を直した\n- Gemini Enterprise の管理設定で `browser_enabled: false` や `browserControls.browserEnabled: false` を指定しても、`/browser` などが一貫して無効にならない問題を直した\n- Windows で `file://C:/...` 形式のドライブ URI がネットワークの UNC パスと解釈され、コマンドの実行に失敗する問題を直した",
+      "publishedAt": "2026-12-09"
+    },
+    {
+      "title": "Copilot CLI v1.0.124 をリリース、質問への音声入力での回答と Linux での Computer Use に対応",
+      "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.124",
+      "source": "GitHub Releases",
+      "tag": "copilot",
+      "summary": "GitHub は Copilot CLI v1.0.124 を公開した。Copilot からの質問に音声入力で答えられるようになり、Computer Use が Linux でも使えるようになった。サンドボックスのファイルシステムのルールを OS ごとに設定できるようになり、Assisted Permissions の承認の確認も減った。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>10</strong> 件</span><span>不具合修正 <strong>53</strong> 件</span></p>\n\n- Copilot が質問や追加情報を求めたとき、自由記述の回答を音声入力でできるようになった。`voice.language` で認識する言語を指定できる\n- Computer Use が Linux で使えるようになった\n- CLI 設定の `sandbox.userPolicy.filesystem.platforms` で、サンドボックスのファイルシステムのルールを Windows、Linux、macOS ごとに分けて設定できる。`/sandbox` からも OS ごとに表示、編集できる\n\n<div class=\"note\"><strong>更新時の注意</strong> Linux の Computer Use は、デスクトップのアクセシビリティ設定をオンにしてそのままにする。Wayland では XWayland 上でアプリを起動し、root で実行すると Chromium 系のブラウザをサンドボックス無しで起動する。</div>\n\n## 新機能\n\n- 自由記述の質問への音声入力での回答と、言語を指定する `voice.language`\n- `sandbox.userPolicy.filesystem.platforms` による OS ごとのサンドボックスのルールと、`/sandbox` での OS ごとの表示と編集\n- リモート MCP サーバーで、`oauthClientId` を指定せずに `oauthScopes` を設定できる\n- Linux での Computer Use\n- ACP モードで起動するとき、`--fusion-tier` または `--auto-tier` で Copilot Fusion の tier を選べる\n- `--blind` で実行するとき、`COPILOT_BLIND_MODEL_LABEL` で「Model hidden」の代わりに任意のラベルを表示できる\n- 表示できる画像の上限を 10 MiB から 20 MiB に上げた\n- 組み込み、信頼済みのプロジェクト、リポジトリで有効なプラグイン、管理対象、SDK ホストの拡張機能を、起動の確認無しで自動起動する\n\n## 主な改善\n\n- Assisted Permissions は、読み取り専用の MCP 呼び出しや許可済みのアプリやブラウザのページ内の操作、`git --no-pager log -1` などをつないだ Git の commit や push で、承認を求める回数を減らした\n- Assisted Permissions で承認された操作は、バックグラウンドのセッションでも画面を切り替えずに実行される\n- ステータスラインの ci-status 項目は、変化が無い間は GitHub への確認を、チェック実行中は2分ごと、完了後は10分ごとに減らし、GitHub API のレート制限の消費を抑えた\n- settings.json の reasoning effort に選んだモデルが対応していない場合に警告し、代わりに使う値を表示する\n\n## 主な不具合修正\n\n- 企業の管理設定を使う長時間のセッションで、1時間ごとのポリシー更新の後に次のプロンプトが「Managed settings could not be confirmed.」で拒否される問題を直した\n- 組み込みの GitHub MCP サーバーを大文字小文字の違う名前で無効にすると、起動時や MCP の再読み込みで15秒待たされ、誤った失敗メッセージが出る問題を直した\n- 以前のサインインを拒否した MCP サーバーに `/mcp auth` で再サインインすると、CLI を再起動しなくても再接続されるようになった\n- settings.json を読めない場合でも、ファイルを変更せずに対話モードとプロンプトモードで起動するようにした",
+      "publishedAt": "2026-12-10"
+    },
+    {
+      "title": "Copilot code review で投稿するコメントを重要度で絞り込む設定が一般提供に",
+      "url": "https://github.blog/changelog/2026-12-09-filter-comments-by-severity-in-copilot-code-review-ga/",
+      "source": "GitHub Changelog",
+      "tag": "copilot",
+      "summary": "GitHub は、Copilot code review がプルリクエストに投稿するコメントを重要度で絞り込むリポジトリ設定を一般提供した。重要度の低いコメントを省き、中と高のコメントだけを投稿させられる。",
+      "detail": "- リポジトリの設定で、Copilot code review が投稿するコメントの重要度を選べるようになった\n- 「Show medium and high」を選ぶと重要度の低いコメントを省き、中と高のコメントだけを投稿する\n- 既定は「Show all comments」で、何も変えなければこれまでどおりすべての重要度のコメントが投稿される\n\n## 設定方法\n\nリポジトリの Settings で Copilot を開き、Code review から選ぶ。変更にはリポジトリの管理者権限が要る。\n\n## 対象\n\ngithub.com で Copilot code review が使えるリポジトリが対象で、Copilot Pro、Copilot Pro+、Copilot Max、Copilot Business、Copilot Enterprise で利用できる。",
+      "image": "https://blog.github.com/media/changelog/filter-comments-by-severity-in-copilot-code-review-ga/filter-comments-by-severity-header.jpeg",
+      "publishedAt": "2026-12-10"
+    },
+    {
+      "title": "VS Code 1.150 をリリース、Agents ウィンドウで複数のフォルダーとリポジトリを1つのセッションで扱えるように",
+      "url": "https://code.visualstudio.com/updates/v1_150",
+      "source": "VS Code Updates",
+      "tag": "copilot",
+      "summary": "Microsoft は VS Code 1.150 を公開した。Agents ウィンドウの1つのセッションで複数のローカルフォルダーと Git リポジトリを扱えるようになり（試験的）、エージェントのセッションを Web や GitHub Mobile で続けられるようになった。デバッグ中のセッションの状態をチャットに添付する機能も加わった。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>19</strong> 件</span><span>不具合修正 <strong>0</strong> 件</span></p>\n\n- Agents ウィンドウの1つのセッションで、複数のローカルフォルダーと Git リポジトリを扱えるようになった（試験的、`sessions.workspaces.enabled`）\n- エージェントのセッションを Web の Agents ウィンドウや、QR コード経由で GitHub Mobile で続けられるようになった（試験的、`chat.agentHost.openOnWebAndMobile.enabled`）\n- 実行中または一時停止中のデバッグセッションや、デバッガーの項目をチャットに添付し、エージェントにバグの調査を頼めるようになった\n\n<div class=\"note\"><strong>更新時の注意</strong> Local harness は非推奨となり、2027年2月に削除される予定。</div>\n\n## エージェント\n\n- 複数フォルダーのセッションでは、送信前や実行中に Add Context > Folder でフォルダーを追加できる。名前付きの `.code-workspace` を作ってセッションをまとめたり、リポジトリごとに変更をコミット、破棄したり、すべてのリポジトリにそれぞれ worktree を作ったりできる。対象はローカルのセッションだけで、`AGENTS.md` などのカスタム指示は既定のフォルダーからだけ読み込まれる\n- VS Code の更新などで再起動しても、実行中だったローカルの Copilot harness のセッションが自動で再開する。`chat.agentHost.resumeSessionsAfterRestart` を `afterShutdown` にすると終了後の再開にも対応し、`off` で無効になる\n- 自分の API キーで追加したモデル（BYOK）を、SSH、dev tunnel、WSL でつなぐリモートのエージェントホストのセッションでも使える（試験的、`chat.agentHost.byokModels.directEndpoints.enabled`）。キーはエージェントホストのメモリにだけ保持され、localhost の Ollama などリモートから届かないモデルはローカルのセッション限定となる\n- 手元のモデルルーターを、直接つなぐリモートのエージェントホストと共有する（試験的、`chat.copilot.modelRouter.enabled`）\n\n## エージェントのセッション管理\n\n- Copilot の判定モデルが、終了したセッションの最後のメッセージから返答が必要なものを判定して印を付ける（プレビュー、`sessions.list.needsYou.enabled`）\n- `~/.copilot/inbox.md` に優先事項を書くと、Inbox で一致するセッションを上に並べる（プレビュー、`sessions.list.inboxPriorities.enabled`）\n- セッションを高優先度として印を付ける機能（試験的）と、Inbox のカテゴリーをタブで切り替える表示（試験的、`sessions.list.inboxTabs.enabled`）を追加した\n- 判定モデルを使う機能はセッションのタイトルと最後のエージェントのメッセージを送信し、管理者は `ChatSessionsDecisionModels` ポリシーで制御できる\n\n## サンドボックス\n\n- Linux のエージェントホストで Bubblewrap（`bwrap`）や slirp4netns などが足りない場合、チャットの警告バナーの Repair から不足を確かめてインストールできる。システムのセキュリティ設定を変える前には別途確認を求める\n- リモートのエージェントホストごとに異なるルールを割り当てられるサンドボックスプロファイルが既定で有効になった\n\n## その他\n\n- SHA-256 のオブジェクト ID を使う Git リポジトリに、組み込みの Git 連携とエージェントの作業の両方で対応した\n- 拡張機能 API の `workspace.isAgentManaged` が確定し、ワークスペースがエージェントに管理されているか（現在は Agents ウィンドウ内か）を判別できる\n- 複数ファイルの差分エディタでファイルごとにカードで表示するようになった。元に戻すには `multiDiffEditor.experimental.variant` を `noCards` にする\n- 試験的な GPU レンダラーが Windows で ClearType のサブピクセルアンチエイリアスに対応した（WebGPU が必要）",
+      "image": "https://code.visualstudio.com/assets/updates/1_150/release-highlights.webp",
+      "publishedAt": "2026-12-09"
+    },
+    {
+      "title": "OpenCode v2.5.0 をリリース、リモート MCP サーバーへの接続の共有と Copilot Auto の tier に対応",
+      "url": "https://github.com/anomalyco/opencode/releases/tag/v2.5.0",
+      "source": "GitHub Releases",
+      "tag": "opencode",
+      "summary": "anomalyco は OpenCode v2.5.0 を公開した。リモート MCP サーバーへの接続を開いているディレクトリ間で1本にまとめるようになり、Copilot Auto に Efficiency、Balance、Intelligence の3つの tier が加わった。プラグインを制限する `plugin.use` ポリシーの判定が厳しくなった。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>1</strong> 件</span><span>新機能 <strong>9</strong> 件</span><span>不具合修正 <strong>11</strong> 件</span></p>\n\n- リモート MCP サーバーへの接続を、開いているすべてのディレクトリで1本に共有するようになった。多数のディレクトリを開くと数百の接続になっていた。サーバーごとに `pool: false` で無効にできる\n- Copilot Auto に Efficiency、Balance、Intelligence の tier を追加し、`COPILOT_GITHUB_TOKEN` の接続でもモデルの一覧を読み込めるようにした\n- Desktop の Home の検索で、最近のものだけでなくサーバー全体のセッションをタイトルで探せるようになった\n\n<div class=\"note\"><strong>更新時の注意</strong> <code>plugin.use</code> ポリシーは npm が実際にインストールするものを基準に判定する。Git や URL のプラグインは <code>github:acme/plugin</code> や <code>git+https://…</code> のように正確な取得元の allow ルールが必要で、<code>allow acme-*</code> のようなワイルドカードは一致せず、<code>deny *</code> の下ではブロックされる。</div>\n\n## 破壊的変更\n\n- `plugin.use` ポリシーの判定が厳しくなった。エイリアスは実際のパッケージ（`x@npm:pkg` は `pkg`）として判定し、npm が解釈できない指定は `plugin.use` の deny が1つでもあればブロックする\n\n## 新機能\n\n- 2026-07-28 版のプロトコルを使い、同じ設定のリモート MCP サーバーをディレクトリをまたいでプールする\n- Copilot Auto の tier を追加し、Copilot のチャット補完で Gemini の PDF 入力を対応と示さないようにした\n- Code Mode のツール検索で ASCII 以外の単語に一致し、Code Mode の `fetch` で `redirect: \"manual\"` と `\"error\"` に従うようにした\n- TUI のメディアビューアで `←` と `→` で項目を移り、`⇧` と矢印キーで5秒のシークや拡大画像の移動ができる\n- TUI の `artifact_publish` の権限確認で、公開先を表示する\n- Desktop の Settings → Workspaces からプロジェクトを閉じることができ、閉じたプロジェクトのタブも閉じる\n- SDK でペアのセッションが、サーバーのパスワードが変わるまでサインインしたままになる。`mcp_apps` を有効にした場合だけ使える試験的なエンドポイント `experimental.mcp.app.resource` と `experimental.mcp.app.call` を追加した\n\n## 主な不具合修正\n\n- 管理設定を起動時の環境ではなくマシンから解決するようにした。Windows はシステムドライブの `ProgramData`、macOS は OS から取得したアカウント名を使う\n- フォークと取り消しを境界時点の指示の状態から始め、取り消してもプロンプトキャッシュが残るようにした\n- 受け付けないモデルには `temperature`、`top_p`、`top_k` を送らず、Bedrock のリクエストはプロバイダーのリージョンで署名するようにした\n- Copilot の `user_request_timeout` を大きすぎるリクエストとして扱い、再試行ではなく圧縮で縮めるようにした",
+      "publishedAt": "2026-12-09"
+    },
+    {
+      "title": "OpenCode v2.5.1 をリリース、多数のタブを開いた Desktop の動作を軽くし、Claude Agent のプラン上限をクォータエラーとして扱う",
+      "url": "https://github.com/anomalyco/opencode/releases/tag/v2.5.1",
+      "source": "GitHub Releases",
+      "tag": "opencode",
+      "summary": "anomalyco は OpenCode v2.5.1 を公開した。Desktop のタイトルバーのタブ列の処理を見直し、多数のタブを開いたウィンドウでも反応が遅くならないようにした。Claude Agent のプラン上限は再試行せず、リセット時刻付きのクォータエラーとして報告する。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>2</strong> 件</span><span>不具合修正 <strong>6</strong> 件</span></p>\n\n- Desktop のタイトルバーのタブ列が、タブごとに他のすべてのタブの処理をしないようにし、多数のタブを開いても反応が保たれるようにした\n- 入力欄のモデルとエージェントの選択が、別のクライアントがセッションのモデルやエージェントを変えたときに追従するようになった\n- Claude Agent のプラン上限を、再試行せずリセット時刻付きのクォータエラーとして報告する\n\n## 改善\n\n- MCP Apps の `ui://` リソースを、モデルに渡すリソースの一覧から外した\n\n## 主な不具合修正\n\n- OpenAI の構造化された拒否をコンテンツフィルターの結果として終わらせ、拒否されたステップに「Provider blocked the response」と表示するようにした\n- 取り消しをその対象のメッセージの位置で切り、後ろにある待機中や割り込みのプロンプトが正しく残るようにした（TUI と Desktop）\n- 一時的なファイルの読み取りエラーで blob のハッシュの移行がファイルを落とさず、次回の起動で再試行するようにした\n- Windows で `.cmd` や `.bat` のコマンドに改行を含む引数を渡すと、適切に失敗するようにした（cross-spawn 7.1.2）",
+      "publishedAt": "2026-12-10"
+    }
+  ]
+}

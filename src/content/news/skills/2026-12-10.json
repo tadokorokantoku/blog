@@ -1,0 +1,15 @@
+{
+  "category": "skills",
+  "collectedAt": "2026-12-10T08:33",
+  "items": [
+    {
+      "title": "skill grilling の終了条件に、すべての事実を調べ終えることを加えた",
+      "url": "https://github.com/mattpocock/skills/commit/1fffdf0c54d934d4cde43044cdf7477ec5284dfd",
+      "source": "GitHub Commits",
+      "tag": "mattpocock-skills",
+      "publishedAt": "2026-12-09",
+      "summary": "mattpocock/skills の skill `grilling` で、セッションを終えられる条件に「すべての事実を調べ終えていること」が加わった。エージェントが未確認の事実を「未検証」の一覧に残したまま終了することはできなくなる。skill の追加や削除は無い。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>1</strong> 件</span><span>不具合修正 <strong>0</strong> 件</span></p>\n\n- skill `grilling` の終了条件に「すべての事実を調べ終えていること」を加えた\n- 確認していない事実を「未検証」の一覧に残したままセッションを終えることができなくなった\n\n## 新機能\n\n- `skills/productivity/grilling/SKILL.md` の終了条件の一文を変更した。変更前は「設計ツリーのすべての枝を訪れ、黙って仮定したものが残っていない」ときに終了としていたが、変更後はこれに「すべての事実を調べ終えている」が加わった。事実の調査はエージェントの役割で、環境から得られる事実はサブエージェントに調べさせ、利用者には尋ねないという既存の方針はそのまま残る。変更の要約は `.changeset/grilling-facts-looked-up.md` に patch として記録された\n\n## コミット\n\n- [1fffdf0](https://github.com/mattpocock/skills/commit/1fffdf0c54d934d4cde43044cdf7477ec5284dfd) grilling: done means every fact looked up (#1574)（12/9）"
+    }
+  ]
+}
