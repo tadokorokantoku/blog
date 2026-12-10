@@ -43,6 +43,27 @@
       "source": "X, @goccy54",
       "summary": "「今まで難しかったいろいろが変わる気がする」として、GitHubで go-linux を公開した。詳しい機能は投稿からは分からない。",
       "publishedAt": "2026-12-09T13:09:48Z"
+    },
+    {
+      "title": "Claude Managed Agentsの自動モード、ツール呼び出しを実行前に審査",
+      "url": "https://x.com/ClaudeDevs/status/2130819221160431840",
+      "source": "X, @ClaudeDevs",
+      "summary": "組み込みツールやMCPツールの呼び出しを実行前に審査するため、1件ずつ承認しなくてよくなったとされている。",
+      "publishedAt": "2026-12-10T00:17:45Z"
+    },
+    {
+      "title": "GitHub Nextが「Projections」を紹介、コードのdiffに代わる見せ方",
+      "url": "https://x.com/GitHubNext/status/2130811941010772209",
+      "source": "X, @GitHubNext",
+      "summary": "「Code diffs are kinda 🥱」という投稿で、gh.io/projections を案内している。内容の詳細は投稿からは分からない。",
+      "publishedAt": "2026-12-09T23:48:49Z"
+    },
+    {
+      "title": "Addy Osmani氏、Claude Explore + Profilesを公開",
+      "url": "https://x.com/addyosmani/status/2130925260404842690",
+      "source": "X, @addyosmani",
+      "summary": "コミュニティの成果物を閲覧してアレンジしたり、お気に入りをプロフィールに載せたりできる機能をリリースしたと発表した。",
+      "publishedAt": "2026-12-10T07:19:07Z"
     }
   ]
 }
