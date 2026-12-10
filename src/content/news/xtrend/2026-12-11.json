@@ -1,0 +1,34 @@
+{
+  "category": "xtrend",
+  "collectedAt": "2026-12-11T07:04+09:00",
+  "items": [
+    {
+      "title": "Claude Duetのリサーチプレビューが終了、Claude Codeとも連携",
+      "url": "https://x.com/claudeai/status/2131090969177334183",
+      "source": "X, @claudeai",
+      "summary": "メールやカレンダーなどを見て指示を待たずに作業に入る先回り型エージェント。Pro/Max/Ultra/Teamで150か国以上、ウェイトリスト不要で使えるとされている。ClaudeDevsによると、Claude Codeの新規セッション開始や既存セッションへのメッセージ送信もできる。",
+      "publishedAt": "2026-12-10T18:17:35Z"
+    },
+    {
+      "title": "オープンウェイトの配布に本人確認を求める法案が話題に",
+      "url": "https://x.com/MiaAI_lab/status/2130951183367856137",
+      "source": "X, @MiaAI_lab",
+      "summary": "法案が可決された場合、Hugging FaceやGitHubは対象モデルのアップロード・ダウンロードをする人の本人確認が必要になるとされている。法案の詳細は投稿からは確認できていない。",
+      "publishedAt": "2026-12-10T09:02:07Z"
+    },
+    {
+      "title": "Googleが、Gemini Ultraの契約でOpenCodeやHermes Agentなどにサインインできるように",
+      "url": "https://x.com/theo/status/2131121564796264820",
+      "source": "X, @theo",
+      "summary": "OpenCode、Hermes Agent、OpenClaw、Piなどのツールにサインインできるようになったとされている。Theo氏は「大きな落とし穴がある」と指摘している。",
+      "publishedAt": "2026-12-10T20:19:10Z"
+    },
+    {
+      "title": "ブラウザ標準より綺麗な両端揃え、fast-justifyを公開",
+      "url": "https://x.com/aidenybai/status/2131067668925120599",
+      "source": "X, @aidenybai",
+      "summary": "ブラウザ標準のtext-align: justifyが見づらかったため自作したライブラリで、描画時間は0.1ms未満とのこと。",
+      "publishedAt": "2026-12-10T16:45:00Z"
+    }
+  ]
+}
