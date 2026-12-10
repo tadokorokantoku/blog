@@ -1,0 +1,48 @@
+{
+  "category": "xtrend",
+  "collectedAt": "2026-12-10T15:57+09:00",
+  "items": [
+    {
+      "title": "MacでClaude Codeを常時動かすなら、SpotlightのインデックスがCodeフォルダを延々更新していないか確認を",
+      "url": "https://x.com/mhenrixon/status/2130361566247735634",
+      "source": "X, @mhenrixon",
+      "summary": "複数エージェントを24時間動かしていると、Spotlightが~/Codeを更新し続けて重くなるとの報告。同じ話題でkenn氏が、Spotlightやバックアップから外すべきフォルダ（~/.claude、~/.codex、~/Library/pnpmなど）の一覧を出している。",
+      "publishedAt": "2026-12-08T17:59:12Z"
+    },
+    {
+      "title": "Hermes Agent v1.0をリリース",
+      "url": "https://x.com/Teknium/status/2130397664890245569",
+      "source": "X, @Teknium",
+      "summary": "約1年の開発を経てHermes Agentのv1.0が公開されたと、Teknium氏が発表した。",
+      "publishedAt": "2026-12-08T20:22:38Z"
+    },
+    {
+      "title": "Messages APIとClaude Managed Agentsに非同期ツール",
+      "url": "https://x.com/ClaudeDevs/status/2130763921577726006",
+      "source": "X, @ClaudeDevs",
+      "summary": "Claudeがツールの完了を待たずに作業を続けられるようになった。テストスイートやデータ取り込みなど数分かかる処理向けとされている。",
+      "publishedAt": "2026-12-09T20:38:01Z"
+    },
+    {
+      "title": "Claude Code導入後、マージ数が7倍、リバート率は3分の1に",
+      "url": "https://x.com/ClaudeDevs/status/2130803209757458886",
+      "source": "X, @ClaudeDevs",
+      "summary": "6月から10月にかけて、Claude Codeと自社アプリ全体でマージされた変更数は7倍に増え、リバート率は3分の1に下がったとされている。",
+      "publishedAt": "2026-12-09T23:14:08Z"
+    },
+    {
+      "title": "merge・rebase・resetの違いとworktreeを動きで見比べる図解",
+      "url": "https://x.com/sora_biz/status/2130637095593230476",
+      "source": "X, @sora_biz",
+      "summary": "Gitの3コマンドの違いと、Claude CodeやCodexの並列開発で使うworktreeを1枚にまとめた図解。すぐ打てるコマンド早見表も付いている。",
+      "publishedAt": "2026-12-09T12:14:03Z"
+    },
+    {
+      "title": "goccy氏がGo向けライブラリgo-linuxを公開",
+      "url": "https://x.com/goccy54/status/2130651123749175299",
+      "source": "X, @goccy54",
+      "summary": "「今まで難しかったいろいろが変わる気がする」として、GitHubで go-linux を公開した。詳しい機能は投稿からは分からない。",
+      "publishedAt": "2026-12-09T13:09:48Z"
+    }
+  ]
+}
