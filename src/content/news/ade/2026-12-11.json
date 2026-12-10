@@ -1,0 +1,24 @@
+{
+  "category": "ade",
+  "collectedAt": "2026-12-11T08:32",
+  "items": [
+    {
+      "title": "v1.4.304: Orca、Codex と Antigravity のターミナルも使用上限で自動的にアカウントを切り替え、ボットごとにモデルと effort を設定可能に",
+      "url": "https://github.com/stablyai/orca/releases/tag/v1.4.304",
+      "source": "GitHub Releases",
+      "tag": "orca",
+      "summary": "Orca v1.4.304 では、使用上限に達した Codex と Antigravity のターミナルも自動でアカウントを切り替えるようになった。ボットごとにモデルと effort を設定でき、新しいワークツリーを作る既定のホストも選べる。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>8</strong> 件</span><span>不具合修正 <strong>9</strong> 件</span></p>\n\n- 使用上限に達した Codex と Antigravity のターミナルやターミナルワーカーが、自動で次のアカウントに切り替わる。待機中のものはすぐに、処理中のものはターンの終了後に移り、作業を続ける\n- ボットごとに、エージェントの既定とは別のモデルと effort を設定できる\n- Settings > General > Workspaces の Default host for new worktrees で、新しいワークツリーを作るホストを選べる\n\n## 新機能\n\n- **Codex と Antigravity のターミナルの自動アカウント切り替え**: Claude のターミナルは v1.4.302 から対応していた。各ターミナルは切り替え後に中断したところから続ける\n- **ボットごとのモデルと effort**: Bot Settings でチャットと同じ選択画面から設定し、ターミナルからは `orca bot set` で変更できる。ボットが新しいボットを提案するときにモデルと effort も提案できる。ボットの既定を使うチャットは次のターンから変更が反映される。開いたボットのチャットのタブは自動で閉じなくなり、複数の質問がある確認カードでは1問を飛ばせる\n- **新しいワークツリーの既定のホスト**: 現在のワークスペースに従う代わりに、ペアリングした Orca サーバー、SSH ホスト、このコンピューターのいずれかで新しいワークツリーを始められる。設定画面と `Cmd+J` から検索できる\n- **ページをペインに合わせる**: ブラウザのメニューに、横に広いページを狭い分割画面に合わせて縮小する切り替えを追加した。サイズを変えても合わせ続け、サイトごとに設定を記憶する\n- **使用量の表示の対象を拡大**: Grok Build 2.0、Z.ai と BigModel の Team Coding Plan、Cursor の統合された 2.x CLI の使用量を表示する。Kimi の使用量はトークンの更新をまたいで引き継がれ、Accounts の一覧では各アカウントのリセット時刻がバーの下に表示される\n- **リモートホストとスマートフォンのペアリング**: Settings > Mobile が選択中のホストに連動し、リモートやヘッドレスの Orca 向けのペアリング用 QR コードを作成して、そこに追加したスマートフォンを管理できる\n- **スマートフォンアプリの改善**: 長いチャットや Home の Agents タブのスクロール、大きな差分の表示、問題が起きた画面の復帰、Android での入力やターミナルの反応を改善した。アプリストアからの更新で配布され、約2日後に提供される\n- **UX の改善**: 新しいプロファイルでは Queue follow-ups が無効の状態で始まり、応答中に送ったメッセージは実行中のターンに加わる。名前を変えた後はワークスペースのタイトルにフォーカスが戻る",
+      "publishedAt": "2026-12-10"
+    },
+    {
+      "title": "release/2026-12-10: Threadbear、Google AI Ultra の Antigravity のログインで Claude のモデルを選択可能に、Google のクォータを行ごとに表示",
+      "url": "https://threadbear.mikecann.app/changelog",
+      "source": "Threadbear Changelog",
+      "tag": "threadbear",
+      "summary": "Threadbear の 2026-12-10 のリリースで、Google の agy をインストールした環境では、Google AI Ultra の Antigravity のログインで Claude Opus 5.5 と Sonnet 5.5 を選べるようになった。Usage では Gemini のモデルと Claude、GPT のモデルのクォータが別々の行で表示される。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>1</strong> 件</span><span>不具合修正 <strong>7</strong> 件</span></p>\n\n- Google の agy をインストールしていれば、Google AI Ultra の Antigravity のログインでモデルの選択画面に Gemini のモデルと並んで Claude Opus 5.5 と Sonnet 5.5 が表示される\n- Usage で Gemini のログインを選ぶと、Gemini のモデルと、Claude と GPT のモデルがそれぞれ別の行に表示され、5時間と1週間の枠を個別に持つ\n- ファイルのパスバーで上の階層に移ると、元の場所が薄いグレーで残り、クリックして戻れる\n\n## 新機能\n\n- **Google のプランでの Claude のモデル**: agy を入れた環境で、Google AI Ultra の Antigravity のログインから Claude Opus 5.5 と Sonnet 5.5 を選べる\n\n## 変更\n\n- **Google のクォータを行ごとに表示**: 一方の枠を使い切っても、もう一方のモデルは動き続ける\n- **パスバーの戻り道**: Back と Forward はパスバーの先頭に移った",
+      "publishedAt": "2026-12-10"
+    }
+  ]
+}

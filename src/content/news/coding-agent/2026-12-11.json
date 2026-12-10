@@ -1,0 +1,131 @@
+{
+  "category": "coding-agent",
+  "collectedAt": "2026-12-11T08:32",
+  "items": [
+    {
+      "title": "Claude Code v2.1.345 をリリース、失敗・停止したワークフローの再開と `/changelog` を追加、auto モードがサンドボックス内の Bash も確認対象に",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.345",
+      "source": "GitHub Releases",
+      "tag": "claude-code",
+      "summary": "Anthropic は Claude Code v2.1.345 を公開した。失敗または停止したワークフローを `/workflows` で `p` を押して再開できるようになり、`/release-notes` は検索できる `/changelog` に変わった。auto モードではサンドボックス内の Bash コマンドも他のコマンドと同様に確認対象になり、セルフホストランナーには破壊的変更が複数入った。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>8</strong> 件</span><span>新機能 <strong>16</strong> 件</span><span>不具合修正 <strong>52</strong> 件</span></p>\n\n- 失敗または停止したワークフローを `/workflows` で `p` を押して再開できる。完了済みのエージェントは再実行されない\n- auto モードがサンドボックス内の Bash コマンドも他のコマンドと同じく確認するようになり、`sandbox.autoAllowBashIfSandboxed` では承認されなくなった\n- セルフホストランナーで git に渡す内容、`--base-dir`、`--hooks-dir`、`--system-prompt` の扱いなどが変わった\n\n<div class=\"note\"><strong>更新時の注意</strong> 管理対象の <code>sandbox</code> 設定に不正な値があると、無視されずにコマンドの制限や起動の停止につながる（<code>claude doctor</code> で大半を確認できる）。Workforce Identity の管理者は、利用者が更新する前に <code>/gateway-sign-in/callback</code> で終わるリダイレクト先を ID プロバイダーに登録する必要がある。セルフホストランナーで独自の <code>git</code> スクリプトを使っている場合や、TLS を検査するプロキシの背後で使っている場合は設定の見直しが必要になる。</div>\n\n## 破壊的変更\n\n- 管理対象の `sandbox` 設定に不正な値があると、無視されずにコマンドを制限したり起動を止めたりする（2.1.283 以降の変更）。`claude doctor` がこうした値の大半を一覧表示する\n- Workforce Identity の管理者は、利用者が更新する前に `/gateway-sign-in/callback` で終わるリダイレクト先を ID プロバイダーに登録しないと、利用者がサインインできない\n- auto モードはサンドボックス内の Bash コマンドも他のコマンドと同様に確認する。`sandbox.autoAllowBashIfSandboxed` では承認されなくなり、`Bash` 全体への ask ルールも適用される\n- セルフホストランナー: Claude Code が git に渡す内容が変わった。git の代わりに独自のスクリプトを置いて未知の操作を止めている場合、セッションやプラグインのインストールが失敗することがある\n- セルフホストランナー: macOS と Linux で、ランナーの `--base-dir` を編集できる対象が変わった。他のサンドボックス内のセッションは、そのディレクトリで開始するか、ユーザー設定またはマネージド設定で許可する必要がある\n- セルフホストランナー: `--hooks-dir` のフォルダが60秒間応答しない場合やエラーになった場合、ランナーやセッションの起動に失敗することがある\n- セルフホストランナー: ラッパーの `--system-prompt` や `--append-system-prompt` のテキストはサーバー側のプロンプトに追加される（2.1.283 での変更）。置き換えるにはフラグの `-file` 形式を使う\n- セルフホストランナー: TLS を検査するプロキシの背後で Anthropic 管理の git を使う場合、`GIT_SSL_NO_VERIFY` では足りないことがあるため、`GIT_SSL_CAINFO` に CA ファイルを指定する（2.1.283 以降）\n\n## 新機能\n\n- 失敗したワークフローや停止したワークフローを、`/workflows` で `p` を押して再開できる。完了済みのエージェントは再実行されない\n- フルスクリーンモードで、開始位置をクリックしてから終了位置を Shift キーを押しながらクリックすると、ドラッグせずにテキストを選択できる\n- サブスクリプションの利用者向けに、fast モードが使用クレジットを消費することを起動時と `/fast` で知らせる\n- セーフガードが暗号解読と判定したメッセージでは、Fable 5.2 は Fable 5.1 に、Opus 5.5 は Opus 5 に自動でモデルを切り替える\n- Anthropic の Enterprise Admin Console で管理する組織向けに、`/login` に Workforce Identity（Vertex AI）と Microsoft Entra ID（Foundry）でのサインインを追加した。gcloud や az に代わる手段となる\n- マネージド設定に `permissions.webFetchAllowRulesSkipAsk` を追加した。許可したサイトは、他のサイトすべてを確認するルールがあっても確認なしで取得する\n- マネージド設定に `sandbox.allowManagedExcludedCommandsOnly` を追加した。サンドボックスからのコマンド除外を管理者のみに制限する\n- ツール、権限、Stop の各フックが受け取る値に `model` と `context_window.context_window_size` を加えた\n- OpenTelemetry に、どのプロバイダーでも同じ名前でモデルを示す `canonical_model`、リクエストごとのコストとコンテキストウィンドウのサイズ、読み込めなかったプラグインのイベントを加えた\n- Bedrock と Vertex で、リージョンの設定がモデルに合わない場合や、モデル設定の一部にだけ `[1m]` が付いている場合に警告する\n- VS Code 拡張機能: 最近のターミナルのコマンドと出力、開いているタブの一覧を Claude が参照するツールを追加した。権限ルールでそれぞれ確認制にしたり無効にしたりできる\n- Claude Code on the web: 多くの新しいクラウドセッションと Remote Control セッションで、実行中のサブエージェントのパネルにメッセージ欄が付いた（Remote Control は v2.1.339 以降が必要）\n- Claude Code on the web: セルフホスト環境で、失敗したランナーを避けて待機しているセッションを、管理者が「Retry on any runner」で再試行できる\n- Remote Control: claude.ai/code のモデルメニューに Fast モードの切り替えを追加した（v2.1.340 以降が必要）\n- セルフホストランナー: セッション開始の各段階にかかった時間と、失敗した `PreToolUse` フックが確認しなかったツール呼び出しのログとメトリクスを加えた\n- セルフホストランナー: Anthropic が対象セッションでランナーの起動試行を停止したときと、`--exec-path` に実行できないファイルが指定されたときに警告する\n\n## 主な変更\n\n- `/release-notes` を `/changelog` に変更した。前回の更新以降の変更を表示し、検索もできる。旧名も引き続き使える\n- plan モードでは、Explore と Plan のエージェントを使うかどうかを Claude が判断し、適切な進め方が明確でない場合にだけ plan モードを提案する\n- Claude が質問した後は、同じ応答で予定していた他の操作を実行せず、回答を踏まえて改めて判断する\n- `claude login` と `claude logout` は、セッションを始める代わりに `claude auth login` と `claude auth logout` を案内する\n- auto モードは skill、コマンド、エージェントのフックによる承認を無視する。設定やプラグインのフックは引き続き承認できる\n- 起動時にプロンプトが最大2秒早く表示される\n\n## 主な不具合修正\n\n- Node.js 18 と 20 で `npm install` を実行すると、6月のバージョンである 2.1.197 が入る問題を修正した。バージョンを固定しなければ最新版が入る\n- MCP ツールが1回のリクエストに収まらないほど大きい場合に、会話が「Prompt is too long」のまま止まる問題を修正した\n- 設定を直した後も MCP サーバーが最大15分間読み込まれない問題を修正した\n- `/model` が Bedrock、Vertex、Foundry でアカウントが使えないモデルのままになる問題を修正した\n- 並列のサブエージェントの Bash コマンドが、`git status` の遅いリポジトリで数分待たされることがある問題を修正した\n- Windows で、日本語、中国語、韓国語のコマンド出力が文字化けする問題を修正した",
+      "publishedAt": "2026-12-11"
+    },
+    {
+      "title": "Claude Duet が研究プレビューを終了、Pro、Max、Ultra、Team プランでウェイトリストなしで利用可能に",
+      "url": "https://claude.com/ja/changelog/claude-duet-out-of-research-preview",
+      "source": "Claude Changelog",
+      "tag": "claude-code",
+      "summary": "Anthropic は、接続済みのメールやカレンダーを確認して指示を待たずにタスクを始めるエージェント Claude Duet の研究プレビューを終了した。Pro、Max、Ultra、Team の各プランで、iOS、Android、Mac、Web からウェイトリストなしで使える。Team プランでは2026年12月17日に有効化される。",
+      "detail": "- Claude Duet が研究プレビューを終了し、ウェイトリストなしで利用できるようになった\n- 対象は Pro、Max、Ultra、Team の全プランで、iOS、Android、Mac、Web から使える。EEA、英国、スイスは対応を進めている段階にある\n- Team プランでは2026年12月17日に有効化される。オーナーはそれより早く有効化することも、無効のままにすることもできる\n\n## 研究プレビューからの変更\n\n研究プレビューで得た知見をもとに、次の4点を改善したとしている。\n\n- より多くの作業を完了できる\n- 割り込みの頻度を減らした\n- 他の Claude 製品との統合を深めた\n- 実行中の内容をより詳しく確認できる\n\n## 確認の扱い\n\nメールの送信や購入などの重要な操作の前には確認を求める設計になっている。ただし、スケジュール済みのタスクを実行する場合など、事前に確認しないケースもある。",
+      "image": "https://assets.claude.com/fc85f6bedfcf8916dc82ae0ec0863577381db6bc.png?rect=0%2C72%2C3840%2C2016&w=2400&h=1260&fit=crop",
+      "publishedAt": "2026-12-10"
+    },
+    {
+      "title": "Codex CLI 0.176.0 をリリース、承認リクエストを既定で利用者に直接送るように変更、アーカイブ済みチャットの検索と復元に対応",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0",
+      "source": "GitHub Releases",
+      "tag": "codex",
+      "summary": "OpenAI は Codex CLI 0.176.0 を公開した。承認リクエストは既定で利用者に直接届くようになり、自動レビューは `approvals_reviewer` で引き続き使える。Agents の一覧からアーカイブ済みのチャットを検索して `R` で復元できるようになり、複数の画像ファイルの一括貼り付けにも対応した。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>1</strong> 件</span><span>新機能 <strong>5</strong> 件</span><span>不具合修正 <strong>6</strong> 件</span></p>\n\n- 承認リクエストが既定で利用者に直接届くようになった。自動レビューは `approvals_reviewer` で引き続き使える\n- Agents の一覧からアーカイブ済みのチャットを検索して履歴を参照し、`R` を押して復元できる\n- 複数の画像ファイルを一度に貼り付けられ、トランスクリプトのページャーで画像を表示できる\n\n<div class=\"note\"><strong>更新時の注意</strong> 承認リクエストの自動レビューを使っていた場合は、既定で利用者に直接届く動作に変わるため、引き続き使うには <code>approvals_reviewer</code> を設定する。</div>\n\n## 破壊的変更\n\n- 承認リクエストの既定の送り先が利用者に変わった。自動レビューは `approvals_reviewer` で使える\n\n## 新機能\n\n- Agents の一覧からアーカイブ済みのチャットを検索し、履歴を参照して `R` で復元できる\n- 複数の画像ファイルの一括貼り付けと、トランスクリプトのページャーでの画像表示に対応した\n- `config_tools` を有効にすると、提案された推論の effort とサブエージェントの上限を編集して承認でき、現在のセッションだけに適用するか既定値として保存するかを選べる\n- 対応するターミナルでは、ペインを復元するときに保存済みのローカルの Codex の会話を開き直せる\n- `codex exec --json` がメッセージのフェーズとサブエージェントの作成イベントを出力する\n\n## 主な不具合修正\n\n- スレッドを切り替えたときに、ストリーミング中の応答の一部が欠けたり、送信待ちの入力が別の会話に送られたりする問題を修正した\n- Cloud セッションが再接続後に完了済みの応答と送信待ちの入力を復元するようにした\n- HTTP や stdio での探索リクエストを拒否する旧来の MCP サーバーに再び接続できるようにした\n- Git がレビュー対象を解決できない場合、`codex exec review` が止まらずにエラーで終了するようにした\n- TypeScript SDK の利用者が、型宣言の解決のために MCP SDK を別途インストールする必要がなくなった",
+      "publishedAt": "2026-12-11"
+    },
+    {
+      "title": "ChatGPT の Web 版と Codex Web でエラー率が上昇、約1時間にわたり影響",
+      "url": "https://status.openai.com/incidents/01M9FMQASSJSZ0Q3SJ4NW2ZMPN",
+      "source": "OpenAI Status",
+      "tag": "codex",
+      "summary": "12月10日、ChatGPT の Web 版と Codex Web でエラー率が上昇した。会話や Dots、Projects の読み込み、ファイルのダウンロード、ChatGPT Work などにも影響し、約1時間後に復旧した。OpenAI は原因を特定したとしているが、内容は公表していない。",
+      "detail": "- 影響範囲: ChatGPT の Web 版（会話、Dots、Projects、GPTs、Pages、Space、Sites、Admin Console へのアクセス、ファイルのダウンロード）、ChatGPT Work、Codex on Web\n- 影響時間: 日本時間12月10日18時33分から19時36分ごろまでの約1時間\n- 原因: OpenAI は原因を特定して修正を展開したとしているが、原因の内容は公表していない\n\n## 時系列（日本時間）\n\n- 18:33 ChatGPT の Web 版での会話と Dots の読み込みエラー、ChatGPT Work のセットアップの失敗について調査を開始\n- 19:04 原因を特定し、修正の展開を開始。会話、Dots、Projects、GPTs、Pages、Sites の読み込み、Admin Console へのアクセス、ファイルのダウンロード、ChatGPT Work と Codex Web の利用に支障が出る場合があると案内\n- 19:33 緩和策を適用し、回復を監視。ChatGPT Work は概ね回復\n- 19:36 影響のあった機能と Codex Web のエラー率が通常に戻った\n- 19:40 解決",
+      "publishedAt": "2026-12-10"
+    },
+    {
+      "title": "Google、音声認識モデル Gemini Transcribe 1 と Gemini Transcribe Live 1 を Gemini API で公開",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+      "source": "Google Blog",
+      "tag": "gemini",
+      "summary": "Google は音声認識モデル Gemini Transcribe 1 と Gemini Transcribe Live 1 を発表し、Google AI Studio と Gemini API で提供を始めた。前者は最長8時間の録音の文字起こしに、後者はリアルタイムのストリーミングに対応する。どちらも最大1,000語のカスタム語彙を登録できる。",
+      "detail": "- `gemini-transcribe-1` は録音済みの音声向けで、最長8時間の音声、単語単位のタイムスタンプ、15分以内の録音での最大8人の話者分離に対応する\n- `gemini-transcribe-live-1` はリアルタイムのストリーミング向けで、88言語と 8 kHz の電話音声、雑音の多い環境での認識を強化した\n- どちらも従来の `gemini-3.5-transcribe` 系からそのまま置き換えられ、最大1,000語のカスタム語彙を登録できる\n\n## Gemini Transcribe 1\n\nInteractions API と `generateContent` API で使える。最大93言語に対応し、音声による修正（`source_text`）を含む Smart transcription を備える。有料枠の料金は `gemini-3.5-transcribe` より37%安く、100万トークンあたり音声入力が1.25ドル、テキスト出力が7.50ドル（1分あたり約0.0032ドル）。Artificial Analysis での非ストリーミングの単語誤り率（WER）は2.6%から2.2%に下がった。\n\n## Gemini Transcribe Live 1\n\nGemini Live API で `gemini-3.5-transcribe-live` から置き換えて使える。応答の切り替わりの遅延を短くし、8 kHz（`audio/pcm;rate=8000`）と 16 kHz（`audio/pcm;rate=16000`）の電話音声と雑音のある環境での精度を高めた。最長10分のセッションで、複数ターンにわたる音声での修正に対応する。Voice Arena ではストリーミングの WER とエンティティの正確さで1位、Artificial Analysis ではストリーミングの WER が2.6%（全体3位）としている。\n\n## 提供範囲\n\n開発者と法人の顧客は、Google AI Studio と Gemini API から両モデルを利用できる。Gemini アプリと YouTube にも順次導入される。両モデルは、Gemini の音声モデルで新しい命名方式を採用した最初のモデルとなる。",
+      "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini_transcribe_bundle__blog-header.width-1300.jpg",
+      "publishedAt": "2026-12-11"
+    },
+    {
+      "title": "Gemini アプリに any.do、Read AI、GoDaddy など新たな連携アプリを追加、連携アプリは70以上に",
+      "url": "https://blog.google/innovation-and-ai/products/gemini-app/connected-apps/",
+      "source": "Google Blog",
+      "tag": "gemini",
+      "summary": "Google は Gemini アプリで使える連携アプリを追加し、累計で70以上になったと発表した。any.do でのカレンダーと ToDo の管理、Read AI での会議の要約、GoDaddy でのドメインの空き状況の確認などを、Gemini から依頼できる。",
+      "detail": "- Gemini アプリの連携アプリは累計で70以上になった\n- 新たに any.do、Read AI、GoDaddy、Hublocal、Realtor.com、Calm、Cost Plus Drugs を追加し、本日から順次提供する\n- Gemini の設定から連携するか、チャットで `@` を付けてアプリ名を入力すると使える\n\n## 追加された連携アプリ\n\n- 仕事と生産性: any.do でカレンダーと ToDo リストを管理し、Read AI で会議の要約を得る\n- ビジネスと制作: GoDaddy でドメインの空き状況を確認し、Hublocal で店舗の分析情報を見る\n- 住まい: Realtor.com で住宅を探す\n- 健康: Calm を使い、Cost Plus Drugs で薬の価格と近くの薬局を比較する\n\n今後は Gemini アプリと検索で、Apple Health などの健康アプリと連携してフィットネスの情報を得られるようにする予定としている。",
+      "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Gemini_Connected_Apps_social.max-1440x810.png",
+      "publishedAt": "2026-12-11"
+    },
+    {
+      "title": "Antigravity CLI v1.5.28 をリリース、`agy login` と `agy logout` を追加し、使用量の表示とリモートでの swarm ボードに対応",
+      "url": "https://antigravity.google/changelog",
+      "source": "Antigravity Changelog",
+      "tag": "gemini",
+      "summary": "Google は Antigravity CLI 1.5.28 を公開した。シェルから直接サインインとサインアウトができる `agy login` と `agy logout` が加わり、コンテキストやモデルのクォータを表示する Usage Indicators の設定が入った。プロキシの解決や MCP の OAuth などで26件の不具合を修正した。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>6</strong> 件</span><span>不具合修正 <strong>26</strong> 件</span></p>\n\n- `agy login`（`--no-browser`、`--status`）と `agy logout` で、対話型の TUI を開かずにシェルから直接サインイン、認証状態の確認、サインアウトができる\n- `/config` の Usage Indicators（`settings.json` の `usageIndicators`、既定は無効）で、コンテキストの使用量、モデルの残りクォータ、クォータのリセットまでの時間を表示できる\n- `--remote-agent` のセッションで、ライブの `/swarm` ボードと実行中の項目のトレイに対応した\n\n## 新機能\n\n- **`agy login` と `agy logout`**: ブラウザでの OAuth でサインインし、SSH やヘッドレスの Linux ではコードを貼り付ける方法に自動で切り替わる。`--status` はサインイン済みなら0、そうでなければ1で終了する\n- **ターミナルの進捗表示**: 対応するターミナルでは、セッションが操作を必要とするときに OSC 9;4 の進捗バーを表示する。`AGY_CLI_OSC94=on|off` で切り替えられる\n- **Usage Indicators**: `context` でプロンプト下の区切り線にコンテキストの使用量（`ctx 420k/1M` など）を、`quota` で使用中のモデルの残りクォータを、`reset` で個人アカウントのクォータのリセットまでの時間を表示する\n- **Orchestrator のモデル選択**: Gemini Enterprise、Vertex AI の従量課金、ADC のセッションで、planner と executor のモデルを選べる。管理者が既定のモデルを無効にしても Orchestrator を使い続けられる\n- **リモートでの swarm ボード**: `--remote-agent` のセッションで、リモートのサンドボックスの swarm ボードを順次取得して表示する。停止中のサンドボックスはバックグラウンドの確認では起動しない\n- **`agy acp` でのターン単位の分岐**: `session/fork` で `_meta.jetbrains.air.fork`（`messageId`）を指定すると、そのメッセージを含むターンの後から会話を分岐できる\n\n## 主な改善\n\n- マルチコアのマシンで、CLI のプロセスの既定の `GOMAXPROCS` を4に抑え、CPU とメモリの使用量を減らした。シェルコマンドや MCP のサブプロセスが受け取る環境変数は変わらない\n- `agy plugin validate` が、Marketplace のバンドルから外れる `.` で始まるパスや `__pycache__` の下にあるファイルを警告する\n- 事前登録した OAuth クライアントを MCP サーバーと認可サーバーの URL に結び付け、MCP の OAuth の安全性を高めた\n\n## 主な不具合修正\n\n- `ALL_PROXY` を無視するなど、プロキシの解決に関する問題を修正した\n- ターンを取り消した後、サブエージェントやバックグラウンドのタスクが動いていると、後続のプロンプトが送られないままになる問題を修正した\n- サインアウトやアカウントの切り替えの後も、プラグインの MCP サーバーが以前のアカウントのセッションや認証情報を使い続ける問題を修正した",
+      "publishedAt": "2026-12-10"
+    },
+    {
+      "title": "GitHub Copilot でプログラムによるツール呼び出しをパブリックプレビューで提供、CLI、Copilot アプリ、SDK で利用可能",
+      "url": "https://github.blog/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/",
+      "source": "GitHub Changelog",
+      "tag": "copilot",
+      "summary": "GitHub は、モデルが短い JavaScript のプログラムを書いて複数のツール呼び出しをまとめて実行する機能を、Copilot CLI、Copilot アプリ、Copilot SDK でパブリックプレビューとして公開した。モデルとの往復を減らし、コンテキストに入る情報とトークンの消費を抑える。既定では無効になっている。",
+      "detail": "- モデルがツールを1回呼ぶたびに応答を返す代わりに、短い JavaScript のプログラムを書き、`run_program` ツールで依存する呼び出しの連鎖、繰り返し、大きな出力の絞り込みを行って最終結果だけを返す\n- プログラムは Copilot のランタイムに組み込まれた制限付きの JavaScript 環境で動き、既存のツール以外からファイルシステム、ネットワーク、シェルには直接アクセスできない\n- パブリックプレビューの間は既定で無効で、全プランで使える\n\n## 有効にする方法\n\n- **Copilot CLI（v1.0.123 以降）**: `/settings programmaticToolCalling on` を実行するか、`/settings` の Behavior で `programmaticToolCalling` を切り替えて再起動する\n- **Copilot アプリ（v1.7.0 以降）**: Settings → Experimental で Programmatic tool calling を有効にする。新しいセッションから適用される\n- **Copilot SDK（v2.0.11 以降）**: セッションのオプションで `tools.programmaticToolCalling.enabled` を `true` にする\n\n## 権限と提供範囲\n\nプログラムとプログラムが呼ぶツールは、いずれも通常の権限の確認、フック、サンドボックスの設定を通る。Copilot Business と Copilot Enterprise では、組織の既存の Copilot のポリシーに従う。",
+      "image": "https://blog.github.com/changelog-social/new-releases.jpg",
+      "publishedAt": "2026-12-11"
+    },
+    {
+      "title": "GitHub Copilot の画像生成が一般提供に、GPT Image 2.5 Flare で生成した画像をプロジェクトに保存",
+      "url": "https://github.blog/changelog/2026-12-10-image-generation-in-copilot-ga/",
+      "source": "GitHub Changelog",
+      "tag": "copilot",
+      "summary": "GitHub Copilot の画像生成が一般提供になった。チャットで説明した画像を GPT Image 2.5 Flare で生成し、会話内でプレビューしてプロジェクトに保存する。VS Code、Copilot アプリ、Copilot CLI、github.com のクラウドの Copilot で使え、AI クレジットを消費する。",
+      "detail": "- チャットで必要な画像を説明すると、GPT Image 2.5 Flare で生成し、会話内でプレビューしてプロジェクトに保存する\n- 同じ会話で修正を指示でき、生成・編集した画像に「Made with AI」の透かしを入れることもできる\n- 画像生成はセッションのモデルとは別に課金され、AI クレジットに計上される\n\n## 使える環境\n\nCopilot Pro、Copilot Pro+、Copilot Business、Copilot Enterprise の利用者が対象。Visual Studio Code、GitHub Copilot アプリ、GitHub Copilot CLI、github.com のクラウドの Copilot でセッションを開き、作りたい画像を説明すると使える。プロトタイプのモックアップや README の図を、別のツールに切り替えずに作れるとしている。\n\n組織と Enterprise のオーナーによるアクセスの管理方法と課金の詳細は、GitHub のドキュメントで案内している。",
+      "image": "https://blog.github.com/changelog-social/new-releases.jpg",
+      "publishedAt": "2026-12-11"
+    },
+    {
+      "title": "GitHub Desktop 4.0 をリリース、Copilot が変更を分割してコミットを作成、アカウントごとにコミットの名前とメールを設定可能に",
+      "url": "https://github.blog/changelog/2026-12-10-github-desktop-4-0-account-aware-authorship-and-copilot-assisted-commits-ga-ga/",
+      "source": "GitHub Changelog",
+      "tag": "copilot",
+      "summary": "GitHub Desktop 4.0 では、選んだ変更を Copilot が計画して分割し、それぞれにメッセージを付けたコミットを作る Copilot-assisted commits が加わった。アカウントごとにコミットの名前とメールを設定でき、リポジトリは割り当てたアカウントの名義でコミットするようになった。",
+      "detail": "- Copilot-assisted commits: 含めたい変更を選ぶと、Copilot が計画して分割し、それぞれにメッセージを付けたコミットを作る。全 Copilot プランで使える\n- アカウントごとにコミットの名前とメールを設定でき、そのアカウントを割り当てたリポジトリは自動でその名義でコミットする\n- 他の Git アプリにも同じ名義を使わせる設定を選べる。既定では無効\n\n## アカウントごとのコミットの名義\n\nGitHub Desktop 3.7.0 からは個人と仕事のアカウントを並べてサインインでき、同じホストで複数のアカウントも使えるようになっていた。これまではリポジトリに割り当てたアカウントでサインインしても、コミットには Git の設定の名前とメールが使われ、仕事のリポジトリのコミットに個人のメールが入ることがあった。4.0 では次のことができる。\n\n- アカウントごとにコミットの名前とメールを設定する。他の Git アプリが使う名義は変わらない\n- Accounts の設定から、どのリポジトリでそのアカウントを使うかを選ぶ\n- 新しいリポジトリを作るときにアカウントを選ぶ\n- ターミナルやエディターでも同じ名義を使うよう、外部の Git アプリと共有する（オプトイン）\n\n## Copilot-assisted commits\n\nこれまで Copilot は1回のコミットのメッセージを書くことができた。新機能では Copilot がコミットの計画、分割、作成まで行う。Git の操作は利用者が管理し、問題が起きても元に戻せるとしている。",
+      "image": "https://blog.github.com/media/changelog/github-desktop-4-0-account-aware-authorship-and-copilot-assisted-commits-ga-ga/header.png",
+      "publishedAt": "2026-12-11"
+    },
+    {
+      "title": "GitHub Copilot アプリで Word、Excel、PowerPoint のファイルを作成・編集可能に、パブリックプレビューで提供",
+      "url": "https://github.blog/changelog/2026-12-09-create-and-edit-word-excel-and-powerpoint-files-in-the-github-copilot-app/",
+      "source": "GitHub Changelog",
+      "tag": "copilot",
+      "summary": "GitHub Copilot アプリで、Word、Excel、PowerPoint のファイルを扱えるようになった。Copilot にファイルの作成を頼むか OneDrive や SharePoint のリンクを渡すと、会話の横のキャンバスで開き、自分で編集したり Copilot に変更を頼んだりできる。パブリックプレビューとして提供する。",
+      "detail": "- Copilot にファイルの作成を頼むか、OneDrive や SharePoint の既存のファイルのリンクを渡すと、会話の横のキャンバスで開く\n- キャンバスでは自分で編集したり Copilot に変更を依頼したりでき、他の人との同時編集にも対応する\n- Copilot for Individuals のプランでは既定で有効、Copilot for Business と Copilot for Enterprise では既定で無効\n\n## 使い方と条件\n\nCopilot アプリで Microsoft アカウントにサインインして接続する。キャンバスでのファイルの操作には Microsoft 365 のアカウントを使い、Microsoft 365 Copilot のライセンスを持つ利用者は、Copilot に新しいファイルの作成やファイルの直接の変更を頼める。ファイルへのアクセスは Microsoft 365 の権限で管理され、新しいファイルは OneDrive に保存される。\n\nこの機能は GitHub Copilot のポリシーで制御する。製品計画の作成、リリースのプレゼンテーション、プロジェクトのデータの分析を、ソフトウェアを作るのと同じ場所で行えるとしている。",
+      "image": "https://blog.github.com/media/changelog/create-and-edit-word-excel-and-powerpoint-files-in-the-github-copilot-app/copilot-app-excel-canvas-header.png",
+      "publishedAt": "2026-12-10"
+    },
+    {
+      "title": "GitHub の Issue artifacts が一般提供に、エージェントが作った計画や調査を Issue に添付",
+      "url": "https://github.blog/changelog/2026-12-10-issue-artifacts-ga/",
+      "source": "GitHub Changelog",
+      "tag": "copilot",
+      "summary": "GitHub は、エージェントが作った計画、調査、リンク、図などを Issue に直接添付できる Issue artifacts を一般提供にした。GitHub Copilot アプリのセッションで作ったアーティファクトは Issue に自動で添付され、他のコーディングエージェントも `gh issue artifact` コマンドで扱える。",
+      "detail": "- エージェントが作った成果物などを Issue に直接添付でき、コーディングエージェントに作業の文脈を渡し、チームの記録として残せる\n- 一般提供に合わせ、全画面表示、Copilot アプリでの HTML アーティファクトの作成・編集・表示、Slack のスレッドからの Issue 作成とスレッドの自動添付に対応した\n- GitHub CLI を使うエージェントや開発ツールは、`gh issue artifact` でアーティファクトの作成、編集、一覧、表示、ダウンロード、削除ができる\n\n## 使い方\n\n- github.com では Issue を開いて Add artifact ボタンを押す\n- GitHub Copilot アプリでは Issue の作業中にセッションに計画や HTML のモックアップなどの作成を頼むと、作られたアーティファクトが Issue に自動で添付される\n- Slack の GitHub アプリで Slack のスレッドから Issue を作ると、スレッドがアーティファクトとして添付される。Teams のアプリにも対応する予定\n\n## 提供範囲\n\ngithub.com の GitHub Free、GitHub Team、GitHub Enterprise Cloud で使える。GitHub Enterprise Server はバージョン 3.25 で対応し、データ所在地を指定した GitHub Enterprise Cloud には2027年初めに対応する予定。",
+      "image": "https://blog.github.com/media/changelog/issue-artifacts-ga/hero.png",
+      "publishedAt": "2026-12-11"
+    },
+    {
+      "title": "GitHub Copilot で性能が低下しモデルが表示されない障害、約1時間で復旧",
+      "url": "https://www.githubstatus.com/incidents/t1q0vzcsl87y",
+      "source": "GitHub Status",
+      "tag": "copilot",
+      "summary": "12月10日、GitHub Copilot で性能が低下し、モデルが表示されない障害が起きた。GitHub はサーバー側の変更を行い、約1時間後に解決とした。問題が続く場合はエディター、CLI、Copilot アプリを完全に再起動するよう案内しており、原因は後日公表するとしている。",
+      "detail": "- 影響範囲: GitHub Copilot。モデルが表示されない問題が出た\n- 影響時間: 12月10日18時01分から19時00分（UTC）の約1時間。日本時間では12月11日3時01分から4時00分\n- 原因: 公表されていない。詳しい根本原因の分析は後日公開するとしている\n\n## 時系列（UTC）\n\n- 18:01 Copilot の性能低下の報告について調査を開始\n- 18:08 モデルが表示されない問題が起きていると案内。クライアントの再起動で改善する場合があり、30分待つよう案内\n- 18:35 Copilot のサーバー側の変更が完了し、メトリクスに回復の兆しが出た\n- 19:00 Copilot は正常に動作していると案内し、解決とした。問題が続く場合はエディター、CLI、Copilot アプリを完全に再起動するよう案内",
+      "publishedAt": "2026-12-11"
+    }
+  ]
+}

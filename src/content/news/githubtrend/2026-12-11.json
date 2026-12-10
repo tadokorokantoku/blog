@@ -1,0 +1,96 @@
+{
+  "category": "githubtrend",
+  "collectedAt": "2026-12-11T08:32",
+  "items": [
+    {
+      "title": "langbot-app/LangBot",
+      "url": "https://github.com/langbot-app/LangBot",
+      "source": "GitHub, Python",
+      "summary": "LLM を Discord、Telegram、Slack、LINE、WeChat、Lark などのチャットサービスにつなぎ、AI ボットを構築するためのオープンソースの基盤。Dify や n8n などとの連携、ワークフロー、プラグイン、Web の管理画面を備える。",
+      "image": "https://opengraph.githubassets.com/1/langbot-app/LangBot",
+      "rank": 1,
+      "stars": 845
+    },
+    {
+      "title": "magnitudedev/magnitude",
+      "url": "https://github.com/magnitudedev/magnitude",
+      "source": "GitHub, Rust",
+      "summary": "モデルを GPU、RAM、SSD に分散して配置し、一般的な Mac や PC で動かすオープンソースの推論エンジン。Apple Silicon、NVIDIA、AMD、Intel、CPU のみの環境に対応し、Pi、OpenCode、Hermes、Codex などのエージェントにワンクリックで接続できる。",
+      "image": "https://opengraph.githubassets.com/1/magnitudedev/magnitude",
+      "rank": 2,
+      "stars": 1750
+    },
+    {
+      "title": "mksglu/context-mode",
+      "url": "https://github.com/mksglu/context-mode",
+      "source": "GitHub, JavaScript",
+      "summary": "コーディングエージェントのツール出力をコンテキストウィンドウの外に置く、ローカルで動く無料のプラグイン。出力をローカルのサンドボックスで処理して SQLite に索引化し、必要な部分だけを渡す。Claude Code、Codex、OpenCode など11のエージェントに対応する。",
+      "image": "https://opengraph.githubassets.com/1/mksglu/context-mode",
+      "rank": 3,
+      "stars": 438
+    },
+    {
+      "title": "forcedotcom/sf-skills",
+      "url": "https://github.com/forcedotcom/sf-skills",
+      "source": "GitHub, Python",
+      "summary": "Salesforce が公開するエージェント向けの skill とプラグイン、サンプルアプリの集まり。Agentforce、Lightning アプリ、Flow、Apex、SOQL、LWC などを扱い、Agentforce Vibes 向けに最適化しつつ skill に対応する AI ツール全般で使える。",
+      "image": "https://opengraph.githubassets.com/1/forcedotcom/sf-skills",
+      "rank": 4,
+      "stars": 4
+    },
+    {
+      "title": "NousResearch/hermes-agent",
+      "url": "https://github.com/NousResearch/hermes-agent",
+      "source": "GitHub, Python",
+      "summary": "Nous Research が開発する自己改善型の AI エージェント。複雑なタスクの後に skill を自動で作って使いながら改善し、過去の会話の検索やメモリの保存を行う。TUI のほか Telegram、Discord、Slack などから使え、cron による定期実行やサブエージェントの並列実行に対応する。",
+      "image": "https://opengraph.githubassets.com/1/NousResearch/hermes-agent",
+      "rank": 5,
+      "stars": 376
+    },
+    {
+      "title": "hindsightai/hindsight",
+      "url": "https://github.com/hindsightai/hindsight",
+      "source": "GitHub, Python",
+      "summary": "会話履歴の想起にとどまらず、時間とともに学習するエージェントを作るためのメモリシステム。LongMemEval ベンチマークで最高水準の性能を記録したとしており、LLM ラッパーや MCP サーバー、コーディングエージェントとの連携を用意する。",
+      "image": "https://opengraph.githubassets.com/1/hindsightai/hindsight",
+      "rank": 6,
+      "stars": 2236
+    },
+    {
+      "title": "XiaomingX/ai-money-maker-handbook",
+      "url": "https://github.com/XiaomingX/ai-money-maker-handbook",
+      "source": "GitHub, CSS",
+      "summary": "AI を使った副業で収入を得る方法、ツール、プラットフォームを集めた中国語のまとめ。コンテンツ発信による集客などの方針や、関連する資料、記事へのリンクを載せる。",
+      "image": "https://opengraph.githubassets.com/1/XiaomingX/ai-money-maker-handbook",
+      "rank": 7,
+      "stars": 1193
+    },
+    {
+      "title": "zed-industries/gpui",
+      "url": "https://github.com/zed-industries/gpui",
+      "source": "GitHub, Rust",
+      "summary": "Zed と Delta の開発元による、GPU で描画する Rust 向けの UI フレームワーク。macOS、Windows、Linux に加え、WebAssembly によりブラウザでも動作し、Flexbox のレイアウトと Tailwind に似たスタイル指定を備える。1.0 前のため API の破壊的変更が入る場合がある。",
+      "image": "https://opengraph.githubassets.com/1/zed-industries/gpui",
+      "rank": 8,
+      "stars": 918
+    },
+    {
+      "title": "koala73/worldmonitor",
+      "url": "https://github.com/koala73/worldmonitor",
+      "source": "GitHub, TypeScript",
+      "summary": "地政学、紛争、海運の要衝、市場、国別リスクなどをリアルタイムで表示するオープンソースのダッシュボード。AI によるニュースの集約と要約を行い、Web アプリ、デスクトップアプリ、ターミナル、REST API、MCP サーバーから使える。",
+      "image": "https://opengraph.githubassets.com/1/koala73/worldmonitor",
+      "rank": 9,
+      "stars": 357
+    },
+    {
+      "title": "MiniMax-AI/minimax-code",
+      "url": "https://github.com/MiniMax-AI/minimax-code",
+      "source": "GitHub, TypeScript",
+      "summary": "MiniMax が公開するターミナル向けのコーディングエージェント MiniMax Code（`mcode`）。MiniMax のアカウントのほか、OpenAI、Anthropic、Gemini の各プロトコルの API キーで使え、CI 向けの実行、TypeScript と Python の SDK、ACP にも対応する。",
+      "image": "https://opengraph.githubassets.com/1/MiniMax-AI/minimax-code",
+      "rank": 10,
+      "stars": 200
+    }
+  ]
+}

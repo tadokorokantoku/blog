@@ -1,0 +1,15 @@
+{
+  "category": "skills",
+  "collectedAt": "2026-12-11T08:32",
+  "items": [
+    {
+      "title": "skill ask-matt の説明を「on-ramp は3つ」に修正、domain-modeling への ADR の追記は取り消し",
+      "url": "https://github.com/mattpocock/skills/compare/1fffdf0c54d934d4cde43044cdf7477ec5284dfd...de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e",
+      "source": "GitHub Commits",
+      "tag": "mattpocock-skills",
+      "publishedAt": "2026-12-10",
+      "summary": "mattpocock/skills の skill `ask-matt` で、メインのフローに合流する on-ramp の数が、一覧と合うよう2つから3つに直された。`domain-modeling` には ADR をコードと一緒にコミットするよう求める一文がいったん加わったが、同じ日に取り消された。skill の追加や削除は無い。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>0</strong> 件</span><span>不具合修正 <strong>1</strong> 件</span></p>\n\n- skill `ask-matt` の説明で、メインのフローに合流する on-ramp の数を、On-ramps の一覧に合わせて「2つ」から「3つ」に直した\n- `domain-modeling` に「ADR は可能ならそれが説明するコードと一緒にコミットする」という一文が加わったが、直後のコミットで取り消され、差し引きの変更は無い\n- ドキュメントをコードに対していつコミットするかは skill の対象外とする方針が `.out-of-scope/doc-landing-flow.md` に記録された\n\n## 不具合修正\n\n- `skills/engineering/ask-matt/SKILL.md` の「main flow に2つの on-ramp が合流する」という記述を「3つ」に変えた。変更の要約は `.changeset/ask-matt-on-ramps-count.md` に patch として記録された\n\n## そのほかの変更\n\n- `domain-modeling` への追記（#1577）は、#1578 で取り消された。取り消しの理由として、用語集と同じく、ドキュメントをコードに対していつコミットするかは利用者が管理するフローであり、コードより先に ADR を置きたいチームもあることを挙げている\n- `.out-of-scope/doc-landing-flow.md` では、計画中の決定をコードが入るまで保留する、ADR に提案中と承認済みの状態を持たせる、といった要望を対象外とし、どこにいつコミットするかはブランチ戦略やレビューの手順、`CLAUDE.md` や `AGENTS.md` で決めるよう案内している\n\n## コミット\n\n- [e8b5b03](https://github.com/mattpocock/skills/commit/e8b5b03b815e17fd51f0f57119fecc01928f5c22) ask-matt: three on-ramps, not two (#1480)（12/10）\n- [acb2bcf](https://github.com/mattpocock/skills/commit/acb2bcfcc4f6d60c10aef9f329eb1995db62a07a) domain-modeling: commit an ADR with the code it explains (#1577)（12/10）\n- [de544d8](https://github.com/mattpocock/skills/commit/de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e) Revert #1577; out-of-scope entry for when docs land relative to code (#1578)（12/10）"
+    }
+  ]
+}
