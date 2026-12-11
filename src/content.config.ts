@@ -118,9 +118,14 @@ const newsWeekly = defineCollection({
 });
 
 // /news の「深掘り」。読者が気になった語を issue で頼み、調べて・試して書いた記事。URL は /news/deep-dive/<slug>/。
-// 3行まとめ（summary）と出典（sources）はページの頭と末尾に frontmatter から出すので、本文には書かない
+// 1本が <slug>/meta.json（ここで定義するメタデータ）と <slug>/article.html（図解中心の本文。src/lib/deep-dive.ts が読む）の2ファイル。
+// 3行まとめはページの頭に meta から出す。出典は本文の最後にリンクで書き、sources にも同じものを持つ
 const deepDive = defineCollection({
-  loader: glob({ base: './src/content/deep-dive', pattern: '*.md' }),
+  loader: glob({
+    base: './src/content/deep-dive',
+    pattern: '*/meta.json',
+    generateId: ({ entry }) => entry.split('/')[0],
+  }),
   schema: z.object({
     title: z.string(),
     // 深掘りした語。元のニュースの項目からのリンクにこの語を出す

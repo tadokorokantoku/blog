@@ -54,8 +54,7 @@
   background: var(--code-bg);
 }
 
-.deep-dive-summary h2,
-.deep-dive-sources h2 {
+.deep-dive-summary h2 {
   margin: 0 0 0.375rem;
   color: var(--muted);
   font-size: 0.8125rem;
@@ -78,21 +77,11 @@
   font-size: 1.125rem;
 }
 
-.deep-dive-sources {
-  margin: 2.5rem 0 1rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--border);
-}
-
-.deep-dive-sources ol {
-  margin: 0;
-  padding-left: 1.25rem;
-  line-height: 1.7;
-}
-
-.deep-dive-source-url {
-  display: block;
+/* 本文の HTML が使える色。ほかは global.css の --fg / --muted / --bg / --code-bg / --border / --accent をそのまま使う */
+.dd-article {
+  --dd-ok: var(--rank-up);
+  --dd-ng: var(--rank-down);
+  --dd-warn: var(--rank-new);
+  margin-bottom: 2rem;
   overflow-wrap: anywhere;
-  color: var(--muted);
-  font-size: 0.75rem;
 }

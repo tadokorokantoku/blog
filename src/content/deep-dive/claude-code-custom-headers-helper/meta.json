@@ -1,0 +1,54 @@
+{
+  "title": "Claude Code customHeadersHelper の仕組みと実測",
+  "term": "customHeadersHelper",
+  "summary": [
+    "外部コマンドの JSON 出力をモデルへのリクエストヘッダーに足す設定で、v2.1.341 で追加された。",
+    "不透明トークンは 401 後に取り直して再送し、JWT なら期限30秒前に取り直して 401 を出さずに続く。",
+    "5分（変更可）でも更新し、失敗時は定期更新なら前の値、初回や JWT・401/403 時ならヘッダー無しで送る。"
+  ],
+  "publishedAt": "2026-12-12",
+  "source": {
+    "category": "coding-agent",
+    "date": "2026-12-10",
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.341"
+  },
+  "verification": "tried",
+  "sources": [
+    {
+      "title": "Claude Code v2.1.341 のリリースノート（GitHub）",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.341"
+    },
+    {
+      "title": "Claude Code v2.1.345 のリリースノート（GitHub）",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.345"
+    },
+    {
+      "title": "All settings（Claude Code Docs）",
+      "url": "https://code.claude.com/docs/en/settings-reference#customheadershelper"
+    },
+    {
+      "title": "Environment variables（Claude Code Docs）",
+      "url": "https://code.claude.com/docs/en/env-vars"
+    },
+    {
+      "title": "Connect Claude Code to an LLM gateway（Claude Code Docs）",
+      "url": "https://code.claude.com/docs/en/llm-gateway-connect"
+    },
+    {
+      "title": "Configuration Reference（Codex）",
+      "url": "https://developers.openai.com/codex/config-reference"
+    },
+    {
+      "title": "Advanced Configuration（Codex）",
+      "url": "https://developers.openai.com/codex/config-advanced"
+    },
+    {
+      "title": "Authenticating（Kubernetes）",
+      "url": "https://kubernetes.io/docs/reference/access-authn-authz/authentication/"
+    },
+    {
+      "title": "Sourcing credentials with an external process in the AWS CLI",
+      "url": "https://docs.aws.amazon.com/cli/v1/userguide/cli-configure-sourcing-external.html"
+    }
+  ]
+}

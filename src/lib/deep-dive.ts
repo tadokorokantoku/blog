@@ -10,6 +10,19 @@ export const VERIFICATION_LABELS = {
   'sources-only': '資料だけで確かめた',
 } as const satisfies Record<Verification, string>;
 
+// 本文の HTML。meta.json と同じフォルダの article.html を文字列のままビルドに埋め込む
+const ARTICLES = import.meta.glob<string>('../content/deep-dive/*/article.html', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+});
+
+export function articleHtml(entry: DeepDive): string {
+  const html = ARTICLES[`../content/deep-dive/${entry.id}/article.html`];
+  if (html === undefined) throw new Error(`deep-dive/${entry.id}/article.html が無い`);
+  return html;
+}
+
 // 新しい順
 export async function getDeepDives(): Promise<DeepDive[]> {
   return (await getCollection('deep-dive')).sort((a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf());

@@ -1,0 +1,1258 @@
+<style>
+.dd-article {
+  color: var(--fg);
+  background: var(--bg);
+  line-height: 1.75;
+  font-size: 1rem;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.dd-article * {
+  box-sizing: border-box;
+}
+.dd-article h2 {
+  margin: 2.2rem 0 0.9rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 2px solid var(--border);
+  font-size: 1.4rem;
+  line-height: 1.35;
+  color: var(--fg);
+}
+.dd-article h3 {
+  margin: 1.5rem 0 0.65rem;
+  font-size: 1.12rem;
+  line-height: 1.4;
+  color: var(--fg);
+}
+.dd-article p {
+  margin: 0 0 1rem;
+}
+.dd-article ul,
+.dd-article ol {
+  margin: 0 0 1.1rem;
+  padding-left: 1.4rem;
+}
+.dd-article li {
+  margin-bottom: 0.45rem;
+}
+.dd-article code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88em;
+  background: var(--code-bg);
+  padding: 0.12em 0.38em;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+}
+.dd-article pre {
+  margin: 0.8rem 0 1.2rem;
+  padding: 0.9rem 1rem;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow-x: auto;
+  max-width: 100%;
+  line-height: 1.5;
+  font-size: 0.84rem;
+}
+.dd-article pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: inherit;
+}
+.dd-article blockquote {
+  margin: 0.9rem 0 1.1rem;
+  padding: 0.7rem 1rem;
+  border-left: 3px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, var(--bg));
+  border-radius: 0 6px 6px 0;
+  color: var(--fg);
+}
+.dd-article a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.dd-article figure {
+  margin: 1.4rem 0 1.6rem;
+  padding: 1rem;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  max-width: 100%;
+}
+.dd-article figcaption {
+  margin-top: 0.8rem;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.dd-article .dd-tag {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.1rem 0.45rem;
+  border-radius: 4px;
+  vertical-align: middle;
+  margin-right: 0.35rem;
+}
+.dd-article .dd-tag-obs {
+  color: var(--dd-ok);
+  background: color-mix(in srgb, var(--dd-ok) 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--dd-ok) 45%, transparent);
+}
+.dd-article .dd-tag-doc {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.dd-article .dd-tag-unverified {
+  color: var(--dd-warn);
+  background: color-mix(in srgb, var(--dd-warn) 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--dd-warn) 45%, transparent);
+}
+
+/* 図1: 3つの手段の比較 */
+.dd-article .dd-cmp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.dd-article .dd-cmp-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.dd-article .dd-cmp-card-hl {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.dd-article .dd-cmp-title {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--fg);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.35rem;
+}
+.dd-article .dd-cmp-sub {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.dd-article .dd-hdr-pill {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.74rem;
+  padding: 0.3rem 0.45rem;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  background: var(--code-bg);
+  word-break: break-all;
+}
+.dd-article .dd-hdr-ok {
+  border-color: color-mix(in srgb, var(--dd-ok) 55%, transparent);
+  background: color-mix(in srgb, var(--dd-ok) 12%, var(--bg));
+}
+.dd-article .dd-hdr-warn {
+  border-color: color-mix(in srgb, var(--dd-warn) 55%, transparent);
+  background: color-mix(in srgb, var(--dd-warn) 12%, var(--bg));
+}
+.dd-article .dd-hdr-acc {
+  border-color: color-mix(in srgb, var(--accent) 60%, transparent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--bg));
+}
+.dd-article .dd-cmp-conflict {
+  margin-top: 0.75rem;
+  padding: 0.65rem 0.8rem;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--accent) 10%, var(--bg));
+  border: 1px dashed var(--accent);
+  font-size: 0.84rem;
+}
+
+/* 動きのある図の共通コントロール */
+.dd-article .dd-anim-wrap {
+  position: relative;
+}
+.dd-article input[type="radio"].dd-ctrl {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  width: 1px;
+  height: 1px;
+}
+.dd-article .dd-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.85rem;
+}
+.dd-article .dd-tab-btn {
+  display: inline-block;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--fg);
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.dd-article .dd-tab-btn:hover {
+  border-color: var(--accent);
+}
+.dd-article .dd-ctrl-tl-play:checked ~ .dd-tabs .dd-lbl-tl-play,
+.dd-article .dd-ctrl-tl-s1:checked ~ .dd-tabs .dd-lbl-tl-s1,
+.dd-article .dd-ctrl-tl-s2:checked ~ .dd-tabs .dd-lbl-tl-s2,
+.dd-article .dd-ctrl-jwt-play:checked ~ .dd-tabs .dd-lbl-jwt-play,
+.dd-article .dd-ctrl-jwt-warn:checked ~ .dd-tabs .dd-lbl-jwt-warn,
+.dd-article .dd-ctrl-jwt-ok:checked ~ .dd-tabs .dd-lbl-jwt-ok {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+
+/* 図2: 実験A vs 実験B ステップ比較 */
+.dd-article .dd-tl-board {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+.dd-article .dd-tl-progress-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.dd-article .dd-tl-progress-label {
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+.dd-article .dd-tl-progress {
+  position: relative;
+  height: 6px;
+  background: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.dd-article .dd-tl-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  border-radius: 999px;
+}
+.dd-article .dd-tl-vtrack {
+  display: none;
+}
+.dd-article .dd-tl-row {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.7rem;
+}
+.dd-article .dd-tl-row-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.55rem;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+.dd-article .dd-tl-nodes {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+.dd-article .dd-tl-node {
+  border: 1px solid var(--border);
+  background: var(--code-bg);
+  border-radius: 6px;
+  padding: 0.4rem 0.45rem;
+  font-size: 0.74rem;
+  line-height: 1.35;
+  opacity: 0.88;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease, border-color 0.25s ease;
+}
+.dd-article .dd-tl-time {
+  display: block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.7rem;
+  color: var(--muted);
+  margin-bottom: 0.15rem;
+}
+.dd-article .dd-tl-step {
+  display: inline-block;
+  font-weight: 700;
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0 0.28rem;
+  margin-right: 0.3rem;
+}
+.dd-article .dd-tl-ok {
+  border-left: 3px solid var(--dd-ok);
+}
+.dd-article .dd-tl-ng {
+  border-left: 3px solid var(--dd-ng);
+}
+.dd-article .dd-tl-helper {
+  border-left: 3px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, var(--bg));
+}
+.dd-article .dd-tl-caption-box {
+  font-size: 0.82rem;
+  padding: 0.5rem 0.7rem;
+  border-radius: 6px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--fg);
+}
+.dd-article .dd-tl-msg-play,
+.dd-article .dd-tl-msg-s1,
+.dd-article .dd-tl-msg-s2 {
+  display: none;
+}
+.dd-article .dd-ctrl-tl-play:checked ~ .dd-tl-board .dd-tl-msg-play,
+.dd-article .dd-ctrl-tl-s1:checked ~ .dd-tl-board .dd-tl-msg-s1,
+.dd-article .dd-ctrl-tl-s2:checked ~ .dd-tl-board .dd-tl-msg-s2 {
+  display: block;
+}
+
+@keyframes dd-tl-sweep {
+  0% { width: 0%; }
+  100% { width: 100%; }
+}
+@keyframes dd-tl-vsweep {
+  0% { height: 0%; }
+  100% { height: 100%; }
+}
+@keyframes dd-pulse-ng {
+  0%, 16%, 100% {
+    box-shadow: none;
+    transform: translateY(0);
+    background: var(--code-bg);
+  }
+  8% {
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--dd-ng) 60%, transparent);
+    transform: translateY(-2px);
+    background: color-mix(in srgb, var(--dd-ng) 15%, var(--bg));
+  }
+}
+@keyframes dd-pulse-ok {
+  0%, 16%, 100% {
+    box-shadow: none;
+    transform: translateY(0);
+    background: var(--code-bg);
+  }
+  8% {
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--dd-ok) 60%, transparent);
+    transform: translateY(-2px);
+    background: color-mix(in srgb, var(--dd-ok) 14%, var(--bg));
+  }
+}
+@keyframes dd-pulse-acc {
+  0%, 16%, 100% {
+    box-shadow: none;
+    transform: translateY(0);
+    background: color-mix(in srgb, var(--accent) 10%, var(--bg));
+  }
+  8% {
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 70%, transparent);
+    transform: translateY(-2px);
+    background: color-mix(in srgb, var(--accent) 22%, var(--bg));
+  }
+}
+
+.dd-article .dd-ctrl-tl-play:checked ~ .dd-tl-board .dd-tl-bar {
+  animation: dd-tl-sweep 7.5s linear infinite;
+}
+.dd-article .dd-ctrl-tl-play:checked ~ .dd-tl-board .dd-tl-vbar {
+  animation: dd-tl-vsweep 7.5s linear infinite;
+}
+.dd-article .dd-ctrl-tl-play:checked ~ .dd-tl-board .dd-seq-1 {
+  animation: dd-pulse-ok 7.5s ease-in-out infinite 0s;
+}
+.dd-article .dd-ctrl-tl-play:checked ~ .dd-tl-board .dd-seq-2 {
+  animation: dd-pulse-ok 7.5s ease-in-out infinite 1.25s;
+}
+.dd-article .dd-ctrl-tl-play:checked ~ .dd-tl-board .dd-seq-3 {
+  animation: dd-pulse-ng 7.5s ease-in-out infinite 2.5s;
+}
+.dd-article .dd-ctrl-tl-play:checked ~ .dd-tl-board .dd-seq-4 {
+  animation: dd-pulse-acc 7.5s ease-in-out infinite 3.75s;
+}
+.dd-article .dd-ctrl-tl-play:checked ~ .dd-tl-board .dd-tl-ng.dd-seq-4 {
+  animation: dd-pulse-ng 7.5s ease-in-out infinite 3.75s;
+}
+.dd-article .dd-ctrl-tl-play:checked ~ .dd-tl-board .dd-seq-5 {
+  animation: dd-pulse-ok 7.5s ease-in-out infinite 5s;
+}
+.dd-article .dd-ctrl-tl-play:checked ~ .dd-tl-board .dd-tl-ng.dd-seq-5 {
+  animation: dd-pulse-ng 7.5s ease-in-out infinite 5s;
+}
+.dd-article .dd-ctrl-tl-play:checked ~ .dd-tl-board .dd-seq-6 {
+  animation: dd-pulse-ng 7.5s ease-in-out infinite 6.25s;
+}
+.dd-article .dd-ctrl-tl-play:checked ~ .dd-tl-board .dd-seq-6-ok {
+  animation: dd-pulse-ok 7.5s ease-in-out infinite 6.25s;
+}
+
+.dd-article .dd-ctrl-tl-s1:checked ~ .dd-tl-board .dd-tl-bar {
+  width: 50%;
+}
+.dd-article .dd-ctrl-tl-s1:checked ~ .dd-tl-board .dd-tl-vbar {
+  height: 50%;
+}
+.dd-article .dd-ctrl-tl-s1:checked ~ .dd-tl-board .dd-tl-focus-s1 {
+  opacity: 1;
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 2px var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, var(--bg));
+}
+.dd-article .dd-ctrl-tl-s2:checked ~ .dd-tl-board .dd-tl-bar {
+  width: 100%;
+}
+.dd-article .dd-ctrl-tl-s2:checked ~ .dd-tl-board .dd-tl-vbar {
+  height: 100%;
+}
+.dd-article .dd-ctrl-tl-s2:checked ~ .dd-tl-board .dd-tl-focus-s2-ng {
+  opacity: 1;
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 2px var(--dd-ng);
+  background: color-mix(in srgb, var(--dd-ng) 15%, var(--bg));
+}
+.dd-article .dd-ctrl-tl-s2:checked ~ .dd-tl-board .dd-tl-focus-s2-ok {
+  opacity: 1;
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 2px var(--dd-ok);
+  background: color-mix(in srgb, var(--dd-ok) 15%, var(--bg));
+}
+
+/* 図3: 実験C JWT 残り時間バー */
+.dd-article .dd-jwt-board {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.dd-article .dd-jwt-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+.dd-article .dd-jwt-badge-zero {
+  font-size: 0.78rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  color: var(--dd-ok);
+  background: color-mix(in srgb, var(--dd-ok) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--dd-ok) 45%, transparent);
+}
+.dd-article .dd-jwt-meter {
+  position: relative;
+  height: 30px;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: visible;
+}
+.dd-article .dd-jwt-fill {
+  height: 100%;
+  width: 100%;
+  border-radius: 5px;
+  background: var(--dd-ok);
+  transition: width 0.35s ease, background 0.35s ease;
+}
+.dd-article .dd-jwt-threshold {
+  position: absolute;
+  left: 75%;
+  top: -6px;
+  bottom: -6px;
+  width: 2px;
+  background: var(--dd-warn);
+  z-index: 2;
+}
+.dd-article .dd-jwt-threshold-lbl {
+  position: absolute;
+  left: 75%;
+  top: -22px;
+  transform: translateX(-50%);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--dd-warn);
+  white-space: nowrap;
+}
+.dd-article .dd-jwt-scale {
+  position: relative;
+  height: 1.25rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-top: 0.25rem;
+}
+.dd-article .dd-jwt-tick {
+  position: absolute;
+  top: 0;
+  white-space: nowrap;
+}
+.dd-article .dd-jwt-tick-0 {
+  left: 0;
+}
+.dd-article .dd-jwt-tick-20 {
+  left: 50%;
+  transform: translateX(-50%);
+}
+.dd-article .dd-jwt-tick-30 {
+  left: 75%;
+  transform: translateX(-50%);
+}
+.dd-article .dd-jwt-tick-40 {
+  right: 0;
+}
+.dd-article .dd-jwt-cycle {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+.dd-article .dd-jwt-step {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.45rem 0.5rem;
+  background: var(--code-bg);
+  font-size: 0.76rem;
+  line-height: 1.4;
+}
+.dd-article .dd-jwt-msg-play,
+.dd-article .dd-jwt-msg-warn,
+.dd-article .dd-jwt-msg-ok {
+  display: none;
+}
+.dd-article .dd-ctrl-jwt-play:checked ~ .dd-jwt-board .dd-jwt-msg-play,
+.dd-article .dd-ctrl-jwt-warn:checked ~ .dd-jwt-board .dd-jwt-msg-warn,
+.dd-article .dd-ctrl-jwt-ok:checked ~ .dd-jwt-board .dd-jwt-msg-ok {
+  display: block;
+}
+
+@keyframes dd-jwt-drain {
+  0% { width: 100%; background: var(--dd-ok); }
+  32% { width: 82.5%; background: var(--dd-ok); }
+  56% { width: 67.5%; background: var(--dd-warn); }
+  66% { width: 67.5%; background: var(--accent); }
+  74% { width: 100%; background: var(--dd-ok); }
+  100% { width: 85%; background: var(--dd-ok); }
+}
+@keyframes dd-jwt-step-trigger {
+  0%, 50%, 78%, 100% {
+    box-shadow: none;
+    border-color: var(--border);
+  }
+  58%, 70% {
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--dd-warn) 70%, transparent);
+    border-color: var(--dd-warn);
+  }
+}
+@keyframes dd-jwt-step-new {
+  0%, 70%, 100% {
+    box-shadow: none;
+    border-color: var(--border);
+  }
+  76%, 94% {
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--dd-ok) 70%, transparent);
+    border-color: var(--dd-ok);
+  }
+}
+
+.dd-article .dd-ctrl-jwt-play:checked ~ .dd-jwt-board .dd-jwt-fill {
+  animation: dd-jwt-drain 6s ease-in-out infinite;
+}
+.dd-article .dd-ctrl-jwt-play:checked ~ .dd-jwt-board .dd-jwt-s-trig {
+  animation: dd-jwt-step-trigger 6s ease-in-out infinite;
+}
+.dd-article .dd-ctrl-jwt-play:checked ~ .dd-jwt-board .dd-jwt-s-new {
+  animation: dd-jwt-step-new 6s ease-in-out infinite;
+}
+.dd-article .dd-ctrl-jwt-warn:checked ~ .dd-jwt-board .dd-jwt-fill {
+  width: 67.5%;
+  background: var(--dd-warn);
+}
+.dd-article .dd-ctrl-jwt-warn:checked ~ .dd-jwt-board .dd-jwt-s-trig {
+  border-color: var(--dd-warn);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--dd-warn) 55%, transparent);
+}
+.dd-article .dd-ctrl-jwt-ok:checked ~ .dd-jwt-board .dd-jwt-fill {
+  width: 100%;
+  background: var(--dd-ok);
+}
+.dd-article .dd-ctrl-jwt-ok:checked ~ .dd-jwt-board .dd-jwt-s-new {
+  border-color: var(--dd-ok);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--dd-ok) 55%, transparent);
+}
+
+/* SVG 図 */
+.dd-article .dd-svg {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+
+/* 比較表 */
+.dd-article .dd-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1rem 0 1.3rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.dd-article .dd-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+  background: var(--bg);
+}
+.dd-article .dd-table th,
+.dd-article .dd-table td {
+  padding: 0.6rem 0.7rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+.dd-article .dd-table th {
+  background: var(--code-bg);
+  font-weight: 700;
+  color: var(--fg);
+  white-space: nowrap;
+}
+.dd-article .dd-table tr:last-child td {
+  border-bottom: none;
+}
+.dd-article .dd-table tr.dd-row-hl td {
+  background: color-mix(in srgb, var(--accent) 8%, var(--bg));
+}
+
+@media (max-width: 640px) {
+  .dd-article .dd-cmp-grid {
+    grid-template-columns: 1fr;
+  }
+  .dd-article .dd-tl-progress-wrap {
+    display: none;
+  }
+  .dd-article .dd-tl-nodes {
+    position: relative;
+    grid-template-columns: 1fr;
+    padding-left: 14px;
+  }
+  .dd-article .dd-tl-vtrack {
+    display: block;
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 6px;
+    background: var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .dd-article .dd-tl-vbar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 0%;
+    background: var(--accent);
+    border-radius: 999px;
+  }
+  .dd-article .dd-jwt-scale-note {
+    display: none;
+  }
+  .dd-article .dd-jwt-cycle {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dd-article .dd-table-wrap {
+    border: none;
+    overflow-x: visible;
+  }
+  .dd-article .dd-table,
+  .dd-article .dd-table thead,
+  .dd-article .dd-table tbody,
+  .dd-article .dd-table tr,
+  .dd-article .dd-table td {
+    display: block;
+    width: 100%;
+  }
+  .dd-article .dd-table thead {
+    display: none;
+  }
+  .dd-article .dd-table tr {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 0.75rem;
+    padding: 0.35rem 0.6rem;
+    background: var(--bg);
+  }
+  .dd-article .dd-table tr.dd-row-hl {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 7%, var(--bg));
+  }
+  .dd-article .dd-table td {
+    border-bottom: 1px dashed var(--border);
+    padding: 0.4rem 0;
+  }
+  .dd-article .dd-table td:last-child {
+    border-bottom: none;
+  }
+  .dd-article .dd-table td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 0.15rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dd-article *,
+  .dd-article *::before,
+  .dd-article *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .dd-article .dd-tl-bar {
+    width: 100%;
+  }
+  .dd-article .dd-tl-vbar {
+    height: 100%;
+  }
+  .dd-article .dd-tl-node {
+    opacity: 1;
+    transform: none;
+  }
+  .dd-article .dd-tl-focus-s1,
+  .dd-article .dd-tl-focus-s2-ok {
+    box-shadow: 0 0 0 1px var(--accent);
+  }
+  .dd-article .dd-jwt-fill {
+    width: 67.5%;
+    background: var(--dd-warn);
+  }
+  .dd-article .dd-jwt-s-trig {
+    border-color: var(--dd-warn);
+  }
+  .dd-article .dd-jwt-s-new {
+    border-color: var(--dd-ok);
+  }
+}
+</style>
+
+<p>Claude Code を社内や組織の LLM ゲートウェイ経由で使う場面では、<code>Authorization</code> ヘッダーとは別の独自ヘッダーに短命なトークンを要求されることがある。2026年12月公開の v2.1.341 で追加された <code>customHeadersHelper</code> は、外部コマンドの標準出力から HTTP ヘッダーを動的に組み立て、5分ごと（変更可）・JWT の期限30秒前・401 や 403 のときの3つの契機で取り直しを行う設定キーである。本稿では公式ドキュメントとリリースノートの記述に加え、偽ゲートウェイを用いた実測ログをもとにその挙動を整理する。</p>
+
+<h2 id="dd-what">これはどういうものか</h2>
+
+<p><span class="dd-tag dd-tag-doc">文書</span><code>customHeadersHelper</code> は、Claude Code がモデルへリクエストを送る際に、指定したコマンドを実行して任意の HTTP ヘッダーを付与する設定キーである。2026年12月9日 20:25 UTC（日本時間 12月10日 05:25）公開の Claude Code v2.1.341 で追加された。2026年12月10日付のニュース欄でも、サンドボックスが保存済みログインを既定で読まなくなる変更とあわせて紹介された。</p>
+
+<p>リリースノートには、この機能の役割が次のように記されている。</p>
+
+<blockquote>Added <code>customHeadersHelper</code>, a setting for a command that adds HTTP headers to model requests, for gateways that need a short-lived token</blockquote>
+
+<p>設定されたコマンドは、文字列の値だけを持つ JSON オブジェクトを標準出力へ返す必要がある。たとえば <code>{"X-Workspace-Token": "abc123"}</code> のように出力すると、そのキーと値がモデルへの HTTP リクエストヘッダーに追加される。想定される用途は、標準の認証ヘッダー以外の余分なヘッダーに短い有効期限のトークンを求める LLM ゲートウェイとの連携である。</p>
+
+<p>設定は <code>~/.claude/settings.json</code> などに記述する。値には実行ファイルの絶対パス、またはシェルのコマンド行を指定できる。</p>
+
+<pre><code>{
+  "customHeadersHelper": "/usr/local/bin/gateway-headers.sh"
+}</code></pre>
+
+<p><span class="dd-tag dd-tag-doc">文書</span>利用には v2.1.341 以降が必要である。有効になるスコープはユーザー設定と managed settings に限られ、リポジトリ内に置くプロジェクト設定へ書いても効かない。また、Claude Desktop の構成や Enterprise Admin Console から接続先（プロバイダー）を受け取るセッションでは無視される。</p>
+
+<p><span class="dd-tag dd-tag-obs">実測</span>追加前の版である v2.1.332 に同じ設定ファイルを読ませて確認したところ、ヘッダーは付かず、警告も出ないまま黙って無視された。</p>
+
+<h2 id="dd-problem">これが解決する問題</h2>
+
+<h3>従来手段の限界とヘッダーの入り方</h3>
+
+<p><span class="dd-tag dd-tag-doc">文書</span>v2.1.341 より前にも、リクエストにヘッダーや認証情報を足す手段は2つ存在した。1つは環境変数 <code>ANTHROPIC_CUSTOM_HEADERS</code> で、<code>Name: Value</code> 形式を改行区切り（settings の <code>env</code> 欄では <code>\n</code> 区切り）で並べるものだが、値は固定となる。もう1つは設定キー <code>apiKeyHelper</code> で、コマンドの出力を認証情報として <code>X-Api-Key</code> と <code>Authorization: Bearer</code> の両方へ入れ、出力を5分間キャッシュする（<code>CLAUDE_CODE_API_KEY_HELPER_TTL_MS</code> で変更可能）。</p>
+
+<p>公式ドキュメント（llm-gateway-connect）では、これらと <code>customHeadersHelper</code> の使い分けを次のように説明している。</p>
+
+<blockquote>To send a short-lived token in an extra header, set the <code>customHeadersHelper</code> settings key to a command that prints the header as JSON. For a credential in <code>Authorization</code> or <code>x-api-key</code>, use the <code>apiKeyHelper</code> key.</blockquote>
+
+<p>つまり「<code>Authorization</code> とは別のヘッダーに、期限つきのトークンを入れてほしい」というゲートウェイには、固定値の <code>ANTHROPIC_CUSTOM_HEADERS</code> も、<code>Authorization</code> と <code>x-api-key</code> 専用の <code>apiKeyHelper</code> も噛み合わなかった。</p>
+
+<p><span class="dd-tag dd-tag-obs">実測</span>この違いを確かめるため、2026年12月12日に偽ゲートウェイへリクエストを送り、実際に届いたヘッダーを比較した（実験D）。<code>apiKeyHelper</code> が <code>tok-from-apiKeyHelper</code> を出力する場合（<code>ANTHROPIC_API_KEY</code> は外した状態）は、<code>authorization: Bearer tok-from-apiKeyHelper</code> と <code>x-api-key: tok-from-apiKeyHelper</code> が入り、<code>x-gateway-token</code> は付かなかった。一方、<code>ANTHROPIC_CUSTOM_HEADERS="X-Gateway-Token: static-1\nX-Team: blog"</code> では <code>x-gateway-token: static-1</code>、<code>x-team: blog</code>、<code>x-api-key: sk-dummy</code> が付いた。</p>
+
+<p>さらに、<code>ANTHROPIC_CUSTOM_HEADERS="X-Gateway-Token: static-1"</code> と <code>customHeadersHelper</code>（同じく <code>X-Gateway-Token</code> と <code>X-Team: blog</code> を出力）を同時に設定したところ、ゲートウェイへ届いたのは helper 側の <code>tok-2</code> と <code>x-team: blog</code> であった。同じヘッダー名が重なった場合、実測では <code>customHeadersHelper</code> が優先された（この優先順位はドキュメントに記載がない）。</p>
+
+<figure>
+  <div class="dd-cmp-grid">
+    <div class="dd-cmp-card">
+      <div class="dd-cmp-title">ANTHROPIC_CUSTOM_HEADERS</div>
+      <div class="dd-cmp-sub">環境変数（固定値）</div>
+      <div class="dd-hdr-pill dd-hdr-warn">x-gateway-token: static-1</div>
+      <div class="dd-hdr-pill dd-hdr-warn">x-team: blog</div>
+      <div class="dd-hdr-pill">x-api-key: sk-dummy</div>
+    </div>
+    <div class="dd-cmp-card">
+      <div class="dd-cmp-title">apiKeyHelper</div>
+      <div class="dd-cmp-sub">設定キー（認証専用・5分キャッシュ）</div>
+      <div class="dd-hdr-pill dd-hdr-ok">authorization: Bearer tok-from-apiKeyHelper</div>
+      <div class="dd-hdr-pill dd-hdr-ok">x-api-key: tok-from-apiKeyHelper</div>
+      <div class="dd-cmp-sub">※ x-gateway-token は無し</div>
+    </div>
+    <div class="dd-cmp-card dd-cmp-card-hl">
+      <div class="dd-cmp-title">customHeadersHelper</div>
+      <div class="dd-cmp-sub">設定キー（任意ヘッダー・動的更新）</div>
+      <div class="dd-hdr-pill dd-hdr-acc">x-gateway-token: tok-2</div>
+      <div class="dd-hdr-pill dd-hdr-acc">x-team: blog</div>
+      <div class="dd-hdr-pill">x-api-key: sk-dummy</div>
+      <div class="dd-cmp-sub">※ helper 自身は認証ヘッダー等を出力不可</div>
+    </div>
+  </div>
+  <div class="dd-cmp-conflict">
+    <strong>重複時の実測（実験D）：</strong><code>ANTHROPIC_CUSTOM_HEADERS</code>（<code>static-1</code>）と <code>customHeadersHelper</code>（<code>tok-2</code>）で同じヘッダー名を指定すると、届いたのは <code>customHeadersHelper</code> の値だった（文書には優先順位の記載なし）。
+  </div>
+  <figcaption>図1: 実験Dで実測した3手段のヘッダー格納先と競合結果。<code>apiKeyHelper</code> が認証系ヘッダーに入るのに対し、<code>customHeadersHelper</code> は任意の拡張ヘッダーに入り、同じ名前なら、届いたのは helper の値だった（実測。ドキュメントには優先順位の記述が無い）。</figcaption>
+</figure>
+
+<h3>実験の準備と偽ゲートウェイの構成</h3>
+
+<p><span class="dd-tag dd-tag-obs">実測</span>期限切れが起きたときの振る舞いを比較するため、使い捨てディレクトリに <code>npm i @anthropic-ai/claude-code@2.1.341</code> を入れ、設定置き場（<code>CLAUDE_CONFIG_DIR</code>）も分離した。環境変数 <code>ANTHROPIC_BASE_URL=http://127.0.0.1:4600</code> と <code>ANTHROPIC_API_KEY=sk-dummy</code> を指定し、ローカルの偽ゲートウェイへ向けた。</p>
+
+<p>偽ゲートウェイは Node.js 約70行で用意した。<code>GET /token</code> で期限つきの不透明トークン（<code>tok-N</code>）または <code>exp</code> クレーム入りの JWT を発行する。<code>POST /v1/messages</code> は <code>x-gateway-token</code> が有効なときだけ 200 を返し、期限切れや欠落時は 401 を返す。さらに 200 応答の最初の数回は「Bash で <code>sleep 6</code> して」と指示を返すため、1回の <code>claude -p</code> 実行中に約6秒おきで複数本のリクエストが飛ぶ仕組みにした。<code>customHeadersHelper</code> には次のコマンドを指定した。</p>
+
+<pre><code>#!/bin/sh
+echo "$(date +%T) helper ran" &gt;&gt; helper.log
+curl -s http://127.0.0.1:4600/token | python3 -c 'import json,sys; print(json.dumps({"X-Gateway-Token": json.load(sys.stdin)["token"]}))'</code></pre>
+
+<h3>実験A: 固定ヘッダー（ANTHROPIC_CUSTOM_HEADERS）だと途中で落ちる</h3>
+
+<p><span class="dd-tag dd-tag-obs">実測</span>まず、起動前に1回だけ期限10秒のトークン <code>tok-1</code> を取得し、<code>ANTHROPIC_CUSTOM_HEADERS</code> へ固定値として渡して実行した。</p>
+
+<pre><code>$ T=$(curl -s http://127.0.0.1:4600/token | ...)   # tok-1
+$ ANTHROPIC_CUSTOM_HEADERS="X-Gateway-Token: $T" claude -p "go" --allowedTools Bash
+Failed to authenticate. API Error: 401 gateway token expired or missing
+exit=1</code></pre>
+
+<p>このときのゲートウェイのログは次の通りである（<code>[+秒]</code> はゲートウェイ起動からの経過時間）。</p>
+
+<pre><code>[+  0.7s] GET /token -&gt; tok-1 (10s)
+[+  1.9s] POST /v1/messages x-gateway-token=tok-1 -&gt; 200 (残り 9s)
+[+  8.6s] POST /v1/messages x-gateway-token=tok-1 -&gt; 200 (残り 2s)
+[+ 14.6s] POST /v1/messages x-gateway-token=tok-1 -&gt; 401 expired
+[+ 15.2s] POST /v1/messages x-gateway-token=tok-1 -&gt; 401 expired
+[+ 16.3s] POST /v1/messages x-gateway-token=tok-1 -&gt; 401 expired
+[+ 18.7s] POST /v1/messages x-gateway-token=tok-1 -&gt; 401 expired
+[+ 23.6s] POST /v1/messages x-gateway-token=tok-1 -&gt; 401 expired
+[+ 32.1s] POST /v1/messages x-gateway-token=tok-1 -&gt; 401 expired
+[+ 50.2s] POST /v1/messages x-gateway-token=tok-1 -&gt; 401 expired
+[+ 86.7s] POST /v1/messages x-gateway-token=tok-1 -&gt; 401 expired
+[+124.5s] POST /v1/messages x-gateway-token=tok-1 -&gt; 401 expired
+[+162.8s] POST /v1/messages x-gateway-token=tok-1 -&gt; 401 expired
+[+200.7s] POST /v1/messages x-gateway-token=tok-1 -&gt; 401 expired</code></pre>
+
+<p>1本目（<code>+1.9s</code>）と2本目（<code>+8.6s</code>）は通ったが、3本目（<code>+14.6s</code>）で10秒の期限が切れた。固定ヘッダーはプロセス途中で値を差し替えられないため、同じ <code>tok-1</code> のままリトライ間隔を広げつつ計11回の 401 を受け、約3分後（<code>+200.7s</code>）にエラー終了（<code>exit=1</code>）となった。</p>
+
+<h3>実験B: customHeadersHelper（不透明トークン）は 401 で取り直して続く</h3>
+
+<p><span class="dd-tag dd-tag-obs">実測</span>同じ期限10秒の不透明トークンで、Bash を5回呼ぶタスクを <code>customHeadersHelper</code> に切り替えて実行した。</p>
+
+<pre><code>$ claude -p "go" --allowedTools Bash --settings settings-helper.json
+done after 5 steps
+exit=0</code></pre>
+
+<pre><code>[+  1.2s] GET /token -&gt; tok-1 (10s)
+[+  1.2s] POST /v1/messages x-gateway-token=tok-1 -&gt; 200 (残り 10s)
+[+  7.8s] POST /v1/messages x-gateway-token=tok-1 -&gt; 200 (残り 3s)
+[+ 13.9s] POST /v1/messages x-gateway-token=tok-1 -&gt; 401 expired
+[+ 13.9s] GET /token -&gt; tok-2 (10s)
+[+ 13.9s] POST /v1/messages x-gateway-token=tok-2 -&gt; 200 (残り 10s)
+[+ 20.0s] POST /v1/messages x-gateway-token=tok-2 -&gt; 200 (残り 4s)
+[+ 26.0s] POST /v1/messages x-gateway-token=tok-2 -&gt; 401 expired
+[+ 26.0s] GET /token -&gt; tok-3 (10s)
+[+ 26.1s] POST /v1/messages x-gateway-token=tok-3 -&gt; 200 (残り 10s)
+[+ 32.1s] POST /v1/messages x-gateway-token=tok-3 -&gt; 200 (残り 4s)</code></pre>
+
+<p><code>helper.log</code> には <code>00:39:02</code>、<code>00:39:15</code>、<code>00:39:27</code> の計3回の実行記録が残った。<code>+13.9s</code> と <code>+26.0s</code> で 401 を受け取ると、同じ瞬間（ログ上 0.1 秒以内）に helper が起動して新しいトークンを取得し、同じリクエストを1回だけ送り直して 200 を得ている。結果として期限10秒のトークンが3つ入れ替わり、約32秒間の作業が <code>exit=0</code> で完了した。不透明な文字列トークンでは Claude Code 側から期限が読めないため、401 が返ってから取り直す動きになり、期限切れごとに 401 が1回ずつ挟まる。</p>
+
+<figure>
+  <div class="dd-anim-wrap">
+    <input class="dd-ctrl dd-ctrl-tl-play" type="radio" name="dd-tl-mode" id="dd-tl-play" checked>
+    <input class="dd-ctrl dd-ctrl-tl-s1" type="radio" name="dd-tl-mode" id="dd-tl-s1">
+    <input class="dd-ctrl dd-ctrl-tl-s2" type="radio" name="dd-tl-mode" id="dd-tl-s2">
+    <div class="dd-tabs" role="group" aria-label="ステップ比較表示切替">
+      <label class="dd-tab-btn dd-lbl-tl-play" for="dd-tl-play">アニメ再生</label>
+      <label class="dd-tab-btn dd-lbl-tl-s1" for="dd-tl-s1">13.9s〜14.6s（分岐点）</label>
+      <label class="dd-tab-btn dd-lbl-tl-s2" for="dd-tl-s2">最終結果（200.7s vs 32.1s）</label>
+    </div>
+    <div class="dd-tl-board">
+      <div class="dd-tl-progress-wrap" aria-hidden="true">
+        <div class="dd-tl-progress-label">ステップの進み具合（左から1〜6段階の順。実時間ではない）</div>
+        <div class="dd-tl-progress"><div class="dd-tl-bar"></div></div>
+      </div>
+      <div class="dd-tl-row">
+        <div class="dd-tl-row-head">
+          <span>実験A: 固定ヘッダー（ANTHROPIC_CUSTOM_HEADERS）</span>
+          <span>結果: 401×11回で終了（exit=1）</span>
+        </div>
+        <div class="dd-tl-nodes">
+          <div class="dd-tl-vtrack" aria-hidden="true"><div class="dd-tl-vbar"></div></div>
+          <div class="dd-tl-node dd-tl-ok dd-seq-1"><span class="dd-tl-time"><span class="dd-tl-step">1</span>+0.7s / +1.9s</span>GET tok-1 取得後<br>POST → 200 (残9s)</div>
+          <div class="dd-tl-node dd-tl-ok dd-seq-2"><span class="dd-tl-time"><span class="dd-tl-step">2</span>+8.6s</span>POST tok-1 → 200 (残2s)</div>
+          <div class="dd-tl-node dd-tl-ng dd-seq-3 dd-tl-focus-s1"><span class="dd-tl-time"><span class="dd-tl-step">3</span>+14.6s</span>POST tok-1 → 401 expired</div>
+          <div class="dd-tl-node dd-tl-ng dd-seq-4"><span class="dd-tl-time"><span class="dd-tl-step">4</span>+15.2s〜32.1s</span>同じ tok-1 で 401 連続</div>
+          <div class="dd-tl-node dd-tl-ng dd-seq-5"><span class="dd-tl-time"><span class="dd-tl-step">5</span>+50.2s〜162.8s</span>間隔を広げて 401 継続</div>
+          <div class="dd-tl-node dd-tl-ng dd-seq-6 dd-tl-focus-s2-ng"><span class="dd-tl-time"><span class="dd-tl-step">6</span>+200.7s</span>401 で停止（exit=1）</div>
+        </div>
+      </div>
+      <div class="dd-tl-row">
+        <div class="dd-tl-row-head">
+          <span>実験B: customHeadersHelper（不透明トークン・期限10s）</span>
+          <span>結果: tok-1→2→3 へ切替完了（exit=0）</span>
+        </div>
+        <div class="dd-tl-nodes">
+          <div class="dd-tl-vtrack" aria-hidden="true"><div class="dd-tl-vbar"></div></div>
+          <div class="dd-tl-node dd-tl-ok dd-seq-1"><span class="dd-tl-time"><span class="dd-tl-step">1</span>+1.2s</span>GET tok-1 取得後<br>POST → 200 (残10s)</div>
+          <div class="dd-tl-node dd-tl-ok dd-seq-2"><span class="dd-tl-time"><span class="dd-tl-step">2</span>+7.8s</span>POST tok-1 → 200 (残3s)</div>
+          <div class="dd-tl-node dd-tl-ng dd-seq-3 dd-tl-focus-s1"><span class="dd-tl-time"><span class="dd-tl-step">3</span>+13.9s</span>POST tok-1 → 401 expired</div>
+          <div class="dd-tl-node dd-tl-helper dd-seq-4 dd-tl-focus-s1"><span class="dd-tl-time"><span class="dd-tl-step">4</span>+13.9s</span>helper → tok-2 再取得</div>
+          <div class="dd-tl-node dd-tl-ok dd-seq-5 dd-tl-focus-s1"><span class="dd-tl-time"><span class="dd-tl-step">5</span>+13.9s〜20.0s</span>再送 200 → 200 (残4s)</div>
+          <div class="dd-tl-node dd-tl-ok dd-seq-6-ok dd-tl-focus-s2-ok"><span class="dd-tl-time"><span class="dd-tl-step">6</span>+26.0s〜32.1s</span>401→tok-3再送→完了 (exit=0)</div>
+        </div>
+      </div>
+      <div class="dd-tl-caption-box">
+        <span class="dd-tl-msg-play">進行バーの進みに合わせて、実験Aと実験Bの同じ段階（1〜6）を1ステップずつ順に光らせている（経過秒数は各枠の上部に記載）。実験Aは +14.6s から 401 が止まらないが、実験Bは +13.9s と +26.0s で「401 → helper → 再送 → 200」が0.1秒以内に回る。</span>
+        <span class="dd-tl-msg-s1">分岐点（13.9s〜14.6s）: 実験Aは古い tok-1 を送り続けるしかないのに対し、実験Bは 401 を契機に helper が走り tok-2 で即座に再送する。</span>
+        <span class="dd-tl-msg-s2">最終結果: 実験Aは約3分（+200.7s）粘った末に exit=1 で終了し、実験Bは3つのトークンを継ぎ足して +32.1s で exit=0 に到達した。</span>
+      </div>
+    </div>
+  </div>
+  <figcaption>図2: 実験Aと実験Bのステップ別比較（進行バーの進みに合わせて段階1〜6が順に1つずつ光り、狭い画面では縦並びと縦バーに切り替わる。経過時間は各枠内に記した）。上のタブで「13.9s〜14.6s」と「最終結果」を切り替えられる。1回目の期限切れ後に実験Bだけが 0.1 秒以内で復旧する流れに注目。</figcaption>
+</figure>
+
+<h3>実験C: トークンが JWT なら 401 の前に取り直す</h3>
+
+<p><span class="dd-tag dd-tag-obs">実測</span>続いて、偽ゲートウェイが発行するトークンを期限40秒（payload に <code>exp</code> を含めたもの）の JWT に変え、Bash を8回呼ぶ作業を実行した。</p>
+
+<pre><code>done after 8 steps
+exit=0</code></pre>
+
+<pre><code>[+  1.1s] GET /token -&gt; jwt#1 (40s)
+[+  1.2s] POST /v1/messages x-gateway-token=jwt#1 -&gt; 200 (残り 40s)
+[+  7.8s] POST /v1/messages x-gateway-token=jwt#1 -&gt; 200 (残り 33s)
+[+ 13.9s] GET /token -&gt; jwt#2 (40s)
+[+ 13.9s] POST /v1/messages x-gateway-token=jwt#2 -&gt; 200 (残り 40s)
+[+ 19.9s] POST /v1/messages x-gateway-token=jwt#2 -&gt; 200 (残り 34s)
+[+ 26.0s] GET /token -&gt; jwt#3 (40s)
+[+ 26.0s] POST /v1/messages x-gateway-token=jwt#3 -&gt; 200 (残り 40s)
+[+ 32.1s] POST /v1/messages x-gateway-token=jwt#3 -&gt; 200 (残り 34s)
+[+ 38.2s] GET /token -&gt; jwt#4 (40s)
+[+ 38.2s] POST /v1/messages x-gateway-token=jwt#4 -&gt; 200 (残り 40s)
+[+ 44.2s] POST /v1/messages x-gateway-token=jwt#4 -&gt; 200 (残り 33s)
+[+ 50.3s] GET /token -&gt; jwt#5 (40s)
+[+ 50.3s] POST /v1/messages x-gateway-token=jwt#5 -&gt; 200 (残り 39s)</code></pre>
+
+<p>ログを見ると 401 は1回も発生していない。<code>jwt#1</code> は <code>+7.8s</code> の時点で残り33秒だったためそのまま送信されたが、次のリクエスト（<code>+13.9s</code>、残り約27秒となるタイミング）の直前に helper が先行して走り、新しい <code>jwt#2</code>（残り40秒）へ切り替わった。公式ドキュメントにある「ヘッダー内の JWT が30秒以内に切れる（取得時点では30秒より長く残っていた）なら取り直す」という記述と合う実測結果である。</p>
+
+<figure>
+  <div class="dd-anim-wrap">
+    <input class="dd-ctrl dd-ctrl-jwt-play" type="radio" name="dd-jwt-mode" id="dd-jwt-play" checked>
+    <input class="dd-ctrl dd-ctrl-jwt-warn" type="radio" name="dd-jwt-mode" id="dd-jwt-warn">
+    <input class="dd-ctrl dd-ctrl-jwt-ok" type="radio" name="dd-jwt-mode" id="dd-jwt-ok">
+    <div class="dd-tabs" role="group" aria-label="JWT更新タイミング表示切替">
+      <label class="dd-tab-btn dd-lbl-jwt-play" for="dd-jwt-play">アニメ再生</label>
+      <label class="dd-tab-btn dd-lbl-jwt-warn" for="dd-jwt-warn">残り30s未満（再取得発動）</label>
+      <label class="dd-tab-btn dd-lbl-jwt-ok" for="dd-jwt-ok">更新直後（40s満タン）</label>
+    </div>
+    <div class="dd-jwt-board">
+      <div class="dd-jwt-header">
+        <span>JWT 残り有効時間（期限 40s / 閾値 30s）</span>
+        <span class="dd-jwt-badge-zero">実測 401 発生: 0 回</span>
+      </div>
+      <div style="padding-top: 1.15rem;">
+        <div class="dd-jwt-meter">
+          <div class="dd-jwt-fill"></div>
+          <div class="dd-jwt-threshold"></div>
+          <div class="dd-jwt-threshold-lbl">30s ライン</div>
+        </div>
+        <div class="dd-jwt-scale">
+          <span class="dd-jwt-tick dd-jwt-tick-0">0s<span class="dd-jwt-scale-note">（期限切れ）</span></span>
+          <span class="dd-jwt-tick dd-jwt-tick-20">20s</span>
+          <span class="dd-jwt-tick dd-jwt-tick-30">30s</span>
+          <span class="dd-jwt-tick dd-jwt-tick-40">40s<span class="dd-jwt-scale-note">（満タン）</span></span>
+        </div>
+      </div>
+      <div class="dd-jwt-cycle">
+        <div class="dd-jwt-step"><strong>1. +1.2s〜7.8s</strong><br>jwt#1: 残40s → 33s（30s超なので維持）</div>
+        <div class="dd-jwt-step dd-jwt-s-trig"><strong>2. +13.9s 直前</strong><br>残約27s &lt; 30s → リクエスト前に helper 発動</div>
+        <div class="dd-jwt-step dd-jwt-s-new"><strong>3. +13.9s</strong><br>GET jwt#2（40s満タン）→ POST 200</div>
+        <div class="dd-jwt-step"><strong>4. +19.9s〜50.3s</strong><br>同様に jwt#3〜#5 へ予防更新して完走</div>
+      </div>
+      <div class="dd-tl-caption-box">
+        <span class="dd-jwt-msg-play">バーが左へ減り、30s ラインを下回った次のリクエスト直前（残り約27秒）に helper が動いて満タン（40s）へ戻る動きに注目。</span>
+        <span class="dd-jwt-msg-warn">残り約27s（30sライン未満）: 送信前の検査で JWT の残りが30秒を切っていると判定され、401 を待たずに helper が起動する。</span>
+        <span class="dd-jwt-msg-ok">更新直後（40s満タン）: 新しい JWT に差し替えた状態で POST /v1/messages を送るため、実験Cでは 401 が一度も出なかった。</span>
+      </div>
+    </div>
+  </div>
+  <figcaption>図3: 実験Cにおける JWT 残り時間バーの推移。残り時間が 30 秒の線を下回った次のリクエストの送信直前（残り約27秒）に helper が走って満タン（40秒）に戻り、401 を踏まずに継続する点に注目。</figcaption>
+</figure>
+
+<h2 id="dd-details">詳細な仕組み</h2>
+
+<h3>どのリクエストにヘッダーが載るか</h3>
+
+<p><span class="dd-tag dd-tag-doc">文書</span><code>customHeadersHelper</code> が出力したヘッダーが付与されるのは、モデルへのリクエストである。ゲートウェイ以外の接続先へ向かうモデルリクエストにも載る。一方で、MCP、WebFetch、プラグインのマーケットプレイス、テレメトリなど、モデル呼び出し以外の通信には載らない。例外として、managed settings（MDM）で設定された場合は、サインインなど Claude apps gateway へのリクエストにも付与される。また、ドキュメントによれば、このヘッダーを載せたリクエストは HTTP リダイレクトを追わない。</p>
+
+<p><span class="dd-tag dd-tag-obs">実測</span>2026年12月11日の別の偽ゲートウェイ（全受信ヘッダーを記録する検証）では、helper が <code>{"X-Gateway-Token": "tok-1", "X-Team": "blog"}</code> を返すと、<code>/v1/messages?beta=true</code> には <code>x-gateway-token: tok-1</code> と <code>x-team: blog</code> が載り、起動時の <code>/api/hello</code> には載らなかった。なお、リダイレクトを追わない挙動や managed settings 時の挙動は実測しておらず未確認である。</p>
+
+<h3>キャッシュと取り直し（再実行）の3条件</h3>
+
+<p><span class="dd-tag dd-tag-doc">文書</span>helper コマンドの実行結果はキャッシュされ、次のいずれかの条件を満たしたときにリクエストのため再実行される。</p>
+
+<ol>
+  <li><strong>時間経過（TTL）</strong>：ヘッダーが5分より古くなった場合。環境変数 <code>CLAUDE_CODE_CUSTOM_HEADERS_HELPER_TTL_MS</code> でミリ秒単位に変更でき、既定値は <code>300000</code>（5分）である。</li>
+  <li><strong>JWT の事前更新</strong>：ヘッダー内の値が JWT であり、30秒以内に期限が切れる場合（ただし取得した時点で残り時間が30秒より長かったものに限る）。</li>
+  <li><strong>401 / 403 での再試行</strong>：リクエストが 401 または 403 で失敗し、再実行して得た新しいヘッダーが前回と異なる場合、そのリクエストを1回だけ送り直す。</li>
+</ol>
+
+<p><span class="dd-tag dd-tag-obs">実測</span>条件1の TTL については、1回の実行で6本のリクエスト（約21秒間）を出したケースで helper が1回しか呼ばれない（5分キャッシュが効いている）ことを確認した。また、<code>CLAUDE_CODE_CUSTOM_HEADERS_HELPER_TTL_MS=3000</code> を指定して約4秒おきにリクエストを送ると、トークンは <code>tok-1, tok-1, tok-2, tok-3, tok-4, tok-5</code> と変化した。ただし、期限が切れた直後の1本は前の値のまま出た。中の仕組みは未確認である。条件2の JWT 更新は実験Cで確認済み、条件3のうち 401 での再送は実験Bで確認済みだが、403 での再送は未確認である。</p>
+
+<figure>
+  <svg class="dd-svg" viewBox="0 0 460 330" role="img" aria-label="customHeadersHelperの取り直し判断フロー">
+    <defs>
+      <marker id="dd-arr1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--muted)" />
+      </marker>
+    </defs>
+    <rect x="125" y="10" width="210" height="36" rx="7" fill="var(--bg)" stroke="var(--border)" stroke-width="1.5" />
+    <text x="230" y="33" text-anchor="middle" font-size="13" font-weight="700" fill="var(--fg)">モデルへリクエスト送信前</text>
+
+    <line x1="230" y1="46" x2="230" y2="68" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#dd-arr1)" />
+
+    <rect x="35" y="70" width="390" height="54" rx="7" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.5" />
+    <text x="230" y="93" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--fg)">5分（TTL）より古い？ または JWT が30秒以内に切れる？</text>
+    <text x="230" y="113" text-anchor="middle" font-size="11.5" fill="var(--muted)">（JWTは取得時に30秒超残っていたもの）</text>
+
+    <line x1="130" y1="124" x2="130" y2="152" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#dd-arr1)" />
+    <text x="116" y="143" text-anchor="end" font-size="11.5" font-weight="700" fill="var(--accent)">はい</text>
+    <rect x="45" y="154" width="170" height="38" rx="7" fill="color-mix(in srgb, var(--accent) 14%, var(--bg))" stroke="var(--accent)" stroke-width="1.5" />
+    <text x="130" y="177" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--fg)">helper を実行し更新</text>
+
+    <line x1="330" y1="124" x2="330" y2="152" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#dd-arr1)" />
+    <text x="342" y="143" text-anchor="start" font-size="11.5" font-weight="700" fill="var(--muted)">いいえ</text>
+    <rect x="245" y="154" width="170" height="38" rx="7" fill="var(--bg)" stroke="var(--border)" stroke-width="1.5" />
+    <text x="330" y="177" text-anchor="middle" font-size="12" fill="var(--fg)">キャッシュ値でそのまま送信</text>
+
+    <line x1="130" y1="192" x2="130" y2="210" stroke="var(--muted)" stroke-width="1.5" />
+    <line x1="330" y1="192" x2="330" y2="210" stroke="var(--muted)" stroke-width="1.5" />
+    <line x1="130" y1="210" x2="330" y2="210" stroke="var(--muted)" stroke-width="1.5" />
+    <line x1="230" y1="210" x2="230" y2="228" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#dd-arr1)" />
+
+    <rect x="45" y="230" width="370" height="38" rx="7" fill="var(--bg)" stroke="var(--dd-ng)" stroke-width="1.5" />
+    <text x="230" y="253" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--fg)">送信後の応答が 401 または 403 で失敗した？</text>
+
+    <line x1="230" y1="268" x2="230" y2="284" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#dd-arr1)" />
+    <text x="242" y="280" font-size="11.5" font-weight="700" fill="var(--dd-ng)">はい</text>
+
+    <rect x="25" y="286" width="410" height="38" rx="7" fill="color-mix(in srgb, var(--dd-ok) 12%, var(--bg))" stroke="var(--dd-ok)" stroke-width="1.5" />
+    <text x="230" y="309" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">helper を実行 → 値が前と違えば1回だけ再送（401実測 / 403未確認）</text>
+  </svg>
+  <figcaption>図4: 取り直しの判断フロー。送信前（TTL 経過と JWT 期限）と送信後（401/403）の2段階で helper が呼ばれる点に注目。</figcaption>
+</figure>
+
+<h3>失敗とみなされる条件と失敗時の挙動</h3>
+
+<p><span class="dd-tag dd-tag-doc">文書</span>たとえば 0 以外で終わる、30秒を超える、<code>Authorization</code>・<code>Host</code>・<code>x-api-key</code>・<code>If-*</code>・<code>anthropic-*</code> を出す、といった場合に失敗になる（ドキュメント）。</p>
+
+<p><span class="dd-tag dd-tag-obs">実測</span>2026年12月11日の検証で意図的に3種類のエラーを起こしたところ、<code>claude -p</code> の標準エラーにはそれぞれ次の1行が出力された。</p>
+
+<pre><code>customHeadersHelper failed: customHeadersHelper did not return valid JSON
+customHeadersHelper failed: exited 1: token service down
+customHeadersHelper failed: it can't set Authorization, Host, x-api-key, If-* or anthropic-* headers</code></pre>
+
+<p>上から順に、JSON ではなく <code>Name: Value</code> 形式で出力したとき、標準エラーに <code>token service down</code> を出して <code>exit 1</code> したとき、<code>{"Authorization": "Bearer nope"}</code> を返したときのメッセージである。いずれの失敗でも Claude Code の処理自体は止まらず、ヘッダー無しでリクエストを送った。</p>
+
+<p><span class="dd-tag dd-tag-doc">文書</span>失敗後のフォールバックは、どのタイミングで失敗したかによって異なる。初回実行、JWT 期限切れ前、または 401/403 での取り直し時に失敗した場合は、ヘッダー無しでリクエストを送り、<code>/status</code> にエラーを表示する（ヘッダー無し送信は実測済み、<code>/status</code> の表示は未確認）。一方、5分（または設定した TTL）ごとの定期取り直しで失敗した場合は、直前のヘッダーを使い続けるとされている（こちらは実測しておらず未確認）。</p>
+
+<p><span class="dd-tag dd-tag-doc">文書</span>このほか、managed settings が <code>ANTHROPIC_CUSTOM_HEADERS</code> を決めている環境では、managed settings 以外に書かれた <code>customHeadersHelper</code> は無視される仕様となっている（未確認）。</p>
+
+<figure>
+  <svg class="dd-svg" viewBox="0 0 460 215" role="img" aria-label="customHeadersHelperが失敗したときの分岐">
+    <defs>
+      <marker id="dd-arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--muted)" />
+      </marker>
+    </defs>
+    <rect x="85" y="10" width="290" height="38" rx="7" fill="color-mix(in srgb, var(--dd-ng) 12%, var(--bg))" stroke="var(--dd-ng)" stroke-width="1.5" />
+    <text x="230" y="33" text-anchor="middle" font-size="13" font-weight="700" fill="var(--fg)">helper コマンドが失敗（非0終了 / 非JSON / 不可ヘッダー等）</text>
+
+    <line x1="130" y1="48" x2="115" y2="84" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#dd-arr2)" />
+    <line x1="330" y1="48" x2="345" y2="84" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#dd-arr2)" />
+
+    <rect x="12" y="86" width="206" height="44" rx="7" fill="var(--bg)" stroke="var(--border)" stroke-width="1.5" />
+    <text x="115" y="106" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--fg)">5分（または設定間隔）の</text>
+    <text x="115" y="122" text-anchor="middle" font-size="11" fill="var(--muted)">取り直しに失敗</text>
+
+    <rect x="242" y="86" width="206" height="44" rx="7" fill="var(--bg)" stroke="var(--border)" stroke-width="1.5" />
+    <text x="345" y="106" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--fg)">最初の1回、JWT・401・403</text>
+    <text x="345" y="122" text-anchor="middle" font-size="11" fill="var(--muted)">での取り直しに失敗</text>
+
+    <line x1="115" y1="130" x2="115" y2="152" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#dd-arr2)" />
+    <line x1="345" y1="130" x2="345" y2="152" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#dd-arr2)" />
+
+    <rect x="12" y="154" width="206" height="50" rx="7" fill="color-mix(in srgb, var(--dd-warn) 12%, var(--bg))" stroke="var(--dd-warn)" stroke-width="1.5" />
+    <text x="115" y="175" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">前のヘッダーを使い続ける</text>
+    <text x="115" y="193" text-anchor="middle" font-size="11" fill="var(--muted)">（文書のみ・未確認）</text>
+
+    <rect x="242" y="154" width="206" height="50" rx="7" fill="color-mix(in srgb, var(--dd-ng) 12%, var(--bg))" stroke="var(--dd-ng)" stroke-width="1.5" />
+    <text x="345" y="175" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">ヘッダー無しで送る（実測）</text>
+    <text x="345" y="193" text-anchor="middle" font-size="11" fill="var(--muted)">+ /status にエラー表示（未確認）</text>
+  </svg>
+  <figcaption>図5: 失敗時のフォールバック分岐。プロセスが即座に異常終了するのではなく、通信を止めずに古い値維持かヘッダー無し送信へ倒れる点に注目。</figcaption>
+</figure>
+
+<h2 id="dd-diff">似た仕組みとの違い</h2>
+
+<p><span class="dd-tag dd-tag-doc">文書</span>「外部コマンドを実行して動的な認証情報やヘッダーを得る」という仕組み自体は、Claude Code 内の別機能や Codex、Kubernetes、AWS CLI にも存在する。各ツールの仕様を並べて比較する。</p>
+
+<div class="dd-table-wrap">
+  <table class="dd-table">
+    <thead>
+      <tr>
+        <th>仕組み</th>
+        <th>何を出すか</th>
+        <th>どこに入るか</th>
+        <th>いつ取り直すか</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="dd-row-hl">
+        <td data-label="仕組み">Claude Code <code>customHeadersHelper</code></td>
+        <td data-label="何を出すか">JSON（ヘッダー名→値）</td>
+        <td data-label="どこに入るか">モデルへのリクエストの任意のヘッダー（認証系と <code>anthropic-*</code> は不可）</td>
+        <td data-label="いつ取り直すか">5分 / JWT の期限30秒前 / 401・403</td>
+      </tr>
+      <tr>
+        <td data-label="仕組み">Claude Code <code>ANTHROPIC_CUSTOM_HEADERS</code></td>
+        <td data-label="何を出すか"><code>Name: Value</code> の行（固定）</td>
+        <td data-label="どこに入るか">モデルへのリクエスト</td>
+        <td data-label="いつ取り直すか">取り直さない</td>
+      </tr>
+      <tr>
+        <td data-label="仕組み">Claude Code <code>apiKeyHelper</code></td>
+        <td data-label="何を出すか">認証情報の文字列1つ</td>
+        <td data-label="どこに入るか"><code>X-Api-Key</code> と <code>Authorization: Bearer</code></td>
+        <td data-label="いつ取り直すか">5分（<code>CLAUDE_CODE_API_KEY_HELPER_TTL_MS</code> で変更可）/ 401・403 / キャッシュした JWT の期限が切れていたら送る前（この JWT 期限確認は v2.1.246 以降）。なお 401・403 と JWT の2つは出力が送る認証情報そのもので <code>ANTHROPIC_AUTH_TOKEN</code> が無いときだけ</td>
+      </tr>
+      <tr>
+        <td data-label="仕組み">Claude Code <code>otelHeadersHelper</code></td>
+        <td data-label="何を出すか">JSON（ヘッダー名→値）</td>
+        <td data-label="どこに入るか">OpenTelemetry のエクスポートだけ</td>
+        <td data-label="いつ取り直すか">起動時と定期的に（<code>CLAUDE_CODE_OTEL_HEADERS_HELPER_DEBOUNCE_MS</code>）</td>
+      </tr>
+      <tr>
+        <td data-label="仕組み">Codex <code>model_providers.&lt;id&gt;.auth</code></td>
+        <td data-label="何を出すか">トークン1つ（stdout）</td>
+        <td data-label="どこに入るか">Bearer トークン（<code>Authorization</code>）</td>
+        <td data-label="いつ取り直すか"><code>refresh_interval_ms</code>（既定 300000）。0 なら認証のやり直しのあとだけ。<code>timeout_ms</code> 既定 5000</td>
+      </tr>
+      <tr>
+        <td data-label="仕組み">Codex <code>model_providers.&lt;id&gt;.http_headers</code> / <code>env_http_headers</code></td>
+        <td data-label="何を出すか">固定の値 / 環境変数から</td>
+        <td data-label="どこに入るか">モデル提供元へのリクエスト</td>
+        <td data-label="いつ取り直すか">取り直さない</td>
+      </tr>
+      <tr>
+        <td data-label="仕組み">Codex <code>mcp_servers.&lt;id&gt;.http_headers_helper</code></td>
+        <td data-label="何を出すか">JSON（ヘッダー名→値）</td>
+        <td data-label="どこに入るか">ローカルにつなぐ HTTP の MCP サーバーへのリクエストだけ</td>
+        <td data-label="いつ取り直すか">—</td>
+      </tr>
+      <tr>
+        <td data-label="仕組み">Kubernetes client-go の exec 認証プラグイン（kubectl など）</td>
+        <td data-label="何を出すか">ExecCredential の JSON（<code>token</code> と <code>expirationTimestamp</code>）</td>
+        <td data-label="どこに入るか">Bearer トークン（と TLS 証明書）</td>
+        <td data-label="いつ取り直すか">期限が来たら / サーバーが 401 を返したら（それまではキャッシュ。期限が無ければ 401 かプロセス終了までキャッシュ）</td>
+      </tr>
+      <tr>
+        <td data-label="仕組み">AWS CLI の <code>credential_process</code></td>
+        <td data-label="何を出すか">JSON（<code>AccessKeyId</code> など＋ <code>Expiration</code>）</td>
+        <td data-label="どこに入るか">AWS の署名に使う認証情報</td>
+        <td data-label="いつ取り直すか"><code>Expiration</code> の前に自動で再実行。無ければ長期の認証情報として取り直さない</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p><span class="dd-tag dd-tag-obs">実測</span>Codex についても、<code>codex-cli 0.167.0</code> を偽ゲートウェイへ向けて実測した。設定で <code>[model_providers.fake.auth] command = ...</code> と <code>http_headers = { "X-Team" = "blog" }</code> を与えると、<code>/v1/models</code> と <code>/v1/responses</code> に <code>authorization: Bearer codex-tok-1</code>（または <code>-2</code>）と <code>x-team: blog</code> が付与された。この通り、Codex の認証コマンド出力は <code>Authorization</code> に入り、任意のヘッダー名には入らない。</p>
+
+<p>比較から浮かび上がる違いは主に4点に整理できる。</p>
+
+<ul>
+  <li><strong>任意ヘッダー×モデルリクエスト×期限管理の組み合わせ</strong>：コマンドで値をもらう発想は kubectl・AWS CLI・Codex と同じだが、<code>customHeadersHelper</code> の特徴は <code>Authorization</code> 以外の任意のヘッダーを、モデルへのリクエストへ期限つきで入れられる点にある。</li>
+  <li><strong>Codex との用途のねじれ</strong>：Codex でコマンドから任意のヘッダーを出せるのは MCP（<code>http_headers_helper</code>）と OpenTelemetry 向けであり、モデル提供元へのリクエストはトークン1つ（<code>Authorization</code>）のみである。Claude Code では逆に、<code>customHeadersHelper</code> はモデルへのリクエスト用であり、MCP には載らない。</li>
+  <li><strong>apiKeyHelper との取り直しタイミングの違い</strong>：<code>apiKeyHelper</code> も 401・403 と JWT で取り直すが、JWT は期限が切れたあとに取り直す。<code>customHeadersHelper</code> は30秒以内に切れるところで先に取り直す（どちらも文書）。</li>
+  <li><strong>期限の読み取り方</strong>：kubectl は JSON 内の <code>expirationTimestamp</code>、AWS CLI は <code>Expiration</code> で期限を明示する。これに対し <code>customHeadersHelper</code> は期限を表す専用フィールドを持たず、ヘッダー値が JWT のときだけ中の <code>exp</code> を読む。そのため不透明なトークンでは 401 待ちになる（実験Bと実験Cの差）。</li>
+</ul>
+
+<h2 id="dd-caveats">注意点と今後の展望</h2>
+
+<h3>導入時の注意点</h3>
+
+<ul>
+  <li><strong>出力形式は JSON のみ</strong>：<span class="dd-tag dd-tag-obs">実測</span><code>ANTHROPIC_CUSTOM_HEADERS</code> と同じ <code>Name: Value</code> 形式を出力するとパースエラーになる。</li>
+  <li><strong>失敗してもリクエストが止まらない</strong>：<span class="dd-tag dd-tag-obs">実測</span>helper が失敗しても Claude Code は停止せず、ヘッダー無しでモデルへリクエストを送る。<code>claude -p</code> 実行時は標準エラーに1行出るだけなので、該当ヘッダーが欠けていても通ってしまう緩いゲートウェイでは設定ミスに気づきにくい。</li>
+  <li><strong>不透明トークンは期限が切れるたびに 401 を1回踏む</strong>：<span class="dd-tag dd-tag-obs">実測</span>実験Bの通り、不透明トークンでは期限が切れるたびに 401 が1回挟まる。これを避けたければ、トークン期限より短く <code>CLAUDE_CODE_CUSTOM_HEADERS_HELPER_TTL_MS</code> を設定するか、JWT を返すようにする（実験Cでは 401 ゼロ）。ただし <code>TTL_MS</code> を <code>3000</code> に短縮した実測では、期限切れ直後の1本は前の値のまま出た。中の仕組みは未確認である。</li>
+  <li><strong>古い版では警告なしに無視される</strong>：<span class="dd-tag dd-tag-obs">実測</span>v2.1.332 ではヘッダーは付かず、警告も出なかった。チームで設定を配布する場合は Claude Code のバージョンを v2.1.341 以降に揃える必要がある。</li>
+  <li><strong>適用できない場所と用途</strong>：<span class="dd-tag dd-tag-doc">文書</span><code>Authorization</code> や <code>x-api-key</code> などの認証ヘッダーには使えないため、そこには <code>apiKeyHelper</code> を使う。また、プロジェクト設定に書いても効かず、Claude Desktop や Enterprise Admin Console からプロバイダー構成を受け取るセッションでは無視される。</li>
+</ul>
+
+<h3>今回の調査で未確認の項目</h3>
+
+<p><span class="dd-tag dd-tag-unverified">未確認</span>以下の点はドキュメント記載または実験未実施のため、今回の実測では確認できていない。</p>
+
+<ul>
+  <li>403 応答を受けた際の取り直しと1回再送の挙動（401 のみ実測）。</li>
+  <li>ヘッダー付与時に HTTP リダイレクトを追わないこと。</li>
+  <li>managed settings で <code>ANTHROPIC_CUSTOM_HEADERS</code> が指定された環境における無視の挙動や、managed settings 経由でのサインイン通信への付与。</li>
+  <li>helper 失敗時の <code>/status</code> 画面でのエラー表示、および定期更新失敗時に直前の値を維持する挙動。</li>
+  <li>30秒タイムアウトによる失敗判定、TTL 切れ直後の1本が前の値のまま出た仕組み、ならびに本物のゲートウェイ製品と組み合わせた動作。</li>
+</ul>
+
+<h3>今後の展望（事実ベース）</h3>
+
+<p>今後どう変化するかの予想はさておき、現時点で確認できる事実として、Claude Code 内には「外部コマンドで期限つきの値を得る」設定が <code>apiKeyHelper</code>、<code>otelHeadersHelper</code>、<code>customHeadersHelper</code> の3つ並んだ。同様に Codex 側も <code>model_providers</code> の <code>auth</code> コマンド、MCP の <code>http_headers_helper</code>、OTel の <code>headers_helper</code> という3種類の仕組みを持っている。</p>
+
+<p>また、ゲートウェイ越しの利用に関わる修正は v2.1.341 以降も続いている。2026年12月10日 22:04 UTC 公開の v2.1.345 リリースノートには、次の修正が記されている。</p>
+
+<blockquote>Fixed resumed conversations behind an <code>ANTHROPIC_BASE_URL</code> gateway switching to another model ID, which could make your next message fail</blockquote>
+
+<h2 id="dd-sources">出典</h2>
+
+<ol>
+  <li><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.341" target="_blank" rel="noopener noreferrer">Claude Code v2.1.341 リリースノート（GitHub Releases）</a></li>
+  <li><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.345" target="_blank" rel="noopener noreferrer">Claude Code v2.1.345 リリースノート（GitHub Releases）</a></li>
+  <li><a href="https://code.claude.com/docs/en/settings-reference#customheadershelper" target="_blank" rel="noopener noreferrer">Claude Code Docs「All settings」customHeadersHelper / apiKeyHelper / otelHeadersHelper</a></li>
+  <li><a href="https://code.claude.com/docs/en/env-vars" target="_blank" rel="noopener noreferrer">Claude Code Docs「Environment variables」</a></li>
+  <li><a href="https://code.claude.com/docs/en/llm-gateway-connect" target="_blank" rel="noopener noreferrer">Claude Code Docs「Connect Claude Code to an LLM gateway」</a></li>
+  <li><a href="https://developers.openai.com/codex/config-reference" target="_blank" rel="noopener noreferrer">Codex「Configuration Reference」</a></li>
+  <li><a href="https://developers.openai.com/codex/config-advanced" target="_blank" rel="noopener noreferrer">Codex「Advanced Configuration」</a></li>
+  <li><a href="https://kubernetes.io/docs/reference/access-authn-authz/authentication/" target="_blank" rel="noopener noreferrer">Kubernetes「Authenticating」client-go credential plugins</a></li>
+  <li><a href="https://docs.aws.amazon.com/cli/v1/userguide/cli-configure-sourcing-external.html" target="_blank" rel="noopener noreferrer">AWS CLI「Sourcing credentials with an external process」</a></li>
+</ol>
