@@ -1,4 +1,5 @@
 ---
+import DeepDiveRequest from './DeepDiveRequest.astro';
 import { newsCategoryList, type NewsCategory } from '../lib/news';
 
 interface Props {
@@ -12,14 +13,19 @@ const tabs = [
   { id: 'weekly', label: '週まとめ', href: '/news/weekly/' },
   { id: 'deep-dive', label: '深掘り', href: '/news/deep-dive/' },
 ];
+const current = tabs.find((tab) => tab.id === active);
 ---
 
-<nav class="news-tabs" aria-label="ニュースのカテゴリ">
-  {
-    tabs.map((tab) => (
-      <a class="news-tab" href={tab.href} aria-current={tab.id === active ? 'page' : undefined}>
-        {tab.label}
-      </a>
-    ))
-  }
-</nav>
+<!-- 依頼のボタンはタブの並びの右端。狭い画面ではタブの下の行に回る -->
+<div class="news-tabs-bar">
+  <nav class="news-tabs" aria-label="ニュースのカテゴリ">
+    {
+      tabs.map((tab) => (
+        <a class="news-tab" href={tab.href} aria-current={tab.id === active ? 'page' : undefined}>
+          {tab.label}
+        </a>
+      ))
+    }
+  </nav>
+  <DeepDiveRequest tab={current?.id ?? ''} tabLabel={current?.label ?? 'news'} />
+</div>

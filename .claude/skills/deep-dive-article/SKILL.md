@@ -62,7 +62,7 @@ cd <使い捨ての空フォルダ>   # agy がファイルを触ってもリポ
 
 ## 手順
 
-1. **依頼を読む**: issue の本文（末尾の `<!-- deep-dive: {...} -->` に依頼文・カテゴリ・ページ URL）か、頼まれた内容から、何を調べるかを1文にする。slug を決める（英小文字とハイフン）
+1. **依頼を読む**: issue の本文（末尾の `<!-- deep-dive: {...} -->` に `request`（依頼文）・`tab`（開いていたタブ。カテゴリ id か weekly / deep-dive）・`tabLabel`・`page`（ページの URL））か、頼まれた内容から、何を調べるかを1文にする。slug を決める（英小文字とハイフン）
 2. **調べる・動かす（Claude）**: references/research.md の語の種類ごとのやり方で。動かすのはリポジトリの外の使い捨てフォルダ（`mktemp -d`）。ログはファイルに残す
 3. **調査メモを書く**: templates/memo.md の形。事実には「実測」「文書」の印、出典は自分で開いた URL だけ、未確認は未確認と書く。図にしたい流れも書く
 4. **下書き（agy）**: templates/prompt-draft.md の後ろに調査メモをつないで渡す
@@ -90,6 +90,7 @@ cd <使い捨ての空フォルダ>   # agy がファイルを触ってもリポ
 
 - `verification`: 主張の中心を実際に動かして確かめたら `tried`、一部だけなら `partial`、資料を読んだだけなら `sources-only`
 - `sources` は article.html の出典と同じもの
+- `source` は依頼に一番関係する /news の項目（`src/content/news/<category>/<日付>.json` から探す）の category・日付・url。依頼は語ではなく文なので、項目は自分で探す。見つからなければ依頼の `tab` がカテゴリならそのカテゴリと依頼の日付、`url` は依頼の `page`
 - `source.url` が /news の項目の `url` と一致すると、その項目の下に記事へのリンクが出る
 
 ## ファイル

@@ -1,0 +1,91 @@
+---
+import '../styles/deep-dive-request.css';
+
+// /news のタブの並びの右に置く「調べてほしいことを依頼」。押すとダイアログで依頼文を書き、
+// 送信で GitHub の issue 作成画面を新しいタブで開く（中身は src/scripts/deep-dive-request.ts）
+interface Props {
+  tab: string;
+  tabLabel: string;
+}
+
+const { tab, tabLabel } = Astro.props;
+---
+
+<button type="button" class="dd-request-open" aria-haspopup="dialog" data-tab={tab} data-tab-label={tabLabel}>
+  調べてほしいことを依頼
+</button>
+<dialog class="dd-request" aria-labelledby="dd-request-title">
+  <form class="dd-request-form" method="dialog">
+    <header class="dd-request-head">
+      <h2 id="dd-request-title" class="dd-request-title">調べてほしいことを依頼</h2>
+      <button type="submit" value="cancel" class="dd-request-close" aria-label="閉じる" formnovalidate>×</button>
+    </header>
+    <p class="dd-request-note">
+      気になった語やトピックを書くと、調べて・試して「深掘り」の記事にする。送信すると GitHub の issue 作成画面が開くので、そこで「Create」を押すと依頼になる。
+    </p>
+    <label class="dd-request-label" for="dd-request-text">調べてほしいこと</label>
+    <textarea
+      id="dd-request-text"
+      class="dd-request-text"
+      name="request"
+      rows="5"
+      required
+      placeholder="例: customHeadersHelper って何？ apiKeyHelper とどう違う？"></textarea>
+    <p class="dd-request-meta">
+      <span>タブ: <span class="dd-request-tab">{tabLabel}</span></span>
+      <span>ページの URL も一緒に送る</span>
+    </p>
+    <footer class="dd-request-foot">
+      <button type="submit" value="cancel" class="dd-request-cancel" formnovalidate>やめる</button>
+      <button type="submit" value="send" class="dd-request-send">送信 ↗</button>
+    </footer>
+  </form>
+</dialog>
+
+<script>
+  import { deepDiveIssueUrl } from '../scripts/deep-dive-request';
+
+  // ClientRouter で body ごと差し替わるので、ボタンやフォームには直接付けず document で受ける
+  document.addEventListener('click', (event) => {
+    const target = event.target as Element;
+    const open = target.closest?.('.dd-request-open');
+    if (open) {
+      const dialog = open.nextElementSibling;
+      if (dialog instanceof HTMLDialogElement && !dialog.open) dialog.showModal();
+      return;
+    }
+    // ::backdrop への click は <dialog> 自身が受け取る
+    if (target instanceof HTMLDialogElement && target.classList.contains('dd-request')) target.close();
+  });
+
+  document.addEventListener('submit', (event) => {
+    const form = event.target;
+    if (!(form instanceof HTMLFormElement) || !form.classList.contains('dd-request-form')) return;
+    const submitter = (event as SubmitEvent).submitter as HTMLButtonElement | null;
+    // やめる・× は method="dialog" のまま閉じるだけ
+    if (submitter?.value !== 'send') return;
+    event.preventDefault();
+    const dialog = form.closest('dialog');
+    const opener = dialog?.previousElementSibling as HTMLElement | null;
+    const text = form.querySelector<HTMLTextAreaElement>('.dd-request-text');
+    if (!dialog || !opener || !text?.value.trim()) return;
+    const url = deepDiveIssueUrl({
+      request: text.value,
+      tab: opener.dataset.tab ?? '',
+      tabLabel: opener.dataset.tabLabel ?? '',
+      // ローカルの dev サーバーで開いていても、依頼には本番の URL を書く（Base.astro が site から作る）
+      page: document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href ?? location.href,
+    });
+    window.open(url, '_blank', 'noopener');
+    text.value = '';
+    dialog.close();
+  });
+
+  // Ctrl/Cmd + Enter でも送る（Enter だけは改行）
+  document.addEventListener('keydown', (event) => {
+    const target = event.target as Element;
+    if (event.key !== 'Enter' || !(event.metaKey || event.ctrlKey) || !target.closest?.('.dd-request-text')) return;
+    event.preventDefault();
+    target.closest('form')?.querySelector<HTMLButtonElement>('.dd-request-send')?.click();
+  });
+</script>

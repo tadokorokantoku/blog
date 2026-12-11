@@ -223,12 +223,12 @@ git add src/content/weekly-videos.json && git commit -m "$WEEK の週のまと�
 
 ### 深掘り記事（試作）
 
-`/news` の記事の文字を選ぶと、赤ペンの吹き出しに「深掘りして記事にする ↗」が出る（ニュースの項目の中だけ。dev でも本番でも出る）。押すと GitHub の issue 作成画面が新しいタブで開き、タイトル（`深掘り: <選んだ語>`）・本文（選んだ語・前後の文・元のニュースの見出しと URL・カテゴリ・日付・ニュースのページの本番 URL）・ラベル `deep-dive` が入っている。「Create」を押した時点で依頼になる。サーバーもトークンも使わない。本文の最後の `<!-- deep-dive: {...} -->` は automation が読む JSON。
+`/news` のタブの並びの右端に「調べてほしいことを依頼」ボタンがある（dev でも本番でも出る）。押すとダイアログが開き、調べてほしいことを書いて「送信」（Ctrl/Cmd+Enter でも可、Esc で閉じる）すると、GitHub の issue 作成画面が新しいタブで開く。タイトルは `深掘り: <依頼文の1行目>`、本文は依頼文・開いていたタブ・ページの本番 URL、ラベルは `deep-dive`。「Create」を押した時点で依頼になる。サーバーもトークンも使わない。本文の最後の `<!-- deep-dive: {"request", "tab", "tabLabel", "page"} -->` は automation が読む JSON（作るのは `src/scripts/deep-dive-request.ts`）。
 
 - 記事は `src/content/deep-dive/<slug>/` に2ファイル。`meta.json`（メタデータ）と `article.html`（本文）。一覧は `/news/deep-dive/`、記事は `/news/deep-dive/<slug>/`
 - `meta.json` の形は `src/content.config.ts` の `deep-dive` が正。`title`・`term`（深掘りした語）・`summary`（3行まとめ、ちょうど3つ）・`publishedAt`・`source`（`category`・`date`・`url`。`url` は元のニュースの項目の `url`）・`issue`（任意）・`verification`（`tried` / `partial` / `sources-only`）・`sources`（`title` と `url`）
 - `article.html` は図解中心の HTML 断片で、ページが `<div class="dd-article">` の中にそのまま入れる（サニタイズしない）。見出しは「これはどういうものか / これが解決する問題 / 詳細な仕組み / 似た仕組みとの違い / 注意点と今後の展望 / 出典」。CSS は先頭の `<style>` に `.dd-article` で始まるセレクタだけ、色は `--fg`・`--muted`・`--bg`・`--code-bg`・`--border`・`--accent`・`--dd-ok`・`--dd-ng`・`--dd-warn` だけ（ライト/ダークはページ側が切り替える）。`<script>` と外部の CSS・画像・スクリプトは使わない。動きは CSS アニメーションか `:checked` の切り替えで、`prefers-reduced-motion` では止める
-- 調べものと検証は Claude、本文の執筆は Gemini（`agy`）が受け持つ。3行まとめはページの頭に `meta.json` から出す
+- 調べものと検証は Claude、本文の執筆は Gemini（`agy`）が受け持つ。手順は `.claude/skills/deep-dive-article/SKILL.md`。3行まとめはページの頭に `meta.json` から出す
 - `source.url` が一致するニュースの項目には、下に「深掘り: <term> →」の点線リンクが出る（一覧から押し出された古い項目では見えない）
 - 依頼を拾って書くのは Orca の automation（このリポジトリの外）。拾う目印のラベル `deep-dive` は GitHub のリポジトリに先に作っておく
 
