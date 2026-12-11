@@ -1,9 +1,8 @@
 /* /news の「調査依頼」のボタンとダイアログ。見た目は記事のモーダル（news-dialog.css）に合わせる */
 
-/* タブの並びの右端に置く小さな丸ボタン。.news-dialog-link と同じ形 */
+/* ヘッダーのテーマ切り替えの左に置く小さな丸ボタン。.news-dialog-link と同じ形 */
 .dd-request-open {
   flex: none;
-  margin-bottom: 0.375rem;
   padding: 0.25rem 0.75rem;
   border: 1px solid var(--border);
   border-radius: 999px;
@@ -20,6 +19,8 @@
 }
 
 .dd-request {
+  /* ヘッダーの中に置くので、ヘッダーの手書き風フォントを本文のフォントに戻す */
+  font-family: system-ui, -apple-system, 'Hiragino Sans', 'Noto Sans JP', sans-serif;
   width: calc(100% - 2rem);
   max-width: 32rem;
   max-height: 90vh;

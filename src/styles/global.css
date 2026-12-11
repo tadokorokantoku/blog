@@ -125,11 +125,18 @@ a {
   color: var(--fg);
 }
 
+/* ヘッダーの右端。/news のページだけ、テーマ切り替えの左に「調査依頼」が入る */
+.site-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-left: auto;
+}
+
 /* ライト / ダークの切り替え。今の色と逆のアイコンを出す */
 .theme-toggle {
   display: inline-grid;
   place-items: center;
-  margin-left: auto;
   padding: 0.25rem;
   border: 0;
   border-radius: 999px;

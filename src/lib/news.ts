@@ -88,6 +88,17 @@ export function newsCategoryList() {
   return NEWS_CATEGORY_IDS.map((id) => ({ id, ...NEWS_CATEGORIES[id] }));
 }
 
+// /news のタブ。weekly は週のまとめ、deep-dive は深掘り記事。カテゴリではないが同じタブの並びに置く
+export type NewsTabId = NewsCategory | 'weekly' | 'deep-dive';
+
+export function newsTabs(): { id: NewsTabId; label: string; href: string }[] {
+  return [
+    ...newsCategoryList().map(({ id, label }) => ({ id, label, href: `/news/${id}/` })),
+    { id: 'weekly', label: '週まとめ', href: '/news/weekly/' },
+    { id: 'deep-dive', label: '深掘り', href: '/news/deep-dive/' },
+  ];
+}
+
 export async function getNewsArticles(): Promise<NewsArticle[]> {
   const days = await getCollection('news');
   return days.flatMap(dayArticles).sort((a, b) => b.date.valueOf() - a.date.valueOf());

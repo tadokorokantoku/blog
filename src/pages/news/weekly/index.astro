@@ -1,5 +1,6 @@
 ---
 import '../../../styles/news.css';
+import DeepDiveRequest from '../../../components/DeepDiveRequest.astro';
 import NewsTabs from '../../../components/NewsTabs.astro';
 import WeeklyVideo from '../../../components/WeeklyVideo.astro';
 import Base from '../../../layouts/Base.astro';
@@ -11,6 +12,7 @@ const page = week && (await getWeeklyVideoPage(week));
 ---
 
 <Base wide title="news / 週のまとめ" description="AI が集めたニュースの週のまとめ動画">
+  <DeepDiveRequest slot="header-actions" active="weekly" />
   <Fragment slot="masthead">
     <NewsTabs active="weekly" />
   </Fragment>

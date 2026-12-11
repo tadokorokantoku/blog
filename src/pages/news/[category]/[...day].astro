@@ -4,6 +4,7 @@ import NewsDayPager from '../../../components/NewsDayPager.astro';
 import NewsItem from '../../../components/NewsItem.astro';
 import NewsRankingView from '../../../components/NewsRankingView.astro';
 import NewsSummaryItem from '../../../components/NewsSummaryItem.astro';
+import DeepDiveRequest from '../../../components/DeepDiveRequest.astro';
 import NewsTabs from '../../../components/NewsTabs.astro';
 import NewsTagFilter from '../../../components/NewsTagFilter.astro';
 import RedPen from '../../../components/RedPen.astro';
@@ -37,6 +38,7 @@ const empty = view.layout === 'ranking' ? view.ranking === null : view.articles.
 ---
 
 <Base wide title={day ? `news / ${label} / ${day}` : `news / ${label}`} description={`AI が集めた${label}のニュース`}>
+  <DeepDiveRequest slot="header-actions" active={category} />
   <Fragment slot="masthead">
     <NewsTabs active={category} />
   </Fragment>

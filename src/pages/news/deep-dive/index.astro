@@ -3,6 +3,7 @@ import '../../../styles/news.css';
 import '../../../styles/news-dialog.css';
 import '../../../styles/news-deep-dive.css';
 import '../../../styles/news-weekly.css';
+import DeepDiveRequest from '../../../components/DeepDiveRequest.astro';
 import NewsTabs from '../../../components/NewsTabs.astro';
 import Base from '../../../layouts/Base.astro';
 import { deepDiveHref, getDeepDives, sourcePage, VERIFICATION_LABELS } from '../../../lib/deep-dive';
@@ -12,6 +13,7 @@ const entries = await getDeepDives();
 ---
 
 <Base wide title="news / 深掘り" description="ニュースで気になった語を、調べて試して書いた記事">
+  <DeepDiveRequest slot="header-actions" active="deep-dive" />
   <Fragment slot="masthead">
     <NewsTabs active="deep-dive" />
   </Fragment>

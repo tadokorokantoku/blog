@@ -1,17 +1,18 @@
 ---
 import '../styles/deep-dive-request.css';
+import { newsTabs, type NewsTabId } from '../lib/news';
 
-// /news のタブの並びの右に置く「調査依頼」。押すとダイアログで依頼文を書き、
-// 送信で GitHub の issue 作成画面を新しいタブで開く（中身は src/scripts/deep-dive-request.ts）
+// /news のページだけ、ヘッダーのテーマ切り替えの左に置く「調査依頼」（Base の header-actions slot に渡す）。
+// 押すとダイアログで依頼文を書き、送信で GitHub の issue 作成画面を新しいタブで開く（中身は src/scripts/deep-dive-request.ts）
 interface Props {
-  tab: string;
-  tabLabel: string;
+  active: NewsTabId;
 }
 
-const { tab, tabLabel } = Astro.props;
+const { active } = Astro.props;
+const tabLabel = newsTabs().find(({ id }) => id === active)?.label ?? 'news';
 ---
 
-<button type="button" class="dd-request-open" aria-haspopup="dialog" data-tab={tab} data-tab-label={tabLabel}>
+<button type="button" class="dd-request-open" aria-haspopup="dialog" data-tab={active} data-tab-label={tabLabel}>
   調査依頼
 </button>
 <dialog class="dd-request" aria-labelledby="dd-request-title">
