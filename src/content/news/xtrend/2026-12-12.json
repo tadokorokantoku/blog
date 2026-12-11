@@ -1,0 +1,27 @@
+{
+  "category": "xtrend",
+  "collectedAt": "2026-12-12T07:03+09:00",
+  "items": [
+    {
+      "title": "GPT-6.3 Astraへの絶賛が相次ぐ、動画・音声のネイティブ対応にも注目",
+      "url": "https://x.com/theo/status/2131468497335316838",
+      "source": "X, @theo",
+      "summary": "Theo氏が「今まで使った中で圧倒的に最高のモデル」と投稿し、OpenAIが首位に返り咲いたとしている。Anthropicのtrq212氏も、動画や音声をネイティブで扱えることに期待を示している。評価は個人の感想で、ベンチマークなどの数字は投稿からは確認できていない。",
+      "publishedAt": "2026-12-11T19:17:45Z"
+    },
+    {
+      "title": "Mitchell Hashimoto氏がHashiCorpの長引く問題について声明",
+      "url": "https://x.com/mitchellh/status/2131409696053461387",
+      "source": "X, @mitchellh",
+      "summary": "HC関連には普段コメントしないが、問い合わせが多いため何らかの声明を出す必要があると判断した、と述べている。問題の中身は投稿の冒頭からは分からない。",
+      "publishedAt": "2026-12-11T15:24:05Z"
+    },
+    {
+      "title": "バイブコーディングで作ったアプリに試される脆弱性チェックリスト",
+      "url": "https://x.com/suraj_sharma14/status/2131313038560989213",
+      "source": "X, @suraj_sharma14",
+      "summary": "/adminへの直アクセス、URLのID書き換えによる他人のデータ閲覧、ブラウザからのAPIキー抽出、チェックアウト前の価格改ざん、注文数の-1、支払い完了の偽装などを例に、AIで作ったアプリが突かれやすい点を挙げている。",
+      "publishedAt": "2026-12-11T09:00:00Z"
+    }
+  ]
+}
