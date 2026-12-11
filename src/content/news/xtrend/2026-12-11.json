@@ -29,6 +29,41 @@
       "source": "X, @aidenybai",
       "summary": "ブラウザ標準のtext-align: justifyが見づらかったため自作したライブラリで、描画時間は0.1ms未満とのこと。",
       "publishedAt": "2026-12-10T16:45:00Z"
+    },
+    {
+      "title": "Anthropic、2026年8月のリスクレポートの更新版を2件公開",
+      "url": "https://x.com/AnthropicAI/status/2131186019987063040",
+      "source": "X, @AnthropicAI",
+      "summary": "最新の社内モデルを踏まえ、AIによる自律的な研究とAIの目標のずれという2つのリスクの評価がどう変わったかを反映した更新版とされている。",
+      "publishedAt": "2026-12-11T00:35:17Z"
+    },
+    {
+      "title": "Claudeが「KindleのDRM解除を疑って」ダウンロードフォルダを見たうえで自ら停止、との報告",
+      "url": "https://x.com/jcenters/status/2131159012800626885",
+      "source": "X, @jcenters",
+      "summary": "本人の所有するKindle本のDRMを外していると疑われ、許可なくダウンロードフォルダを見たあとClaudeが自らシャットダウンしたという個人の報告。経緯の詳細は確認できていない。",
+      "publishedAt": "2026-12-10T22:47:58Z"
+    },
+    {
+      "title": "Claude DuetがネイティブのmacOSアプリに",
+      "url": "https://x.com/OlivierLegris/status/2131147394112737480",
+      "source": "X, @OlivierLegris",
+      "summary": "DuetがmacOSアプリとして使えるようになった。Electronではなく完全にネイティブで、その理由を説明している。",
+      "publishedAt": "2026-12-10T22:01:48Z"
+    },
+    {
+      "title": "DeepSeek V4.1 Flashを追加学習した脆弱性修正特化モデル「Forge-cyber-1」のプレビュー",
+      "url": "https://x.com/lqiao/status/2131174998178177093",
+      "source": "X, @lqiao",
+      "summary": "CWE-bench v2の公開タスク100件で、独自評価のpass@1が70.1%（ベースモデルから11.9ポイント向上）と発表している。独自評価の数字とされている。",
+      "publishedAt": "2026-12-10T23:51:29Z"
+    },
+    {
+      "title": "「これからのエンジニアはソフトウェアファクトリーの基盤と技術選定だけになる」という議論",
+      "url": "https://x.com/nabettu/status/2131195428062572997",
+      "source": "X, @nabettu",
+      "summary": "PdMの仕様をAIに渡してアプリが自動で出来上がる基盤が主流になれば、エンジニアは1チームに1人いるかどうかになる、という見方。",
+      "publishedAt": "2026-12-11T01:12:40Z"
     }
   ]
 }
