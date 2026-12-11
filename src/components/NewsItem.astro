@@ -44,12 +44,19 @@ const { title, url, source, summary, image, categoryLabel, rank, xPost, date, da
     return (window as unknown as { twttr?: { widgets?: { load(): void } } }).twttr?.widgets;
   }
 
+  // 色は iframe を作るときにしか渡せない。切り替えたら元の blockquote に戻して作り直す
+  const sources = new WeakMap<Element, string>();
+
   function mount() {
     const quotes = document.querySelectorAll<HTMLElement>('.news-embed .twitter-tweet');
     if (quotes.length === 0) return;
 
-    const dark = matchMedia('(prefers-color-scheme: dark)').matches;
-    for (const quote of quotes) quote.dataset.theme = dark ? 'dark' : 'light';
+    const theme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+    for (const quote of quotes) {
+      quote.dataset.theme = theme;
+      const embed = quote.closest('.news-embed');
+      if (embed && !sources.has(embed)) sources.set(embed, quote.outerHTML);
+    }
 
     // View Transitions で戻ってきたときは blockquote だけが新しくなる。
     // script は再実行されないので、読み込み済みなら自分で走査させる
@@ -70,5 +77,14 @@ const { title, url, source, summary, image, categoryLabel, rank, xPost, date, da
     document.head.append(script);
   }
 
+  function remount() {
+    for (const embed of document.querySelectorAll('.news-embed')) {
+      const source = sources.get(embed);
+      if (source) embed.innerHTML = source;
+    }
+    mount();
+  }
+
   document.addEventListener('astro:page-load', mount);
+  document.addEventListener('themechange', remount);
 </script>

@@ -51,7 +51,8 @@
 .trend-label.is-other .trend-pill {
   background: none;
   box-shadow: inset 0 0 0 1.5px var(--c);
-  color: oklch(var(--other-text-l) 0.08 var(--h));
+  /* 名前の列の文字に使う、背景に埋もれない明度 */
+  color: light-dark(oklch(0.52 0.08 var(--h)), oklch(0.76 0.08 var(--h)));
   font-weight: 400;
 }
 
@@ -64,7 +65,7 @@
 }
 
 .trend-label.is-other.is-active .trend-name {
-  color: oklch(var(--other-text-l) 0.12 var(--h));
+  color: light-dark(oklch(0.52 0.12 var(--h)), oklch(0.76 0.12 var(--h)));
   font-weight: 600;
 }
 

@@ -1,15 +1,5 @@
 /* 赤ペン。線は ::highlight で引くので本文の DOM には何も足さない */
 
-:root {
-  --redpen: #dc2626;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --redpen: #f87171;
-  }
-}
-
 ::highlight(redpen) {
   background-color: rgb(220 38 38 / 0.12);
   text-decoration: underline 2px var(--redpen);

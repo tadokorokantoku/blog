@@ -6,16 +6,19 @@
 @plugin "daisyui";
 
 :root {
-  --bg: #fdfdfc;
-  --fg: #1f2328;
-  --muted: #6b7280;
-  --border: #e5e7eb;
-  --accent: #2563eb;
-  --code-bg: #f6f8fa;
-  --rank-up: #15803d;
-  --rank-down: #b91c1c;
-  --rank-new: #b45309;
+  /* 色はここで light / dark を1組ずつ持つ。どちらを使うかは color-scheme で決まる。
+     <html data-theme> が無い（JS が動かない）ときは OS の設定に従う */
   color-scheme: light dark;
+  --bg: light-dark(#fdfdfc, #111418);
+  --fg: light-dark(#1f2328, #e6e8eb);
+  --muted: light-dark(#6b7280, #9aa3ad);
+  --border: light-dark(#e5e7eb, #2a2f36);
+  --accent: light-dark(#2563eb, #7aa2ff);
+  --code-bg: light-dark(#f6f8fa, #1a1f26);
+  --rank-up: light-dark(#15803d, #4ade80);
+  --rank-down: light-dark(#b91c1c, #f87171);
+  --rank-new: light-dark(#b45309, #fbbf24);
+  --redpen: light-dark(#dc2626, #f87171);
 
   /* daisyUI のコンポーネントがこの配色を使うようにする */
   --color-base-100: var(--bg);
@@ -25,24 +28,20 @@
   --color-primary: var(--accent);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #111418;
-    --fg: #e6e8eb;
-    --muted: #9aa3ad;
-    --border: #2a2f36;
-    --accent: #7aa2ff;
-    --code-bg: #1a1f26;
-    --rank-up: #4ade80;
-    --rank-down: #f87171;
-    --rank-new: #fbbf24;
-  }
+/* ヘッダーの切り替えボタンで選んだ色。<head> のスクリプトが付ける */
+:root[data-theme='light'] {
+  color-scheme: light;
+}
 
-  .astro-code,
-  .astro-code span {
-    color: var(--shiki-dark) !important;
-    background-color: var(--shiki-dark-bg) !important;
-  }
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+/* コードの色。shiki は defaultColor: false で light / dark の両方を変数で渡してくる */
+.astro-code,
+.astro-code span {
+  color: light-dark(var(--shiki-light), var(--shiki-dark));
+  background-color: light-dark(var(--shiki-light-bg), var(--shiki-dark-bg));
 }
 
 * {
@@ -124,6 +123,34 @@ a {
 
 .site-header nav a:hover {
   color: var(--fg);
+}
+
+/* ライト / ダークの切り替え。今の色と逆のアイコンを出す */
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  margin-left: auto;
+  padding: 0.25rem;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  color: var(--fg);
+}
+
+.theme-toggle svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+:root:not([data-theme]) .theme-toggle,
+:root[data-theme='light'] .theme-toggle .icon-sun,
+:root[data-theme='dark'] .theme-toggle .icon-moon {
+  display: none;
 }
 
 .site-footer {
