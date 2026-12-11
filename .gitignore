@@ -2,5 +2,7 @@ node_modules/
 dist/
 .astro/
 .wrangler/
-.claude/
+.claude/*
+# 記事の書き方などの skill はリポジトリで共有する
+!.claude/skills/
 .DS_Store

@@ -1,0 +1,103 @@
+---
+name: deep-dive-article
+description: /news の「深掘り」記事（src/content/deep-dive/<slug>/）を書くときの手順。調査・実機での検証・事実確認は Claude、本文の執筆は Gemini（agy）。issue（label deep-dive）から書く automation の worker も、手で頼まれた worker もこれに従う。
+---
+
+# 深掘り記事の書き方
+
+/news で読者が気になった語やトピックを、調べて・動かして・図解した記事にする。
+1本は `src/content/deep-dive/<slug>/meta.json`（メタデータ）と `article.html`（本文の HTML 断片）の2ファイル。
+形は `src/content.config.ts` の `deep-dive`、表示は `src/pages/news/deep-dive/[slug].astro`。
+
+## 役割分担（必ず守る）
+
+| 仕事 | 担当 |
+| --- | --- |
+| 情報集め、一次情報の読み込み、実際に動かす検証、ログ取り、調査メモ | Claude |
+| 本文（article.html）と title・summary の執筆、指摘を受けての書き直し | Gemini（`agy`） |
+| 事実確認 | Claude（本文を書いていない別のサブエージェント） |
+| meta.json / article.html への配置、Playwright、build/check、コミット | Claude |
+
+- Claude は本文を書かない・書き換えない。誤りを見つけたら、指摘を agy に渡して直させる
+- Claude が手を入れてよいのは2つだけ。agy が最後に付ける `<!-- meta: {...} -->` を外して meta.json に移すこと、ページに組み込めない壊れた構造（閉じていないタグ、`<script>`、外部読み込み）を直すこと。触ったら報告に書く
+- agy が使えない（エラー、上限、認証切れ）ときは Claude で代筆しない。そこで止めて報告する
+- agy は有料プラン。呼ぶ回数は気にせず、事実確認で指摘が出なくなるまで回す（目安: 下書き1回＋直し2〜4回）
+
+### agy の呼び方
+
+```sh
+cd <使い捨ての空フォルダ>   # agy がファイルを触ってもリポジトリに影響しないように
+/Users/katsuki/.local/bin/agy --print-timeout 600s -p "$(cat prompt.md)" > draft-N.html 2> draft-N.err
+```
+
+- `-p` は必ずオプションの最後。プロンプトはファイルに書いて `$(cat ...)` で渡す
+- 出力はそのまま HTML。前置きやコードフェンスが混じっていたら、それも指摘として差し戻す
+
+## 記事の構成（用語・単語の記事）
+
+見出しは `<h2>` でこの6つ、この順。
+
+1. これはどういうものか（概要）
+2. これが解決する問題（これがないと困ること）
+3. 詳細な仕組み
+4. 似た仕組みとの違い（競合・似た技術）
+5. 注意点と今後の展望
+6. 出典
+
+- 2 と 3 は、実際に動かして起きたこと（コマンド・出力・ログ）をもとに書く。想像で書かない。「ないと困る」も、可能ならないときを実際に動かして見せる（例: 固定ヘッダーでは途中で 401 が続いて落ちる）
+- 4 は比較の図か表。違いは一次情報で確かめたものだけ
+- 5 の「展望」は事実だけ（リリースノート、公開ロードマップ、直近の修正）。予想は書かない
+- 企業の発表や論文など、ツールでない語は構成を少し変えてよい（references/research.md）
+
+## 形式と長さ
+
+- HTML 断片。図が主役で、文章は図の説明と判断の根拠
+- 本文は 3,000〜5,000 字（コード・ログ除く）。図は 4〜6 個、うち 1〜2 個は動きのある図
+- ログは要点だけ 5〜12 行を抜粋して `<pre><code>` で見せ、全文は `<details><summary>ログ全文</summary>...</details>` に畳む。同じ趣旨のログを何本も並べない
+- HTML のルールは templates/prompt-draft.md に書いてある（agy にそのまま渡す）。要点:
+  - `<script>`・外部リソースなし。インライン SVG と CSS。CSS は先頭の `<style>` 1つで、セレクタは `.dd-article` から、クラスは `dd-` 始まり
+  - 色は CSS 変数だけ（`--fg` `--muted` `--bg` `--code-bg` `--border` `--accent` `--dd-ok` `--dd-ng` `--dd-warn`）。色の直書きや `@media (prefers-color-scheme)` は書かない。サイトは `<html data-theme>` と `light-dark()` に移る予定で、ライト/ダークはページ側の変数が切り替える
+  - 390px で崩れない、ページが横スクロールしない。`prefers-reduced-motion: reduce` で動きを止め、最後の状態を見せる
+  - 図はそれぞれ `<figure>` と `<figcaption>`（何の図で、どこを見るか）。出典は最後に `<ol>` でリンク
+
+## 手順
+
+1. **依頼を読む**: issue の本文（末尾の `<!-- deep-dive: {...} -->` に依頼文・カテゴリ・ページ URL）か、頼まれた内容から、何を調べるかを1文にする。slug を決める（英小文字とハイフン）
+2. **調べる・動かす（Claude）**: references/research.md の語の種類ごとのやり方で。動かすのはリポジトリの外の使い捨てフォルダ（`mktemp -d`）。ログはファイルに残す
+3. **調査メモを書く**: templates/memo.md の形。事実には「実測」「文書」の印、出典は自分で開いた URL だけ、未確認は未確認と書く。図にしたい流れも書く
+4. **下書き（agy）**: templates/prompt-draft.md の後ろに調査メモをつないで渡す
+5. **事実確認（別サブエージェント）**: templates/factcheck-agent.md をそのまま渡す。references/checklist.md の項目を見させる
+6. **直し（agy）**: 指摘を templates/prompt-fix.md に書いて、いまの HTML と調査メモをつないで渡す。メモ自体が間違っていたら、先にメモを一次情報で直してから渡す。5〜6 を指摘が無くなるまで繰り返す
+7. **置く（Claude）**: 末尾の `<!-- meta: {...} -->` を外して article.html に、title と summary を meta.json に。`<pre>` の中身が調査メモと一字も違わないか機械で比べる
+8. **見る**: dev サーバー（`./node_modules/.bin/astro dev --port 4410 --host 127.0.0.1`）で記事ページを開き、templates/shots.cjs（`PLAYWRIGHT=<playwright のパス> node shots.cjs <slug> <出力フォルダ>`）で PC/スマホ × ライト/ダーク、reduced-motion を撮る。動く図は2コマ。外部リクエスト0・script 0・横スクロール0・figure と figcaption の数を確かめる
+9. **build と check**: `./node_modules/.bin/astro check` と `./node_modules/.bin/astro build`。通ったらコミット（main には push しない）
+10. **報告**: 記事の URL、選んだ検証のやり方と結果、agy を呼んだ回数、事実確認で直した点、Claude が触った構造、スクショのパス
+
+## meta.json
+
+```json
+{
+  "title": "40字以内、常体",
+  "term": "深掘りした語",
+  "summary": ["3行まとめの1行目", "2行目", "3行目"],
+  "publishedAt": "YYYY-MM-DD",
+  "source": { "category": "coding-agent", "date": "YYYY-MM-DD", "url": "元のニュースの項目の url（無ければ依頼のページ URL）" },
+  "issue": 12,
+  "verification": "tried | partial | sources-only",
+  "sources": [{ "title": "ページの題", "url": "https://..." }]
+}
+```
+
+- `verification`: 主張の中心を実際に動かして確かめたら `tried`、一部だけなら `partial`、資料を読んだだけなら `sources-only`
+- `sources` は article.html の出典と同じもの
+- `source.url` が /news の項目の `url` と一致すると、その項目の下に記事へのリンクが出る
+
+## ファイル
+
+- references/research.md — 語の種類ごとの調べ方と「確かめた」と言える基準、一次情報の基準
+- references/checklist.md — 事実確認のチェックリストと、前に起きた失敗の例
+- templates/memo.md — 調査メモの雛形
+- templates/prompt-draft.md — agy への下書きプロンプト（後ろに調査メモをつなぐ）
+- templates/prompt-fix.md — agy への直しプロンプト
+- templates/factcheck-agent.md — 事実確認のサブエージェントへの依頼文
+- templates/shots.cjs — 記事ページのスクショと自動チェック（Playwright）
