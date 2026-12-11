@@ -26,7 +26,7 @@ const PATH = `/news/deep-dive/${slug}/`;
         const external = [];
         page.on('pageerror', (e) => errors.push(e.message));
         page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
-        page.on('request', (r) => { const u = new URL(r.url()); if (!['127.0.0.1', 'fonts.googleapis.com', 'fonts.gstatic.com'].includes(u.hostname)) external.push(r.url()); });
+        page.on('request', (r) => { const u = new URL(r.url()); if (![new URL(BASE).hostname, 'fonts.googleapis.com', 'fonts.gstatic.com'].includes(u.hostname)) external.push(r.url()); });
         const res = await page.goto(BASE + PATH, { waitUntil: 'networkidle' });
         // OS の設定とは逆から始め、テーマボタンで目的の色に切り替える（ボタンへの追従を確かめる）
         const colorOf = () => page.evaluate(() => getComputedStyle(document.querySelector('.dd-article figure') ?? document.body).color);
