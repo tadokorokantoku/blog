@@ -38,7 +38,7 @@
 - 出力は <article> の中身になる断片だけ。<html> <head> <body> <article> <h1> は書かない。```のようなコードフェンスや前置きの説明も書かない。最初の文字は <style>
 - <script> は使わない。外部の CSS・フォント・画像・スクリプトも使わない（http で始まる src や @import は禁止。リンクの href だけは出典などで使ってよい）
 - CSS は断片の先頭の <style> 1つにまとめる。すべてのセレクタは `.dd-article` で始める（ページ側でこのクラスの div に入れる）。クラス名はすべて `dd-` で始める
-- 色はページの CSS 変数だけを使う: var(--fg) 文字, var(--muted) 薄い文字, var(--bg) 背景, var(--code-bg) 一段沈んだ背景, var(--border) 線, var(--accent) 強調, var(--dd-ok) 成功, var(--dd-ng) 失敗, var(--dd-warn) 注意。color-mix(in srgb, var(--x) 20%, transparent) のような混色は可。#fff などの色の直書き、light-dark()、@media (prefers-color-scheme) は書かない（ライト/ダークはページ側が変数を切り替える）
+- 色はページの CSS 変数だけを使う: var(--fg) 文字, var(--muted) 薄い文字, var(--bg) 背景, var(--code-bg) 一段沈んだ背景, var(--border) 線, var(--accent) 強調, var(--dd-ok) 成功, var(--dd-ng) 失敗, var(--dd-warn) 注意。color-mix(in srgb, var(--x) 20%, transparent) のような混色は可。#fff などの色の直書き、light-dark()、@media (prefers-color-scheme) は書かない（ライト/ダークはページ側が変数を切り替える。読者がボタンでテーマを切り替えても、変数だけを使っていれば図も追従する）
 - SVG の文字や線も fill / stroke に上の変数を使う（currentColor も可）
 - スマホ幅 390px で崩れない・ページが横スクロールしないこと。SVG は viewBox を付けて width:100%; height:auto。横に長い図は狭い画面では縦に並べ替える（そのときもバーと要素の対応が分かるように）。表は狭い画面でカード状に組み替えるか、表の外枠に overflow-x:auto。<pre> は overflow-x:auto
 - @media (prefers-reduced-motion: reduce) では animation と transition を止め、最後の状態（全部見えている状態）を表示する

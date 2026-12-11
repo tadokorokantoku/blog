@@ -56,7 +56,7 @@ cd <使い捨ての空フォルダ>   # agy がファイルを触ってもリポ
 - ログは要点だけ 5〜12 行を抜粋して `<pre><code>` で見せ、全文は `<details><summary>ログ全文</summary>...</details>` に畳む。同じ趣旨のログを何本も並べない
 - HTML のルールは templates/prompt-draft.md に書いてある（agy にそのまま渡す）。要点:
   - `<script>`・外部リソースなし。インライン SVG と CSS。CSS は先頭の `<style>` 1つで、セレクタは `.dd-article` から、クラスは `dd-` 始まり
-  - 色は CSS 変数だけ（`--fg` `--muted` `--bg` `--code-bg` `--border` `--accent` `--dd-ok` `--dd-ng` `--dd-warn`）。色の直書きや `@media (prefers-color-scheme)` は書かない。サイトは `<html data-theme>` と `light-dark()` に移る予定で、ライト/ダークはページ側の変数が切り替える
+  - 色は CSS 変数だけ（`--fg` `--muted` `--bg` `--code-bg` `--border` `--accent` `--dd-ok` `--dd-ng` `--dd-warn`）。色の直書き・`light-dark()`・`@media (prefers-color-scheme)` は書かない。サイトの色は global.css で `light-dark()` に1組ずつ定義してあり、ヘッダーのテーマボタンが `<html data-theme>` で `color-scheme` を切り替える。記事が変数だけを使っていれば、OS の設定でもボタンでも図まで追従する（`prefers-color-scheme` で書くとボタンの切り替えに付いてこない）
   - 390px で崩れない、ページが横スクロールしない。`prefers-reduced-motion: reduce` で動きを止め、最後の状態を見せる
   - 図はそれぞれ `<figure>` と `<figcaption>`（何の図で、どこを見るか）。出典は最後に `<ol>` でリンク
 
@@ -69,7 +69,7 @@ cd <使い捨ての空フォルダ>   # agy がファイルを触ってもリポ
 5. **事実確認（別サブエージェント）**: templates/factcheck-agent.md をそのまま渡す。references/checklist.md の項目を見させる
 6. **直し（agy）**: 指摘を templates/prompt-fix.md に書いて、いまの HTML と調査メモをつないで渡す。メモ自体が間違っていたら、先にメモを一次情報で直してから渡す。5〜6 を指摘が無くなるまで繰り返す
 7. **置く（Claude）**: 末尾の `<!-- meta: {...} -->` を外して article.html に、title と summary を meta.json に。`<pre>` の中身が調査メモと一字も違わないか機械で比べる
-8. **見る**: dev サーバー（`./node_modules/.bin/astro dev --port 4410 --host 127.0.0.1`）で記事ページを開き、templates/shots.cjs（`PLAYWRIGHT=<playwright のパス> node shots.cjs <slug> <出力フォルダ>`）で PC/スマホ × ライト/ダーク、reduced-motion を撮る。動く図は2コマ。外部リクエスト0・script 0・横スクロール0・figure と figcaption の数を確かめる
+8. **見る**: dev サーバー（`./node_modules/.bin/astro dev --port 4410 --host 127.0.0.1`）で記事ページを開き、templates/shots.cjs（`PLAYWRIGHT=<playwright のパス> node shots.cjs <slug> <出力フォルダ>`）で PC/スマホ × テーマボタンで切り替えたライト/ダーク、reduced-motion を撮る。動く図は2コマ。外部リクエスト0・script 0・横スクロール0・figure と figcaption の数を確かめる
 9. **build と check**: `./node_modules/.bin/astro check` と `./node_modules/.bin/astro build`。通ったらコミット（main には push しない）
 10. **報告**: 記事の URL、選んだ検証のやり方と結果、agy を呼んだ回数、事実確認で直した点、Claude が触った構造、スクショのパス
 

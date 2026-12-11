@@ -1,4 +1,5 @@
-// 深掘り記事ページを PC/スマホ × ライト/ダーク（PC ライトは reduced-motion も）で撮り、
+// 深掘り記事ページを PC/スマホ × ライト/ダーク（ヘッダーのテーマボタンで切り替える。PC ライトは reduced-motion も）で撮り、
+// 切り替えたときに本文の色が変わるか（図が追従するか）も調べ、
 // 外部リクエスト・script・横スクロール・figure/figcaption の数・動いているアニメーションの数を JSON で出す。
 // 動く図は 1.8 秒あけて2コマ撮る。
 // 使い方: node shots.cjs <slug> <出力フォルダ> [ベース URL]
@@ -27,6 +28,16 @@ const PATH = `/news/deep-dive/${slug}/`;
         page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
         page.on('request', (r) => { const u = new URL(r.url()); if (!['127.0.0.1', 'fonts.googleapis.com', 'fonts.gstatic.com'].includes(u.hostname)) external.push(r.url()); });
         const res = await page.goto(BASE + PATH, { waitUntil: 'networkidle' });
+        // OS の設定とは逆から始め、テーマボタンで目的の色に切り替える（ボタンへの追従を確かめる）
+        const colorOf = () => page.evaluate(() => getComputedStyle(document.querySelector('.dd-article figure') ?? document.body).color);
+        const before = await colorOf();
+        if ((await page.evaluate(() => document.documentElement.dataset.theme)) === scheme) {
+          await page.locator('.theme-toggle').click();
+        }
+        const flipped = await colorOf();
+        await page.locator('.theme-toggle').click();
+        const theme = await page.evaluate(() => document.documentElement.dataset.theme);
+        const followsToggle = flipped !== (await colorOf()) || before !== flipped;
         const info = await page.evaluate(() => {
           const root = document.querySelector('.dd-article');
           const anims = document.getAnimations().filter((a) => root.contains(a.effect?.target ?? null));
@@ -61,7 +72,7 @@ const PATH = `/news/deep-dive/${slug}/`;
           shot += 1;
           if (shot >= 2) break;
         }
-        report.push({ name, status: res.status(), errors, external, ...info });
+        report.push({ name, status: res.status(), theme, followsToggle, errors, external, ...info });
         await context.close();
       }
     }
