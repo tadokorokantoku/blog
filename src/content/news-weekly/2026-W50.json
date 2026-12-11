@@ -1,0 +1,45 @@
+{
+  "week": "2026-W50",
+  "highlights": [
+    "Anthropic は Claude Tag を Slack で一般提供にし、Messages API の非同期ツールの一般提供、Claude Duet の研究プレビュー終了と、エージェントまわりの提供範囲を広げた。",
+    "Claude Code は v2.1.339 から v2.1.345 まで出し、管理者による effort レベルの固定、ゲートウェイ向けの `customHeadersHelper`、失敗したワークフローの再開などが入った。セルフホストランナーやサンドボックスでは再設定が要る変更が続いた。",
+    "GitHub はターンごとにモデルを選ぶ Copilot Fusion を全プランで一般提供し、プログラムによるツール呼び出しのパブリックプレビューや Issue artifacts の一般提供など Copilot の発表が相次いだ。",
+    "Google は Google AI Ultra の個人プランを Amp、OpenCode、Hermes Agent などのサードパーティ製コーディングエージェントで使える試験提供を2027年1月9日まで始めた。",
+    "GitHub トレンドは先週まで続いた Claude-BugHunter の1位が終わり、Strata、icm-architect、chrome-devtools-mcp、magnitude、LangBot と毎日1位が入れ替わった。"
+  ],
+  "topics": [
+    {
+      "title": "Claude Code 2.1.339〜2.1.345 と Anthropic のエージェント関連の発表",
+      "body": "- 2.1.339: Bedrock、Vertex、Foundry の `/model` に Haiku 5.5。会話が別のアカウントや組織で続く前に確認画面が出る\n- 2.1.340: 管理者が effort レベルを固定する `lockedEffortLevel`、Vertex AI 向けの Google サインイン\n- 2.1.341: ゲートウェイ向けの `customHeadersHelper`。サンドボックス内のコマンドが SSH やクラウドの保存済みログインを既定で読まなくなった\n- 2.1.345: 失敗・停止したワークフローの再開、検索できる `/changelog`。auto モードはサンドボックス内の Bash も確認対象に\n\nほかに Claude Tag の Slack での一般提供、エージェント向けの認可方式 Workload Authorization Grant への対応、Messages API の非同期ツールの一般提供（Managed Agents ではパブリックベータ）、Claude Duet の研究プレビュー終了があった。",
+      "links": [
+        "https://github.com/anthropics/claude-code/releases/tag/v2.1.339",
+        "https://github.com/anthropics/claude-code/releases/tag/v2.1.340",
+        "https://github.com/anthropics/claude-code/releases/tag/v2.1.341",
+        "https://github.com/anthropics/claude-code/releases/tag/v2.1.345",
+        "https://claude.com/resources/articles/claude-tag-generally-available-in-slack",
+        "https://claude.com/resources/articles/workload-authorization-grant",
+        "https://claude.com/resources/articles/async-tools",
+        "https://claude.com/ja/changelog/claude-duet-out-of-research-preview"
+      ]
+    },
+    {
+      "title": "GitHub Copilot の発表が続いた週",
+      "body": "Copilot Fusion はエージェントによるコーディングの各ターンでモデル、ワークフロー、推論の強さを選ぶ仕組みで、全プランで一般提供になった。GitHub によると Artificial Analysis の Coding Agent Index v2.1 で Fusion Max が17のエージェント中1位で、1タスクあたりの費用は Claude Code と Claude Opus 5.5（max）の組み合わせより67%低かった。ほかに、モデルが短い JavaScript を書いて複数のツール呼び出しをまとめるプログラムによるツール呼び出し（パブリックプレビュー、既定は無効）、エージェントの計画や調査を Issue に添付する Issue artifacts の一般提供、Copilot が変更を分割してコミットを作る GitHub Desktop 4.0 が出た。",
+      "links": [
+        "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+        "https://github.blog/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/",
+        "https://github.blog/changelog/2026-12-10-issue-artifacts-ga/",
+        "https://github.blog/changelog/2026-12-10-github-desktop-4-0-account-aware-authorship-and-copilot-assisted-commits-ga-ga/"
+      ]
+    },
+    {
+      "title": "Google AI Ultra がサードパーティのコーディングエージェントで使えるように",
+      "body": "Google AI Ultra の個人契約者は、Amp、fx from Vercel、Hermes Agent、omp、OpenClaw、OpenCode、Pi で Gemini 4 のモデルを使えるようになった。2027年1月9日までの試験提供で、Antigravity などとは別に月ごとの利用枠が付く。theo 氏は「大きな落とし穴がある」と指摘している。Threadbear も Google AI Ultra の Antigravity のログインで Claude Opus 5.5 と Sonnet 5.5 を選べるようにした。",
+      "links": [
+        "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
+        "https://x.com/theo/status/2131121564796264820",
+        "https://threadbear.mikecann.app/changelog"
+      ]
+    }
+  ]
+}
