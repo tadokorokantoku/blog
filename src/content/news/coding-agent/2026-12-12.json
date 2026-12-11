@@ -1,0 +1,117 @@
+{
+  "category": "coding-agent",
+  "collectedAt": "2026-12-12T08:33",
+  "items": [
+    {
+      "title": "Claude Code v2.1.346 をリリース、macOS のサンドボックスで git リポジトリの作成を許可する設定と OpenTelemetry の項目を追加",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.346",
+      "source": "GitHub Releases",
+      "tag": "claude-code",
+      "summary": "Anthropic は Claude Code v2.1.346 を公開した。macOS でサンドボックス内のコマンドにプロジェクト内での git リポジトリの複製や作成を許可する `sandbox.allowNewRepositories` が加わり、OpenTelemetry のスパンにエラーの種類やツール名などが載るようになった。Linux のサンドボックスがシステムの `bwrap` と `socat` を使うようになる破壊的変更があり、不具合修正は58件に上る。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>1</strong> 件</span><span>新機能 <strong>9</strong> 件</span><span>不具合修正 <strong>58</strong> 件</span></p>\n\n- macOS で `sandbox.allowNewRepositories` を有効にすると、サンドボックス内のコマンドがプロジェクト内で git リポジトリを複製・作成できる\n- OpenTelemetry のスパンに `error.type`、リクエストの設定、ツール名が加わり、失敗したターンの状態が error になった。`OTEL_LOG_SYSTEM_PROMPTS` でカスタムのシステムプロンプトも記録できる（既定は無効）\n- `/compact` や `!` コマンドで Esc を押した後に次のメッセージが無視されることがある問題など、不具合修正が58件\n\n<div class=\"note\"><strong>更新時の注意</strong> Linux のサンドボックスは <code>PATH</code> の順序にかかわらずシステムの <code>bwrap</code> と <code>socat</code> を使う。別のものを使うにはマネージド設定の <code>sandbox.bwrapPath</code> と <code>sandbox.socatPath</code> を指定する。macOS と Linux のサンドボックスでは Claude Code 本体が読み取り専用になるため、プロジェクトで Claude Code や Agent SDK を入れている場合は <code>npm ci</code> や更新をサンドボックスの外で行う。失敗したターンの状態が error になるため、これを数えるダッシュボードやアラートも確認が要る。</div>\n\n## 破壊的変更\n\n- Linux: サンドボックスが `PATH` の先に別のものがあってもシステムの `bwrap` と `socat` を起動するようになった。別のものを使う場合はマネージド設定の `sandbox.bwrapPath` と `sandbox.socatPath` で指定する\n\n## 新機能\n\n- macOS 向けの `sandbox.allowNewRepositories`。有効にするとサンドボックス内のコマンドがプロジェクト内で git リポジトリを複製・作成できる\n- `claude plugin uninstall` と `/plugin` で、プラグインの保存済みオプションやシークレットが削除されていない可能性がある場合に警告し、次に行うことを示す\n- `OTEL_LOG_SYSTEM_PROMPTS` を追加。ターミナルと SDK のセッションで、カスタムや追加のシステムプロンプトを OpenTelemetry のトレーススパンに載せる（既定は無効）\n- OpenTelemetry のスパンに `error.type`、リクエストの設定、ツール名を追加。失敗したターンは状態が error になる\n- LLM ゲートウェイ経由のリクエストで `metadata.user_id` に使用中の Claude Code アプリ名 `cc_entrypoint` を含める。`CLAUDE_CODE_ATTRIBUTION_HEADER=0` で除外できる\n- セルフホストランナー: 環境シークレットの期限切れ30日前から毎日ログで警告し、期限のメトリクスを出す\n- セルフホストランナー: セッションがランナーを待った時間 `claude_code_self_hosted_runner_session_queue_wait_seconds` を `/metrics` に追加\n- セルフホストランナー: git の認証情報が無くてセッションを開始できない場合に、対処法をログに出す\n- VS Code 拡張: サインインページなどのリンクを開くよう求める MCP サーバーと、その入力フォームに対応\n\n## 影響の大きい変更\n\n- auto モードが、`PreToolUse` と `PermissionRequest` のフックが実行するスクリプトへの Claude の編集も確認するようになった\n- テキストまたは JSON 出力の `claude -p` は、スキルやカスタムコマンドがプロンプトを組み立てられない場合に終了ステータス 1 を返す\n- `claude mcp get` は `Authorization` トークンなどのヘッダーや環境変数の秘密の値を隠し、スクリプトには `[REDACTED]` が返る\n- バックグラウンドの MCP ツールの結果が5万文字を超える場合はファイルに保存される。ツール側は `anthropic/maxResultSizeChars` で上限を上げられる\n- macOS と Linux のサンドボックスで Claude Code 本体のプログラムが読み取り専用になった\n- クラウドセッションでネットワーク設定がサイトを遮断している場合、Claude が許可済みの公式な情報源を使うか、サイトの許可を求める\n\n## 注目すべき不具合修正\n\n- `/compact` や `!` コマンドで Esc を押した後、またはコマンドまで `/rewind` した後に、次のメッセージが無視されることがある問題\n- 大きな `CLAUDE.md` が変わった後に長い会話が「Prompt is too long」で失敗する問題と、出力上限に達した要約が末尾で切れる問題\n- `claude agents` でバックグラウンドセッションを削除すると、別のセッションが使う worktree も未コミットの変更ごと削除される問題\n- `claude -p`、Agent SDK、クラウドセッションで、10分を超える `timeout` を指定したコマンドが早く止められる問題\n- ファイルの一部の行にだけ言及した後、Claude が書いたそのファイルへの利用者の編集を取り消すことがある問題\n- `tools.listChanged` を宣言しない MCP サーバーのツールの変更が、再接続まで Claude に見えない問題\n- Windows の改行（CRLF）のファイルで、Grep が行末の一致を見落とす問題",
+      "publishedAt": "2026-12-12"
+    },
+    {
+      "title": "Claude Cowork の Dispatch が提供終了、クラウドの Cowork やプロジェクトへの移行を案内",
+      "url": "https://claude.com/ja/changelog/dispatch-is-now-retired",
+      "source": "Claude Changelog",
+      "tag": "claude-code",
+      "summary": "Anthropic は Claude Cowork の Dispatch の提供を全ユーザー向けに終了した。Cowork がクラウドで動くようになり、Dispatch を使わずに Web、デスクトップ、モバイルからタスクを開始・確認できるためとしている。Dispatch のメモリやチャットは自動では移行されず、デスクトップアプリから保存する。",
+      "detail": "- Dispatch メッセージは送れなくなり、Dispatch で作ったスケジュール済みタスクも利用者のコンピューター上で実行されなくなった\n- スマートフォンから作業を続けるには、対象プランでクラウド上の Cowork かプロジェクト（ベータ版）を使う\n- Dispatch のメモリ、チャット、タスクリストは自動で移行されない\n\n## データの保存\n\n組織で許可されていれば、どのプランでも Dispatch のメモリ、チャット、タスクリストをダウンロードできる。Pro、Max、Ultra プランではプライベートプロジェクトにコピーすることもできる。保存は、Dispatch で使ったコンピューターで「設定 > デスクトップアプリ」を開いて行う。これらの選択肢は、廃止のお知らせが表示されてから少なくとも30日間使える。",
+      "image": "https://assets.claude.com/f66071070c4701ea2c37fc01b3c0f83623cf29d3.jpg?w=2400&h=1260&fit=crop",
+      "publishedAt": "2026-12-11"
+    },
+    {
+      "title": "Claude の稼働状況ページ、稼働率を成功したリクエストの割合で算出する方式に変更",
+      "url": "https://claude.com/ja/changelog/status-page-uptime-from-requests",
+      "source": "Claude Changelog",
+      "tag": "claude-code",
+      "summary": "Anthropic は Claude の稼働状況ページで、稼働率を掲載したインシデントではなく成功したリクエストの割合から算出する方式を順次導入している。稼働率は Claude API のモデルクラスごと、claude.ai、Claude Code で別々に表示される。顧客との SLA は変わらない。",
+      "detail": "- 稼働率は5分ごとの時間枠で成功したリクエストの割合から算出する\n- Claude API の各モデルクラス、claude.ai、Claude Code ごとに個別に表示する\n- サーバーエラーは 529 を含めて失敗として数え、429 を含むクライアントエラー（4xx）は除外する\n\n## 従来の表示と SLA\n\nインシデントに基づく稼働率も引き続きページで確認でき、日次の範囲と月次の数値をダウンロードできる。顧客とのサービスレベル契約（SLA）に変更はないとしている。",
+      "image": "https://assets.claude.com/7ff38b3e4d4aa919520d768c287391983636aa54.png?rect=0%2C72%2C3840%2C2016&w=2400&h=1260&fit=crop",
+      "publishedAt": "2026-12-11"
+    },
+    {
+      "title": "Claude Fable 5.2、Claude Mythos 5.2、Opus 5.5 の fast モードでエラー率が上昇、約20分で解消",
+      "url": "https://status.claude.com/incidents/ny2cxjf1b0hr",
+      "source": "Claude Status",
+      "tag": "claude-code",
+      "summary": "12月11日、Claude Fable 5.2 と Claude Mythos 5.2、fast モードの Claude Opus 5.5 へのリクエストでエラー率が上昇した。claude.ai、Claude API、Claude Code、Claude Cowork が影響を受け、修正の適用後に解決した。原因は公表されていない。",
+      "detail": "- 影響範囲: Claude Fable 5.2、Claude Mythos 5.2、fast モードの Claude Opus 5.5 へのリクエスト。対象サービスは claude.ai、Claude API（api.anthropic.com）、Claude Code、Claude Cowork\n- 影響時間: 12月11日0時26分から0時48分（UTC）の約20分。日本時間では12月11日9時26分から9時48分\n- 原因: 公表されていない\n\n## 時系列（UTC）\n\n- 00:49 Claude Fable 5.2 と Claude Mythos 5.2、fast モードの Claude Opus 5.5 へのリクエストでエラーが増えているとして調査を開始\n- 00:52 Claude Mythos 5.2 と Claude Fable 5.2 に修正を適用し、回復を監視\n- 01:17 解決とした。影響は 00:26 から 00:48 までだったと報告",
+      "publishedAt": "2026-12-11"
+    },
+    {
+      "title": "OpenAI、新しいフラッグシップモデル GPT-6.3 Astra を発表、Codex と API で数時間から1日以上作業を続ける persistent モードを導入",
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "source": "OpenAI News",
+      "tag": "codex",
+      "summary": "OpenAI は新しいフラッグシップモデル GPT-6.3 Astra を発表し、ChatGPT と Codex、API（`gpt-6.3-astra`）で提供を始めた。Terminal-Bench 4.1 では 67.3% を記録し、Codex と Responses API には1つの依頼に数時間から1日以上取り組む persistent モードが加わった。API の料金は GPT-6.2 Astra から据え置いた。",
+      "detail": "- ChatGPT と Codex で Plus、Pro、Business、Edu、Enterprise の全利用者に順次提供し、API では `gpt-6.3-astra` として使える\n- Codex と Responses API に persistent モードを導入。Codex の設定で有効にでき、1つの依頼に数時間、ときに1日以上取り組む\n- 音声と動画を直接理解できるようになり、ChatGPT と Codex で録音や動画を渡して質問できる\n\n## コーディングの性能\n\n- Terminal-Bench 4.1 で 67.3%、FrontierCode-AA 2.0 で 48.4%、Vals Code Migration v1.1 で 89.6% を記録した。Terminal-Bench 4.1 では Gemini 4 Neon と Claude Fable 5.2 を上回り、1タスクあたりのコストは Fable の10分の1だとしている\n- チームが似た機能をどう作り、どうテストしてきたかから学び、プロジェクトの慣習に従う能力が上がった。テストが動かない場合も自分で調べて解決しようとする傾向が強いとしている\n- 855件の Web サイト作成のプロンプトで、評価者は5回中ほぼ4回、GPT-6.2 Astra より GPT-6.3 Astra の作ったサイトを選んだ\n\n## persistent モード\n\n通常の最大 effort よりも長い時間を1つの依頼にかけ、前提を見直しながら試行を重ねる。1問あたり最大24時間を与えた評価では、難しい数学研究の問題で最大 effort の 67.3% から 78.5% に、独自 AI ハードウェア向けのカーネル生成を測る KernelGen 1P で 60.8% から 76.5% に上がった。API の変更履歴では、Responses API で persistent reasoning をベータ提供し、1ターンに最大24時間を使えるとしている。\n\n## 料金と提供\n\n- API の料金は GPT-6.2 Astra と同じで、100万トークンあたり入力 $8、キャッシュ入力 $0.40、出力 $40\n- ChatGPT の Plus、Pro、Business 利用者は GPT-6.2 Astra と比べて3倍使えるようになる\n- API では標準モードと fast モードの提供速度を25%上げた\n- 音声と動画の理解は Responses API と Agents API からも使える",
+      "image": "https://cdn.openai.com/mdx-assets/53ee3208-92f2-4220-bf6a-045fcc4ed950/d04bac52-f7d9-4cdb-8046-d4de651ee1ea.318c52cd.jpg",
+      "publishedAt": "2026-12-12"
+    },
+    {
+      "title": "Codex CLI 0.177.0 をリリース、Cloud の `/plugins` でインストール済みプラグインを検索、会話やタスクの切り替えで出力と編集状態を保持",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.177.0",
+      "source": "GitHub Releases",
+      "tag": "codex",
+      "summary": "OpenAI は Codex CLI 0.177.0 を公開した。Cloud の `/plugins` でインストール済みの ChatGPT プラグインを検索し、補完でメンションできるようになった。会話、サイドチャット、Command Center のタスクを切り替えても実行中の出力やエディターの状態が保たれ、Vim モードは回数指定に対応した。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>5</strong> 件</span><span>不具合修正 <strong>6</strong> 件</span></p>\n\n- Cloud の `/plugins` でインストール済みの ChatGPT プラグインを検索し、オートコンプリートでメンションできる\n- 会話、サイドチャット、Command Center のタスクを切り替えても、実行中の出力とエディターの状態を保持する\n- Vim モードで `3w` や `2dd` のような回数指定が使え、`P`、`X`、`S` のキー割り当てが加わった\n\n## 新機能\n\n- Cloud の `/plugins` でインストール済みの ChatGPT プラグインを検索し、オートコンプリートでメンションできる\n- 会話、サイドチャット、Command Center のタスクを切り替えても、実行中の出力とエディターの状態を保持する\n- Vim モードで `3w` や `2dd` のような回数指定と、`P`、`X`、`S` のキー割り当てを使える\n- Dot の会話で自動化のレビューカードとタスクの状態を表示する\n- 管理されたゲートウェイを通じ、既存の認証情報で OpenTelemetry のシグナルを送れる\n\n## 注目すべき不具合修正\n\n- 自動コンパクションの最中に送ったステアリングのメッセージが、次のモデルへのリクエストに確実に含まれるようにした\n- フックが制御するシェルやパッチの引数がモデルのメタデータに漏れないようにした\n- ワーカーの再開時に、ワークスペースのメタデータに対するサンドボックスの保護を保つようにした\n- プロジェクトの指示の読み込みに5分の猶予を設け、遅い環境で早くタイムアウトしないようにした",
+      "publishedAt": "2026-12-11"
+    },
+    {
+      "title": "Codex CLI 0.177.3 をリリース、GPT-6.3 Astra を既定のモデルに、Amazon Bedrock と Google Vertex AI でも利用可能に",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.177.3",
+      "source": "GitHub Releases",
+      "tag": "codex",
+      "summary": "OpenAI は Codex CLI 0.177.3 を公開した。同梱のモデルカタログで GPT-6.3 Astra が既定のモデルになり、Amazon Bedrock と Google Vertex AI でも使えるようになった。Bedrock と Vertex AI では対応していない設定項目が表示されなくなった。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>1</strong> 件</span><span>不具合修正 <strong>1</strong> 件</span></p>\n\n- 同梱のモデルカタログで GPT-6.3 Astra が既定のモデルになった\n- GPT-6.3 Astra を Amazon Bedrock と Google Vertex AI で使える\n- Bedrock と Vertex AI で対応していない Persistent reasoning の選択肢と、Vertex AI で対応していない Fast モードを表示しないようにした",
+      "publishedAt": "2026-12-12"
+    },
+    {
+      "title": "Codex と ChatGPT の会話でエラー率が上昇、スレッドの開始や再開に影響",
+      "url": "https://status.openai.com/incidents/01M9HNXJMJS7GX6CTBV93TCCWH",
+      "source": "OpenAI Status",
+      "tag": "codex",
+      "summary": "12月11日、Codex のリクエストと ChatGPT の一部の会話でエラー率が上昇し、スレッドの開始や再開に影響した。OpenAI は緩和策を適用して Codex、ChatGPT Work、Dots の回復を監視し、約2時間後に解決とした。原因は公表されていない。",
+      "detail": "- 影響範囲: スレッドの開始や再開を含む Codex のリクエストと、ChatGPT の一部の会話。監視の対象として Codex、ChatGPT Work、Dots が挙げられている\n- 影響時間: 12月11日4時31分の調査開始から6時27分の解決まで（UTC）の約2時間。日本時間では12月11日13時31分から15時27分\n- 原因: 公表されていない\n\n## 時系列（UTC）\n\n- 04:31 Codex のリクエスト（スレッドの開始や再開を含む）と ChatGPT の一部の会話でエラーが増えているとして調査を開始\n- 05:00 緩和策を適用し、影響を受けたサービスの回復を監視\n- 05:34 Codex、ChatGPT Work、Dots の安定した回復を確認するため監視を継続\n- 06:08 追加の回復確認を継続\n- 06:27 影響を受けたすべてのサービスが正常に戻ったとして解決",
+      "publishedAt": "2026-12-11"
+    },
+    {
+      "title": "Antigravity CLI v1.5.29 をリリース、`/diff` 検索にファイルパスの絞り込みを追加し、権限やセキュリティ関連の修正を多数実施",
+      "url": "https://antigravity.google/changelog",
+      "source": "Antigravity Changelog",
+      "tag": "gemini",
+      "summary": "Google は Antigravity CLI（agy）v1.5.29 を公開した。`/diff` の検索でファイルパスによる絞り込みができるようになり、チャット内の HTML アーティファクトをターミナルで Markdown として表示する。`mcp_config.json` の権限の強化やシンボリックリンク経由で拒否ルールを回避できた問題の修正など、33件の不具合修正を含む。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>4</strong> 件</span><span>不具合修正 <strong>33</strong> 件</span></p>\n\n- `/diff` の検索で `f:` と `-f:` によるファイルパスの絞り込みが使え、単独でも内容の検索と組み合わせても使える\n- チャットに出力されたローカルの HTML アーティファクト（`<agent-embed>`）を、ターミナルに Markdown として表示する\n- シンボリックリンクなどを使ってファイル権限の拒否ルールや確認ルールを回避できた問題を修正するなど、権限とセキュリティの修正が多い\n\n## 新機能\n\n- `/diff` 検索に `f:` と `-f:` のファイルパスフィルターを追加。大文字小文字を区別しない部分一致と `*`、`?` のワイルドカードに対応し、All Changes と Per Turn の両方のビューで使える\n- 全画面のトランスクリプト表示で `c` を押すと、選択中のプロンプトをクリップボードにコピーできる\n- チャット内のローカル HTML `<agent-embed>` アーティファクトを Markdown としてターミナルに表示する。対話型のウィジェットは file:// のリンク付きの通知になる\n- プラグインの `auth.json` に `additionalAllowedUnauthenticatedHTTPHosts` を追加し、サンドボックス内のプラグイン CLI が `*.sharepoint.com` などのリダイレクト先に認証情報を渡さずに接続できる\n\n## 影響の大きい機能改善\n\n- `--remote-agent` のクラウド会話で、ファイルごとのインライン添付の上限を 20 MB から 8 MiB に下げ、サーバー側の上限に合わせた\n- `mcp_config.json` を所有者だけが読み書きできる 0600 の権限で書き込むようにした（従来は 0644）\n- `--json-schema` の検証で、外部の file://、相対パス、リモートの `$ref` と `$schema` の読み込みを遮断した\n- Remote Control でのサインイン、サインアウト、プランの切り替えを禁止し、ホストが自分を締め出す事態を防ぐ\n- `run_workflow` が、承認後から実行までにスクリプトやマニフェストが変わっていないかを確かめるようにした\n\n## 注目すべき不具合修正\n\n- `GEMINI_API_KEY` を直接使うセッションで、既定の Flash-Lite モデル ID が廃止済みの `gemini-3.1-flash-lite-preview` のままだったため、Web 検索などが HTTP 404 で失敗した問題\n- シンボリックリンクのループやリンクされたディレクトリを経由して、ファイル権限の拒否ルールや確認ルールを回避できた問題\n- 企業向けのブラウザの URL 許可リスト（`actuation_allowed_urls`）と `browser_enabled` の管理ポリシーが、利用者の許可や自律的な権限モードより優先されていなかった問題\n- 権限エラーなどを「ファイルが無い」と扱い、`write_file` が既存のファイルを上書きすることがあった問題\n- `/usage` パネルがデータの無いクォータを 0.00% や「Quota exhausted」と表示した問題",
+      "publishedAt": "2026-12-11"
+    },
+    {
+      "title": "Gemini API、Gemini 4 のプロンプトキャッシュを2027年1月12日から変更、キャッシュ書き込みを入力単価の1.25倍で課金",
+      "url": "https://ai.google.dev/gemini-api/docs/caching#gemini-4-caching-pricing-changes",
+      "source": "Gemini API Docs",
+      "tag": "gemini",
+      "summary": "Google は Gemini API で、2027年1月12日から Gemini 4 の全モデルでプロンプトキャッシュの動作と料金を変えると告知した。キャッシュへの書き込みはサービス階層の基本入力単価の1.25倍で課金される代わりに、書き込んだ内容は最低5分間 95% の読み取り割引の対象になる。書き込みはリクエストごとに `cache_control` で無効にできる。",
+      "detail": "- 2027年1月12日から、Gemini 4 の全モデルでキャッシュ書き込みがサービス階層の基本入力単価の1.25倍で課金される\n- キャッシュに書き込んだ内容は、既定で最低5分間（TTL）95% の読み取り割引の対象になる\n- キャッシュの効果が無い処理では、`cache_control` で書き込みを無効にして基本単価（1.0倍）で使える\n\n<div class=\"note\"><strong>更新時の注意</strong> キャッシュは既定で有効のままのため、リクエストを変えないと対象のコンテキストは1.25倍の書き込み単価でキャッシュされる。毎回異なるプロンプトを送る処理では、事前に <code>cache_control</code> で書き込みを無効にしておくと1.25倍の課金を避けられる。</div>\n\n## 変わらない点\n\n- キャッシュの読み取りは引き続き 95% 割引（基本入力単価の0.05倍）\n- Gemini 3 以前のモデルは動作も料金も変わらない\n- Batch API は今回の変更の対象外で、当面は書き込みの課金が無い暗黙のキャッシュを使う\n\n## 料金への影響\n\nチャット、コーディングアシスタント、エージェントのループのようにターンをまたいで同じ前置きを再利用する処理では、キャッシュの有効期間が更新されるため読み取りの 95% 割引を引き続き受けられる。一方、単発の処理や毎回異なるプロンプトの処理では、書き込みを無効にしない限りキャッシュ対象の入力トークンに1.25倍がかかる。\n\n## 書き込みを無効にする方法\n\nリクエストに `cache_control` を指定すると、そのターンの新しいキャッシュ書き込みを止めつつ、既にキャッシュされた前置きの読み取りは使える。今から指定しておけば、2027年1月12日に課金が始まった時点で有効になる。Interactions API では `cache_control` は入力だけに効き、`previous_interaction_id` のターンには引き継がれないため、無効にしたいターンごとに渡す必要がある。",
+      "publishedAt": "2026-12-11"
+    },
+    {
+      "title": "GitHub Copilot CLI 1.0.125 をリリース、`copilot sessions list` を追加し、ACP クライアントから実行中のターンに追加メッセージを送信可能に",
+      "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.125",
+      "source": "GitHub Releases",
+      "tag": "copilot",
+      "summary": "GitHub は Copilot CLI 1.0.125 を公開した。対話型の CLI を開かずにローカルやリモートのセッションを一覧できる `copilot sessions list` が加わり、ACP クライアントは実行中のターンを止めずに追加のメッセージを送れるようになった。リポジトリのプラグインやプロジェクトのエージェントの MCP サーバーが保存済みの MCP シークレットにアクセスできないようにする修正も入った。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>1</strong> 件</span><span>新機能 <strong>6</strong> 件</span><span>不具合修正 <strong>21</strong> 件</span></p>\n\n- `copilot sessions list` でローカルやリモートのセッションを一覧でき、スクリプト向けに `--json` で出力できる\n- ACP クライアントが、実行中のターンを取り消したり再開したりせずに追加のメッセージを送れる\n- リポジトリのプラグインやプロジェクトのエージェントの MCP サーバーが、保存済みの MCP シークレットにアクセスできないようにした\n\n<div class=\"note\"><strong>更新時の注意</strong> GitHub App のインストールトークンでは許可されたテレメトリーが既定で有効になる。無効にするには <code>COPILOT_INSTALLATION_TELEMETRY=false</code> ではなく <code>--disable-client-telemetry</code> を使う。</div>\n\n## 破壊的変更\n\n- GitHub App のインストールトークンで、許可されたテレメトリーが既定で有効になった。無効にするには `COPILOT_INSTALLATION_TELEMETRY=false` ではなく `--disable-client-telemetry` を使う\n\n## 新機能\n\n- `copilot sessions list` を追加。対話型の CLI を開かずにローカルやリモートのセッションを一覧でき、`--json` で出力できる\n- ACP クライアントが、実行中のターンを取り消さずに追加のメッセージを送れる\n- macOS のサンドボックス設定で、Mach サービスの参照を接頭辞で許可し、グローバルな Mach サービスの登録を名前や接頭辞で許可できる\n- `/config mcp` でコネクターを選んで `i` を押すと、ドキュメントと上流の MCP エンドポイントを表示する\n- `/sandbox policy` で、サンドボックスが動く OS、OS ごとのファイルシステムのルール、ロックされた管理ルールを表示する\n- バックグラウンドタスクの通知を既定で1秒単位でまとめる。`COPILOT_NOTIFICATION_BATCH_MAX_WAIT_SECONDS` で変えられる\n\n## 影響の大きい機能改善\n\n- 認証されたリモートクライアントが、既定で Copilot CLI のホストにセッションを作れるようになった。既存のオプトアウトは引き続き有効\n- 読み取り専用のシェルコマンドの自動承認を厳しくし、Bash のヒアドキュメント、`case` 文、行の継続、パラメーター展開の演算子などを含むコマンドは権限の確認を通るようにした\n- Assisted Permissions が、git push の送り先、コミットの SHA、fast-forward かどうかなどを確認して報告する\n- GitHub 以外（Azure DevOps など）でホストされたリポジトリでも MCP レジストリの検索が使える\n\n## 注目すべき不具合修正\n\n- リポジトリのプラグインやプロジェクトのエージェントの MCP サーバーが、保存済みの MCP シークレットにアクセスできた問題。利用者が設定したサーバーは引き続きアクセスできる\n- Assisted Permissions が、許可されたディレクトリ外のファイル一覧の承認を、削除の許可として扱っていた問題\n- MCP ツールの呼び出しが、サーバーの起動、再起動、再認証を待って無期限に止まる問題\n- 複雑なパラメーターのスキーマを使う MCP ツールがあると、Gemini のセッションが HTTP 400 で失敗する問題\n- ポリシーの更新に失敗しキャッシュも無い場合に、プロンプトモードで組織の Copilot ポリシーが適用されなくなる問題",
+      "publishedAt": "2026-12-12"
+    },
+    {
+      "title": "GitHub、12月10日の Copilot でモデルが表示されなかった障害の原因を公表、モデルの提供可否を決める設定の読み込みに問題",
+      "url": "https://www.githubstatus.com/incidents/t1q0vzcsl87y",
+      "source": "GitHub Status",
+      "tag": "copilot",
+      "summary": "GitHub は、12月10日に Copilot の一部の利用者がエディター、Copilot CLI、Copilot アプリでモデルを表示・選択できなかった障害について、原因と対策を公表した。モデルの提供可否を決める設定の読み込みに問題が起き、Copilot が不完全なモデル一覧を表示したとしている。設定サービスは18時04分（UTC）に復旧したが、キャッシュの影響で18時34分まで不完全な一覧が残った。",
+      "detail": "- 影響範囲: GitHub Copilot の一部の利用者。エディター、Copilot CLI、Copilot アプリで通常使えるモデルを表示・選択できなかった\n- 影響時間: 12月10日16時50分から18時04分（UTC）。キャッシュの影響で18時34分まで不完全なモデル一覧が残った。日本時間では12月11日1時50分から3時34分\n- 原因: モデルの提供可否を決める設定の読み込みに問題が起き、Copilot が不完全なモデル一覧を表示した。根本原因は引き続き調査中としている\n\n## 影響の内容\n\n16時50分から18時04分（UTC）まで、Copilot API のエラー率は平均 0.62%、最大 1.75% だった。Copilot のエディターやアプリはモデル一覧の取得を Copilot API の呼び出しに頼っており、失敗すると不完全な一覧を取得する。\n\n## 対応と今後の対策\n\n- 影響を受けたトラフィックの振り向け先を変え、設定の取得方法を変えて、18時04分に設定サービスを復旧した\n- Copilot API が不完全なモデル一覧をキャッシュしていたため、一部のエディターやアプリでは18時34分まで最大30分間不完全な一覧が表示された。エディターやアプリの再起動で早く戻った\n- サービスの復旧後に消えたモデルが早く戻るよう、エディターやアプリのモデル一覧の更新方法を変える。設定を一時的に読めない場合に備え、最後に読み込めたモデル一覧を長く保つ方法も検討している",
+      "publishedAt": "2026-12-11"
+    }
+  ]
+}

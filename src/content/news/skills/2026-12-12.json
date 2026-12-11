@@ -1,0 +1,15 @@
+{
+  "category": "skills",
+  "collectedAt": "2026-12-12T08:33",
+  "items": [
+    {
+      "title": "skill tdd のアンチパターンに、実際の依存先と異なる振る舞いをするモックの「mock drift」を追加",
+      "url": "https://github.com/mattpocock/skills/compare/de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e...26fa27ad68141638ee4bc87a99b37dbca79a13da",
+      "source": "GitHub Commits",
+      "tag": "mattpocock-skills",
+      "publishedAt": "2026-12-11",
+      "summary": "mattpocock/skills の skill `tdd` に、3つ目のテストのアンチパターンとして mock drift が加わった。境界のモックが実際の依存先ではあり得ない値を返したり例外を投げたりする状態を指し、モックの振る舞いも独立した根拠から決めるよう求めている。skill の追加や削除は無い。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>1</strong> 件</span><span>不具合修正 <strong>0</strong> 件</span></p>\n\n- skill `tdd` のアンチパターンの一覧に Mock drift が加わった\n- モックの振る舞いは、記録したレスポンス、依存先のドキュメントや型、契約テストといった独立した根拠から取るよう指示している\n- リポジトリの指示ファイルが `AGENTS.md` に一本化され、`CLAUDE.md` へのシンボリックリンクは削除された\n\n## 新機能\n\n- `skills/engineering/tdd/SKILL.md` の Implementation-coupled、Tautological に続けて **Mock drift** を追加した。境界のモックが実際の依存先では起きない値の返却、例外、書き込みをするため、存在しない振る舞いに対してテストが通ってしまう状態を指す。変更の要約は `.changeset/tdd-mock-drift.md` に patch として記録された\n\n## そのほかの変更\n\n- `CLAUDE.md` の内容を `AGENTS.md` に移し、`AGENTS.md` から `CLAUDE.md` へのシンボリックリンクを削除した。コミットメッセージによると、Claude Code は `AGENTS.md` を自分で読み、シンボリックリンクはそれを受け付けない zip ベースのインストーラー（レジストリのプロキシを経由した Microsoft APM）で問題になっていた\n\n## コミット\n\n- [5bcbaba](https://github.com/mattpocock/skills/commit/5bcbabacf49c8158152a05ce361e0b5b846dd888) tdd: mock drift anti-pattern (#1580)（12/11）\n- [26fa27a](https://github.com/mattpocock/skills/commit/26fa27ad68141638ee4bc87a99b37dbca79a13da) Make AGENTS.md the instructions file, drop the CLAUDE.md symlink (#1583)（12/11）"
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "category": "githubtrend",
+  "collectedAt": "2026-12-12T08:33",
+  "items": [
+    {
+      "title": "mksglu/context-mode",
+      "url": "https://github.com/mksglu/context-mode",
+      "source": "GitHub, JavaScript",
+      "summary": "コーディングエージェントのツール出力をローカルのサンドボックスで実行して SQLite に索引化し、エージェントには必要な部分だけを渡すことでコンテキストウィンドウの消費を抑える無料のプラグイン。Claude Code、Codex、OpenCode、Gemini CLI、Copilot CLI など11のエージェントに対応し、テレメトリは送らない。",
+      "image": "https://opengraph.githubassets.com/1/mksglu/context-mode",
+      "rank": 1,
+      "stars": 469
+    },
+    {
+      "title": "cloudflare/security-audit-skill",
+      "url": "https://github.com/cloudflare/security-audit-skill",
+      "source": "GitHub, JavaScript",
+      "summary": "コーディングエージェントをセキュリティ監査役にする Cloudflare の skill。コードベース全体の監査、CI での変更ごとのレビュー、サンドボックスで指摘を再現する6段階のワークフローを備え、各指摘は独立したもう一つのチェックで検証される。Cloudflare の脆弱性発見ハーネスの出発点になった skill だという。",
+      "image": "https://opengraph.githubassets.com/1/cloudflare/security-audit-skill",
+      "rank": 2,
+      "stars": 453
+    },
+    {
+      "title": "langbot-app/LangBot",
+      "url": "https://github.com/langbot-app/LangBot",
+      "source": "GitHub, Python",
+      "summary": "LLM を Discord、Telegram、Slack、LINE、WeChat、Lark などのチャットサービスにつなぎ、AI ボットを構築するためのオープンソースの基盤。Dify や n8n などとの連携、ワークフロー、プラグイン、Web の管理画面を備える。",
+      "image": "https://opengraph.githubassets.com/1/langbot-app/LangBot",
+      "rank": 3,
+      "stars": 1555
+    },
+    {
+      "title": "koala73/worldmonitor",
+      "url": "https://github.com/koala73/worldmonitor",
+      "source": "GitHub, TypeScript",
+      "summary": "ニュースの集約、地政学や紛争、海上輸送の要衝、市場、国ごとのリスクをリアルタイムで表示するオープンソースのダッシュボード。Web アプリ、デスクトップアプリ、ターミナル版、CLI、各言語の SDK、MCP サーバーとして使え、Ollama でローカルの AI を使う構成にも対応する。",
+      "image": "https://opengraph.githubassets.com/1/koala73/worldmonitor",
+      "rank": 4,
+      "stars": 673
+    },
+    {
+      "title": "KKKKhazix/khazix-skills",
+      "url": "https://github.com/KKKKhazix/khazix-skills",
+      "source": "GitHub, Python",
+      "summary": "中国のクリエイター「数字生命卡兹克」が日常的に使う AI skill を公開したコレクション。複数のモデルに協働させる agent-cast、目標を定めて長時間走らせる leader、ディスク容量の分析、ドキュメントとエージェントの記憶を整える neat-freak などを含み、Agent Skills 標準に対応した Claude Code や Codex など40以上のエージェントで使える。",
+      "image": "https://opengraph.githubassets.com/1/KKKKhazix/khazix-skills",
+      "rank": 5,
+      "stars": 175
+    },
+    {
+      "title": "hindsightai/hindsight",
+      "url": "https://github.com/hindsightai/hindsight",
+      "source": "GitHub, Python",
+      "summary": "会話履歴を思い出すだけでなく、時間とともに学習するエージェントを作るためのメモリシステム。長期記憶のベンチマーク LongMemEval で最高水準の性能を記録したとしている。開発元の Vectorize は社名を Hindsight AI に変え、プロジェクトは MIT ライセンスのまま移管された。",
+      "image": "https://opengraph.githubassets.com/1/hindsightai/hindsight",
+      "rank": 6,
+      "stars": 1288
+    },
+    {
+      "title": "forcedotcom/sf-skills",
+      "url": "https://github.com/forcedotcom/sf-skills",
+      "source": "GitHub, Python",
+      "summary": "Salesforce が提供するエージェント向け skill とプラグインのライブラリ。Agentforce のエージェント、Lightning アプリ、Flow、Apex、SOQL、LWC、権限セットなどの開発を対象とし、Agentforce Vibes 向けに最適化されているが skill に対応する他の AI ツールでも使える。",
+      "image": "https://opengraph.githubassets.com/1/forcedotcom/sf-skills",
+      "rank": 7,
+      "stars": 213
+    },
+    {
+      "title": "MiniMax-AI/minimax-code",
+      "url": "https://github.com/MiniMax-AI/minimax-code",
+      "source": "GitHub, TypeScript",
+      "summary": "MiniMax のターミナル向けコーディングエージェント MiniMax Code（`mcode`）。QuickJS の WebAssembly 上で JavaScript を書いてツール呼び出しをまとめる `run_code`、キャッシュを意識した自動圧縮、サブエージェント、CI 向けの `mcode exec` を備え、MiniMax のアカウントのほか OpenAI、Anthropic、Gemini の API キーでも使える。",
+      "image": "https://opengraph.githubassets.com/1/MiniMax-AI/minimax-code",
+      "rank": 8,
+      "stars": 413
+    },
+    {
+      "title": "MervinPraison/PraisonAI",
+      "url": "https://github.com/MervinPraison/PraisonAI",
+      "source": "GitHub, Python",
+      "summary": "自分のコンピューター上で、完全なオフラインでも動かせる AI エージェントのオープンソース Python フレームワーク。チーム、ワークフロー、メモリ、ツールを扱い、Telegram、Discord、Slack、WhatsApp 上のボットやターミナルのコーディングエージェントとしても使える。規制の厳しい業界向けの Private AI も早期提供している。",
+      "image": "https://opengraph.githubassets.com/1/MervinPraison/PraisonAI",
+      "rank": 9,
+      "stars": 24
+    },
+    {
+      "title": "DietrichGebert/ponytail",
+      "url": "https://github.com/DietrichGebert/ponytail",
+      "source": "GitHub, JavaScript",
+      "summary": "AI エージェントに、必要なコードだけを書かせるための skill。作り直した Ponytail 5 では、Claude Code での比較でコード量が53%、時間が41%、コストが26%、トークンが45%減ったとしている。検証、エラー処理、セキュリティ、アクセシビリティは削らないことを原則にしている。",
+      "image": "https://opengraph.githubassets.com/1/DietrichGebert/ponytail",
+      "rank": 10,
+      "stars": 645
+    }
+  ]
+}
