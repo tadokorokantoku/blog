@@ -1,4 +1,4 @@
-/* /news の「調べてほしいことを依頼」のボタンとダイアログ。見た目は記事のモーダル（news-dialog.css）に合わせる */
+/* /news の「調査依頼」のボタンとダイアログ。見た目は記事のモーダル（news-dialog.css）に合わせる */
 
 /* タブの並びの右端に置く小さな丸ボタン。.news-dialog-link と同じ形 */
 .dd-request-open {

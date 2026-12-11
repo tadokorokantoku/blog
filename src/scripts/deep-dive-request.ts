@@ -1,4 +1,4 @@
-// /news の「調べてほしいことを依頼」。書いた依頼文を入れた GitHub の issue 作成画面の URL を作る。
+// /news の「調査依頼」。書いた依頼文を入れた GitHub の issue 作成画面の URL を作る。
 // サーバーもトークンも使わない。オーナーが「作成」を押した時点で依頼になり、Orca の automation が deep-dive ラベルで拾う
 import { DEEP_DIVE_LABEL, DEEP_DIVE_REPO } from '../consts';
 

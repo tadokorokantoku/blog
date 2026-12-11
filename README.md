@@ -223,7 +223,7 @@ git add src/content/weekly-videos.json && git commit -m "$WEEK の週のまと�
 
 ### 深掘り記事（試作）
 
-`/news` のタブの並びの右端に「調べてほしいことを依頼」ボタンがある（dev でも本番でも出る）。押すとダイアログが開き、調べてほしいことを書いて「送信」（Ctrl/Cmd+Enter でも可、Esc で閉じる）すると、GitHub の issue 作成画面が新しいタブで開く。タイトルは `深掘り: <依頼文の1行目>`、本文は依頼文・開いていたタブ・ページの本番 URL、ラベルは `deep-dive`。「Create」を押した時点で依頼になる。サーバーもトークンも使わない。本文の最後の `<!-- deep-dive: {"request", "tab", "tabLabel", "page"} -->` は automation が読む JSON（作るのは `src/scripts/deep-dive-request.ts`）。
+`/news` のタブの並びの右端に「調査依頼」ボタンがある（dev でも本番でも出る）。押すとダイアログが開き、調べてほしいことを書いて「送信」（Ctrl/Cmd+Enter でも可、Esc で閉じる）すると、GitHub の issue 作成画面が新しいタブで開く。タイトルは `深掘り: <依頼文の1行目>`、本文は依頼文・開いていたタブ・ページの本番 URL、ラベルは `deep-dive`。「Create」を押した時点で依頼になる。サーバーもトークンも使わない。本文の最後の `<!-- deep-dive: {"request", "tab", "tabLabel", "page"} -->` は automation が読む JSON（作るのは `src/scripts/deep-dive-request.ts`）。
 
 - 記事は `src/content/deep-dive/<slug>/` に2ファイル。`meta.json`（メタデータ）と `article.html`（本文）。一覧は `/news/deep-dive/`、記事は `/news/deep-dive/<slug>/`
 - `meta.json` の形は `src/content.config.ts` の `deep-dive` が正。`title`・`term`（深掘りした語）・`summary`（3行まとめ、ちょうど3つ）・`publishedAt`・`source`（`category`・`date`・`url`。`url` は元のニュースの項目の `url`）・`issue`（任意）・`verification`（`tried` / `partial` / `sources-only`）・`sources`（`title` と `url`）

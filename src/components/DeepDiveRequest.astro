@@ -1,7 +1,7 @@
 ---
 import '../styles/deep-dive-request.css';
 
-// /news のタブの並びの右に置く「調べてほしいことを依頼」。押すとダイアログで依頼文を書き、
+// /news のタブの並びの右に置く「調査依頼」。押すとダイアログで依頼文を書き、
 // 送信で GitHub の issue 作成画面を新しいタブで開く（中身は src/scripts/deep-dive-request.ts）
 interface Props {
   tab: string;
@@ -12,12 +12,12 @@ const { tab, tabLabel } = Astro.props;
 ---
 
 <button type="button" class="dd-request-open" aria-haspopup="dialog" data-tab={tab} data-tab-label={tabLabel}>
-  調べてほしいことを依頼
+  調査依頼
 </button>
 <dialog class="dd-request" aria-labelledby="dd-request-title">
   <form class="dd-request-form" method="dialog">
     <header class="dd-request-head">
-      <h2 id="dd-request-title" class="dd-request-title">調べてほしいことを依頼</h2>
+      <h2 id="dd-request-title" class="dd-request-title">調査を依頼する</h2>
       <button type="submit" value="cancel" class="dd-request-close" aria-label="閉じる" formnovalidate>×</button>
     </header>
     <p class="dd-request-note">
