@@ -1,6 +1,8 @@
 // 記事の中の文字が選ばれたら、選択のすぐ下に吹き出しを出す。中で質問を書いて送るか、赤ペンだけ残す。
+// ニュースの項目の中なら、選んだ語の深掘りを issue で頼むリンクも出す。
 // 質問欄にフォーカスすると本文の選択は外れるので、選んだ範囲は redpen-draft のハイライトで見せ続ける
 import { ROOT } from './anchor';
+import { deepDiveIssueUrl } from './deep-dive';
 import { h, mountIn } from './dom';
 
 export interface Picked {
@@ -17,7 +19,7 @@ interface Options {
 // ページを開くたびに index.ts が渡し直す。赤ペンを使わないページでは undefined
 let options: Options | undefined;
 let selected: Picked | undefined;
-let bubble: { el: HTMLElement; input?: HTMLTextAreaElement } | undefined;
+let bubble: { el: HTMLElement; input?: HTMLTextAreaElement; deepDive: HTMLAnchorElement } | undefined;
 let pointerDown = false;
 let timer: number | undefined;
 
@@ -48,19 +50,31 @@ function choose(question: string | undefined) {
   if (picked) options?.pick(picked, question);
 }
 
+// issue の作成画面を新しいタブで開く。href は吹き出しを出すたびに show が選んだ語で書き換える
+function deepDiveLink() {
+  const link = h('a', { className: 'redpen-deep-dive', target: '_blank', rel: 'noopener noreferrer', textContent: '深掘りして記事にする ↗' });
+  // 開くのを止めないよう、遷移が始まってから閉じる
+  link.addEventListener('click', () => setTimeout(() => {
+    hidePopover();
+    getSelection()?.removeAllRanges();
+  }));
+  return link;
+}
+
 function build(ai: boolean) {
-  // AI の口が無い本番では、質問欄も案内も出さず「赤ペンを残す」だけにする。
+  const deepDive = deepDiveLink();
+  // AI の口が無い本番では、質問欄も案内も出さず「赤ペンを残す」と深掘りだけにする。
   // 本番ビルドでは import.meta.env.DEV が false になり、この先の質問欄のコードは消える
   if (!import.meta.env.DEV || !ai) {
     const only = h('button', { type: 'button', className: 'redpen-send redpen-bubble-only', textContent: '赤ペンを残す' });
     only.addEventListener('click', () => choose(undefined));
-    return { el: h('div', { className: 'redpen-ui redpen-bubble is-pen-only' }, only) };
+    return { el: h('div', { className: 'redpen-ui redpen-bubble is-pen-only' }, only, deepDive), deepDive };
   }
 
   const penOnly = h('button', { type: 'button', className: 'redpen-bubble-pen', textContent: '赤ペンだけ残す' });
   penOnly.addEventListener('click', () => choose(undefined));
   // 一覧への入口は画面端の取っ手が持つので、吹き出しには置かない
-  const foot = h('div', { className: 'redpen-bubble-foot' }, penOnly);
+  const foot = h('div', { className: 'redpen-bubble-foot' }, penOnly, deepDive);
   const input = h('textarea', { className: 'redpen-input', rows: 2, placeholder: '質問（空なら「これは何？」）' });
   const send = h('button', { type: 'submit', className: 'redpen-send', textContent: '聞く' });
   const form = h('form', { className: 'redpen-bubble-form' }, input, send);
@@ -81,7 +95,7 @@ function build(ai: boolean) {
     event.preventDefault();
     event.clipboardData?.setData('text/plain', selected.range.toString());
   });
-  return { el: h('div', { className: 'redpen-ui redpen-bubble' }, form, foot), input };
+  return { el: h('div', { className: 'redpen-ui redpen-bubble' }, form, foot), input, deepDive };
 }
 
 // 選択の最後の行の下に出し、三角は選択の真ん中を指す。下に入らなければ選択の上に出す
@@ -102,9 +116,13 @@ function place() {
   el.style.setProperty('--arrow-x', `${Math.min(Math.max(center - left, 16), el.offsetWidth - 16)}px`);
 }
 
-function show(range: Range, ai: boolean, focus: boolean) {
+function show({ root, range }: Picked, ai: boolean, focus: boolean) {
   bubble ??= build(ai);
   if (bubble.input) bubble.input.value = '';
+  // 週のまとめのようにニュースの項目でないところでは出さない
+  const issue = deepDiveIssueUrl(root, range);
+  bubble.deepDive.hidden = !issue;
+  bubble.deepDive.href = issue ?? '';
   mountIn(bubble.el);
   bubble.el.hidden = false;
   draft(range);
@@ -127,7 +145,7 @@ function checkSelection(focus: boolean) {
   const root = el?.closest<HTMLElement>(ROOT);
   if (!root || !range.toString().trim()) return hidePopover();
   selected = { root, range: range.cloneRange() };
-  show(selected.range, options.ai, focus);
+  show(selected, options.ai, focus);
 }
 
 document.addEventListener('selectionchange', () => {

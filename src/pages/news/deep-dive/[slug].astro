@@ -1,0 +1,64 @@
+---
+import { render } from 'astro:content';
+import '../../../styles/news.css';
+import '../../../styles/news-deep-dive.css';
+import NewsTabs from '../../../components/NewsTabs.astro';
+import Base from '../../../layouts/Base.astro';
+import { DEEP_DIVE_REPO } from '../../../consts';
+import { getDeepDives, sourcePage, VERIFICATION_LABELS } from '../../../lib/deep-dive';
+import { formatDate } from '../../../lib/posts';
+
+export async function getStaticPaths() {
+  return (await getDeepDives()).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const { title, term, summary, publishedAt, source, issue, verification, sources } = entry.data;
+const page = sourcePage(source);
+---
+
+<Base wide title={`news / 深掘り / ${term}`} description={summary.join(' ')}>
+  <Fragment slot="masthead">
+    <NewsTabs active="deep-dive" />
+  </Fragment>
+  <article class="deep-dive">
+    <header class="deep-dive-header">
+      <p class="deep-dive-term">{term}</p>
+      <h1 class="deep-dive-title">{title}</h1>
+      <p class="news-from">
+        <span class:list={['deep-dive-verification', `is-${verification}`]}>{VERIFICATION_LABELS[verification]}</span>
+        <time datetime={publishedAt.toISOString()}>{formatDate(publishedAt)}</time>
+        <a href={page.href}>元のニュース: {page.label}・{source.date}</a>
+        <a href={source.url} target="_blank" rel="noopener noreferrer">元記事 ↗</a>
+        {
+          issue && (
+            <a href={`https://github.com/${DEEP_DIVE_REPO}/issues/${issue}`} target="_blank" rel="noopener noreferrer">
+              依頼 #{issue} ↗
+            </a>
+          )
+        }
+      </p>
+    </header>
+    <section class="deep-dive-summary" aria-labelledby="deep-dive-summary">
+      <h2 id="deep-dive-summary">3行まとめ</h2>
+      <ol>{summary.map((line) => <li>{line}</li>)}</ol>
+    </section>
+    <div class="prose deep-dive-body">
+      <Content />
+    </div>
+    <section class="deep-dive-sources" aria-labelledby="deep-dive-sources">
+      <h2 id="deep-dive-sources">出典</h2>
+      <ol>
+        {
+          sources.map(({ title, url }) => (
+            <li>
+              <a href={url} target="_blank" rel="noopener noreferrer">{title}</a>
+              <span class="deep-dive-source-url">{url}</span>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+  </article>
+</Base>

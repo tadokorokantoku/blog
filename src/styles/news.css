@@ -135,3 +135,37 @@
 .news-day-head {
   margin-bottom: 1.5rem;
 }
+
+/* 深掘り記事への入口。項目の下に点線のリンクで小さく出す */
+.news-deep-dive {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin: 0.375rem 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
+.news-deep-dive a {
+  color: var(--accent);
+  text-decoration: underline dotted;
+  text-underline-offset: 0.2em;
+}
+
+.news-deep-dive a:hover {
+  text-decoration-style: solid;
+}
+
+.news-deep-dive-term {
+  font-weight: 700;
+}
+
+/* summary の項目はカード全体が <a> なので、リンクはカードの外に置き、行を折り返して下に出す */
+.news-item:has(> .news-deep-dive) {
+  flex-wrap: wrap;
+  row-gap: 0;
+}
+
+.news-item > .news-deep-dive {
+  flex-basis: 100%;
+}

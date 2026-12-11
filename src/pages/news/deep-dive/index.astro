@@ -1,0 +1,48 @@
+---
+import '../../../styles/news.css';
+import '../../../styles/news-dialog.css';
+import '../../../styles/news-deep-dive.css';
+import '../../../styles/news-weekly.css';
+import NewsTabs from '../../../components/NewsTabs.astro';
+import Base from '../../../layouts/Base.astro';
+import { deepDiveHref, getDeepDives, sourcePage, VERIFICATION_LABELS } from '../../../lib/deep-dive';
+import { formatDate } from '../../../lib/posts';
+
+const entries = await getDeepDives();
+---
+
+<Base wide title="news / 深掘り" description="ニュースで気になった語を、調べて試して書いた記事">
+  <Fragment slot="masthead">
+    <NewsTabs active="deep-dive" />
+  </Fragment>
+  <header class="weekly-head news-day-head">
+    <div>
+      <h2 class="weekly-title">深掘り</h2>
+      <p class="weekly-note">ニュースの文字を選んで「深掘りして記事にする」から頼んだ語を、調べて試して書いた記事</p>
+    </div>
+  </header>
+  {entries.length === 0 && <p class="news-empty">まだ何も書いていない。</p>}
+  <ul class="news-list">
+    {
+      entries.map((entry) => {
+        const { title, term, summary, publishedAt, source, verification } = entry.data;
+        return (
+          <li class="news-item deep-dive-item">
+            <a class="news-card" href={deepDiveHref(entry)}>
+              <div class="news-body">
+                <p class="deep-dive-term">{term}</p>
+                <h2 class="news-title">{title}</h2>
+                <p class="news-from">
+                  <span class:list={['deep-dive-verification', `is-${verification}`]}>{VERIFICATION_LABELS[verification]}</span>
+                  <span>元: {sourcePage(source).label}・{source.date}</span>
+                  <time datetime={publishedAt.toISOString()}>{formatDate(publishedAt)}</time>
+                </p>
+                <p class="news-summary">{summary[0]}</p>
+              </div>
+            </a>
+          </li>
+        );
+      })
+    }
+  </ul>
+</Base>

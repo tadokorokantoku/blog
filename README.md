@@ -221,6 +221,16 @@ git add src/content/weekly-videos.json && git commit -m "$WEEK の週のまと�
 - AI には選んだ文字・記事のタイトル・要約・URL に加えて、記事の本文（`detail`）があればそれも渡す。本文は HTML に載せず、dev の口が URL からニュースの JSON を引いて足す。記事で足りなければリンク先と Web を調べて答え、最後に出典の URL を付ける。1回20秒〜1分ほどかかる
 - 本番で AI を使うには、`src/integrations/ask-ai.ts` の `askAI` を Workers などのサーバー側に移し、同じ `POST /__redpen/ask`（JSON で `selection` / `article` / `question` / `history` を受けて `{ answer }` を返す）を生やす。API キーは Workers の secret に置き、レート制限か認証を付ける
 
+### 深掘り記事（試作）
+
+`/news` の記事の文字を選ぶと、赤ペンの吹き出しに「深掘りして記事にする ↗」が出る（ニュースの項目の中だけ。dev でも本番でも出る）。押すと GitHub の issue 作成画面が新しいタブで開き、タイトル（`深掘り: <選んだ語>`）・本文（選んだ語・前後の文・元のニュースの見出しと URL・カテゴリ・日付・ニュースのページの本番 URL）・ラベル `deep-dive` が入っている。「Create」を押した時点で依頼になる。サーバーもトークンも使わない。本文の最後の `<!-- deep-dive: {...} -->` は automation が読む JSON。
+
+- 記事は `src/content/deep-dive/<slug>.md`。一覧は `/news/deep-dive/`、記事は `/news/deep-dive/<slug>/`
+- frontmatter は `src/content.config.ts` の `deep-dive` が正。`title`・`term`（深掘りした語）・`summary`（3行まとめ、ちょうど3つ）・`publishedAt`・`source`（`category`・`date`・`url`。`url` は元のニュースの項目の `url`）・`issue`（任意）・`verification`（`tried` / `partial` / `sources-only`）・`sources`（`title` と `url`）
+- 本文は「これは何か / なんで今話題なんか / 仕組み / 試してみた / 注意点と限界」の順に `##` で書く。3行まとめと出典は frontmatter からページの頭と末尾に出るので、本文には書かない。2,000〜4,000字
+- `source.url` が一致するニュースの項目には、下に「深掘り: <term> →」の点線リンクが出る（一覧から押し出された古い項目では見えない）
+- 依頼を拾って書くのは Orca の automation（このリポジトリの外）。拾う目印のラベル `deep-dive` は GitHub のリポジトリに先に作っておく
+
 ## エディタ画面（/admin）で書く
 
 Sveltia CMS を置いていて、**記事・ひとこと・ニュースのどれもここから書ける**。左の一覧が「記事」「ひとこと」「ニュース」に分かれる。

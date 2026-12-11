@@ -56,3 +56,7 @@ export const NEWS_TAGS = {
 export type NewsTag = keyof typeof NEWS_TAGS;
 
 export const NEWS_TAG_IDS = Object.keys(NEWS_TAGS) as [NewsTag, ...NewsTag[]];
+
+// /news の「深掘り」。吹き出しのボタンがこのリポジトリの issue 作成画面を開き、ラベルで依頼だと見分ける
+export const DEEP_DIVE_REPO = 'tadokorokantoku/blog';
+export const DEEP_DIVE_LABEL = 'deep-dive';

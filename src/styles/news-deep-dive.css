@@ -1,0 +1,98 @@
+/* /news/deep-dive の一覧と記事。色は global.css の変数だけを使う */
+
+/* 一覧の見出しの下を空ける（.news-day-head）のと同じだけ、記事の頭も空ける */
+.deep-dive {
+  margin-top: 1.5rem;
+}
+
+.deep-dive-term {
+  display: inline-block;
+  margin: 0 0 0.25rem;
+  padding: 0 0.5rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.deep-dive-title {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.4;
+}
+
+.deep-dive-header .news-from a {
+  color: var(--muted);
+}
+
+.deep-dive-header .news-from a:hover {
+  color: var(--accent);
+}
+
+/* どこまで確かめたか。動かしたものだけ色を濃くする */
+.deep-dive-verification {
+  padding: 0 0.375rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.deep-dive-verification.is-tried {
+  border-color: var(--rank-up);
+  color: var(--rank-up);
+}
+
+.deep-dive-verification.is-partial {
+  border-color: var(--rank-new);
+  color: var(--rank-new);
+}
+
+.deep-dive-summary {
+  margin: 1.5rem 0;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  background: var(--code-bg);
+}
+
+.deep-dive-summary h2,
+.deep-dive-sources h2 {
+  margin: 0 0 0.375rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.deep-dive-summary ol {
+  margin: 0;
+  padding-left: 1.25rem;
+  font-size: 0.9375rem;
+  line-height: 1.8;
+}
+
+.deep-dive-body {
+  font-size: 0.9375rem;
+  line-height: 1.85;
+}
+
+.deep-dive-body h2 {
+  margin: 2rem 0 0.5rem;
+  font-size: 1.125rem;
+}
+
+.deep-dive-sources {
+  margin: 2.5rem 0 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.deep-dive-sources ol {
+  margin: 0;
+  padding-left: 1.25rem;
+  line-height: 1.7;
+}
+
+.deep-dive-source-url {
+  display: block;
+  overflow-wrap: anywhere;
+  color: var(--muted);
+  font-size: 0.75rem;
+}

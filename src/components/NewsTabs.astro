@@ -2,14 +2,15 @@
 import { newsCategoryList, type NewsCategory } from '../lib/news';
 
 interface Props {
-  // weekly は週のまとめ。カテゴリではないが同じタブの並びに置く
-  active?: NewsCategory | 'weekly';
+  // weekly は週のまとめ、deep-dive は深掘り記事。カテゴリではないが同じタブの並びに置く
+  active?: NewsCategory | 'weekly' | 'deep-dive';
 }
 
 const { active } = Astro.props;
 const tabs = [
   ...newsCategoryList().map(({ id, label }) => ({ id, label, href: `/news/${id}/` })),
   { id: 'weekly', label: '週まとめ', href: '/news/weekly/' },
+  { id: 'deep-dive', label: '深掘り', href: '/news/deep-dive/' },
 ];
 ---
 

@@ -1,0 +1,22 @@
+---
+import { deepDiveHref, getDeepDivesFor } from '../lib/deep-dive';
+
+// ニュースの項目の下に、その項目から書いた深掘り記事への点線リンクを出す。記事が無ければ何も出さない
+interface Props {
+  url: string;
+}
+
+const entries = await getDeepDivesFor(Astro.props.url);
+---
+
+{
+  entries.length > 0 && (
+    <p class="news-deep-dive">
+      {entries.map((entry) => (
+        <a href={deepDiveHref(entry)}>
+          深掘り: <span class="news-deep-dive-term">{entry.data.term}</span> →
+        </a>
+      ))}
+    </p>
+  )
+}

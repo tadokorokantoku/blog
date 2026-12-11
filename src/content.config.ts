@@ -117,4 +117,28 @@ const newsWeekly = defineCollection({
   }),
 });
 
-export const collections = { posts, notes, news, newsWeekly };
+// /news の「深掘り」。読者が気になった語を issue で頼み、調べて・試して書いた記事。URL は /news/deep-dive/<slug>/。
+// 3行まとめ（summary）と出典（sources）はページの頭と末尾に frontmatter から出すので、本文には書かない
+const deepDive = defineCollection({
+  loader: glob({ base: './src/content/deep-dive', pattern: '*.md' }),
+  schema: z.object({
+    title: z.string(),
+    // 深掘りした語。元のニュースの項目からのリンクにこの語を出す
+    term: z.string(),
+    summary: z.array(z.string()).length(3),
+    publishedAt: z.coerce.date(),
+    // 元のニュース。url は項目の url（ニュースの項目には id が無いので、これで突き合わせる）。date は日本時間の日
+    source: z.object({
+      category: z.enum(NEWS_CATEGORY_IDS),
+      date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+      url: z.url(),
+    }),
+    // 依頼の issue 番号。手で書いた記事には無い
+    issue: z.number().int().positive().optional(),
+    // tried は実際に動かして確かめた、partial は一部だけ、sources-only は資料を読んだだけ
+    verification: z.enum(['tried', 'partial', 'sources-only']),
+    sources: z.array(z.object({ title: z.string(), url: z.url() })).min(1),
+  }),
+});
+
+export const collections = { posts, notes, news, newsWeekly, 'deep-dive': deepDive };

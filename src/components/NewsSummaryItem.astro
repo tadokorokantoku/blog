@@ -1,6 +1,7 @@
 ---
 import '../styles/news-dialog.css';
 import { formatDate } from '../lib/posts';
+import NewsDeepDiveLinks from './NewsDeepDiveLinks.astro';
 import NewsNewBadge from './NewsNewBadge.astro';
 import NewsSkillChanges from './NewsSkillChanges.astro';
 import { newsTag, type NewsSummaryArticle } from '../lib/news';
@@ -10,7 +11,7 @@ interface Props {
 }
 
 const { article } = Astro.props;
-const { title, url, source, tag, summary, image, categoryLabel, detailHtml, date, day } = article;
+const { title, url, source, tag, summary, image, category, categoryLabel, detailHtml, date, day } = article;
 const { rank, originalTitle, points, comments, commentsUrl, skillsAdded, skillsRemoved } = article;
 const tagInfo = tag && newsTag(tag);
 // HN の投稿はメタ行を「ポイント・コメント数・ドメイン」にする。source にはドメインが入っている
@@ -26,6 +27,8 @@ const external = url !== commentsUrl;
   data-redpen-url={url}
   data-redpen-title={title}
   data-redpen-summary={summary}
+  data-deep-dive-category={category}
+  data-deep-dive-day={day}
 >
   <!-- 常に元記事へのリンク。JS があるときだけ押下を奪ってモーダルにする -->
   <a
@@ -61,6 +64,7 @@ const external = url !== commentsUrl;
       <NewsSkillChanges added={skillsAdded} removed={skillsRemoved} />
     </div>
   </a>
+  <NewsDeepDiveLinks url={url} />
   {
     detailHtml && (
       <dialog class="news-dialog">
