@@ -1,0 +1,187 @@
+{
+  "readings": {
+    "inok.dev": "イノック ドット デブ",
+    "Claude Tag": "クロード タグ",
+    "Claude Duet": "クロード デュエット",
+    "Slack": "スラック",
+    "Messages API": "メッセージズ エーピーアイ",
+    "lockedEffortLevel": "ロックド エフォート レベル",
+    "customHeadersHelper": "カスタム ヘッダーズ ヘルパー",
+    "effort": "エフォート",
+    "Copilot Fusion": "コパイロット フュージョン",
+    "Fusion Max": "フュージョン マックス",
+    "Copilot": "コパイロット",
+    "Opus": "オーパス",
+    "Google AI Ultra": "グーグル エーアイ ウルトラ",
+    "Gemini 4": "ジェミニ フォー",
+    "Gemini": "ジェミニ",
+    "OpenCode": "オープンコード",
+    "Hermes Agent": "ハーメス エージェント",
+    "Amp": "アンプ",
+    "Antigravity": "アンチグラビティ",
+    "ADE": "エーディーイー",
+    "Hacker News": "ハッカーニュース",
+    "固定": "こてい"
+  },
+  "teaser": [
+    "Claude Code が管理者向けの設定を強化",
+    "Copilot Fusion が全プランで一般提供",
+    "Google AI Ultra が他社エージェントで使える"
+  ],
+  "scenes": [
+    {
+      "id": "scene_01_intro",
+      "type": "intro",
+      "badge": "WEEKLY AI DIGEST",
+      "title": "週刊 AI ニュースまとめ",
+      "subtitle": "{week} ({period})",
+      "narration": "{year}年第{weekNo}週のAIニュースダイジェストです。",
+      "subtitles": [
+        "{year}年 第{weekNo}週 AIニュースまとめ"
+      ]
+    },
+    {
+      "id": "scene_02_numbers",
+      "type": "stats",
+      "badge": "DATA OVERVIEW",
+      "title": "今週の数字まとめ",
+      "caption": "{periodLong}の収集データ概要",
+      "stats": [
+        {
+          "category": "coding-agent",
+          "label": "Coding Agent",
+          "unit": "件",
+          "desc": "エージェント新機能・運用"
+        },
+        {
+          "category": "ade",
+          "label": "ADE (開発環境)",
+          "unit": "件",
+          "desc": "開発連携ツール"
+        },
+        {
+          "category": "xtrend",
+          "label": "X トレンド",
+          "unit": "件",
+          "desc": "注目の技術トピック"
+        },
+        {
+          "category": "hackernews",
+          "label": "Hacker News",
+          "unit": "件",
+          "desc": "毎日のトップ記事"
+        }
+      ],
+      "narration": "今週はCoding Agent{coding-agent}件、ADE{ade}件、Xトレンド{xtrend}件でした。",
+      "subtitles": [
+        "Coding Agent {coding-agent}件、ADE {ade}件、Xトレンド {xtrend}件"
+      ],
+      "note": "ℹ️ 件数は公開日がこの週に入る記事の数"
+    },
+    {
+      "id": "scene_03_topic_claude",
+      "type": "topic_deepdive",
+      "category": "Coding Agent",
+      "badge": "TOPIC 1",
+      "title": "Claude Code が管理者向けの設定を強化",
+      "cards": [
+        {
+          "step": "何が起きたか",
+          "heading": "2.1.339〜2.1.345 を出した",
+          "detail": "管理者が effort を固定する lockedEffortLevel、ゲートウェイ向けの customHeadersHelper、失敗したワークフローの再開。"
+        },
+        {
+          "step": "なぜ大事か",
+          "heading": "組織で縛って使う前提が進む",
+          "detail": "Claude Tag の Slack での一般提供や Messages API の非同期ツールの一般提供も同じ週に。"
+        },
+        {
+          "step": "次に何を見ておくか",
+          "heading": "サンドボックスまわりの再設定",
+          "detail": "サンドボックス内のコマンドが保存済みログインを既定で読まなくなった。手元の設定の見直しが要る。"
+        }
+      ],
+      "narration": "Claude Codeは2.1.339から2.1.345までを出しました。管理者がeffortレベルを固定できる設定や、ゲートウェイ向けのヘッダー設定、失敗したワークフローの再開が入りました。Claude TagのSlackでの一般提供もあり、組織で縛りをかけて使う前提が進んでいるのが大事な点です。サンドボックスまわりは再設定が要る変更が続いたので、手元の設定に注目です。",
+      "subtitles": [
+        "【何が起きたか】Claude Code が 2.1.339〜2.1.345 をリリース",
+        "effort の固定、ゲートウェイ向けヘッダー、ワークフローの再開",
+        "【なぜ大事か】Claude Tag も Slack で一般提供、組織で使う前提が進む",
+        "【次に注目】サンドボックスまわりの再設定"
+      ]
+    },
+    {
+      "id": "scene_04_topic_copilot",
+      "type": "topic_deepdive",
+      "category": "Coding Agent",
+      "badge": "TOPIC 2",
+      "title": "Copilot Fusion が全プランで一般提供",
+      "cards": [
+        {
+          "step": "何が起きたか",
+          "heading": "ターンごとにモデルを選ぶ",
+          "detail": "モデル、ワークフロー、推論の強さをターンごとに組み合わせる。すべての Copilot プランで使える。"
+        },
+        {
+          "step": "なぜ大事か",
+          "heading": "1位で費用は3分の1",
+          "detail": "GitHub によると Fusion Max が17のエージェント中1位で、1タスクあたりの費用は Claude Code と Opus 5.5 の組み合わせより67%低い。"
+        },
+        {
+          "step": "次に何を見ておくか",
+          "heading": "Copilot のほかの発表",
+          "detail": "プログラムによるツール呼び出しのプレビュー、Issue artifacts の一般提供、GitHub Desktop 4.0。"
+        }
+      ],
+      "narration": "GitHubは、ターンごとにモデルと推論の強さを選ぶCopilot Fusionを、すべてのプランで一般提供しました。GitHubによると、Fusion Maxは17のエージェント中1位で、1タスクあたりの費用はClaude CodeとOpus 5.5の組み合わせより67%低かったとしています。1つのモデルに決め打ちせず、組み合わせで性能と費用を両立させる流れが大事な点です。同じ週に出たツール呼び出しやIssue artifactsなど、Copilotのほかの発表にも注目です。",
+      "subtitles": [
+        "【何が起きたか】Copilot Fusion が全プランで一般提供",
+        "Fusion Max が17エージェント中1位、費用は67%低い（GitHub 発表）",
+        "【なぜ大事か】モデルを組み合わせて性能と費用を両立させる流れ",
+        "【次に注目】プログラムによるツール呼び出し、Issue artifacts など"
+      ]
+    },
+    {
+      "id": "scene_05_topic_ultra",
+      "type": "topic_deepdive",
+      "category": "Coding Agent",
+      "badge": "TOPIC 3",
+      "title": "Google AI Ultra が他社エージェントで使える",
+      "cards": [
+        {
+          "step": "何が起きたか",
+          "heading": "7つのエージェントで Gemini 4",
+          "detail": "Amp、OpenCode、Hermes Agent などで、Ultra の個人契約のまま Gemini 4 のモデルを使える。"
+        },
+        {
+          "step": "なぜ大事か",
+          "heading": "契約とツールが切り離される",
+          "detail": "Antigravity などとは別に月ごとの利用枠が付く。追加料金は無い。"
+        },
+        {
+          "step": "次に何を見ておくか",
+          "heading": "1月9日までの試験の行方",
+          "detail": "延長や対象の追加があるか。theo 氏は「大きな落とし穴がある」と指摘。"
+        }
+      ],
+      "narration": "Googleは、Google AI Ultraの個人プランを、AmpやOpenCode、Hermes Agentなど7つのコーディングエージェントで使える試験提供を始めました。サブスクの契約と使うツールが切り離され、好きなエージェントでGeminiを使えるようになるのが大事な点です。2027年1月9日までの試験のあと、延長や対象の追加があるかに注目です。",
+      "subtitles": [
+        "【何が起きたか】Google AI Ultra を Amp や OpenCode などで使える試験提供",
+        "【なぜ大事か】契約とツールが切り離され、好きなエージェントで Gemini を",
+        "【次に注目】2027年1月9日までの試験のあと、延長と対象の追加"
+      ]
+    },
+    {
+      "id": "scene_06_outro",
+      "type": "outro",
+      "badge": "WEEKLY DIGEST",
+      "title": "今週のまとめ",
+      "subtitle": "各記事の詳細・リンクはブログで公開中",
+      "site": "inok.dev/news/weekly/{week}/",
+      "narration": "以上、今週の注目トピックでした。詳細はブログ inok.dev をご覧ください。",
+      "subtitles": [
+        "以上、今週の注目トピックでした",
+        "詳細はブログ inok.dev/news/weekly/ をチェック！"
+      ]
+    }
+  ]
+}
