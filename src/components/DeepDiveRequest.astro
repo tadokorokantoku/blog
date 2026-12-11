@@ -3,7 +3,8 @@ import '../styles/deep-dive-request.css';
 import { newsTabs, type NewsTabId } from '../lib/news';
 
 // /news のページだけ、ヘッダーのテーマ切り替えの左に置く「調査依頼」（Base の header-actions slot に渡す）。
-// 押すとダイアログで依頼文を書き、送信で GitHub の issue 作成画面を新しいタブで開く（中身は src/scripts/deep-dive-request.ts）
+// 押すとダイアログで依頼文を書き、送信で Worker の受け口に送る。送れなかったら GitHub の issue 作成画面を予備に出す
+// （中身は src/scripts/deep-dive-request.ts）
 interface Props {
   active: NewsTabId;
 }
@@ -22,7 +23,7 @@ const tabLabel = newsTabs().find(({ id }) => id === active)?.label ?? 'news';
       <button type="submit" value="cancel" class="dd-request-close" aria-label="閉じる" formnovalidate>×</button>
     </header>
     <p class="dd-request-note">
-      気になった語やトピックを書くと、調べて・試して「深掘り」の記事にする。送信すると GitHub の issue 作成画面が開くので、そこで「Create」を押すと依頼になる。
+      気になった語やトピックを書くと、調べて・試して「深掘り」の記事にする。送信を押せばそのまま依頼が届く。
     </p>
     <label class="dd-request-label" for="dd-request-text">調べてほしいこと</label>
     <textarea
@@ -36,15 +37,62 @@ const tabLabel = newsTabs().find(({ id }) => id === active)?.label ?? 'news';
       <span>タブ: <span class="dd-request-tab">{tabLabel}</span></span>
       <span>ページの URL も一緒に送る</span>
     </p>
+    <p class="dd-request-status" role="status" aria-live="polite" hidden></p>
     <footer class="dd-request-foot">
       <button type="submit" value="cancel" class="dd-request-cancel" formnovalidate>やめる</button>
-      <button type="submit" value="send" class="dd-request-send">送信 ↗</button>
+      <button type="submit" value="send" class="dd-request-send">送信</button>
     </footer>
   </form>
 </dialog>
 
 <script>
-  import { deepDiveIssueUrl } from '../scripts/deep-dive-request';
+  import { DEEP_DIVE_REQUEST_PATH } from '../consts';
+  import { deepDiveIssueUrl, sendDeepDiveRequest, type DeepDiveRequest } from '../scripts/deep-dive-request';
+
+  // 届いたあと、表示を読めるだけ待ってから閉じる
+  const CLOSE_AFTER_SENT_MS = 1600;
+
+  type Status = { kind: 'sending' | 'sent' } | { kind: 'login' } | { kind: 'failed'; issueUrl: string };
+
+  function link(href: string, text: string, className: string): HTMLAnchorElement {
+    const a = document.createElement('a');
+    a.href = href;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.className = className;
+    a.textContent = text;
+    return a;
+  }
+
+  function showStatus(form: HTMLFormElement, status: Status | null) {
+    const el = form.querySelector<HTMLElement>('.dd-request-status');
+    const send = form.querySelector<HTMLButtonElement>('.dd-request-send');
+    if (!el || !send) return;
+    send.disabled = status?.kind === 'sending' || status?.kind === 'sent';
+    send.textContent = status?.kind === 'sending' ? '送信中…' : '送信';
+    el.hidden = status === null;
+    el.dataset.kind = status?.kind ?? '';
+    if (status === null) return el.replaceChildren();
+    switch (status.kind) {
+      case 'sending':
+        return el.replaceChildren('送っている…');
+      case 'sent':
+        return el.replaceChildren('送ったで。調べ始めたら Orca に出る');
+      case 'login':
+        // 書いた依頼文は残す。ログインしたタブを閉じて、もう一度送信すれば届く
+        return el.replaceChildren(
+          'ログインが切れてる。',
+          link(DEEP_DIVE_REQUEST_PATH, 'ログインする ↗', 'dd-request-status-link'),
+          ' でログインしてから、もう一度「送信」を押して。',
+        );
+      case 'failed':
+        return el.replaceChildren(
+          '送れなかった。',
+          link(status.issueUrl, 'GitHub で作る ↗', 'dd-request-status-link dd-request-fallback'),
+          ' から issue にしても依頼できる。',
+        );
+    }
+  }
 
   // ClientRouter で body ごと差し替わるので、ボタンやフォームには直接付けず document で受ける
   document.addEventListener('click', (event) => {
@@ -52,14 +100,27 @@ const tabLabel = newsTabs().find(({ id }) => id === active)?.label ?? 'news';
     const open = target.closest?.('.dd-request-open');
     if (open) {
       const dialog = open.nextElementSibling;
-      if (dialog instanceof HTMLDialogElement && !dialog.open) dialog.showModal();
+      if (dialog instanceof HTMLDialogElement && !dialog.open) {
+        const form = dialog.querySelector('form');
+        if (form) showStatus(form, null);
+        dialog.showModal();
+      }
+      return;
+    }
+    // 予備の GitHub で issue を作りに行ったら、依頼はそちらに移ったので消して閉じる
+    const fallback = target.closest?.('.dd-request-fallback');
+    if (fallback) {
+      const dialog = fallback.closest('dialog');
+      const text = dialog?.querySelector<HTMLTextAreaElement>('.dd-request-text');
+      if (text) text.value = '';
+      dialog?.close();
       return;
     }
     // ::backdrop への click は <dialog> 自身が受け取る
     if (target instanceof HTMLDialogElement && target.classList.contains('dd-request')) target.close();
   });
 
-  document.addEventListener('submit', (event) => {
+  document.addEventListener('submit', async (event) => {
     const form = event.target;
     if (!(form instanceof HTMLFormElement) || !form.classList.contains('dd-request-form')) return;
     const submitter = (event as SubmitEvent).submitter as HTMLButtonElement | null;
@@ -70,16 +131,21 @@ const tabLabel = newsTabs().find(({ id }) => id === active)?.label ?? 'news';
     const opener = dialog?.previousElementSibling as HTMLElement | null;
     const text = form.querySelector<HTMLTextAreaElement>('.dd-request-text');
     if (!dialog || !opener || !text?.value.trim()) return;
-    const url = deepDiveIssueUrl({
-      request: text.value,
+    const input: DeepDiveRequest = {
+      request: text.value.trim(),
       tab: opener.dataset.tab ?? '',
       tabLabel: opener.dataset.tabLabel ?? '',
       // ローカルの dev サーバーで開いていても、依頼には本番の URL を書く（Base.astro が site から作る）
       page: document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href ?? location.href,
-    });
-    window.open(url, '_blank', 'noopener');
+    };
+
+    showStatus(form, { kind: 'sending' });
+    const result = await sendDeepDiveRequest(input);
+    if (result === 'login') return showStatus(form, { kind: 'login' });
+    if (result === 'failed') return showStatus(form, { kind: 'failed', issueUrl: deepDiveIssueUrl(input) });
+    showStatus(form, { kind: 'sent' });
     text.value = '';
-    dialog.close();
+    setTimeout(() => dialog.close(), CLOSE_AFTER_SENT_MS);
   });
 
   // Ctrl/Cmd + Enter でも送る（Enter だけは改行）

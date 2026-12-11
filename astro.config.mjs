@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import { devAskAI } from './src/integrations/dev-ask-ai';
+import { devDeepDiveRequest } from './src/integrations/dev-deep-dive-request';
 
 export default defineConfig({
   site: 'https://inok.dev',
@@ -14,8 +15,9 @@ export default defineConfig({
     '/news/claude-code': '/news/coding-agent/',
     '/news/orca': '/news/ade/',
   },
-  // 赤ペンの「AIに聞く」。dev サーバーにだけ API の口を足す（ビルドには何も出ない）
-  integrations: [devAskAI()],
+  // 出力は静的のまま（adapter なし）。/api/* は Astro ではなく Worker（src/worker.ts）が受ける。
+  // 赤ペンの「AIに聞く」と「調査依頼」の受け口は、dev サーバーにだけ口を足す（ビルドには何も出ない）
+  integrations: [devAskAI(), devDeepDiveRequest()],
   markdown: {
     shikiConfig: {
       themes: { light: 'github-light', dark: 'github-dark' },

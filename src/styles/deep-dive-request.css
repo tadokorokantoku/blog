@@ -156,3 +156,37 @@
 .dd-request-send:hover {
   filter: brightness(1.1);
 }
+
+/* 送信の結果。届いた・ログイン切れ・失敗を1行で出す */
+.dd-request-status {
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--code-bg);
+  font-size: 0.8125rem;
+  line-height: 1.7;
+}
+
+.dd-request-status[data-kind='sending'] {
+  color: var(--muted);
+}
+
+.dd-request-status[data-kind='sent'] {
+  border-color: var(--accent);
+}
+
+.dd-request-status[data-kind='failed'] {
+  border-color: color-mix(in srgb, #d33 60%, var(--border));
+}
+
+.dd-request-status-link {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.dd-request-send:disabled {
+  cursor: default;
+  opacity: 0.6;
+  filter: none;
+}

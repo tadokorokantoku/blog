@@ -1,6 +1,6 @@
-// /news の「調査依頼」。書いた依頼文を入れた GitHub の issue 作成画面の URL を作る。
-// サーバーもトークンも使わない。オーナーが「作成」を押した時点で依頼になり、Orca の automation が deep-dive ラベルで拾う
-import { DEEP_DIVE_LABEL, DEEP_DIVE_REPO } from '../consts';
+// /news の「調査依頼」。ふだんは Worker の受け口（src/server/deep-dive-request.ts）に送り、Orca の webhook に届ける。
+// 送れなかったときの予備に、依頼文を入れた GitHub の issue 作成画面の URL も作る（Orca の automation が deep-dive ラベルで拾う）
+import { DEEP_DIVE_LABEL, DEEP_DIVE_REPO, DEEP_DIVE_REQUEST_PATH } from '../consts';
 
 export interface DeepDiveRequest {
   // 読者が書いた依頼文
@@ -38,4 +38,25 @@ export function deepDiveIssueUrl(input: DeepDiveRequest): string {
   url.searchParams.set('body', body);
   url.searchParams.set('labels', DEEP_DIVE_LABEL);
   return url.href;
+}
+
+// sent: 届いた。login: Cloudflare Access のログインが切れている（Access のログイン画面へのリダイレクトか 401/403）。
+// failed: それ以外（送り先が未設定の 503、webhook の失敗、ネットワーク）。GitHub の予備を出す
+export type SendResult = 'sent' | 'login' | 'failed';
+
+export async function sendDeepDiveRequest(input: DeepDiveRequest): Promise<SendResult> {
+  try {
+    const response = await fetch(DEEP_DIVE_REQUEST_PATH, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(input),
+      credentials: 'same-origin',
+      // Access は別ドメインのログイン画面へ飛ばす。追いかけずに opaqueredirect として受け取る
+      redirect: 'manual',
+    });
+    if (response.type === 'opaqueredirect' || response.status === 401 || response.status === 403) return 'login';
+    return response.ok ? 'sent' : 'failed';
+  } catch {
+    return 'failed';
+  }
 }
