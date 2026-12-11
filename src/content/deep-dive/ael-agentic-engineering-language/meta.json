@@ -1,0 +1,51 @@
+{
+  "title": "AEL：設計を .ael/ に書き、ael check で守らせる",
+  "term": "AEL（ael）",
+  "summary": [
+    "AEL は設計を .ael/ に型付きで書き、ael check がコードとのずれを LLM なしで見つける。",
+    "v0.2.0 では、テストが通る禁止 import を exit 1、.ael/ の書き換えを exit 3 で止めた。",
+    "関数の中身の変更と、計算した文字列での動的 import は通った。テストは実行しない。"
+  ],
+  "publishedAt": "2026-12-12",
+  "source": {
+    "category": "xtrend",
+    "date": "2026-12-12",
+    "url": "https://inok.dev/news/xtrend/"
+  },
+  "issue": 10,
+  "verification": "tried",
+  "sources": [
+    {
+      "title": "AEL: The Agentic Engineering Language（ael.sh）",
+      "url": "https://ael.sh/"
+    },
+    {
+      "title": "0xff-ai/ael（GitHub リポジトリ、README）",
+      "url": "https://github.com/0xff-ai/ael"
+    },
+    {
+      "title": "AEL v0.2.0 リリース（GitHub）",
+      "url": "https://github.com/0xff-ai/ael/releases/tag/v0.2.0"
+    },
+    {
+      "title": "AEL CHANGELOG.md",
+      "url": "https://github.com/0xff-ai/ael/blob/main/CHANGELOG.md"
+    },
+    {
+      "title": "AEL docs（ael.sh/docs）",
+      "url": "https://ael.sh/docs"
+    },
+    {
+      "title": "AGENTS.md",
+      "url": "https://agents.md/"
+    },
+    {
+      "title": "dependency-cruiser（GitHub README）",
+      "url": "https://github.com/sverweij/dependency-cruiser"
+    },
+    {
+      "title": "ArchUnit",
+      "url": "https://www.archunit.org/"
+    }
+  ]
+}
