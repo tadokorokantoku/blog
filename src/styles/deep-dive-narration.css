@@ -80,18 +80,6 @@
   font-size: 0.8125rem;
 }
 
-.dd-narration-note {
-  grid-column: 1 / -1;
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.6875rem;
-}
-
-/* 貼り付いているあいだは注記を畳んで細くする */
-.dd-narration:not([data-state='idle']) .dd-narration-note {
-  display: none;
-}
-
 /* いま読んでいる文の下に引くペンの線（src/scripts/narration/pen.ts が行ごとに置く）。
    記事の上に重ねた層なので、文字の色（赤いインラインコードも）は変わらない */
 .deep-dive {

@@ -38,9 +38,6 @@ const timings = JSON.stringify(narration.segments.map(({ text, start, end }) => 
   <select class="dd-narration-rate" aria-label="再生速度">
     {RATES.map((rate) => <option value={rate} selected={rate === 1}>{rate}x</option>)}
   </select>
-  <p class="dd-narration-note">
-    声: AivisSpeech（{narration.voice.speaker}）。文を押すとそこから読む
-  </p>
   <audio class="dd-narration-audio" src={narration.src} preload="none"></audio>
   <script type="application/json" class="dd-narration-data" set:html={timings} />
 </section>
