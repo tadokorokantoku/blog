@@ -32,11 +32,11 @@ const SOURCES = /^出典/;
 const SENTENCE_END = /[。！？]+[」』）)]*/g;
 const CODE_MAX = 48;
 
-// 記事ページで読む範囲。タイトルと本文（3行まとめは読まない）
+// 記事ページで読む範囲は本文だけ。その中でも最初の h2（「これはどういうものか」）より前は読まない
+// （タイトル・3行まとめ・導入文・印の説明は飛ばす）
 export function narrationRoots(doc: Document): Element[] {
-  return ['.deep-dive-title', '.dd-article']
-    .map((selector) => doc.querySelector(selector))
-    .filter((el): el is Element => el !== null);
+  const article = doc.querySelector('.dd-article');
+  return article ? [article] : [];
 }
 
 type PieceKind = 'text' | 'code' | 'tag';
@@ -69,12 +69,15 @@ interface Run {
 }
 
 function runsOf(root: Element): Run[] {
-  const sources = [...root.querySelectorAll('h2')].find((h) => SOURCES.test(squash(h.textContent ?? '')));
+  const headings = [...root.querySelectorAll('h2')];
+  const first = headings[0];
+  const sources = headings.find((h) => SOURCES.test(squash(h.textContent ?? '')));
   const walker = root.ownerDocument.createTreeWalker(root, NodeFilter.SHOW_TEXT);
   const runs: Run[] = [];
   for (let node = walker.nextNode() as Text | null; node; node = walker.nextNode() as Text | null) {
     const parent = node.parentElement;
     if (!parent || parent.closest(SKIP)) continue;
+    if (first && first.compareDocumentPosition(node) & Node.DOCUMENT_POSITION_PRECEDING) continue;
     if (sources && (sources === parent.closest('h2') || sources.compareDocumentPosition(node) & Node.DOCUMENT_POSITION_FOLLOWING)) {
       continue;
     }

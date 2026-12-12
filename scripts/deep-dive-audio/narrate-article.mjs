@@ -22,17 +22,13 @@ if (!slug || !fs.existsSync(path.join(dir, 'meta.json'))) {
   console.error('usage: pnpm deep-dive-audio <slug>   (src/content/deep-dive/<slug>/meta.json があること)');
   process.exit(2);
 }
-const meta = JSON.parse(fs.readFileSync(path.join(dir, 'meta.json'), 'utf8'));
 const article = fs.readFileSync(path.join(dir, 'article.html'), 'utf8');
 
-// ページの [slug].astro と同じクラス名の骨組みに本文を入れ、segments.ts で文に切る
+// ページと同じ .dd-article に本文を入れ、segments.ts で文に切る（読むのは本文の最初の h2 から）
 async function segmentsOf() {
   const require = createRequire(import.meta.url);
   const { chromium } = require(process.env.PLAYWRIGHT ?? 'playwright');
-  const escape = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-  const html = `<h1 class="deep-dive-title">${escape(meta.title)}</h1>
-<section class="deep-dive-summary"><h2>3行まとめ</h2><ol>${meta.summary.map((l) => `<li>${escape(l)}</li>`).join('')}</ol></section>
-<div class="dd-article">${article}</div>`;
+  const html = `<div class="dd-article">${article}</div>`;
   const code = stripTypeScriptTypes(fs.readFileSync(path.join(ROOT, 'src/scripts/narration/segments.ts'), 'utf8'));
   const browser = await chromium.launch();
   try {

@@ -36,6 +36,7 @@
   border-left: 2px solid transparent;
   color: var(--muted);
   text-decoration: none;
+  overflow-wrap: anywhere;
 }
 
 .dd-toc-item.is-h3 a {

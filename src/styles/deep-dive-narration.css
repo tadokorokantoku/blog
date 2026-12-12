@@ -92,8 +92,28 @@
   display: none;
 }
 
-/* いま読んでいる文。蛍光ペンの黄色で、ライト/ダークどちらでも文字は濃い色にして読めるようにする */
-::highlight(dd-narration) {
-  background-color: light-dark(#fff176, #fde047);
-  color: #1f2328;
+/* いま読んでいる文の下に引くペンの線（src/scripts/narration/pen.ts が行ごとに置く）。
+   記事の上に重ねた層なので、文字の色（赤いインラインコードも）は変わらない */
+.deep-dive {
+  position: relative;
+}
+
+.dd-pen {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.dd-pen-line {
+  --dd-pen-size: 0.38rem;
+  position: absolute;
+  height: var(--dd-pen-size);
+  /* 文字の下端のすぐ下に引く（行間に収まり、字には重ならない） */
+  margin-top: 0.05rem;
+  /* 端が丸く、太さが少し揺れるマーカーの線 */
+  border-radius: 45% 55% 50% 40% / 60% 45% 55% 40%;
+  background: light-dark(rgb(250 204 21 / 0.85), rgb(253 224 71 / 0.92));
+  transform-origin: left center;
+  rotate: var(--dd-pen-tilt, 0deg);
 }

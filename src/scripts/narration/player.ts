@@ -1,11 +1,11 @@
 // 深掘り記事の読み上げ（src/components/DeepDiveNarration.astro）。
-// <audio> を鳴らし、いま読んでいる文を CSS Custom Highlight API で塗る（本文の DOM は書き換えない）。
+// <audio> を鳴らし、いま読んでいる文の下にペンで線を引く（pen.ts。本文の DOM は書き換えない）。
 // 文の切り方は音声づくりと同じ segments.ts。並びと文字が narration.json と食い違うときは、音声だけ鳴らしてハイライトしない
+import { createPen } from './pen';
 import { narrationRoots, narrationSegments, type NarrationSegment } from './segments';
 
 type Timing = [text: string, start: number, end: number];
 
-const HIGHLIGHT = 'dd-narration';
 const RATE_KEY = 'dd-narration-rate';
 // 手でスクロールしたら、しばらくは追従スクロールしない
 const HANDS_OFF_MS = 4000;
@@ -82,7 +82,6 @@ export function mountNarration() {
   const timings: Timing[] = JSON.parse(root.querySelector('.dd-narration-data')?.textContent ?? '[]');
   const segments = narrationSegments(narrationRoots(document));
   const synced =
-    'highlights' in CSS &&
     segments.length === timings.length &&
     segments.every((segment, i) => segment.text === timings[i][0]);
   if (!synced) {
@@ -90,6 +89,8 @@ export function mountNarration() {
     console.warn(`読み上げ: 本文と narration.json がずれている（${at} 文目）。ハイライトなしで再生する`);
   }
 
+  const host = root.closest<HTMLElement>('.deep-dive') ?? document.body;
+  const pen = synced ? createPen(host) : undefined;
   let current = -1;
   let handsOffUntil = 0;
   let seeking = false;
@@ -108,7 +109,9 @@ export function mountNarration() {
     if (!synced || index === current) return;
     current = index;
     const range = rangeOf(segments[index]);
-    CSS.highlights.set(HIGHLIGHT, new Highlight(range));
+    const [, start, end] = timings[index];
+    pen?.draw(range, (end - start) / (audio.playbackRate || 1));
+    host.dataset.narrationIndex = String(index);
     if (!audio.paused) follow(range);
   };
 
@@ -187,7 +190,7 @@ export function mountNarration() {
 
   teardown = () => {
     audio.pause();
-    if ('highlights' in CSS) CSS.highlights.delete(HIGHLIGHT);
+    pen?.destroy();
     document.removeEventListener('click', onClick);
     window.removeEventListener('wheel', onHandScroll);
     window.removeEventListener('touchmove', onHandScroll);

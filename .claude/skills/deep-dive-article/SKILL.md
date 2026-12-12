@@ -71,7 +71,7 @@ cd <使い捨ての空フォルダ>   # agy がファイルを触ってもリポ
 7. **置く（Claude）**: 末尾の `<!-- meta: {...} -->` を外して article.html に、title と summary を meta.json に。`<pre>` の中身が調査メモと一字も違わないか機械で比べる
 8. **見る**: dev サーバー（`./node_modules/.bin/astro dev --port 4410 --host 127.0.0.1`）で記事ページを開き、templates/shots.cjs（`PLAYWRIGHT=<playwright のパス> node shots.cjs <slug> <出力フォルダ>`）で PC/スマホ × テーマボタンで切り替えたライト/ダーク、reduced-motion を撮る。動く図は2コマ。外部リクエスト0・script 0・横スクロール0・figure と figcaption の数を確かめる
 9. **build と check**: `./node_modules/.bin/astro check` と `./node_modules/.bin/astro build`。通ったらコミット（main には push しない）
-10. **読み上げを作る（Claude）**: build と check が通ったら、README の「読み上げ（試作）」の手順で `pnpm deep-dive-audio <slug> --dry` を見て、読み間違えそうな語を `scripts/deep-dive-audio/readings/<slug>.json` に足し、`pnpm deep-dive-audio <slug>` で音声と `narration.json` を作る。R2 に上げてから `narration.json` をコミットする（上げられないときは narration.json をコミットせず、報告に書く）。記事ページで再生してハイライトが進むことを確かめる。本文を agy に直させたら作り直す
+10. **読み上げを作る（Claude）**: build と check が通ったら、README の「読み上げ（試作）」の手順で `pnpm deep-dive-audio <slug> --dry` を見て、読み間違えそうな語を `scripts/deep-dive-audio/readings/<slug>.json` に足し、`pnpm deep-dive-audio <slug>` で音声と `narration.json` を作る。読むのは本文の最初の h2（「これはどういうものか」）からで、それより前の導入文・印の説明とタイトル・3行まとめは読まない（--dry の1行目がその見出しになっていることを見る）。R2 に上げてから `narration.json` をコミットする（上げられないときは narration.json をコミットせず、報告に書く）。記事ページで再生してハイライトが進むことを確かめる。本文を agy に直させたら作り直す
 11. **報告**: 記事の URL、読み上げの長さと R2 のキー、選んだ検証のやり方と結果、agy を呼んだ回数、事実確認で直した点、Claude が触った構造、スクショのパス
 
 ## meta.json
