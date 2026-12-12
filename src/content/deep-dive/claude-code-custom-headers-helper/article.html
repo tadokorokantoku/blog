@@ -765,7 +765,7 @@
 
 <h2 id="dd-what">これはどういうものか</h2>
 
-<p><span class="dd-tag dd-tag-doc">文書</span><code>customHeadersHelper</code> は、Claude Code がモデルへリクエストを送る際に、指定したコマンドを実行して任意の HTTP ヘッダーを付与する設定キーである。2026年12月9日 20:25 UTC（日本時間 12月10日 05:25）公開の Claude Code v2.1.341 で追加された。2026年12月10日付のニュース欄でも、サンドボックスが保存済みログインを既定で読まなくなる変更とあわせて紹介された。</p>
+<p><span class="dd-tag dd-tag-doc">引用</span><code>customHeadersHelper</code> は、Claude Code がモデルへリクエストを送る際に、指定したコマンドを実行して任意の HTTP ヘッダーを付与する設定キーである。2026年12月9日 20:25 UTC（日本時間 12月10日 05:25）公開の Claude Code v2.1.341 で追加された。2026年12月10日付のニュース欄でも、サンドボックスが保存済みログインを既定で読まなくなる変更とあわせて紹介された。</p>
 
 <p>リリースノートには、この機能の役割が次のように記されている。</p>
 
@@ -779,7 +779,7 @@
   "customHeadersHelper": "/usr/local/bin/gateway-headers.sh"
 }</code></pre>
 
-<p><span class="dd-tag dd-tag-doc">文書</span>利用には v2.1.341 以降が必要である。有効になるスコープはユーザー設定と managed settings に限られ、リポジトリ内に置くプロジェクト設定へ書いても効かない。また、Claude Desktop の構成や Enterprise Admin Console から接続先（プロバイダー）を受け取るセッションでは無視される。</p>
+<p><span class="dd-tag dd-tag-doc">引用</span>利用には v2.1.341 以降が必要である。有効になるスコープはユーザー設定と managed settings に限られ、リポジトリ内に置くプロジェクト設定へ書いても効かない。また、Claude Desktop の構成や Enterprise Admin Console から接続先（プロバイダー）を受け取るセッションでは無視される。</p>
 
 <p><span class="dd-tag dd-tag-obs">実測</span>追加前の版である v2.1.332 に同じ設定ファイルを読ませて確認したところ、ヘッダーは付かず、警告も出ないまま黙って無視された。</p>
 
@@ -787,7 +787,7 @@
 
 <h3>従来手段の限界とヘッダーの入り方</h3>
 
-<p><span class="dd-tag dd-tag-doc">文書</span>v2.1.341 より前にも、リクエストにヘッダーや認証情報を足す手段は2つ存在した。1つは環境変数 <code>ANTHROPIC_CUSTOM_HEADERS</code> で、<code>Name: Value</code> 形式を改行区切り（settings の <code>env</code> 欄では <code>\n</code> 区切り）で並べるものだが、値は固定となる。もう1つは設定キー <code>apiKeyHelper</code> で、コマンドの出力を認証情報として <code>X-Api-Key</code> と <code>Authorization: Bearer</code> の両方へ入れ、出力を5分間キャッシュする（<code>CLAUDE_CODE_API_KEY_HELPER_TTL_MS</code> で変更可能）。</p>
+<p><span class="dd-tag dd-tag-doc">引用</span>v2.1.341 より前にも、リクエストにヘッダーや認証情報を足す手段は2つ存在した。1つは環境変数 <code>ANTHROPIC_CUSTOM_HEADERS</code> で、<code>Name: Value</code> 形式を改行区切り（settings の <code>env</code> 欄では <code>\n</code> 区切り）で並べるものだが、値は固定となる。もう1つは設定キー <code>apiKeyHelper</code> で、コマンドの出力を認証情報として <code>X-Api-Key</code> と <code>Authorization: Bearer</code> の両方へ入れ、出力を5分間キャッシュする（<code>CLAUDE_CODE_API_KEY_HELPER_TTL_MS</code> で変更可能）。</p>
 
 <p>公式ドキュメント（llm-gateway-connect）では、これらと <code>customHeadersHelper</code> の使い分けを次のように説明している。</p>
 
@@ -1017,13 +1017,13 @@ exit=0</code></pre>
 
 <h3>どのリクエストにヘッダーが載るか</h3>
 
-<p><span class="dd-tag dd-tag-doc">文書</span><code>customHeadersHelper</code> が出力したヘッダーが付与されるのは、モデルへのリクエストである。ゲートウェイ以外の接続先へ向かうモデルリクエストにも載る。一方で、MCP、WebFetch、プラグインのマーケットプレイス、テレメトリなど、モデル呼び出し以外の通信には載らない。例外として、managed settings（MDM）で設定された場合は、サインインなど Claude apps gateway へのリクエストにも付与される。また、ドキュメントによれば、このヘッダーを載せたリクエストは HTTP リダイレクトを追わない。</p>
+<p><span class="dd-tag dd-tag-doc">引用</span><code>customHeadersHelper</code> が出力したヘッダーが付与されるのは、モデルへのリクエストである。ゲートウェイ以外の接続先へ向かうモデルリクエストにも載る。一方で、MCP、WebFetch、プラグインのマーケットプレイス、テレメトリなど、モデル呼び出し以外の通信には載らない。例外として、managed settings（MDM）で設定された場合は、サインインなど Claude apps gateway へのリクエストにも付与される。また、ドキュメントによれば、このヘッダーを載せたリクエストは HTTP リダイレクトを追わない。</p>
 
 <p><span class="dd-tag dd-tag-obs">実測</span>2026年12月11日の別の偽ゲートウェイ（全受信ヘッダーを記録する検証）では、helper が <code>{"X-Gateway-Token": "tok-1", "X-Team": "blog"}</code> を返すと、<code>/v1/messages?beta=true</code> には <code>x-gateway-token: tok-1</code> と <code>x-team: blog</code> が載り、起動時の <code>/api/hello</code> には載らなかった。なお、リダイレクトを追わない挙動や managed settings 時の挙動は実測しておらず未確認である。</p>
 
 <h3>キャッシュと取り直し（再実行）の3条件</h3>
 
-<p><span class="dd-tag dd-tag-doc">文書</span>helper コマンドの実行結果はキャッシュされ、次のいずれかの条件を満たしたときにリクエストのため再実行される。</p>
+<p><span class="dd-tag dd-tag-doc">引用</span>helper コマンドの実行結果はキャッシュされ、次のいずれかの条件を満たしたときにリクエストのため再実行される。</p>
 
 <ol>
   <li><strong>時間経過（TTL）</strong>：ヘッダーが5分より古くなった場合。環境変数 <code>CLAUDE_CODE_CUSTOM_HEADERS_HELPER_TTL_MS</code> でミリ秒単位に変更でき、既定値は <code>300000</code>（5分）である。</li>
@@ -1078,7 +1078,7 @@ exit=0</code></pre>
 
 <h3>失敗とみなされる条件と失敗時の挙動</h3>
 
-<p><span class="dd-tag dd-tag-doc">文書</span>たとえば 0 以外で終わる、30秒を超える、<code>Authorization</code>・<code>Host</code>・<code>x-api-key</code>・<code>If-*</code>・<code>anthropic-*</code> を出す、といった場合に失敗になる（ドキュメント）。</p>
+<p><span class="dd-tag dd-tag-doc">引用</span>たとえば 0 以外で終わる、30秒を超える、<code>Authorization</code>・<code>Host</code>・<code>x-api-key</code>・<code>If-*</code>・<code>anthropic-*</code> を出す、といった場合に失敗になる（ドキュメント）。</p>
 
 <p><span class="dd-tag dd-tag-obs">実測</span>2026年12月11日の検証で意図的に3種類のエラーを起こしたところ、<code>claude -p</code> の標準エラーにはそれぞれ次の1行が出力された。</p>
 
@@ -1088,9 +1088,9 @@ customHeadersHelper failed: it can't set Authorization, Host, x-api-key, If-* or
 
 <p>上から順に、JSON ではなく <code>Name: Value</code> 形式で出力したとき、標準エラーに <code>token service down</code> を出して <code>exit 1</code> したとき、<code>{"Authorization": "Bearer nope"}</code> を返したときのメッセージである。いずれの失敗でも Claude Code の処理自体は止まらず、ヘッダー無しでリクエストを送った。</p>
 
-<p><span class="dd-tag dd-tag-doc">文書</span>失敗後のフォールバックは、どのタイミングで失敗したかによって異なる。初回実行、JWT 期限切れ前、または 401/403 での取り直し時に失敗した場合は、ヘッダー無しでリクエストを送り、<code>/status</code> にエラーを表示する（ヘッダー無し送信は実測済み、<code>/status</code> の表示は未確認）。一方、5分（または設定した TTL）ごとの定期取り直しで失敗した場合は、直前のヘッダーを使い続けるとされている（こちらは実測しておらず未確認）。</p>
+<p><span class="dd-tag dd-tag-doc">引用</span>失敗後のフォールバックは、どのタイミングで失敗したかによって異なる。初回実行、JWT 期限切れ前、または 401/403 での取り直し時に失敗した場合は、ヘッダー無しでリクエストを送り、<code>/status</code> にエラーを表示する（ヘッダー無し送信は実測済み、<code>/status</code> の表示は未確認）。一方、5分（または設定した TTL）ごとの定期取り直しで失敗した場合は、直前のヘッダーを使い続けるとされている（こちらは実測しておらず未確認）。</p>
 
-<p><span class="dd-tag dd-tag-doc">文書</span>このほか、managed settings が <code>ANTHROPIC_CUSTOM_HEADERS</code> を決めている環境では、managed settings 以外に書かれた <code>customHeadersHelper</code> は無視される仕様となっている（未確認）。</p>
+<p><span class="dd-tag dd-tag-doc">引用</span>このほか、managed settings が <code>ANTHROPIC_CUSTOM_HEADERS</code> を決めている環境では、managed settings 以外に書かれた <code>customHeadersHelper</code> は無視される仕様となっている（未確認）。</p>
 
 <figure>
   <svg class="dd-svg" viewBox="0 0 460 215" role="img" aria-label="customHeadersHelperが失敗したときの分岐">
@@ -1118,7 +1118,7 @@ customHeadersHelper failed: it can't set Authorization, Host, x-api-key, If-* or
 
     <rect x="12" y="154" width="206" height="50" rx="7" fill="color-mix(in srgb, var(--dd-warn) 12%, var(--bg))" stroke="var(--dd-warn)" stroke-width="1.5" />
     <text x="115" y="175" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">前のヘッダーを使い続ける</text>
-    <text x="115" y="193" text-anchor="middle" font-size="11" fill="var(--muted)">（文書のみ・未確認）</text>
+    <text x="115" y="193" text-anchor="middle" font-size="11" fill="var(--muted)">（引用のみ・未確認）</text>
 
     <rect x="242" y="154" width="206" height="50" rx="7" fill="color-mix(in srgb, var(--dd-ng) 12%, var(--bg))" stroke="var(--dd-ng)" stroke-width="1.5" />
     <text x="345" y="175" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">ヘッダー無しで送る（実測）</text>
@@ -1129,7 +1129,7 @@ customHeadersHelper failed: it can't set Authorization, Host, x-api-key, If-* or
 
 <h2 id="dd-diff">似た仕組みとの違い</h2>
 
-<p><span class="dd-tag dd-tag-doc">文書</span>「外部コマンドを実行して動的な認証情報やヘッダーを得る」という仕組み自体は、Claude Code 内の別機能や Codex、Kubernetes、AWS CLI にも存在する。各ツールの仕様を並べて比較する。</p>
+<p><span class="dd-tag dd-tag-doc">引用</span>「外部コマンドを実行して動的な認証情報やヘッダーを得る」という仕組み自体は、Claude Code 内の別機能や Codex、Kubernetes、AWS CLI にも存在する。各ツールの仕様を並べて比較する。</p>
 
 <div class="dd-table-wrap">
   <table class="dd-table">
@@ -1207,7 +1207,7 @@ customHeadersHelper failed: it can't set Authorization, Host, x-api-key, If-* or
 <ul>
   <li><strong>任意ヘッダー×モデルリクエスト×期限管理の組み合わせ</strong>：コマンドで値をもらう発想は kubectl・AWS CLI・Codex と同じだが、<code>customHeadersHelper</code> の特徴は <code>Authorization</code> 以外の任意のヘッダーを、モデルへのリクエストへ期限つきで入れられる点にある。</li>
   <li><strong>Codex との用途のねじれ</strong>：Codex でコマンドから任意のヘッダーを出せるのは MCP（<code>http_headers_helper</code>）と OpenTelemetry 向けであり、モデル提供元へのリクエストはトークン1つ（<code>Authorization</code>）のみである。Claude Code では逆に、<code>customHeadersHelper</code> はモデルへのリクエスト用であり、MCP には載らない。</li>
-  <li><strong>apiKeyHelper との取り直しタイミングの違い</strong>：<code>apiKeyHelper</code> も 401・403 と JWT で取り直すが、JWT は期限が切れたあとに取り直す。<code>customHeadersHelper</code> は30秒以内に切れるところで先に取り直す（どちらも文書）。</li>
+  <li><strong>apiKeyHelper との取り直しタイミングの違い</strong>：<code>apiKeyHelper</code> も 401・403 と JWT で取り直すが、JWT は期限が切れたあとに取り直す。<code>customHeadersHelper</code> は30秒以内に切れるところで先に取り直す（どちらも引用）。</li>
   <li><strong>期限の読み取り方</strong>：kubectl は JSON 内の <code>expirationTimestamp</code>、AWS CLI は <code>Expiration</code> で期限を明示する。これに対し <code>customHeadersHelper</code> は期限を表す専用フィールドを持たず、ヘッダー値が JWT のときだけ中の <code>exp</code> を読む。そのため不透明なトークンでは 401 待ちになる（実験Bと実験Cの差）。</li>
 </ul>
 
@@ -1220,7 +1220,7 @@ customHeadersHelper failed: it can't set Authorization, Host, x-api-key, If-* or
   <li><strong>失敗してもリクエストが止まらない</strong>：<span class="dd-tag dd-tag-obs">実測</span>helper が失敗しても Claude Code は停止せず、ヘッダー無しでモデルへリクエストを送る。<code>claude -p</code> 実行時は標準エラーに1行出るだけなので、該当ヘッダーが欠けていても通ってしまう緩いゲートウェイでは設定ミスに気づきにくい。</li>
   <li><strong>不透明トークンは期限が切れるたびに 401 を1回踏む</strong>：<span class="dd-tag dd-tag-obs">実測</span>実験Bの通り、不透明トークンでは期限が切れるたびに 401 が1回挟まる。これを避けたければ、トークン期限より短く <code>CLAUDE_CODE_CUSTOM_HEADERS_HELPER_TTL_MS</code> を設定するか、JWT を返すようにする（実験Cでは 401 ゼロ）。ただし <code>TTL_MS</code> を <code>3000</code> に短縮した実測では、期限切れ直後の1本は前の値のまま出た。中の仕組みは未確認である。</li>
   <li><strong>古い版では警告なしに無視される</strong>：<span class="dd-tag dd-tag-obs">実測</span>v2.1.332 ではヘッダーは付かず、警告も出なかった。チームで設定を配布する場合は Claude Code のバージョンを v2.1.341 以降に揃える必要がある。</li>
-  <li><strong>適用できない場所と用途</strong>：<span class="dd-tag dd-tag-doc">文書</span><code>Authorization</code> や <code>x-api-key</code> などの認証ヘッダーには使えないため、そこには <code>apiKeyHelper</code> を使う。また、プロジェクト設定に書いても効かず、Claude Desktop や Enterprise Admin Console からプロバイダー構成を受け取るセッションでは無視される。</li>
+  <li><strong>適用できない場所と用途</strong>：<span class="dd-tag dd-tag-doc">引用</span><code>Authorization</code> や <code>x-api-key</code> などの認証ヘッダーには使えないため、そこには <code>apiKeyHelper</code> を使う。また、プロジェクト設定に書いても効かず、Claude Desktop や Enterprise Admin Console からプロバイダー構成を受け取るセッションでは無視される。</li>
 </ul>
 
 <h3>今回の調査で未確認の項目</h3>

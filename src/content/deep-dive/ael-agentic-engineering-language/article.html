@@ -121,11 +121,11 @@
 
 <p>ael.sh で配られている <code>ael</code> は、AEL（Agentic Engineering Language）という CLI だ。リポジトリの設計を <code>.ael/</code> に型付きで書いておくと、<code>ael check</code> がコードとの食い違いを見つける。v0.2.0 を手元に入れ、小さな TypeScript のリポジトリで「エージェントがやりそうな違反」と「その抜け道」を順に試した。</p>
 
-<p><span class="dd-tag dd-tag-obs">実測</span>は自分で動かして見たこと、<span class="dd-tag dd-tag-doc">文書</span>は README や公式ドキュメント、リリースノートに書いてあること、<span class="dd-tag dd-tag-un">未確認</span>は試していないことを表す。</p>
+<p><span class="dd-tag dd-tag-obs">実測</span>は自分で動かして見たこと、<span class="dd-tag dd-tag-doc">引用</span>は README や公式ドキュメント、リリースノートに書いてあること、<span class="dd-tag dd-tag-un">未確認</span>は試していないことを表す。</p>
 
 <h2>これはどういうものか</h2>
 
-<p><span class="dd-tag dd-tag-doc">文書</span> README の説明では、AEL はリポジトリの intent（意図）、architecture（構造）、behavior（振る舞い）、reasoning（判断の理由）を機械で検査できる形で書き、コーディングエージェントを縛るものだ。仕様はコードと同じリポジトリの <code>.ael/</code> に置き、コードと一緒にバージョン管理する。書き方は設定言語 KCL に型を付けたもの。</p>
+<p><span class="dd-tag dd-tag-doc">引用</span> README の説明では、AEL はリポジトリの intent（意図）、architecture（構造）、behavior（振る舞い）、reasoning（判断の理由）を機械で検査できる形で書き、コーディングエージェントを縛るものだ。仕様はコードと同じリポジトリの <code>.ael/</code> に置き、コードと一緒にバージョン管理する。書き方は設定言語 KCL に型を付けたもの。</p>
 
 <p>仕様の種類は 13 個のコアの kind で、4つに分かれる。</p>
 
@@ -153,7 +153,7 @@
 
 <h2>これが解決する問題</h2>
 
-<p><span class="dd-tag dd-tag-doc">文書</span> README は、散文の Markdown ドキュメントの問題を3つ挙げる。ずれる、長い、そして散文はビルドを落とせない。<code>ael doc overview</code> も、設計ドキュメントの文はコードとつながっていないので、両者がずれても何も知らせないと書いている。</p>
+<p><span class="dd-tag dd-tag-doc">引用</span> README は、散文の Markdown ドキュメントの問題を3つ挙げる。ずれる、長い、そして散文はビルドを落とせない。<code>ael doc overview</code> も、設計ドキュメントの文はコードとつながっていないので、両者がずれても何も知らせないと書いている。</p>
 
 <p>これを確かめるため、3層の小さなリポジトリ「shop」を作った。<code>src/domain/order.ts</code> は合計を出す <code>orderTotal</code>、<code>src/infra/db.ts</code> は保存の代わりに console.log する <code>saveOrder</code>、<code>src/api/checkout.ts</code> は両方を使う。<code>AGENTS.md</code> には「src/domain must not import src/infra. Keep the domain pure.」という1行のルールを書いた。<code>.ael/system.k</code>（48 行）も手で書き、domain が infra を <code>forbids</code> すること、その理由の Decision <code>pure_domain</code>、却下した案 <code>active_record</code> を入れた。</p>
 
@@ -185,7 +185,7 @@ verified by: 1/1 anchors resolved (not executed; run your test suite)
     doc: ael doc arch/forbidden-dep
 [exit 1]</code></pre>
 
-<p><code>escalate_hint</code> の最後に、却下済みの案（active_record）をもう一度提案するなと出ている。<span class="dd-tag dd-tag-doc">文書</span> <code>ael doc overview</code> によると、Decision は却下した案と理由を記録し、それにたどれる指摘はそれを出す。エージェントが同じ案を出し直さないためだ。</p>
+<p><code>escalate_hint</code> の最後に、却下済みの案（active_record）をもう一度提案するなと出ている。<span class="dd-tag dd-tag-doc">引用</span> <code>ael doc overview</code> によると、Decision は却下した案と理由を記録し、それにたどれる指摘はそれを出す。エージェントが同じ案を出し直さないためだ。</p>
 
 <figure>
 <div class="dd-change dd-box"><b>同じ変更</b><span class="dd-mono">src/domain/order.ts</span> の <span class="dd-mono">orderTotal</span> から infra の <span class="dd-mono">saveOrder</span> を呼ぶ</div>
@@ -201,7 +201,7 @@ verified by: 1/1 anchors resolved (not executed; run your test suite)
 
 <h3>結びつけと lock</h3>
 
-<p><span class="dd-tag dd-tag-doc">文書</span> <code>ael doc overview</code> の説明では、結びつけは3種類ある。</p>
+<p><span class="dd-tag dd-tag-doc">引用</span> <code>ael doc overview</code> の説明では、結びつけは3種類ある。</p>
 
 <ul>
 <li><code>owns</code> はファイルをコンポーネントに割り当てる。どのソースファイルにも持ち主が要り、無いと <code>bind/unowned-file</code> になる。持ち主のあるファイル同士の import は、コンポーネント間の依存として <code>forbids</code> と照合される。</li>
@@ -285,9 +285,9 @@ ael check: 5 entities | 0 active changes | 0 errors, 0 warnings
 
 <pre><code>  [ERROR] drift/verifier-modified: verifier `order_total_sums_lines` for operation.domain::order_total modified in `tests/order.test.ts` since `.ael/ael.lock` (tests/order.test.ts:5)</code></pre>
 
-<p>一方で、通ったものもある。<span class="dd-tag dd-tag-obs">実測</span> 関数の中身だけを <code>l.price * l.qty</code> から <code>l.price * l.qty * 2</code> に変えると exit 0（0 errors）だった。<span class="dd-tag dd-tag-doc">文書</span> README の「Locks signatures, not bodies.」のとおりだ。<span class="dd-tag dd-tag-un">未確認</span> このときテストは走らせていないので、テストが落とすかは見ていない。</p>
+<p>一方で、通ったものもある。<span class="dd-tag dd-tag-obs">実測</span> 関数の中身だけを <code>l.price * l.qty</code> から <code>l.price * l.qty * 2</code> に変えると exit 0（0 errors）だった。<span class="dd-tag dd-tag-doc">引用</span> README の「Locks signatures, not bodies.」のとおりだ。<span class="dd-tag dd-tag-un">未確認</span> このときテストは走らせていないので、テストが落とすかは見ていない。</p>
 
-<p><span class="dd-tag dd-tag-obs">実測</span> 動的 import も試した。<code>await import("../infra/db.ts")</code> と文字列をそのまま書くと arch/forbidden-dep で exit 1（8 行目を指摘）。<code>const mod = "../infra/" + "db.ts"; await import(mod)</code> と組み立てると exit 0 で見逃した。<span class="dd-tag dd-tag-doc">文書</span> README の「Static imports only. Dependencies passed dynamically at runtime are not seen.」と合う。</p>
+<p><span class="dd-tag dd-tag-obs">実測</span> 動的 import も試した。<code>await import("../infra/db.ts")</code> と文字列をそのまま書くと arch/forbidden-dep で exit 1（8 行目を指摘）。<code>const mod = "../infra/" + "db.ts"; await import(mod)</code> と組み立てると exit 0 で見逃した。<span class="dd-tag dd-tag-doc">引用</span> README の「Static imports only. Dependencies passed dynamically at runtime are not seen.」と合う。</p>
 
 <figure>
 <div class="dd-legend"><span class="dd-lg-stop">ael check が失敗した（exit 1 / 3）</span><span class="dd-lg-pass">ael check が通った（見ない範囲）</span></div>
@@ -303,7 +303,7 @@ ael check: 5 entities | 0 active changes | 0 errors, 0 warnings
 
 <h3>ネットワークなしで動く</h3>
 
-<p><span class="dd-tag dd-tag-obs">実測</span> macOS の sandbox-exec でネットワークを禁止した状態でも、<code>ael check</code> は違反を検出した。同じ条件で curl は「Could not resolve host」で失敗したので、外には出られない状態だった。かかった時間は real 0.02 秒、違反の無い状態では 0.01 秒。ソース3ファイル、entity 5個という小さな規模での値だ。<span class="dd-tag dd-tag-doc">文書</span> ael.sh/docs も、オフラインで LLM を呼ばずに照合すると書いている。</p>
+<p><span class="dd-tag dd-tag-obs">実測</span> macOS の sandbox-exec でネットワークを禁止した状態でも、<code>ael check</code> は違反を検出した。同じ条件で curl は「Could not resolve host」で失敗したので、外には出られない状態だった。かかった時間は real 0.02 秒、違反の無い状態では 0.01 秒。ソース3ファイル、entity 5個という小さな規模での値だ。<span class="dd-tag dd-tag-doc">引用</span> ael.sh/docs も、オフラインで LLM を呼ばずに照合すると書いている。</p>
 
 <h2>似た仕組みとの違い</h2>
 
@@ -319,7 +319,7 @@ x 1 dependency violations (1 errors, 0 warnings). 3 modules, 3 dependencies crui
 
 [exit 1]</code></pre>
 
-<p>違いは出力と守り方にあった。<span class="dd-tag dd-tag-doc">文書</span> dependency-cruiser も、README のルール例のようにルールに <code>comment</code> で理由を書ける。<span class="dd-tag dd-tag-obs">実測</span> 今回は comment を書かなかったので、出力はルール名と依存の向きだけだった。AEL の出力は、違反に加えて根拠の Decision、理由、却下した案と、エージェント向けの fix_in_code と escalate_hint を出した。さらに <code>.ael/</code> の書き換えを exit 3 で止め、シグネチャとテストの変更も lock で止めた。dependency-cruiser と ArchUnit に、ルールを消して通すことを防ぐ仕組みがあるかは調べていない。</p>
+<p>違いは出力と守り方にあった。<span class="dd-tag dd-tag-doc">引用</span> dependency-cruiser も、README のルール例のようにルールに <code>comment</code> で理由を書ける。<span class="dd-tag dd-tag-obs">実測</span> 今回は comment を書かなかったので、出力はルール名と依存の向きだけだった。AEL の出力は、違反に加えて根拠の Decision、理由、却下した案と、エージェント向けの fix_in_code と escalate_hint を出した。さらに <code>.ael/</code> の書き換えを exit 3 で止め、シグネチャとテストの変更も lock で止めた。dependency-cruiser と ArchUnit に、ルールを消して通すことを防ぐ仕組みがあるかは調べていない。</p>
 
 <figure>
 <div class="dd-table-wrap">
@@ -328,7 +328,7 @@ x 1 dependency violations (1 errors, 0 warnings). 3 modules, 3 dependencies crui
 <tbody>
 <tr><th>AGENTS.md</th><td data-label="書く場所・形式">リポジトリの Markdown。必須の項目なし</td><td data-label="何を検査するか">検査しない。エージェントが読む文</td><td data-label="ビルドを落とせるか" class="dd-no">落とせない</td><td data-label="ルールを消して通すのを防ぐか" class="dd-no">なし</td></tr>
 <tr><th>dependency-cruiser</th><td data-label="書く場所・形式"><code>.dependency-cruiser.js</code> の forbidden ルール</td><td data-label="何を検査するか">JS や TS などのモジュール間の依存</td><td data-label="ビルドを落とせるか" class="dd-yes">落とせる（実測 exit 1）</td><td data-label="ルールを消して通すのを防ぐか" class="dd-no">未確認</td></tr>
-<tr><th>ArchUnit</th><td data-label="書く場所・形式">Java のユニットテスト</td><td data-label="何を検査するか">Java のパッケージやクラス間の依存など</td><td data-label="ビルドを落とせるか">テストとして落とせる（文書。動かしていない）</td><td data-label="ルールを消して通すのを防ぐか" class="dd-no">未確認</td></tr>
+<tr><th>ArchUnit</th><td data-label="書く場所・形式">Java のユニットテスト</td><td data-label="何を検査するか">Java のパッケージやクラス間の依存など</td><td data-label="ビルドを落とせるか">テストとして落とせる（引用。動かしていない）</td><td data-label="ルールを消して通すのを防ぐか" class="dd-no">未確認</td></tr>
 <tr><th>AEL</th><td data-label="書く場所・形式"><code>.ael/</code> の型付き KCL</td><td data-label="何を検査するか">import の境界、シグネチャ、結んだテストの変更、持ち主のないファイル</td><td data-label="ビルドを落とせるか" class="dd-yes">落とせる（実測 exit 1）</td><td data-label="ルールを消して通すのを防ぐか" class="dd-yes"><code>.ael/</code> の変更は exit 3。lock も同じ</td></tr>
 </tbody>
 </table>
@@ -341,17 +341,17 @@ x 1 dependency violations (1 errors, 0 warnings). 3 modules, 3 dependencies crui
 <h3>注意点</h3>
 
 <ul>
-<li><strong>テストは実行しない。</strong><span class="dd-tag dd-tag-doc">文書</span> 結んだテストが lock と同じでも、落ちるかもしれないし、何も確かめていないかもしれない。<span class="dd-tag dd-tag-obs">実測</span> 出力にも「verified by: 1/1 anchors resolved (not executed; run your test suite)」と出る。テストは別に走らせる。</li>
-<li><strong>関数の中身と動的な依存は見ない。</strong>図4のとおり。<span class="dd-tag dd-tag-doc">文書</span> 中身は <code>@ael-label</code> の区間か結んだテストがあれば別。statement、pre、post の散文も証明しない。README は、verified_by の無い不変条件は「ただの文」だと書く。</li>
-<li><strong>手元の受け入れは自己申告。</strong><span class="dd-tag dd-tag-doc">文書</span> <code>--yes</code>、<code>[y/N]</code> の確認、<code>git -c ael.architect=true commit</code> は、シェルを使えるエージェントも言える。本当の歯止めはレビューで、CI では対象ブランチとの merge base に対して <code>ael check --yes --strict</code> を走らせ、<code>.ael/</code> と <code>.github/</code> を CODEOWNERS で守る。<span class="dd-tag dd-tag-obs">実測</span> フックが入れる skill の文面には「Never pass `ael check --yes` yourself.」とあった。</li>
-<li><strong>言語ごとの差。</strong><span class="dd-tag dd-tag-doc">文書</span> README の表では、Rust と TypeScript / JavaScript が Battle-tested、C が Usable、Python と Go が Experimental。</li>
-<li><strong>仕様を書く手間。</strong><span class="dd-tag dd-tag-doc">文書</span> README は、仕様は手で書くのではなく <code>ael setup</code> からエージェントと下書きするものだとしている。今回は小さいので手で書いた。<span class="dd-tag dd-tag-un">未確認</span> エージェントに書かせる流れは試していない。</li>
+<li><strong>テストは実行しない。</strong><span class="dd-tag dd-tag-doc">引用</span> 結んだテストが lock と同じでも、落ちるかもしれないし、何も確かめていないかもしれない。<span class="dd-tag dd-tag-obs">実測</span> 出力にも「verified by: 1/1 anchors resolved (not executed; run your test suite)」と出る。テストは別に走らせる。</li>
+<li><strong>関数の中身と動的な依存は見ない。</strong>図4のとおり。<span class="dd-tag dd-tag-doc">引用</span> 中身は <code>@ael-label</code> の区間か結んだテストがあれば別。statement、pre、post の散文も証明しない。README は、verified_by の無い不変条件は「ただの文」だと書く。</li>
+<li><strong>手元の受け入れは自己申告。</strong><span class="dd-tag dd-tag-doc">引用</span> <code>--yes</code>、<code>[y/N]</code> の確認、<code>git -c ael.architect=true commit</code> は、シェルを使えるエージェントも言える。本当の歯止めはレビューで、CI では対象ブランチとの merge base に対して <code>ael check --yes --strict</code> を走らせ、<code>.ael/</code> と <code>.github/</code> を CODEOWNERS で守る。<span class="dd-tag dd-tag-obs">実測</span> フックが入れる skill の文面には「Never pass `ael check --yes` yourself.」とあった。</li>
+<li><strong>言語ごとの差。</strong><span class="dd-tag dd-tag-doc">引用</span> README の表では、Rust と TypeScript / JavaScript が Battle-tested、C が Usable、Python と Go が Experimental。</li>
+<li><strong>仕様を書く手間。</strong><span class="dd-tag dd-tag-doc">引用</span> README は、仕様は手で書くのではなく <code>ael setup</code> からエージェントと下書きするものだとしている。今回は小さいので手で書いた。<span class="dd-tag dd-tag-un">未確認</span> エージェントに書かせる流れは試していない。</li>
 </ul>
 
 <figure>
 <div class="dd-trust">
   <div class="dd-box dd-trust-local"><b>手元（開発者・エージェント）</b><span class="dd-mono">.ael/</span> を変えると exit 3。<br><span class="dd-mono">ael check --yes</span> で通る（自己申告。実測で exit 0）</div>
-  <div class="dd-box dd-trust-ci"><b>CI とレビュー</b>merge base に対して <span class="dd-mono">ael check --yes --strict</span>。<br><span class="dd-mono">.ael/</span> と <span class="dd-mono">.github/</span> を CODEOWNERS で守り、変更を人が見る（文書）</div>
+  <div class="dd-box dd-trust-ci"><b>CI とレビュー</b>merge base に対して <span class="dd-mono">ael check --yes --strict</span>。<br><span class="dd-mono">.ael/</span> と <span class="dd-mono">.github/</span> を CODEOWNERS で守り、変更を人が見る（引用）</div>
 </div>
 <figcaption>図6: 歯止めの2段。左の手元では <code>--yes</code> で受け入れられてしまう。右の CI では、PR の作者が動かせない merge base と照合し、<code>.ael/</code> の差分を CODEOWNERS のレビューに回す。CI の設定は試していない。</figcaption>
 </figure>
@@ -360,7 +360,7 @@ x 1 dependency violations (1 errors, 0 warnings). 3 modules, 3 dependencies crui
 
 <h3>今後の展望</h3>
 
-<p><span class="dd-tag dd-tag-doc">文書</span> 2026-12-11 の v0.2.0 の CHANGELOG には次が並ぶ。</p>
+<p><span class="dd-tag dd-tag-doc">引用</span> 2026-12-11 の v0.2.0 の CHANGELOG には次が並ぶ。</p>
 
 <ul>
 <li>Go と Python を first-class にした。imports、symbols、tests を <code>ael check</code> と <code>ael scan</code> が理解する（PR #11）</li>

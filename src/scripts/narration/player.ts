@@ -130,9 +130,25 @@ export function mountNarration() {
     void audio.play();
   };
 
+  // 目次で見出しへ飛んだら、再生中ならその節の頭から読む（前の位置へ追従スクロールで引き戻さない）
+  const jumpToHeading = (id: string) => {
+    const heading = document.getElementById(id);
+    if (!heading) return;
+    const index = segments.findIndex(
+      ({ pieces }) =>
+        heading.contains(pieces[0].node) || !!(heading.compareDocumentPosition(pieces[0].node) & Node.DOCUMENT_POSITION_FOLLOWING),
+    );
+    if (index >= 0) playFrom(timings[index][1]);
+  };
+
   const onClick = (event: MouseEvent) => {
     if (!synced || root.dataset.state === 'idle') return;
     const target = event.target as Element;
+    const tocLink = target.closest<HTMLAnchorElement>('.dd-toc a[data-toc-id]');
+    if (tocLink) {
+      if (root.dataset.state === 'playing') jumpToHeading(tocLink.dataset.tocId!);
+      return;
+    }
     if (target.closest('a, button, input, select, summary, label, .dd-narration')) return;
     if (!document.getSelection()?.isCollapsed) return;
     const index = segmentAtPoint(segments, event.clientX, event.clientY);

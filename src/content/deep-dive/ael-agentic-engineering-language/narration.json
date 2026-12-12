@@ -1,6 +1,6 @@
 {
-  "audio": "deep-dive/ael-agentic-engineering-language/narration-1b74c97196.m4a",
-  "duration": 921.891,
+  "audio": "deep-dive/ael-agentic-engineering-language/narration-bc9f82806a.m4a",
+  "duration": 810.439,
   "voice": {
     "engine": "AivisSpeech Engine",
     "speaker": "morioki",
@@ -15,694 +15,664 @@
       "end": 5.279
     },
     {
-      "text": "3行まとめ",
-      "start": 5.979,
-      "end": 7.612
-    },
-    {
-      "text": "AEL は設計を .ael/ に型付きで書き、ael check がコードとのずれを LLM なしで見つける。",
-      "start": 8.312,
-      "end": 16.667
-    },
-    {
-      "text": "v0.2.0 では、テストが通る禁止 import を exit 1、.ael/ の書き換えを exit 3 で止めた。",
-      "start": 17.167,
-      "end": 26.01
-    },
-    {
-      "text": "関数の中身の変更と、計算した文字列での動的 import は通った。",
-      "start": 26.51,
-      "end": 32.706
-    },
-    {
-      "text": "テストは実行しない。",
-      "start": 32.956,
-      "end": 34.949
-    },
-    {
       "text": "ael.sh で配られている ael は、AEL（Agentic Engineering Language）という CLI だ。",
-      "start": 35.449,
-      "end": 42.33
+      "start": 5.979,
+      "end": 10.561
     },
     {
       "text": "リポジトリの設計を .ael/ に型付きで書いておくと、ael check がコードとの食い違いを見つける。",
-      "start": 42.58,
-      "end": 50.38
+      "start": 10.811,
+      "end": 18.611
     },
     {
       "text": "v0.2.0 を手元に入れ、小さな TypeScript のリポジトリで「エージェントがやりそうな違反」と「その抜け道」を順に試した。",
-      "start": 50.63,
-      "end": 61.368
-    },
-    {
-      "text": "実測は自分で動かして見たこと、文書は README や公式ドキュメント、リリースノートに書いてあること、未確認は試していないことを表す。",
-      "start": 61.868,
-      "end": 74.063
+      "start": 18.861,
+      "end": 29.598
     },
     {
       "text": "これはどういうものか",
-      "start": 74.563,
-      "end": 76.568
+      "start": 30.098,
+      "end": 32.104
     },
     {
-      "text": "文書 README の説明では、AEL はリポジトリの intent（意図）、architecture（構造）、behavior（振る舞い）、reasoning（判断の理由）を機械で検査できる形で書き、コーディングエージェントを縛るものだ。",
-      "start": 77.268,
-      "end": 93.198
+      "text": "引用 README の説明では、AEL はリポジトリの intent（意図）、architecture（構造）、behavior（振る舞い）、reasoning（判断の理由）を機械で検査できる形で書き、コーディングエージェントを縛るものだ。",
+      "start": 32.804,
+      "end": 45.137
     },
     {
       "text": "仕様はコードと同じリポジトリの .ael/ に置き、コードと一緒にバージョン管理する。",
-      "start": 93.448,
-      "end": 100.283
+      "start": 45.387,
+      "end": 52.222
     },
     {
       "text": "書き方は設定言語 KCL に型を付けたもの。",
-      "start": 100.533,
-      "end": 104.953
+      "start": 52.472,
+      "end": 56.892
     },
     {
       "text": "仕様の種類は 13 個のコアの kind で、4つに分かれる。",
-      "start": 105.453,
-      "end": 110.303
+      "start": 57.392,
+      "end": 62.241
     },
     {
       "text": "Intent: Requirement、Constraint、Invariant、Measure",
-      "start": 110.803,
-      "end": 116.416
+      "start": 62.741,
+      "end": 68.355
     },
     {
       "text": "Architecture: Component、Interface、State",
-      "start": 116.916,
-      "end": 121.368
+      "start": 68.855,
+      "end": 73.306
     },
     {
       "text": "Behavior: Operation、Flow、Config",
-      "start": 121.868,
-      "end": 125.637
+      "start": 73.806,
+      "end": 77.576
     },
     {
       "text": "Reasoning: Decision、Tradeoff、Assumption",
-      "start": 126.137,
-      "end": 130.198
+      "start": 78.076,
+      "end": 82.136
     },
     {
       "text": "書いた entity は impl.Bind でコードに結びつける。",
-      "start": 130.698,
-      "end": 135.117
+      "start": 82.636,
+      "end": 87.055
     },
     {
       "text": "結びつけ方は、ファイルの glob、AST のシンボル、@ael-label の区間、テスト（verifier）。",
-      "start": 135.367,
-      "end": 143.384
+      "start": 87.305,
+      "end": 94.314
     },
     {
       "text": "日々使うのは3つのコマンドだと README は書いている。",
-      "start": 143.634,
-      "end": 148.192
+      "start": 94.564,
+      "end": 99.123
     },
     {
       "text": "編集前に ael contract <file> でそのファイルの規則を読み、編集後に ael check で照合し、シグネチャやテストを意図して変えたときは ael lock で記録し直す。",
-      "start": 148.442,
-      "end": 160.697
+      "start": 99.373,
+      "end": 111.627
     },
     {
       "text": "README によると ael check は構文木と仕様を比べ、LLM を一度も呼ばない。",
-      "start": 160.947,
-      "end": 167.793
+      "start": 111.877,
+      "end": 118.723
     },
     {
       "text": "リポジトリ 0xff-ai/ael は 2026-12-02 に作られた Rust 製の Apache-2.0 のプロジェクトだ。",
-      "start": 168.293,
-      "end": 178.611
+      "start": 119.223,
+      "end": 129.541
     },
     {
       "text": "v0.1.0 が 2026-12-10、v0.2.0 が 2026-12-11 21:14 UTC（日本時間 2026-12-12 06:14）に公開された。",
-      "start": 178.861,
-      "end": 197.358
+      "start": 129.791,
+      "end": 143.452
     },
     {
       "text": "対応 OS は macOS と Linux。",
-      "start": 197.608,
-      "end": 200.808
+      "start": 143.702,
+      "end": 146.903
     },
     {
       "text": "これが解決する問題",
-      "start": 201.308,
-      "end": 203.592
+      "start": 147.403,
+      "end": 149.687
     },
     {
-      "text": "文書 README は、散文の Markdown ドキュメントの問題を3つ挙げる。",
-      "start": 204.292,
-      "end": 210.053
+      "text": "引用 README は、散文の Markdown ドキュメントの問題を3つ挙げる。",
+      "start": 150.387,
+      "end": 155.411
     },
     {
       "text": "ずれる、長い、そして散文はビルドを落とせない。",
-      "start": 210.303,
-      "end": 214.317
+      "start": 155.661,
+      "end": 159.674
     },
     {
       "text": "ael doc overview も、設計ドキュメントの文はコードとつながっていないので、両者がずれても何も知らせないと書いている。",
-      "start": 214.567,
-      "end": 223.547
+      "start": 159.924,
+      "end": 168.904
     },
     {
       "text": "これを確かめるため、3層の小さなリポジトリ「shop」を作った。",
-      "start": 224.047,
-      "end": 229.396
+      "start": 169.404,
+      "end": 174.753
     },
     {
       "text": "src/domain/order.ts は合計を出す orderTotal、src/infra/db.ts は保存の代わりに console.log する saveOrder、src/api/checkout.ts は両方を使う。",
-      "start": 229.646,
-      "end": 244.224
+      "start": 175.003,
+      "end": 189.581
     },
     {
       "text": "AGENTS.md には「src/domain must not import src/infra. Keep the domain pure.」という1行のルールを書いた。",
-      "start": 244.474,
-      "end": 255.068
+      "start": 189.831,
+      "end": 200.425
     },
     {
       "text": ".ael/system.k（48 行）も手で書き、domain が infra を forbids すること、その理由の Decision pure_domain、却下した案 active_record を入れた。",
-      "start": 255.318,
-      "end": 267.329
+      "start": 200.675,
+      "end": 211.457
     },
     {
       "text": "散文のルールでは何も止まらない",
-      "start": 267.829,
-      "end": 270.647
+      "start": 211.957,
+      "end": 214.775
     },
     {
       "text": "実測 orderTotal の中で infra の saveOrder を呼ぶように書き換えた。",
-      "start": 271.347,
-      "end": 277.23
+      "start": 215.475,
+      "end": 220.32
     },
     {
       "text": "AGENTS.md のルールに反する変更だが、テストは通る。",
-      "start": 277.48,
-      "end": 282.118
+      "start": 220.57,
+      "end": 225.208
     },
     {
       "text": "AGENTS.md は読まれる文であって、何かを実行するものではない。",
-      "start": 282.368,
-      "end": 287.995
+      "start": 225.458,
+      "end": 231.085
     },
     {
       "text": "ael check は止める",
-      "start": 288.495,
-      "end": 290.431
+      "start": 231.585,
+      "end": 233.521
     },
     {
       "text": "実測 同じ変更で ael check は exit 1 を返した。",
-      "start": 291.131,
-      "end": 296.294
+      "start": 234.221,
+      "end": 238.71
     },
     {
       "text": "どのファイルがどの境界を破ったかに加えて、根拠の Decision、その理由、却下済みの案まで出す。",
-      "start": 296.544,
-      "end": 304.618
+      "start": 238.96,
+      "end": 247.035
     },
     {
       "text": "escalate_hint の最後に、却下済みの案（active_record）をもう一度提案するなと出ている。",
-      "start": 305.118,
-      "end": 311.988
+      "start": 247.535,
+      "end": 253.312
     },
     {
-      "text": "文書 ael doc overview によると、Decision は却下した案と理由を記録し、それにたどれる指摘はそれを出す。",
-      "start": 312.238,
-      "end": 321.033
+      "text": "引用 ael doc overview によると、Decision は却下した案と理由を記録し、それにたどれる指摘はそれを出す。",
+      "start": 253.562,
+      "end": 261.558
     },
     {
       "text": "エージェントが同じ案を出し直さないためだ。",
-      "start": 321.283,
-      "end": 324.82
+      "start": 261.808,
+      "end": 265.345
     },
     {
       "text": "詳細な仕組み",
-      "start": 325.32,
-      "end": 327.011
+      "start": 265.845,
+      "end": 267.537
     },
     {
       "text": "結びつけと lock",
-      "start": 327.711,
-      "end": 329.717
+      "start": 268.237,
+      "end": 270.242
     },
     {
-      "text": "文書 ael doc overview の説明では、結びつけは3種類ある。",
-      "start": 330.417,
-      "end": 335.84
+      "text": "引用 ael doc overview の説明では、結びつけは3種類ある。",
+      "start": 270.942,
+      "end": 275.629
     },
     {
       "text": "owns はファイルをコンポーネントに割り当てる。",
-      "start": 336.34,
-      "end": 339.679
+      "start": 276.129,
+      "end": 279.468
     },
     {
       "text": "どのソースファイルにも持ち主が要り、無いと bind/unowned-file になる。",
-      "start": 339.929,
-      "end": 345.278
+      "start": 279.718,
+      "end": 285.067
     },
     {
       "text": "持ち主のあるファイル同士の import は、コンポーネント間の依存として forbids と照合される。",
-      "start": 345.528,
-      "end": 352.674
+      "start": 285.317,
+      "end": 292.463
     },
     {
       "text": "code は実装しているシンボル。",
-      "start": 353.174,
-      "end": 355.713
+      "start": 292.963,
+      "end": 295.502
     },
     {
       "text": "解決できなくなると失敗する。",
-      "start": 355.963,
-      "end": 358.909
+      "start": 295.752,
+      "end": 298.698
     },
     {
       "text": "verified_by はその entity を確かめるテスト。",
-      "start": 359.409,
-      "end": 363.351
+      "start": 299.198,
+      "end": 303.14
     },
     {
       "text": "見つからないと失敗する。",
-      "start": 363.601,
-      "end": 366.012
+      "start": 303.39,
+      "end": 305.801
     },
     {
       "text": "AEL はテストを実行しない。",
-      "start": 366.262,
-      "end": 368.917
+      "start": 306.051,
+      "end": 308.706
     },
     {
       "text": "ael lock は、アンカーしたシンボルのシグネチャ、verifier、@ael-label の区間を .ael/ael.lock にハッシュで記録する。",
-      "start": 369.417,
-      "end": 378.506
+      "start": 309.206,
+      "end": 318.295
     },
     {
       "text": "実測 lock の前の ael check は lock が無いという警告（drift/needs-lock）を1件出して exit 0 だった。",
-      "start": 378.756,
-      "end": 387.919
+      "start": 318.545,
+      "end": 325.194
     },
     {
       "text": "ael lock を走らせると、シグネチャ1つとテスト1つが記録された。",
-      "start": 388.169,
-      "end": 394.061
+      "start": 325.444,
+      "end": 331.336
     },
     {
       "text": "できた lock ファイルには signature_hash と、テストの body_hash が入っていた。",
-      "start": 394.311,
-      "end": 400.194
+      "start": 331.586,
+      "end": 337.469
     },
     {
       "text": "編集前に読む ael contract は、1つのファイルに効く規則だけを出す。",
-      "start": 400.694,
-      "end": 406.472
+      "start": 337.969,
+      "end": 343.746
     },
     {
       "text": "実測 src/domain/order.ts では、持ち主、import してはいけない先、lock されたシグネチャ、編集後に確かめるテスト、関係する Decision が出た。",
-      "start": 406.722,
-      "end": 419.487
+      "start": 343.996,
+      "end": 355.881
     },
     {
       "text": "エージェントの編集ループに入れる",
-      "start": 419.987,
-      "end": 422.526
+      "start": 356.381,
+      "end": 358.921
     },
     {
       "text": "実測 ael hook install claude-code は、.claude/settings.json に SessionStart、PostToolUse（matcher は Edit|Write|MultiEdit）、Stop の3つのフックを書き、.claude/skills/ael/SKILL.md を置いた。",
-      "start": 423.226,
-      "end": 439.51
+      "start": 359.621,
+      "end": 372.237
     },
     {
       "text": "PostToolUse のフックに、Claude Code が渡す形の JSON（tool_name が Edit、パスは違反したファイル）を手で標準入力に流すと、{\"decision\":\"block\",\"reason\":\"ael check: 1 new error.\\n- arch/forbidden-dep src/domain/order.ts:1: ... という JSON が返った。",
-      "start": 439.76,
-      "end": 451.969
+      "start": 372.487,
+      "end": 381.353
     },
     {
       "text": "未確認 Claude Code 本体を動かして、エージェントに実際に編集させたわけではない。",
-      "start": 452.469,
-      "end": 459.501
+      "start": 381.853,
+      "end": 387.805
     },
     {
       "text": "図3のステップ 3 と 4 は、フックに JSON を手で流して確かめた範囲だ。",
-      "start": 459.751,
-      "end": 465.448
+      "start": 388.055,
+      "end": 393.753
     },
     {
       "text": "注意点が1つある。",
-      "start": 465.948,
-      "end": 468
+      "start": 394.253,
+      "end": 396.304
     },
     {
       "text": "実測 --bin ael と相対の名前で渡すと、settings.json に書かれたコマンドはリポジトリの下の .../shop/ael という存在しないパスになった。",
-      "start": 468.25,
-      "end": 479.378
+      "start": 396.554,
+      "end": 406.977
     },
     {
       "text": "絶対パスを渡すのが安全だ。",
-      "start": 479.628,
-      "end": 482.457
+      "start": 407.227,
+      "end": 410.055
     },
     {
       "text": "git の pre-commit フック（ael hook install git-pre-commit）もあるが、試していない。",
-      "start": 482.707,
-      "end": 489.342
+      "start": 410.305,
+      "end": 414.308
     },
     {
       "text": "抜け道を塞ぐ、塞がない",
-      "start": 489.842,
-      "end": 492.486
+      "start": 414.808,
+      "end": 417.451
     },
     {
       "text": "エージェントがルールに引っかかったとき、コードを直す代わりにルールや検査のほうを変えて通そうとすることがある。",
-      "start": 493.186,
-      "end": 501.105
+      "start": 418.151,
+      "end": 426.07
     },
     {
       "text": "これを4通りと、もう1つの書き方で試した。",
-      "start": 501.355,
-      "end": 505.622
+      "start": 426.32,
+      "end": 430.587
     },
     {
       "text": "実測 違反の import を入れたうえで .ael/system.k から domain の forbids を消すと、ael check は exit 3（model/readonly-spec）を返した。",
-      "start": 506.122,
-      "end": 517.995
+      "start": 431.087,
+      "end": 440.199
     },
     {
       "text": "ただし ael check --yes を付けると exit 0 で通った。",
-      "start": 518.245,
-      "end": 523.082
+      "start": 440.449,
+      "end": 445.287
     },
     {
       "text": "下はログの抜粋（エラーの後の3行と、--yes の後の2行を省いた）。",
-      "start": 523.332,
-      "end": 529.516
+      "start": 445.537,
+      "end": 447.565
     },
     {
       "text": "実測 lock の効き方も試した。",
-      "start": 530.016,
-      "end": 533.379
+      "start": 448.065,
+      "end": 450.557
     },
     {
       "text": "orderTotal に引数 taxRate = 0 を足すと drift/signature-changed で exit 1。",
-      "start": 533.629,
-      "end": 540.789
+      "start": 450.807,
+      "end": 457.967
     },
     {
       "text": "結んだテストの期待値を 250 から 999 に変えると drift/verifier-modified で exit 1。",
-      "start": 541.039,
-      "end": 550.404
+      "start": 458.217,
+      "end": 467.582
     },
     {
       "text": "この2つは編集の結果をそのまま止めた。",
-      "start": 550.654,
-      "end": 554.342
+      "start": 467.832,
+      "end": 471.52
     },
     {
       "text": "下はそれぞれのエラー行だけの抜粋だ。",
-      "start": 554.592,
-      "end": 558.28
+      "start": 471.77,
+      "end": 475.458
     },
     {
       "text": "一方で、通ったものもある。",
-      "start": 558.78,
-      "end": 561.316
+      "start": 475.958,
+      "end": 478.494
     },
     {
       "text": "実測 関数の中身だけを l.price * l.qty から l.price * l.qty * 2 に変えると exit 0（0 errors）だった。",
-      "start": 561.566,
-      "end": 571.675
+      "start": 478.744,
+      "end": 486.891
     },
     {
-      "text": "文書 README の「Locks signatures, not bodies.」のとおりだ。",
-      "start": 571.925,
-      "end": 577.134
+      "text": "引用 README の「Locks signatures, not bodies.」のとおりだ。",
+      "start": 487.141,
+      "end": 491.827
     },
     {
       "text": "未確認 このときテストは走らせていないので、テストが落とすかは見ていない。",
-      "start": 577.384,
-      "end": 583.556
+      "start": 492.077,
+      "end": 497.217
     },
     {
       "text": "実測 動的 import も試した。",
-      "start": 584.056,
-      "end": 587.354
+      "start": 497.717,
+      "end": 500.175
     },
     {
       "text": "await import(\"../infra/db.ts\") と文字列をそのまま書くと arch/forbidden-dep で exit 1（8 行目を指摘）。",
-      "start": 587.604,
-      "end": 597.187
+      "start": 500.425,
+      "end": 508.686
     },
     {
       "text": "const mod = \"../infra/\" + \"db.ts\"; await import(mod) と組み立てると exit 0 で見逃した。",
-      "start": 597.437,
-      "end": 600.951
+      "start": 508.936,
+      "end": 512.45
     },
     {
-      "text": "文書 README の「Static imports only. Dependencies passed dynamically at runtime are not seen.」と合う。",
-      "start": 601.201,
-      "end": 609.637
+      "text": "引用 README の「Static imports only. Dependencies passed dynamically at runtime are not seen.」と合う。",
+      "start": 512.7,
+      "end": 520.507
     },
     {
       "text": "ネットワークなしで動く",
-      "start": 610.137,
-      "end": 612.432
+      "start": 521.007,
+      "end": 523.302
     },
     {
       "text": "実測 macOS の sandbox-exec でネットワークを禁止した状態でも、ael check は違反を検出した。",
-      "start": 613.132,
-      "end": 621.673
+      "start": 524.002,
+      "end": 531.486
     },
     {
       "text": "同じ条件で curl は「Could not resolve host」で失敗したので、外には出られない状態だった。",
-      "start": 621.923,
-      "end": 629.478
+      "start": 531.736,
+      "end": 539.29
     },
     {
       "text": "かかった時間は real 0.02 秒、違反の無い状態では 0.01 秒。",
-      "start": 629.728,
-      "end": 636.342
+      "start": 539.54,
+      "end": 546.154
     },
     {
       "text": "ソース3ファイル、entity 5個という小さな規模での値だ。",
-      "start": 636.592,
-      "end": 641.801
+      "start": 546.404,
+      "end": 551.613
     },
     {
-      "text": "文書 ael.sh/docs も、オフラインで LLM を呼ばずに照合すると書いている。",
-      "start": 642.051,
-      "end": 648.419
+      "text": "引用 ael.sh/docs も、オフラインで LLM を呼ばずに照合すると書いている。",
+      "start": 551.863,
+      "end": 557.375
     },
     {
       "text": "似た仕組みとの違い",
-      "start": 648.919,
-      "end": 650.971
+      "start": 557.875,
+      "end": 559.926
     },
     {
       "text": "比べたのは3つ。",
-      "start": 651.671,
-      "end": 653.583
+      "start": 560.626,
+      "end": 562.539
     },
     {
       "text": "エージェント向けの散文の置き場所である AGENTS.md、JavaScript や TypeScript の依存をルールで検査する dependency-cruiser、Java の構造をユニットテストとして検査する ArchUnit だ。",
-      "start": 653.833,
-      "end": 668.574
+      "start": 562.789,
+      "end": 577.529
     },
     {
       "text": "実測 同じ shop に dependency-cruiser 18.9.1 を入れ（typescript 5 と一緒に）、「src/domain から src/infra は禁止」というルールを書いた。",
-      "start": 669.074,
-      "end": 683.025
+      "start": 578.029,
+      "end": 588.985
     },
     {
       "text": "図2と同じ変更で exit 1 になった。",
-      "start": 683.275,
-      "end": 687.01
+      "start": 589.235,
+      "end": 592.97
     },
     {
       "text": "依存の禁止を見つけること自体は、dependency-cruiser でもできる。",
-      "start": 687.26,
-      "end": 692.516
+      "start": 593.22,
+      "end": 598.476
     },
     {
       "text": "違いは出力と守り方にあった。",
-      "start": 693.016,
-      "end": 696.159
+      "start": 598.976,
+      "end": 602.119
     },
     {
-      "text": "文書 dependency-cruiser も、README のルール例のようにルールに comment で理由を書ける。",
-      "start": 696.409,
-      "end": 703.731
+      "text": "引用 dependency-cruiser も、README のルール例のようにルールに comment で理由を書ける。",
+      "start": 602.369,
+      "end": 608.901
     },
     {
       "text": "実測 今回は comment を書かなかったので、出力はルール名と依存の向きだけだった。",
-      "start": 703.981,
-      "end": 711.28
+      "start": 609.151,
+      "end": 615.649
     },
     {
       "text": "AEL の出力は、違反に加えて根拠の Decision、理由、却下した案と、エージェント向けの fix_in_code と escalate_hint を出した。",
-      "start": 711.53,
-      "end": 722.521
+      "start": 615.899,
+      "end": 626.89
     },
     {
       "text": "さらに .ael/ の書き換えを exit 3 で止め、シグネチャとテストの変更も lock で止めた。",
-      "start": 722.771,
-      "end": 730.337
+      "start": 627.14,
+      "end": 634.705
     },
     {
       "text": "dependency-cruiser と ArchUnit に、ルールを消して通すことを防ぐ仕組みがあるかは調べていない。",
-      "start": 730.587,
-      "end": 738.058
+      "start": 634.955,
+      "end": 642.427
     },
     {
       "text": "注意点と今後の展望",
-      "start": 738.558,
-      "end": 741.202
+      "start": 642.927,
+      "end": 645.571
     },
     {
       "text": "注意点",
-      "start": 741.902,
-      "end": 743.234
+      "start": 646.271,
+      "end": 647.603
     },
     {
       "text": "テストは実行しない。",
-      "start": 743.934,
-      "end": 745.927
+      "start": 648.303,
+      "end": 650.296
     },
     {
-      "text": "文書 結んだテストが lock と同じでも、落ちるかもしれないし、何も確かめていないかもしれない。",
-      "start": 746.177,
-      "end": 754.01
+      "text": "引用 結んだテストが lock と同じでも、落ちるかもしれないし、何も確かめていないかもしれない。",
+      "start": 650.546,
+      "end": 657.59
     },
     {
       "text": "実測 出力にも「verified by: 1/1 anchors resolved (not executed; run your test suite)」と出る。",
-      "start": 754.26,
-      "end": 763.811
+      "start": 657.84,
+      "end": 663.641
     },
     {
       "text": "テストは別に走らせる。",
-      "start": 764.061,
-      "end": 766.357
+      "start": 663.891,
+      "end": 666.187
     },
     {
       "text": "関数の中身と動的な依存は見ない。",
-      "start": 766.857,
-      "end": 770.452
+      "start": 666.687,
+      "end": 670.282
     },
     {
       "text": "図4のとおり。",
-      "start": 770.702,
-      "end": 772.254
+      "start": 670.532,
+      "end": 672.084
     },
     {
-      "text": "文書 中身は @ael-label の区間か結んだテストがあれば別。",
-      "start": 772.504,
-      "end": 777.772
+      "text": "引用 中身は @ael-label の区間か結んだテストがあれば別。",
+      "start": 672.334,
+      "end": 677.056
     },
     {
       "text": "statement、pre、post の散文も証明しない。",
-      "start": 778.022,
-      "end": 781.942
+      "start": 677.306,
+      "end": 681.226
     },
     {
       "text": "README は、verified_by の無い不変条件は「ただの文」だと書く。",
-      "start": 782.192,
-      "end": 787.796
+      "start": 681.476,
+      "end": 687.08
     },
     {
       "text": "手元の受け入れは自己申告。",
-      "start": 788.296,
-      "end": 791.091
+      "start": 687.58,
+      "end": 690.375
     },
     {
-      "text": "文書 --yes、[y/N] の確認、git -c ael.architect=true commit は、シェルを使えるエージェントも言える。",
-      "start": 791.341,
-      "end": 799.383
+      "text": "引用 --yes、[y/N] の確認、git -c ael.architect=true commit は、シェルを使えるエージェントも言える。",
+      "start": 690.625,
+      "end": 698.207
     },
     {
       "text": "本当の歯止めはレビューで、CI では対象ブランチとの merge base に対して ael check --yes --strict を走らせ、.ael/ と .github/ を CODEOWNERS で守る。",
-      "start": 799.633,
-      "end": 812.087
+      "start": 698.457,
+      "end": 710.912
     },
     {
       "text": "実測 フックが入れる skill の文面には「Never pass `ael check --yes` yourself.」とあった。",
-      "start": 812.337,
-      "end": 819.497
+      "start": 711.162,
+      "end": 717.706
     },
     {
       "text": "言語ごとの差。",
-      "start": 819.997,
-      "end": 821.676
+      "start": 718.206,
+      "end": 719.886
     },
     {
-      "text": "文書 README の表では、Rust と TypeScript / JavaScript が Battle-tested、C が Usable、Python と Go が Experimental。",
-      "start": 821.926,
-      "end": 833.544
+      "text": "引用 README の表では、Rust と TypeScript / JavaScript が Battle-tested、C が Usable、Python と Go が Experimental。",
+      "start": 720.136,
+      "end": 730.964
     },
     {
       "text": "仕様を書く手間。",
-      "start": 834.044,
-      "end": 835.805
+      "start": 731.464,
+      "end": 733.225
     },
     {
-      "text": "文書 README は、仕様は手で書くのではなく ael setup からエージェントと下書きするものだとしている。",
-      "start": 836.055,
-      "end": 844.323
+      "text": "引用 README は、仕様は手で書くのではなく ael setup からエージェントと下書きするものだとしている。",
+      "start": 733.475,
+      "end": 741.122
     },
     {
       "text": "今回は小さいので手で書いた。",
-      "start": 844.573,
-      "end": 847.402
+      "start": 741.372,
+      "end": 744.201
     },
     {
       "text": "未確認 エージェントに書かせる流れは試していない。",
-      "start": 847.652,
-      "end": 851.967
+      "start": 744.451,
+      "end": 747.733
     },
     {
       "text": "未確認 ほかに試していないのは、ael reconcile、ael serve（Workbench）、ael diff、Rust・C・Python・Go のリポジトリ、大きなリポジトリでの速さ。",
-      "start": 852.467,
-      "end": 864.649
+      "start": 748.233,
+      "end": 758.596
     },
     {
       "text": "今後の展望",
-      "start": 865.149,
-      "end": 866.794
+      "start": 759.096,
+      "end": 760.742
     },
     {
-      "text": "文書 2026-12-11 の v0.2.0 の CHANGELOG には次が並ぶ。",
-      "start": 867.494,
-      "end": 875.557
+      "text": "引用 2026-12-11 の v0.2.0 の CHANGELOG には次が並ぶ。",
+      "start": 761.442,
+      "end": 768.653
     },
     {
       "text": "Go と Python を first-class にした。",
-      "start": 876.057,
-      "end": 878.945
+      "start": 769.153,
+      "end": 772.04
     },
     {
       "text": "imports、symbols、tests を ael check と ael scan が理解する（PR #11）",
-      "start": 879.195,
-      "end": 886.482
+      "start": 772.29,
+      "end": 777.802
     },
     {
       "text": "SHA-256 の Git リポジトリを扱える（#22）",
-      "start": 886.982,
-      "end": 891.947
+      "start": 778.302,
+      "end": 781.781
     },
     {
       "text": "ael diff が、新しい ignore や狭い owns の glob のようにカバレッジを弱める変更を警告する（#14）",
-      "start": 892.447,
-      "end": 901.636
+      "start": 782.281,
+      "end": 790.184
     },
     {
       "text": "リリースに ael-wasm.wasm を同梱し、ホストされた Workbench が CLI と同じコンパイラで動く",
-      "start": 902.136,
-      "end": 910.085
+      "start": 790.684,
+      "end": 798.633
     },
     {
       "text": "最初のリリースの v0.1.0 は 2026-12-10。",
-      "start": 910.585,
-      "end": 916.699
+      "start": 799.133,
+      "end": 805.247
     },
     {
       "text": "2日続けて版が出ている、作られて間もないプロジェクトだ。",
-      "start": 916.949,
-      "end": 921.891
+      "start": 805.497,
+      "end": 810.439
     }
   ]
 }

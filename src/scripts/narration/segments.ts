@@ -15,7 +15,7 @@ export interface NarrationPiece {
 export interface NarrationSegment {
   // 画面の文字（空白を詰めたもの）。タイミング JSON の text と一字ずつ比べる
   text: string;
-  // エンジンに渡す文字。インラインの <code> は記号を間引き、長いものは読まない。実測/文書の印は「、」を足して読む
+  // エンジンに渡す文字。かっこ書き（（）と ()）と実測/引用の印は読まない。インラインの <code> は記号を間引き、長いものは読まない
   spoken: string;
   // この文のあとに置く間
   pause: NarrationPause;
@@ -32,9 +32,9 @@ const SOURCES = /^出典/;
 const SENTENCE_END = /[。！？]+[」』）)]*/g;
 const CODE_MAX = 48;
 
-// 記事ページで読む範囲。タイトル、3行まとめ、本文の順
+// 記事ページで読む範囲。タイトルと本文（3行まとめは読まない）
 export function narrationRoots(doc: Document): Element[] {
-  return ['.deep-dive-title', '.deep-dive-summary', '.dd-article']
+  return ['.deep-dive-title', '.dd-article']
     .map((selector) => doc.querySelector(selector))
     .filter((el): el is Element => el !== null);
 }
@@ -42,11 +42,21 @@ export function narrationRoots(doc: Document): Element[] {
 type PieceKind = 'text' | 'code' | 'tag';
 
 function speak(text: string, kind: PieceKind): string {
-  if (kind === 'tag') return `${text}、`;
+  if (kind === 'tag') return '';
   if (kind === 'text') return text;
   // JSON や長いコマンドは読まない（記号だらけで聞いても分からない）
   if (text.trim().length > CODE_MAX || /[{}]/.test(text)) return '';
   return text.replace(/[{}"'`<>=;()[\]/_:]+/g, ' ');
+}
+
+// かっこ書きを中身ごと落とす。入れ子は内側から。文をまたいで閉じていないかっこは、開きから文の終わりまで落とす
+function dropParens(text: string): string {
+  let out = text;
+  for (let prev = ''; prev !== out; ) {
+    prev = out;
+    out = out.replace(/[（(][^（()）]*[）)]/g, ' ');
+  }
+  return out.replace(/[（(].*$/, ' ').replace(/^[^（(]*[）)]/, ' ');
 }
 
 function squash(text: string): string {
@@ -90,17 +100,23 @@ function sentencesOf(run: Run): NarrationSegment[] {
     const pieces: NarrationPiece[] = [];
     let spoken = '';
     let offset = 0;
+    // 印の説明の文（「実測 は自分で…」）は、印を読まないので文ごと読まない
+    let legend = false;
+    let afterTag = false;
     for (const { node, kind } of run.pieces) {
       const start = Math.max(from - offset, 0);
       const end = Math.min(to - offset, node.data.length);
       if (start < end) {
         pieces.push({ node, start, end });
         const part = node.data.slice(start, end);
+        if (afterTag && kind === 'text' && /^\s*は/.test(part)) legend = true;
+        if (kind !== 'tag' || part.trim()) afterTag = kind === 'tag';
         spoken += speak(part, kind);
       }
       offset += node.data.length;
     }
-    segments.push({ text: squash(full.slice(from, to)), spoken: squash(spoken), pause: 'sentence', pieces });
+    if (legend) spoken = '';
+    segments.push({ text: squash(full.slice(from, to)), spoken: squash(dropParens(spoken)), pause: 'sentence', pieces });
   }
   const last = segments.at(-1);
   if (last) last.pause = /^H\d$/.test(run.block.tagName) ? 'heading' : 'block';

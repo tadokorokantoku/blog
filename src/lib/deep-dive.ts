@@ -23,6 +23,30 @@ export function articleHtml(entry: DeepDive): string {
   return html;
 }
 
+// 目次。本文の h2 / h3 に id を振り（agy が付けた id はそのまま使う）、見出しの並びを返す
+export interface TocItem {
+  id: string;
+  level: 2 | 3;
+  text: string;
+}
+
+const ENTITIES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'" };
+
+export function withToc(html: string): { html: string; toc: TocItem[] } {
+  const toc: TocItem[] = [];
+  const out = html.replace(/<h([23])(\s[^>]*)?>([\s\S]*?)<\/h\1>/g, (_, level: string, attrs = '', inner: string) => {
+    const id = /\sid="([^"]+)"/.exec(attrs)?.[1] ?? `dd-sec-${toc.length + 1}`;
+    const text = inner
+      .replace(/<[^>]+>/g, '')
+      .replace(/&(amp|lt|gt|quot|#39);/g, (_m: string, e: string) => ENTITIES[e])
+      .replace(/\s+/g, ' ')
+      .trim();
+    toc.push({ id, level: Number(level) as 2 | 3, text });
+    return `<h${level}${attrs.includes(' id=') ? attrs : `${attrs} id="${id}"`}>${inner}</h${level}>`;
+  });
+  return { html: out, toc };
+}
+
 // 読み上げ。scripts/deep-dive-audio が作る <slug>/narration.json（音声の R2 のキー、文ごとの開始・終了の秒）。
 // segments の並びと text は、ページで src/scripts/narration/segments.ts が本文から切り出した文と一致する
 export interface Narration {

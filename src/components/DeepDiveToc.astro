@@ -1,0 +1,38 @@
+---
+import '../styles/deep-dive-toc.css';
+import type { TocItem } from '../lib/deep-dive';
+
+// 深掘り記事の目次（本文の h2 / h3）。PC 幅では本文の右の列に貼り付き、いま読んでいる節を強調する。
+// スマホ幅では右に置く余地が無いので、3行まとめの下に畳んだ「目次」として出す（本文の幅は変えない）
+interface Props {
+  toc: TocItem[];
+}
+
+const { toc } = Astro.props;
+---
+
+{
+  toc.length > 0 && (
+    <nav class="dd-toc" aria-label="目次">
+      <details class="dd-toc-box">
+        <summary class="dd-toc-title">目次</summary>
+        <ol class="dd-toc-list">
+          {toc.map(({ id, level, text }) => (
+            <li class:list={['dd-toc-item', `is-h${level}`]}>
+              <a href={`#${id}`} data-toc-id={id}>
+                {text}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </details>
+    </nav>
+  )
+}
+
+<script>
+  import { mountToc } from '../scripts/deep-dive-toc';
+
+  document.addEventListener('astro:page-load', mountToc);
+  if (document.readyState !== 'loading') mountToc();
+</script>

@@ -3,10 +3,11 @@ import '../../../styles/news.css';
 import '../../../styles/news-deep-dive.css';
 import DeepDiveNarration from '../../../components/DeepDiveNarration.astro';
 import DeepDiveRequest from '../../../components/DeepDiveRequest.astro';
+import DeepDiveToc from '../../../components/DeepDiveToc.astro';
 import NewsTabs from '../../../components/NewsTabs.astro';
 import Base from '../../../layouts/Base.astro';
 import { DEEP_DIVE_REPO } from '../../../consts';
-import { articleHtml, getDeepDives, narrationOf, sourcePage, VERIFICATION_LABELS } from '../../../lib/deep-dive';
+import { articleHtml, getDeepDives, narrationOf, sourcePage, VERIFICATION_LABELS, withToc } from '../../../lib/deep-dive';
 import { formatDate } from '../../../lib/posts';
 
 export async function getStaticPaths() {
@@ -17,6 +18,7 @@ const { entry } = Astro.props;
 const { title, term, summary, publishedAt, source, issue, verification } = entry.data;
 const page = sourcePage(source);
 const narration = narrationOf(entry);
+const article = withToc(articleHtml(entry));
 ---
 
 <Base wide title={`news / 深掘り / ${term}`} description={summary.join(' ')}>
@@ -48,6 +50,7 @@ const narration = narrationOf(entry);
       <ol>{summary.map((line) => <li>{line}</li>)}</ol>
     </section>
     <!-- 図解中心の本文。CSS は本文の <style> が .dd-article の下だけに当てる -->
-    <div class="prose deep-dive-body dd-article" set:html={articleHtml(entry)} />
+    <div class="prose deep-dive-body dd-article" set:html={article.html} />
+    <DeepDiveToc toc={article.toc} />
   </article>
 </Base>

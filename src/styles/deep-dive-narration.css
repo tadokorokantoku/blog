@@ -92,8 +92,8 @@
   display: none;
 }
 
-/* いま読んでいる文 */
+/* いま読んでいる文。蛍光ペンの黄色で、ライト/ダークどちらでも文字は濃い色にして読めるようにする */
 ::highlight(dd-narration) {
-  background-color: color-mix(in srgb, var(--accent) 22%, transparent);
-  color: var(--fg);
+  background-color: light-dark(#fff176, #fde047);
+  color: #1f2328;
 }

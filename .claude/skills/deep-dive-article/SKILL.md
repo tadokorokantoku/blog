@@ -64,7 +64,7 @@ cd <使い捨ての空フォルダ>   # agy がファイルを触ってもリポ
 
 1. **依頼を読む**: issue の本文（末尾の `<!-- deep-dive: {...} -->` に `request`（依頼文）・`tab`（開いていたタブ。カテゴリ id か weekly / deep-dive）・`tabLabel`・`page`（ページの URL））か、頼まれた内容から、何を調べるかを1文にする。slug を決める（英小文字とハイフン）
 2. **調べる・動かす（Claude）**: references/research.md の語の種類ごとのやり方で。動かすのはリポジトリの外の使い捨てフォルダ（`mktemp -d`）。ログはファイルに残す
-3. **調査メモを書く**: templates/memo.md の形。事実には「実測」「文書」の印、出典は自分で開いた URL だけ、未確認は未確認と書く。図にしたい流れも書く
+3. **調査メモを書く**: templates/memo.md の形。事実には「実測」「引用」の印、出典は自分で開いた URL だけ、未確認は未確認と書く。図にしたい流れも書く
 4. **下書き（agy）**: templates/prompt-draft.md の後ろに調査メモをつないで渡す
 5. **事実確認（別サブエージェント）**: templates/factcheck-agent.md をそのまま渡す。references/checklist.md の項目を見させる
 6. **直し（agy）**: 指摘を templates/prompt-fix.md に書いて、いまの HTML と調査メモをつないで渡す。メモ自体が間違っていたら、先にメモを一次情報で直してから渡す。5〜6 を指摘が無くなるまで繰り返す

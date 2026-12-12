@@ -15,6 +15,8 @@
   --border: light-dark(#e5e7eb, #2a2f36);
   --accent: light-dark(#2563eb, #7aa2ff);
   --code-bg: light-dark(#f6f8fa, #1a1f26);
+  /* 1行のインラインコードの文字色（Slack のような赤）。--code-bg の上で読める濃さにする */
+  --code-fg: light-dark(#c0264e, #ff8fa8);
   --rank-up: light-dark(#15803d, #4ade80);
   --rank-down: light-dark(#b91c1c, #f87171);
   --rank-new: light-dark(#b45309, #fbbf24);
@@ -209,6 +211,12 @@ a {
   border-radius: 4px;
   background: var(--code-bg);
   font-size: 0.9em;
+}
+
+/* インラインコードは赤い文字にする（記事・ニュースの詳細とも）。リンクの中はリンクの色のまま */
+.prose :not(pre, a) > code,
+.news-detail :not(pre, a) > code {
+  color: var(--code-fg);
 }
 
 .prose pre {
