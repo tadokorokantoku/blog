@@ -1,4 +1,4 @@
-// 読んでいる文の下に、黄色いペンで線を引く。本文の DOM は書き換えず、記事の上に重ねた層（.dd-pen）に
+// 読んでいる文の下半分に、黄色いマーカーで帯を引く。本文の DOM は書き換えず、記事の上に重ねた層（.dd-pen）に
 // 行ごとの線を置き、左から右へ・上の行から順に伸ばす。prefers-reduced-motion では最初から引き終わった線を出す
 const MIN_MS = 180;
 const MAX_MS = 900;
@@ -49,14 +49,14 @@ export function createPen(host: HTMLElement): Pen {
     const total = Math.min(MAX_MS, Math.max(MIN_MS, seconds * 1000 * SHARE));
     const width = lines.reduce((sum, l) => sum + l.right - l.left, 0) || 1;
     let delay = 0;
-    for (const [i, l] of lines.entries()) {
+    for (const l of lines) {
       const el = document.createElement('span');
       el.className = 'dd-pen-line';
       el.style.left = `${l.left - origin.left - 2}px`;
-      el.style.top = `${l.bottom - origin.top}px`;
+      // 文字の下から 4 割ほどに重ねる（矩形は字の上下の余白も含むので、下端から少し上げる）
+      el.style.top = `${l.bottom - origin.top - l.height * 0.5}px`;
+      el.style.height = `${l.height * 0.45}px`;
       el.style.width = `${l.right - l.left + 4}px`;
-      // 手で引いた線らしく、行ごとに少しだけ傾ける
-      el.style.setProperty('--dd-pen-tilt', `${i % 2 ? 0.35 : -0.45}deg`);
       layer.append(el);
       if (!animate) continue;
       const duration = (total * (l.right - l.left)) / width;
