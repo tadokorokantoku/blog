@@ -1,0 +1,27 @@
+{
+  "category": "xtrend",
+  "collectedAt": "2026-12-13T07:04+09:00",
+  "items": [
+    {
+      "title": "potetoさん、大量のエージェントを並列に走らせて最良の案だけ残す開発スタイルを提案",
+      "url": "https://x.com/poteto/status/2131783153215766591",
+      "source": "X, @poteto",
+      "summary": "ゲームの5つの異なるバージョンを大量のエージェントで並列に超高速開発し、最良のものを残して他は削除する、という進め方を勧めている。",
+      "publishedAt": "2026-12-12T16:08:04Z"
+    },
+    {
+      "title": "Zedが、GPUIで作られたネイティブアプリのOSSを紹介",
+      "url": "https://x.com/zeddotdev/status/2131796592243925237",
+      "source": "X, @zeddotdev",
+      "summary": "ほぼ毎日GPUI製の新しいネイティブアプリを見つけているとして、目に留まったオープンソースプロジェクトを紹介している。",
+      "publishedAt": "2026-12-12T17:01:29Z"
+    },
+    {
+      "title": "米国議員提出の「TRACE法」でオープンウェイト界隈が騒然とされている",
+      "url": "https://x.com/superalesha/status/2131766794629083229",
+      "source": "X, @superalesha",
+      "summary": "Hugging FaceやGitHubからのダウンロード時にパスポートによる本人確認を義務付ける法案が提出されたとされ、個人には1万ドルの罰金が科される内容だという。法案の原文は確認できていない。",
+      "publishedAt": "2026-12-12T15:03:04Z"
+    }
+  ]
+}
