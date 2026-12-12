@@ -119,10 +119,6 @@
 }
 </style>
 
-<p>ael.sh で配られている <code>ael</code> は、AEL（Agentic Engineering Language）という CLI だ。リポジトリの設計を <code>.ael/</code> に型付きで書いておくと、<code>ael check</code> がコードとの食い違いを見つける。v0.2.0 を手元に入れ、小さな TypeScript のリポジトリで「エージェントがやりそうな違反」と「その抜け道」を順に試した。</p>
-
-<p><span class="dd-tag dd-tag-obs">実測</span>は自分で動かして見たこと、<span class="dd-tag dd-tag-doc">引用</span>は README や公式ドキュメント、リリースノートに書いてあること、<span class="dd-tag dd-tag-un">未確認</span>は試していないことを表す。</p>
-
 <h2>これはどういうものか</h2>
 
 <p><span class="dd-tag dd-tag-doc">引用</span> README の説明では、AEL はリポジトリの intent（意図）、architecture（構造）、behavior（振る舞い）、reasoning（判断の理由）を機械で検査できる形で書き、コーディングエージェントを縛るものだ。仕様はコードと同じリポジトリの <code>.ael/</code> に置き、コードと一緒にバージョン管理する。書き方は設定言語 KCL に型を付けたもの。</p>

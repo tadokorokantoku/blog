@@ -44,10 +44,22 @@ cd <使い捨ての空フォルダ>   # agy がファイルを触ってもリポ
 5. 注意点と今後の展望
 6. 出典
 
+- 3行まとめ（meta.json の summary。ページ側で出す）のすぐ後が「これはどういうものか」になる。最初の `<h2>` より前には何も書かない（導入文・要約の段落・印の凡例の段落を置かない）
+- 文の頭の印は「実測」「引用」「未確認」の3つ（`<span class="dd-tag dd-tag-obs|dd-tag-doc|dd-tag-un">`）。印の意味を説明する凡例の段落は書かない
 - 2 と 3 は、実際に動かして起きたこと（コマンド・出力・ログ）をもとに書く。想像で書かない。「ないと困る」も、可能ならないときを実際に動かして見せる（例: 固定ヘッダーでは途中で 401 が続いて落ちる）
 - 4 は比較の図か表。違いは一次情報で確かめたものだけ
 - 5 の「展望」は事実だけ（リリースノート、公開ロードマップ、直近の修正）。予想は書かない
 - 企業の発表や論文など、ツールでない語は構成を少し変えてよい（references/research.md）
+
+## 記事ページが自動で出すもの（記事 HTML に書かせない）
+
+`[slug].astro` と `src/components/` / `src/scripts/narration/` が出す。agy に書かせない・Claude も article.html に足さない。
+
+- タイトル、3行まとめ、検証の度合いなどのメタ情報（meta.json から）
+- 読み上げプレーヤー（narration.json があるとき。再生中はタブの下に貼り付く）
+- 目次: PC は右の列に貼り付いて今の節を強調、狭い画面は3行まとめの下に畳む。本文の `<h2>` `<h3>` から作るので、見出しは `<h2>` `<h3>` だけにする
+- 読み上げ中の印: 読んでいる文の下半分に、マーカー風の黄色い帯を左から右へ行ごとに引く（ライトは蛍光ペンの黄、ダークは黄土色。文字色は変えない）
+- インライン `<code>` の赤い文字色（global.css の `--code-fg`）。記事の CSS でインライン code の `color` を指定しない
 
 ## 形式と長さ
 
@@ -71,7 +83,7 @@ cd <使い捨ての空フォルダ>   # agy がファイルを触ってもリポ
 7. **置く（Claude）**: 末尾の `<!-- meta: {...} -->` を外して article.html に、title と summary を meta.json に。`<pre>` の中身が調査メモと一字も違わないか機械で比べる
 8. **見る**: dev サーバー（`./node_modules/.bin/astro dev --port 4410 --host 127.0.0.1`）で記事ページを開き、templates/shots.cjs（`PLAYWRIGHT=<playwright のパス> node shots.cjs <slug> <出力フォルダ>`）で PC/スマホ × テーマボタンで切り替えたライト/ダーク、reduced-motion を撮る。動く図は2コマ。外部リクエスト0・script 0・横スクロール0・figure と figcaption の数を確かめる
 9. **build と check**: `./node_modules/.bin/astro check` と `./node_modules/.bin/astro build`。通ったらコミット（main には push しない）
-10. **読み上げを作る（Claude）**: build と check が通ったら、README の「読み上げ（試作）」の手順で `pnpm deep-dive-audio <slug> --dry` を見て、読み間違えそうな語を `scripts/deep-dive-audio/readings/<slug>.json` に足し、`pnpm deep-dive-audio <slug>` で音声と `narration.json` を作る。読むのは本文の最初の h2（「これはどういうものか」）からで、それより前の導入文・印の説明とタイトル・3行まとめは読まない（--dry の1行目がその見出しになっていることを見る）。R2 に上げてから `narration.json` をコミットする（上げられないときは narration.json をコミットせず、報告に書く）。記事ページで再生してハイライトが進むことを確かめる。本文を agy に直させたら作り直す
+10. **読み上げを作る（Claude）**: build と check が通ったら、README の「読み上げ（試作）」の手順で `pnpm deep-dive-audio <slug> --dry` を見て、読み間違えそうな語を `scripts/deep-dive-audio/readings/<slug>.json` に足し、`pnpm deep-dive-audio <slug>` で音声と `narration.json` を作る。読むのは本文の最初の h2（「これはどういうものか」）からで、タイトル・3行まとめは読まない。文の中のかっこ書き（（）と ()、中身ごと）と印（実測・引用・未確認）、図・コード・ログ・表・出典も読まない（--dry の1行目がその見出しになっていることを見る）。R2 に上げてから `narration.json` をコミットする（上げられないときは narration.json をコミットせず、報告に書く）。記事ページで再生してハイライトが進むことを確かめる。本文を agy に直させたら作り直す
 11. **報告**: 記事の URL、読み上げの長さと R2 のキー、選んだ検証のやり方と結果、agy を呼んだ回数、事実確認で直した点、Claude が触った構造、スクショのパス
 
 ## meta.json
