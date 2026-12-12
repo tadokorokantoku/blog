@@ -6,3 +6,7 @@ dist/
 # 記事の書き方などの skill はリポジトリで共有する
 !.claude/skills/
 .DS_Store
+
+# 深掘り記事の読み上げ音声（R2 に上げる。scripts/deep-dive-audio）
+.cache/
+scripts/deep-dive-audio/out/

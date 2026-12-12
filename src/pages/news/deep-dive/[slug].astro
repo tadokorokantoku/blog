@@ -1,11 +1,12 @@
 ---
 import '../../../styles/news.css';
 import '../../../styles/news-deep-dive.css';
+import DeepDiveNarration from '../../../components/DeepDiveNarration.astro';
 import DeepDiveRequest from '../../../components/DeepDiveRequest.astro';
 import NewsTabs from '../../../components/NewsTabs.astro';
 import Base from '../../../layouts/Base.astro';
 import { DEEP_DIVE_REPO } from '../../../consts';
-import { articleHtml, getDeepDives, sourcePage, VERIFICATION_LABELS } from '../../../lib/deep-dive';
+import { articleHtml, getDeepDives, narrationOf, sourcePage, VERIFICATION_LABELS } from '../../../lib/deep-dive';
 import { formatDate } from '../../../lib/posts';
 
 export async function getStaticPaths() {
@@ -15,6 +16,7 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { title, term, summary, publishedAt, source, issue, verification } = entry.data;
 const page = sourcePage(source);
+const narration = narrationOf(entry);
 ---
 
 <Base wide title={`news / 深掘り / ${term}`} description={summary.join(' ')}>
@@ -40,6 +42,7 @@ const page = sourcePage(source);
         }
       </p>
     </header>
+    {narration && <DeepDiveNarration narration={narration} />}
     <section class="deep-dive-summary" aria-labelledby="deep-dive-summary">
       <h2 id="deep-dive-summary">3行まとめ</h2>
       <ol>{summary.map((line) => <li>{line}</li>)}</ol>

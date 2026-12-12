@@ -1,0 +1,99 @@
+/* 深掘り記事の読み上げプレーヤー（DeepDiveNarration.astro）。色は global.css の変数だけを使う */
+
+.dd-narration {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  margin: 1rem 0 0;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+}
+
+/* 再生を始めたら、タブの下に貼り付いて記事の最後までついてくる（top は player.ts が固定エリアの高さを入れる） */
+.dd-narration:not([data-state='idle']) {
+  position: sticky;
+  top: var(--dd-narration-top, 0px);
+  z-index: 5;
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--fg) 12%, transparent);
+}
+
+.dd-narration-play {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--bg);
+  cursor: pointer;
+}
+
+.dd-narration-play svg {
+  width: 1rem;
+  height: 1rem;
+  fill: currentColor;
+}
+
+.dd-narration-icon-pause,
+.dd-narration[data-state='playing'] .dd-narration-icon-play {
+  display: none;
+}
+
+.dd-narration[data-state='playing'] .dd-narration-icon-pause {
+  display: block;
+}
+
+.dd-narration-main {
+  min-width: 0;
+}
+
+.dd-narration-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.dd-narration-time {
+  font-variant-numeric: tabular-nums;
+}
+
+.dd-narration-seek {
+  display: block;
+  width: 100%;
+  margin: 0.125rem 0 0;
+  accent-color: var(--accent);
+}
+
+.dd-narration-rate {
+  padding: 0.25rem 0.375rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 0.8125rem;
+}
+
+.dd-narration-note {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.6875rem;
+}
+
+/* 貼り付いているあいだは注記を畳んで細くする */
+.dd-narration:not([data-state='idle']) .dd-narration-note {
+  display: none;
+}
+
+/* いま読んでいる文 */
+::highlight(dd-narration) {
+  background-color: color-mix(in srgb, var(--accent) 22%, transparent);
+  color: var(--fg);
+}

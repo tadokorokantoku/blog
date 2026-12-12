@@ -1,5 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { NEWS_CATEGORIES } from '../consts';
+import { MEDIA_ORIGIN, NEWS_CATEGORIES } from '../consts';
 
 export type DeepDive = CollectionEntry<'deep-dive'>;
 export type Verification = DeepDive['data']['verification'];
@@ -21,6 +21,28 @@ export function articleHtml(entry: DeepDive): string {
   const html = ARTICLES[`../content/deep-dive/${entry.id}/article.html`];
   if (html === undefined) throw new Error(`deep-dive/${entry.id}/article.html が無い`);
   return html;
+}
+
+// 読み上げ。scripts/deep-dive-audio が作る <slug>/narration.json（音声の R2 のキー、文ごとの開始・終了の秒）。
+// segments の並びと text は、ページで src/scripts/narration/segments.ts が本文から切り出した文と一致する
+export interface Narration {
+  audio: string;
+  duration: number;
+  voice: { engine: string; speaker: string; style: string; styleId: number; speedScale: number };
+  segments: { text: string; start: number; end: number }[];
+}
+
+const NARRATIONS = import.meta.glob<Narration>('../content/deep-dive/*/narration.json', {
+  import: 'default',
+  eager: true,
+});
+
+// 音声は本番では R2（media.inok.dev）、dev では scripts/deep-dive-audio/out を /media-local/ で配る（src/integrations/dev-media-local.ts）
+export function narrationOf(entry: DeepDive): (Narration & { src: string }) | undefined {
+  const narration = NARRATIONS[`../content/deep-dive/${entry.id}/narration.json`];
+  if (!narration) return undefined;
+  const base = import.meta.env.DEV ? '/media-local' : MEDIA_ORIGIN;
+  return { ...narration, src: `${base}/${narration.audio}` };
 }
 
 // 新しい順

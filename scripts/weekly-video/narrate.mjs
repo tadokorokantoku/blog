@@ -13,9 +13,9 @@ import { spawn, execSync } from 'node:child_process';
 
 const ENGINE_BIN = process.env.AIVIS_ENGINE || path.join(os.homedir(), 'tts-local/aivis/macOS-arm64/run');
 const ENGINE_URL = 'http://127.0.0.1:10101';
-const STYLE_ID = 497929760; // morioki / ノーマル
+export const STYLE_ID = 497929760; // morioki / ノーマル
 // Slightly slower than default: at 1.0 words like 独占 and Nasdaq blur.
-const SPEED = 0.92;
+export const SPEED = 0.92;
 const SNAP_WINDOW = 0.8;
 
 // Sentences of the narration, with the first comma-joined sentence split
@@ -55,7 +55,7 @@ async function engineUp() {
   }
 }
 
-async function startEngine() {
+export async function startEngine() {
   if (await engineUp()) return null;
   console.log('Starting AivisSpeech Engine...');
   const engine = spawn(ENGINE_BIN, ['--host', '127.0.0.1', '--port', '10101', '--disable_sentry'], { stdio: 'ignore' });
@@ -67,7 +67,7 @@ async function startEngine() {
   throw new Error('AivisSpeech Engine did not come up on :10101');
 }
 
-async function synthesize(text, wavPath) {
+export async function synthesize(text, wavPath) {
   const q = new URLSearchParams({ text, speaker: String(STYLE_ID) });
   const query = await (await fetch(`${ENGINE_URL}/audio_query?${q}`, { method: 'POST' })).json();
   query.speedScale = SPEED;

@@ -232,6 +232,25 @@ git add src/content/weekly-videos.json && git commit -m "$WEEK の週のまと�
 - `source.url` が一致するニュースの項目には、下に「深掘り: <term> →」の点線リンクが出る（一覧から押し出された古い項目では見えない）
 - 依頼を拾って書くのは Orca の automation（このリポジトリの外）。拾う目印のラベル `deep-dive` は GitHub のリポジトリに先に作っておく
 
+#### 読み上げ（試作）
+
+`<slug>/narration.json` がある記事は、頭に読み上げのプレーヤー（再生/一時停止・位置・速度 0.75〜2x）が出る。声は週まとめ動画と同じ AivisSpeech の morioki / ノーマル（速度 0.92）。読んでいる文を本文でハイライトし（CSS Custom Highlight API。本文の HTML は書き換えない）、手でスクロールしていなければ追従する。再生を始めるとプレーヤーはタブの下に貼り付き、文を押すとそこから読む。
+
+- 読むのはタイトル、3行まとめ、本文の見出し・段落・箇条書き。図（figcaption 込み）・`<pre>`・`<details>`・表・「出典」の見出しから後ろは読まない。インラインの `<code>` は記号を間引いて読み、48字を超えるものと JSON は読まない。実測/文書の印は「実測、」のように読む。切り方は `src/scripts/narration/segments.ts` が決め、ページと音声づくりの両方が使う
+- `narration.json` は `audio`（R2 のキー）・`duration`・`voice`・`segments`（文ごとの `text`・`start`・`end` 秒）。ページは切り出した文と `text` を一字ずつ比べ、ずれていたら音声だけ鳴らしてハイライトしない（本文を直したら作り直す）
+- 音声は dev では `scripts/deep-dive-audio/out/` を `/media-local/` で、本番では `https://media.inok.dev/<audio>` で配る
+
+```sh
+SLUG=ael-agentic-engineering-language
+# 1. 読ませる文字を見る（読み間違える語は scripts/deep-dive-audio/readings/<slug>.json か common.json に言い換えを書く）
+PLAYWRIGHT=<playwright のパス> pnpm deep-dive-audio "$SLUG" --dry
+# 2. 音声と narration.json を作る（AivisSpeech は自動で起動・終了。1文ずつ合成するので時刻は実測）
+PLAYWRIGHT=<playwright のパス> pnpm deep-dive-audio "$SLUG"
+# 3. 最後に出るコマンドで R2 に上げる（キーに中身のハッシュが入るので、作り直しても古いキャッシュに当たらない）
+pnpm exec wrangler r2 object put "blog-media/deep-dive/$SLUG/narration-<hash>.m4a" --file scripts/deep-dive-audio/out/deep-dive/$SLUG/narration-<hash>.m4a --content-type audio/mp4 --cache-control "public, max-age=31536000, immutable" --remote
+# 4. narration.json をコミットする（上げる前にコミットすると、本番のプレーヤーが鳴らない）
+```
+
 ## エディタ画面（/admin）で書く
 
 Sveltia CMS を置いていて、**記事・ひとこと・ニュースのどれもここから書ける**。左の一覧が「記事」「ひとこと」「ニュース」に分かれる。

@@ -1,0 +1,54 @@
+---
+import '../styles/deep-dive-narration.css';
+import type { Narration } from '../lib/deep-dive';
+
+// 深掘り記事の読み上げプレーヤー。記事の頭に置き、読んでいる文を本文でハイライトする（中身は src/scripts/narration/player.ts）。
+// 一度再生すると、タブの下に貼り付いて記事の最後までついてくる
+interface Props {
+  narration: Narration & { src: string };
+}
+
+const { narration } = Astro.props;
+const RATES = [0.75, 1, 1.25, 1.5, 2];
+const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
+// </script> で閉じられないように < を逃がす
+const timings = JSON.stringify(narration.segments.map(({ text, start, end }) => [text, start, end])).replace(/</g, '\\u003c');
+---
+
+<section class="dd-narration" aria-label="記事の読み上げ" data-state="idle">
+  <button type="button" class="dd-narration-play" aria-label="読み上げを再生">
+    <svg class="dd-narration-icon-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9.5-5.5z"></path></svg>
+    <svg class="dd-narration-icon-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z"></path></svg>
+  </button>
+  <div class="dd-narration-main">
+    <p class="dd-narration-label">
+      <span>読み上げ</span>
+      <span class="dd-narration-time"><span class="dd-narration-now">0:00</span> / {clock(narration.duration)}</span>
+    </p>
+    <input
+      type="range"
+      class="dd-narration-seek"
+      min="0"
+      max={narration.duration}
+      step="0.1"
+      value="0"
+      aria-label="再生位置"
+    />
+  </div>
+  <select class="dd-narration-rate" aria-label="再生速度">
+    {RATES.map((rate) => <option value={rate} selected={rate === 1}>{rate}x</option>)}
+  </select>
+  <p class="dd-narration-note">
+    声: AivisSpeech（{narration.voice.speaker}）。文を押すとそこから読む
+  </p>
+  <audio class="dd-narration-audio" src={narration.src} preload="none"></audio>
+  <script type="application/json" class="dd-narration-data" set:html={timings} />
+</section>
+
+<script>
+  import { mountNarration, stopNarration } from '../scripts/narration/player';
+
+  document.addEventListener('astro:page-load', mountNarration);
+  document.addEventListener('astro:before-swap', stopNarration);
+  if (document.readyState !== 'loading') mountNarration();
+</script>
