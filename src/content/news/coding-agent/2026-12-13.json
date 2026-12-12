@@ -1,0 +1,45 @@
+{
+  "category": "coding-agent",
+  "collectedAt": "2026-12-13T08:50",
+  "items": [
+    {
+      "title": "GitHub Copilot、分類や判定の質問に確率付きで答える decision models をパブリックプレビューで提供",
+      "url": "https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/",
+      "source": "GitHub Changelog",
+      "tag": "copilot",
+      "summary": "GitHub は Copilot SDK とすべての Copilot クライアントで、はい・いいえ、選択式、採点の質問に各回答の確率付きで1回で答える decision models をパブリックプレビューとして提供した。SDK の `decisions.ask` や `copilot -p` の `--decision` オプションから利用でき、対話用のモデル選択画面には表示されない。",
+      "detail": "- Copilot SDK の `decisions.ask` RPC で、共有のコンテキストに対して最大32問の構造化された質問を1回のリクエストで送れる\n- `copilot -p` の `--decision` オプション（boolean または multiple-choice）で、標準入力を共有のコンテキストとしてヘッドレスで呼び出せる\n- すべての Copilot プランでパブリックプレビューとして使えるが、対話用のモデル選択画面には出ない\n\n## 想定する用途\n\nエージェントや自動化のワークフローで、issue をエスカレーションすべきかの判定、使うツールやワークフローの選択、出力の採点など、チャットの1ターンを使うほどではない分類や振り分けの呼び出しを想定している。decision models は、はい・いいえ、選択式、採点の質問に、各回答の確率を付けて1回の処理で答える。\n\n## 使い方\n\n- **Copilot SDK**: 各言語の SDK から `decisions.ask` RPC を呼ぶ。利用できる decision models は `models.list` で確認でき、`gpt-6-luna-decisions` と `microsoft-decision-1-1` が含まれる\n- **Copilot クライアントやワークフロー**: `copilot -p` に `--decision` を付け、パイプで渡した標準入力を共有のコンテキストにする。結果は簡潔なテキストか JSONL で返り、スクリプト、skill、ワークフローから扱える\n\n## 提供範囲\n\nすべての GitHub Copilot プランで、プログラムからの利用とヘッドレスでの利用に限ってパブリックプレビューとして提供する。対話用のモデル選択画面には表示されない。",
+      "image": "https://blog.github.com/changelog-social/new-releases.jpg",
+      "publishedAt": "2026-12-12"
+    },
+    {
+      "title": "GitHub Copilot で GPT-6.3 Astra が一般提供に、Copilot CLI やコーディングエージェントなどで選択可能",
+      "url": "https://blog.github.com/changelog/2026-12-11-gpt-6-3-astra-in-github-copilot/",
+      "source": "GitHub Changelog",
+      "tag": "copilot",
+      "summary": "OpenAI の GPT-6.3 Astra が GitHub Copilot で一般提供になった。Copilot Pro+、Max、Business、Enterprise の利用者が VS Code、Copilot CLI、Copilot コーディングエージェントなどのモデル選択画面で選べ、従量課金ではプロバイダーの定価で課金される。",
+      "detail": "- GPT-6.3 Astra が Copilot Pro+、Max、Business、Enterprise で一般提供になった。提供は段階的に進む\n- 初期のテストでは、ターミナルのタスクを GPT-6.2 Astra と同等以上の水準で、より少ないトークンと手順で解いた\n- 従量課金ではプロバイダーの定価で課金される\n\n## 性能\n\nGitHub によると、GPT-6.3 Astra はエージェント型のコーディング、長時間のタスク、ターミナルでの作業向けに設計されている。コードレビューでは、GPT-6.1 Sol の約2倍の実際の問題を見つけたとしている。\n\n## 使える場所\n\nモデル選択画面から、Visual Studio Code、Visual Studio、Copilot CLI、GitHub Copilot コーディングエージェント、GitHub Copilot アプリ、github.com、iOS と Android の GitHub Mobile、JetBrains の IDE、Xcode、Eclipse で選べる。\n\n## 管理者向けの設定\n\nCopilot Enterprise と Copilot Business の管理者は、Copilot の設定のモデルポリシーで GPT-6.3 Astra へのアクセスを管理できる。新しいモデルを既定で有効にする設定のもとでは、管理者が全体の既定を無効にしているか、このモデルを明示的に無効にしていない限り、自動で有効になる。",
+      "image": "https://blog.github.com/media/changelog/gpt-6-3-astra-in-github-copilot/header.png",
+      "publishedAt": "2026-12-11"
+    },
+    {
+      "title": "GitHub Copilot の利用状況レポートを修正、コードレビューがクラウドエージェントの利用として数えられていた問題に対応",
+      "url": "https://blog.github.com/changelog/2026-12-11-two-fixes-to-copilot-usage-reporting-ga/",
+      "source": "GitHub Changelog",
+      "tag": "copilot",
+      "summary": "GitHub は Copilot の利用状況レポートで、Copilot コードレビューの利用がクラウドエージェントの利用として数えられていた不具合を修正し、コードレビュー1回を1セッションとして数える方式に改めた。2026年12月10日分のレポートから数値が下がる場合があるが、課金やリクエスト数、トークン数は変わらない。",
+      "detail": "- Copilot コードレビューの利用が、クラウドエージェントの利用として数えられなくなった\n- コードレビューは、裏で複数のセッションが動いても1回を1セッションとして数える\n- 修正は2026年12月10日分のレポートから反映され、課金には影響しない\n\n## 変更点\n\nCopilot コードレビューは今年 Copilot クラウドエージェントと同じ基盤に移ったため、その利用がクラウドエージェントの利用としても数えられていた。修正後は、クラウドエージェントの利用者数と `used_copilot_cloud_agent`、その別名の `used_copilot_coding_agent` に、クラウドエージェントの利用だけが入る。\n\nコードレビューのセッションは、1回のレビューで複数のセッションが動いてもそれぞれ数えられていた。今後は `code_review` クライアントの `session_count` で、1回のレビューを1回として数える。\n\n## 注意点\n\n- リクエスト数、トークンの合計、`ai_credits_used` は変わらない\n- 以前に報告された日の値はそのまま残り、修正後の数え方は2026年12月10日以降に適用される。28日間のレポートや週・月の合計は、古い日が期間から外れるまで新旧の数え方が混ざる\n- 古いクラウドエージェントの利用が28日間の範囲から外れるにつれて、一部の利用者の AI adoption phase が実際の利用に合わせて変わる場合がある\n- クライアントが利用可能なセッション ID を送らなかったリクエストは、どのクライアントでも `session_count` に数えなくなった。リクエスト数とトークンの合計には引き続き含まれる\n\n## 1月の予定\n\nGitHub は1月に AI adoption phase の定義を更新する。Phase 2（Agent use）は Copilot クラウドエージェント、Copilot コードレビュー、Copilot CLI の利用、Phase 3（Agent first）は Copilot アプリか VS Code の Agents ウィンドウの利用になる。新しい定義で計算したレポートは `ai_adoption_phase.version` が `v2` になり、それより前の日は `v1` のまま再計算されない。",
+      "image": "https://blog.github.com/changelog-social/improvements.jpg",
+      "publishedAt": "2026-12-11"
+    },
+    {
+      "title": "Codex CLI 0.177.4 をリリース、モデルの変更後に入力予測が失敗する問題を修正",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.177.4",
+      "source": "GitHub Releases",
+      "tag": "codex",
+      "summary": "OpenAI は Codex CLI 0.177.4 を公開した。リリースノートには変更一覧へのリンクだけがあり、含まれる変更は、`standard` のターンが終わった後にモデルの検出結果が変わったり、予測が別のモデルを使ったりすると入力欄の予測が失敗する問題の修正1件だった。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>0</strong> 件</span><span>不具合修正 <strong>1</strong> 件</span></p>\n\n- 入力欄の予測（composer predictions）のリクエストが、元のターンのアクセスプログラムを引き継がなくなった\n- リリースノートには 0.177.3 からの比較へのリンクだけが載っている\n\n## 不具合修正\n\n`standard` のターンが完了した後、起動後にモデルの検出結果が変わった場合や、予測が別のモデルを使った場合に、入力欄の予測が失敗することがあった。`thread/sample` と HTTP、WebSocket のクライアントから予測専用のアクセスプログラムの確認を取り除き、予測のリクエストは元のターンのアクセスプログラムを送らないようにした。元のリクエスト側の選択はそのまま保たれる（#67501）。",
+      "publishedAt": "2026-12-13"
+    }
+  ]
+}

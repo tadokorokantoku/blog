@@ -1,0 +1,33 @@
+{
+  "category": "ade",
+  "collectedAt": "2026-12-13T08:50",
+  "items": [
+    {
+      "title": "v1.4.308: Orca、チャットで MCP Apps を表示、Linux でシステムトレイに対応、別のブラウザからサイト単位でログインを取り込み",
+      "url": "https://github.com/stablyai/orca/releases/tag/v1.4.308",
+      "source": "GitHub Releases",
+      "tag": "orca",
+      "summary": "Orca v1.4.308 は同じ日に出た v1.4.307 の内容に Windows のタイトルバーの修正を加えたリリースで、Claude と Codex のチャットでツールに付属するアプリ（MCP Apps）をその場で使えるようになった。Linux ではシステムトレイへの最小化やドックの未読数表示に対応し、内蔵ブラウザは別のブラウザから1サイト分のログインを取り込める。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>9</strong> 件</span><span>不具合修正 <strong>14</strong> 件</span></p>\n\n- Claude や Codex がアプリ付きのツール（Excalidraw の図など）を実行すると、ツール呼び出しの下にアプリが表示され、チャットの中で操作できる\n- Linux で Settings > Appearance の Minimize to Tray on Close を有効にするとシステムトレイで動き続け、Ubuntu Dock と KDE Plasma のドックに未読数が出る\n- 別のブラウザに新しいログインがあるサイトでは、アドレスバーの下のバナーからそのサイトだけを取り込める。`orca cookie` コマンドも加わった\n\n## 新機能\n\n- **MCP Apps をチャットで表示**: アプリはチャットにメッセージを送る、エージェントに状況を伝える、ファイルを保存する、全画面にする、といった操作ができる\n- **Linux のデスクトップ対応**: AppImage の更新後もデスクトップのランチャーが動き、Markdown などの既定のアプリとして Orca を登録しなくなった。フォーカスした Wayland のウィンドウ経由のコピー、`--disable-gpu` と `ORCA_DISABLE_GPU=1` に対応した\n- **サイト単位のログインの取り込み**: 取り込みのダイアログで全サイト、今のサイト、サイトの一覧を選べ、Settings > Browser かページの ⋯ メニューから取り込んだサイトを更新できる。最近の Linux デスクトップでも Chrome、Brave、Vivaldi から取り込める。`orca cookie` で取り込み元の一覧、取り込み、更新をコマンドラインから行える\n- **スマートフォンのチャットの整理**: 文字の大きさを1つにそろえ、定期的なバックグラウンドの更新を1つの要約にまとめる。Needs you の項目は質問と画像を載せたカードになる。ストアからのインストールは不要で、OTA の更新として届くためアプリを開き直せば反映される。ヘッドレスのサーバーでブラウザから開いた Orca からもスマートフォンをペアリングできる\n- **プロンプト付きの `/plan`**: `/plan` に続けてメッセージを書くと、Plan モードへの切り替えと送信を一度に行う。Codex のチャットでは `/default` も同様に動く\n- **API キーでのログインの当日の利用額**: Settings > Stats & Usage で利用状況の記録を有効にすると、Claude と Codex の API キーでのログイン、Go プランの無い OpenCode について、当日の利用額を表示する\n- **ディスクの整理**: 空き容量の警告から1つのダイアログで対象を確認し、残すワークスペースを固定して一括で適用できる。適用後は空いた容量を表示し、削除済みのワークスペースのチャットが大きい場合は削除を提案する\n- **ペアリングしたコンピューターからの確認への応答**: チャットがペアリング先のボットに確認を求めたとき、入力欄の上で Allow once、Always allow、Not now を選べる\n- **UX の改善**: 画像ビューアーの右クリックメニューに Copy Image が加わり、128 MB までのノートブックを開ける。チャットで `Cmd+Shift+V` によるプレーンテキストの貼り付け、画像のバックグラウンドでのアップロードに対応し、11言語すべての翻訳がそろった",
+      "publishedAt": "2026-12-12"
+    },
+    {
+      "title": "v0.1.16: T3 Code、関連するスレッドをまとめる Thread groups と、スレッドを別ウィンドウで開く Thread windows をベータで追加",
+      "url": "https://github.com/pingdotgg/t3code/releases/tag/v0.1.16",
+      "source": "GitHub Releases",
+      "tag": "t3code",
+      "summary": "T3 Code v0.1.16 は143人による1360件の変更を含むリリースで、プロジェクトやマシンをまたいで関連するスレッドをまとめる Thread groups と、スレッドを専用のデスクトップウィンドウで開く Thread windows がベータで加わった。サブエージェントのパネル、ターミナル内の検索、最大 2 GiB の添付にも対応した。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>7</strong> 件</span><span>不具合修正 <strong>1269</strong> 件</span></p>\n\n- **Thread groups（ベータ）**: プロジェクトやマシンをまたいで関連するスレッドをまとめ、サイドバーにグループを固定できる\n- **Thread windows（ベータ）**: スレッドを、ファイル、差分、ターミナル付きの専用のデスクトップウィンドウで開ける\n- **Subagents パネル**: 右側のパネルでサブエージェントの動きと関係を確認し、その会話を開ける\n\n## 新機能\n\n- **ターミナルの検索**: 統合ターミナルの中でテキストを検索できる\n- **ファイルの選択範囲の引用**: Files ビューアーで選んだ行を、そのままメッセージに引用できる\n- **大きな添付ファイル**: ローカルのサーバーや Tailscale で直接つないだサーバーに、最大 2 GiB のファイルを添付できる\n- **音声入力の簡略化**: 少ない設定手順で音声入力を始められ、これまでの5分の上限を超えて録音できる\n\nリリースノートによると、このほかに1269件の不具合修正と性能改善が含まれる。",
+      "publishedAt": "2026-12-12"
+    },
+    {
+      "title": "release/2026-12-12: Threadbear、エージェントの編集やプルリクエストの差分をエディターと同じ配色で表示",
+      "url": "https://threadbear.mikecann.app/changelog",
+      "source": "Threadbear Changelog",
+      "tag": "threadbear",
+      "summary": "Threadbear の 2026-12-12 のリリースで、エージェントの編集とプルリクエストの差分がエディターと同じようにコードを色分けして表示されるようになった。変更された単語に印を付け、変更された各行の横にバーを表示する。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>0</strong> 件</span><span>不具合修正 <strong>3</strong> 件</span></p>\n\n- エージェントの編集とプルリクエストの差分で、コードをエディターと同じように色分けする\n- 差分の中で変更された単語に印を付ける\n- 変更された各行の横にバーを表示する\n\n## 変更\n\n- **差分の色分け**: エージェントの編集とプルリクエストの差分の表示が変わった",
+      "publishedAt": "2026-12-12"
+    }
+  ]
+}
