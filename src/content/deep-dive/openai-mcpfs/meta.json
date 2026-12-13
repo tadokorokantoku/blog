@@ -1,0 +1,42 @@
+{
+  "title": "mcpfs の仕組みと実測：MCP サーバーをディレクトリ化する",
+  "term": "mcpfs",
+  "summary": [
+    "MCP サーバーを Linux のファイルシステムとしてマウントする開発者向けデモ。",
+    "200 ツール実験では search と --help の計 900 バイトが元の約 1.0% だった。",
+    "探索中は新規通信 0 本で、定義は再マウントまで固定・Linux 専用である。"
+  ],
+  "publishedAt": "2026-12-13",
+  "source": {
+    "category": "xtrend",
+    "date": "2026-12-05",
+    "url": "https://x.com/mathieu_brglt/status/2128986533965525300"
+  },
+  "verification": "tried",
+  "sources": [
+    {
+      "title": "openai/mcpfs（GitHub リポジトリ、README）",
+      "url": "https://github.com/openai/mcpfs"
+    },
+    {
+      "title": "Tools – Model Context Protocol Specification（2025-11-25）",
+      "url": "https://modelcontextprotocol.io/specification/2025-11-25/server/tools"
+    },
+    {
+      "title": "Code execution with MCP: Building more efficient agents（Anthropic Engineering）",
+      "url": "https://www.anthropic.com/engineering/code-execution-with-mcp"
+    },
+    {
+      "title": "Connect Claude Code to tools via MCP（Claude Code Docs）",
+      "url": "https://code.claude.com/docs/en/mcp"
+    },
+    {
+      "title": "Docs MCP | OpenAI Developers",
+      "url": "https://developers.openai.com/learn/docs-mcp"
+    },
+    {
+      "title": "Overview | MCP Skills Extension",
+      "url": "https://skills.extensions.modelcontextprotocol.io/"
+    }
+  ]
+}

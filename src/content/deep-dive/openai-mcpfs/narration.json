@@ -1,0 +1,383 @@
+{
+  "audio": "deep-dive/openai-mcpfs/narration-beeea8c92d.m4a",
+  "duration": 602.611,
+  "voice": {
+    "engine": "AivisSpeech Engine",
+    "speaker": "morioki",
+    "style": "ノーマル",
+    "styleId": 497929760,
+    "speedScale": 0.92
+  },
+  "segments": [
+    {
+      "text": "これはどういうものか",
+      "start": 0,
+      "end": 2.052
+    },
+    {
+      "text": "引用 openai/mcpfs は 1 台以上の MCP サーバーを読み取り専用ファイルシステムとして見せる OpenAI の開発者向けデモである。",
+      "start": 2.752,
+      "end": 12.606
+    },
+    {
+      "text": "Linux の FUSE でローカルにマウントするか、vhost-user virtio-fs で Linux ゲストへ渡す。",
+      "start": 12.856,
+      "end": 20.05
+    },
+    {
+      "text": "本番向けではなく信頼できるサーバー専用である。",
+      "start": 20.3,
+      "end": 24.464
+    },
+    {
+      "text": "2026 年 12 月 1 日 UTC 作成で、検証コミット 48b359f59fb58b7d679594d42dadaa205fd2e62c の 1 本のみ・タグ無しの Apache-2.0 Rust 実装である。",
+      "start": 24.964,
+      "end": 37.337
+    },
+    {
+      "text": "2026 年 12 月 13 日時点で版は 0.1.0、スターは 3,869 である。",
+      "start": 37.587,
+      "end": 45.989
+    },
+    {
+      "text": "引用 mcpfs-fusefs、mcpfs-virtiofs、mcpfs の 3 バイナリ構成で Linux 前提である。",
+      "start": 46.489,
+      "end": 53.765
+    },
+    {
+      "text": "中身があるときだけ resources/、skills/、tools/ が現れ、直下に search を置く。",
+      "start": 54.015,
+      "end": 60.118
+    },
+    {
+      "text": "ツールは実行可能な Bash スクリプトである。",
+      "start": 60.368,
+      "end": 63.95
+    },
+    {
+      "text": "実測 同梱デモ ./examples/fuse-single/run.sh で各ディレクトリと search が並び、tools/do_stuff --foo 7 で {\"foo\":7} が出た。",
+      "start": 64.45,
+      "end": 75.023
+    },
+    {
+      "text": "名前に / を含むツールは tools/bad%2Ftool へパーセント符号化された。",
+      "start": 75.273,
+      "end": 81.98
+    },
+    {
+      "text": "これが解決する問題",
+      "start": 82.48,
+      "end": 84.833
+    },
+    {
+      "text": "引用 MCP 仕様では tools/list で一覧を得る。",
+      "start": 85.533,
+      "end": 89.559
+    },
+    {
+      "text": "Anthropic のブログ「Code execution with MCP: Building more efficient agents」は一括投入のトークン消費を指摘し、1 ツール 1 ファイルの木構造で 150,000 から 2,000 へ約 98.7% 減った例を挙げるが、これは Anthropic 側の値である。",
+      "start": 89.809,
+      "end": 109.437
+    },
+    {
+      "text": "実測 macOS から Docker Desktop の Linux コンテナへ /dev/fuse を渡し、cargo build --workspace --locked --release は 26.79 秒で 3 バイナリを生成した。",
+      "start": 109.937,
+      "end": 121.751
+    },
+    {
+      "text": "実測 実験 B の 3 引数・200 ツール偽サーバーでは、tools/list 89,151 バイトに対し ls が 3,525 バイト、search と --help の計 900 バイトは約 1.0% だった。",
+      "start": 122.251,
+      "end": 139.035
+    },
+    {
+      "text": "実測 ls・search・--help 中の新規リクエストは 0 本だった。",
+      "start": 139.535,
+      "end": 144.268
+    },
+    {
+      "text": "公開の OpenAI Docs MCP の直接 tools/list も 5 ツールで 3,079 バイトだった。",
+      "start": 144.518,
+      "end": 152.478
+    },
+    {
+      "text": "89,151 バイトは自作サーバーの値でツール数や説明の長さで変わる。",
+      "start": 152.728,
+      "end": 160.434
+    },
+    {
+      "text": "未確認 トークン数は数えていない。",
+      "start": 160.684,
+      "end": 162.944
+    },
+    {
+      "text": "詳細な仕組み",
+      "start": 163.444,
+      "end": 165.136
+    },
+    {
+      "text": "カタログ取得と検索の仕組み",
+      "start": 165.836,
+      "end": 168.711
+    },
+    {
+      "text": "引用 マウント時にサーバーごとに 1 回カタログを取り写しを持つ。",
+      "start": 169.411,
+      "end": 174.539
+    },
+    {
+      "text": "更新は再マウントで行う。",
+      "start": 174.789,
+      "end": 177.398
+    },
+    {
+      "text": "search は手元の写しを大小文字の区別なく部分一致検索して通信せず、0 件でも成功する。",
+      "start": 177.648,
+      "end": 186.014
+    },
+    {
+      "text": "実測 OpenAI Docs MCP は約 0.48 秒でマウントでき、tools と search のみ読み取り・実行権限で見え、fusermount3 -u でアンマウントすると、デーモンは終了コード 0 で終わった。",
+      "start": 186.514,
+      "end": 201.355
+    },
+    {
+      "text": "search 'spec' は 3 件、--tools 'OpenAPI' は 2 件を返した。",
+      "start": 201.605,
+      "end": 206.72
+    },
+    {
+      "text": "fetch_openai_doc の一致箇所は説明文中の語と読めるが、どの語かまでは 未確認 である。",
+      "start": 206.97,
+      "end": 214.431
+    },
+    {
+      "text": "ツールの実体と呼び出し ABI",
+      "start": 214.931,
+      "end": 217.761
+    },
+    {
+      "text": "実測 ツールは Bash スクリプトで head -c 600 で先頭コメント、--help で INPUT SCHEMA まで出る。",
+      "start": 218.461,
+      "end": 225.76
+    },
+    {
+      "text": "引用 実行時は APPEND・RUN・NEXT の ioctl を使う Invocation ABI で動き、読むだけでは実行されず、実行ごとに 1 本のリクエストを送る。",
+      "start": 226.01,
+      "end": 237.616
+    },
+    {
+      "text": "実測 ls・search・--help の間にリクエストは無かった。",
+      "start": 237.866,
+      "end": 242.112
+    },
+    {
+      "text": "2 回実行して tools/call が 2 本送られた。",
+      "start": 242.362,
+      "end": 246.189
+    },
+    {
+      "text": "引数の型検査・エラー・出力形式",
+      "start": 246.689,
+      "end": 250.482
+    },
+    {
+      "text": "引用 引数は名前付きオプション、標準入力 JSON、引数 JSON の 3 通りがあり、数値や配列などは JSON 値で渡す。",
+      "start": 251.182,
+      "end": 260.989
+    },
+    {
+      "text": "試したのは名前付きオプションのみで他は 未確認 である。",
+      "start": 261.239,
+      "end": 265.6
+    },
+    {
+      "text": "実測 必須 --query 欠落は isError: true と終了コード 1、--limit=abc は送信前に mcpfs-fusefs が型エラーで止めた。",
+      "start": 265.85,
+      "end": 276.157
+    },
+    {
+      "text": "書き込みは Read-only file system で拒否された。",
+      "start": 276.407,
+      "end": 280.293
+    },
+    {
+      "text": "引用 出力は structuredContent があれば null も含め出し、無ければ content 配列を返す。",
+      "start": 280.793,
+      "end": 288.278
+    },
+    {
+      "text": "content が注釈の無いテキストの塊 1 つなら本文をそのまま出す。",
+      "start": 288.528,
+      "end": 294.573
+    },
+    {
+      "text": "実測 実験 B は structuredContent が 1 行で出た。",
+      "start": 294.823,
+      "end": 299.208
+    },
+    {
+      "text": "OpenAI Docs MCP では --pretty を付けても 1 行で出ており、注釈の無いテキストの塊 1 つなら本文をそのまま出すという README の記述と出力の形が合う。",
+      "start": 299.458,
+      "end": 312.609
+    },
+    {
+      "text": "未確認 内部は確かめていない。",
+      "start": 312.859,
+      "end": 315.003
+    },
+    {
+      "text": "複数サーバーの統合と名前規則",
+      "start": 315.503,
+      "end": 318.611
+    },
+    {
+      "text": "実測 実験 D で crm 3 ツールと erp 4 ツールを --server NAME URI で同時マウントすると、図のとおり重複名にサーバー名が前置され、一意な名前はそのまま配置された。",
+      "start": 319.311,
+      "end": 333.379
+    },
+    {
+      "text": "引用 元の情報は xattr で読め、実測 list_api_endpoints で getfattr -d -m '^user\\.mcp\\.' により user.mcp.name などを取得した。",
+      "start": 333.629,
+      "end": 343.131
+    },
+    {
+      "text": "上限・キャッシュ・タイムアウト・認証・virtio-fs",
+      "start": 343.631,
+      "end": 348.223
+    },
+    {
+      "text": "引用 上限は 262,144 ノード・カタログ 64 MiB・ヘルプ 64 KiB、リソースキャッシュは最大 30 秒でツール実行時に消去、5 秒無応答で取り消しを始める。",
+      "start": 348.923,
+      "end": 364.43
+    },
+    {
+      "text": "ベアラートークンは MCPFS_BEARER_TOKEN や --bearer-token-env と https:// を使い、VM は mcpfs-virtiofs と mount -t virtiofs -o ro mcpfs /mnt/mcp で渡す。",
+      "start": 364.68,
+      "end": 377.456
+    },
+    {
+      "text": "未確認 これらは実機で試していない。",
+      "start": 377.706,
+      "end": 380.35
+    },
+    {
+      "text": "似た仕組みとの違い",
+      "start": 380.85,
+      "end": 382.89
+    },
+    {
+      "text": "定義を一括投入せず段階的に取る他手法と、機能面の形を比較する。",
+      "start": 383.59,
+      "end": 390.03
+    },
+    {
+      "text": "引用 普通のクライアントの記述は MCP 仕様と Anthropic ブログに基づき、一律の挙動とは限らない。",
+      "start": 390.53,
+      "end": 399.105
+    },
+    {
+      "text": "Anthropic の例は設計パターンの例示、Claude Code の MCP tool search は既定で有効である。",
+      "start": 399.355,
+      "end": 407.432
+    },
+    {
+      "text": "引用 リソースやスキルは Claude Code でも扱え、ツールをファイルで見せて必要な定義だけ読ませる考え方も Anthropic の例と同じである。",
+      "start": 407.932,
+      "end": 418.424
+    },
+    {
+      "text": "サーバーに手を加えない点も Anthropic の例や Claude Code と同じであり、違いは Anthropic の例がつないだサーバーから .ts のファイルを生成するのに対し、mcpfs は Linux の FUSE や virtio-fs のファイルシステムとしてマウントする点にある。",
+      "start": 418.674,
+      "end": 437.614
+    },
+    {
+      "text": "さらに Anthropic の例がエージェントの書いた TypeScript コードからツールを呼ぶのに対し、mcpfs はコードを書かずシェルのコマンドとして実行でき、リソースやスキルも ls・cat・dd・getfattr で読め、virtio-fs で VM ゲストへも渡せる。",
+      "start": 437.864,
+      "end": 457.62
+    },
+    {
+      "text": "実測 公開の OpenAI Docs MCP をマウントし、コマンド実行と getfattr を確認した。",
+      "start": 457.87,
+      "end": 465.6
+    },
+    {
+      "text": "引用 動作には Linux が要り、プロンプト、サンプリング、対話式の elicitation、対話式の OAuth には非対応だが、ベアラートークンでの認証には対応している。",
+      "start": 466.1,
+      "end": 477.882
+    },
+    {
+      "text": "シェルとファイルが使えるエージェントなら同じ形で使えるのは README の説明であり、未確認 LLM エージェントでの検証や速さ・トークン数の横並び計測は行っていない。",
+      "start": 478.132,
+      "end": 490.574
+    },
+    {
+      "text": "注意点と今後の展望",
+      "start": 491.074,
+      "end": 493.717
+    },
+    {
+      "text": "利用上の注意点と未確認項目",
+      "start": 494.417,
+      "end": 497.862
+    },
+    {
+      "text": "引用 本番向けではない: 開発者向けデモであり、信頼できるサーバー限定での利用が前提である。",
+      "start": 498.562,
+      "end": 505.859
+    },
+    {
+      "text": "引用 起動失敗と遅延: 起動時に全カタログを取るため 1 台でも遅いと全体が遅れる。",
+      "start": 506.359,
+      "end": 513.727
+    },
+    {
+      "text": "実測 即終了するコマンドは Broken pipe で終了コード 1 によりマウントに失敗した。",
+      "start": 513.977,
+      "end": 520.357
+    },
+    {
+      "text": "引用 名前やスキーマは再マウントまで固定: 名前やスキーマはマウントし直すまで変わらず、リソースは最長 30 秒のキャッシュで取り直す。",
+      "start": 520.857,
+      "end": 531.404
+    },
+    {
+      "text": "実測 OpenAI Docs MCP は listChanged: true を返したが、README は名前の更新に再マウントを求める。",
+      "start": 531.654,
+      "end": 540.288
+    },
+    {
+      "text": "引用 Linux 専用: ビルドも実行も Linux 前提である。",
+      "start": 540.788,
+      "end": 545.357
+    },
+    {
+      "text": "実測 macOS では Docker の Linux コンテナで動かした。",
+      "start": 545.607,
+      "end": 549.992
+    },
+    {
+      "text": "未確認 macOS 直接実行は試していない。",
+      "start": 550.242,
+      "end": 553.582
+    },
+    {
+      "text": "引用 時間切れとゲスト権限: 5 秒で取り消してもサーバー側が変わっている可能性があり、virtio-fs ではツールを実行できるゲストのプロセスがバックエンドの資格情報で動ける。",
+      "start": 554.082,
+      "end": 567.562
+    },
+    {
+      "text": "未確認 virtio-fs と QEMU、認証付き HTTP、キャッシュ・購読、5 秒タイムアウト、上限到達、cargo test、LLM エージェント利用、トークン数計測、macOS 直接実行は未検証である。",
+      "start": 568.062,
+      "end": 584.048
+    },
+    {
+      "text": "今後の展望",
+      "start": 584.548,
+      "end": 586.205
+    },
+    {
+      "text": "2026 年 12 月 13 日時点でコミットは 2026 年 12 月 1 日 UTC の 1 本のみで、リリースタグは無く、Cargo.toml の版は 0.1.0、公開ロードマップも見つかっていない。",
+      "start": 586.905,
+      "end": 602.611
+    }
+  ]
+}

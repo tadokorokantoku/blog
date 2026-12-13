@@ -1,0 +1,1241 @@
+<style>
+.dd-article {
+  color: var(--fg);
+  line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.dd-article * {
+  box-sizing: border-box;
+}
+.dd-article h2 {
+  margin: 2.2rem 0 0.9rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 1.35rem;
+  line-height: 1.4;
+}
+.dd-article h2:first-of-type {
+  margin-top: 0.5rem;
+}
+.dd-article h3 {
+  margin: 1.5rem 0 0.65rem;
+  font-size: 1.08rem;
+  line-height: 1.45;
+}
+.dd-article p {
+  margin: 0.75rem 0;
+}
+.dd-article ul,
+.dd-article ol {
+  margin: 0.75rem 0;
+  padding-left: 1.4rem;
+}
+.dd-article li {
+  margin: 0.4rem 0;
+}
+.dd-article a {
+  color: var(--accent);
+}
+.dd-article :not(pre) > code {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+  font-size: 0.88em;
+}
+.dd-article pre {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+  overflow-x: auto;
+  max-width: 100%;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  margin: 0.9rem 0;
+}
+.dd-article pre code {
+  color: var(--fg);
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: inherit;
+}
+.dd-article details {
+  margin: 0.75rem 0 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--code-bg);
+  padding: 0.5rem 0.85rem;
+}
+.dd-article details summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.dd-article details pre {
+  margin-top: 0.65rem;
+  margin-bottom: 0.25rem;
+  background: var(--bg);
+}
+.dd-article .dd-tag {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.3;
+  padding: 0.1em 0.45em;
+  border-radius: 4px;
+  margin-right: 0.4em;
+  vertical-align: 0.08em;
+  border: 1px solid var(--border);
+}
+.dd-article .dd-tag-obs {
+  color: var(--dd-ok);
+  background: color-mix(in srgb, var(--dd-ok) 14%, transparent);
+  border-color: color-mix(in srgb, var(--dd-ok) 45%, transparent);
+}
+.dd-article .dd-tag-doc {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.dd-article .dd-tag-un {
+  color: var(--dd-warn);
+  background: color-mix(in srgb, var(--dd-warn) 14%, transparent);
+  border-color: color-mix(in srgb, var(--dd-warn) 45%, transparent);
+}
+.dd-article .dd-fig {
+  margin: 1.4rem 0;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--code-bg);
+  max-width: 100%;
+}
+.dd-article .dd-fig figcaption {
+  margin-top: 0.85rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.dd-article .dd-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* 図: サーバー要素とマウント先対応図（HTML/CSS） */
+.dd-article .dd-map {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+.dd-article .dd-map-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1.5rem minmax(0, 1.25fr);
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--muted);
+  padding: 0 0.25rem;
+}
+.dd-article .dd-map-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1.5rem minmax(0, 1.25fr);
+  gap: 0.5rem;
+  align-items: center;
+}
+.dd-article .dd-map-src,
+.dd-article .dd-map-dst {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.55rem 0.7rem;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  min-width: 0;
+}
+.dd-article .dd-map-src strong {
+  display: block;
+  font-size: 0.86rem;
+  margin-bottom: 0.15rem;
+}
+.dd-article .dd-map-sub {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.dd-article .dd-map-dst-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.dd-article .dd-map-arrow {
+  text-align: center;
+  font-weight: 700;
+  color: var(--muted);
+  font-size: 1rem;
+}
+.dd-article .dd-map-accent .dd-map-src,
+.dd-article .dd-map-accent .dd-map-dst {
+  border-color: var(--accent);
+}
+.dd-article .dd-map-accent .dd-map-src strong,
+.dd-article .dd-map-accent .dd-map-arrow {
+  color: var(--accent);
+}
+.dd-article .dd-map-warn {
+  margin-top: 0.2rem;
+  background: var(--bg);
+  border: 1.5px solid var(--dd-warn);
+  border-radius: 8px;
+  padding: 0.6rem 0.75rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+.dd-article .dd-map-warn-title {
+  display: block;
+  font-weight: 700;
+  color: var(--dd-warn);
+  margin-bottom: 0.15rem;
+}
+
+/* 図1: 横棒グラフ */
+.dd-article .dd-bar-chart {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.9rem;
+}
+.dd-article .dd-bar-item {
+  margin-bottom: 0.9rem;
+}
+.dd-article .dd-bar-item:last-of-type {
+  margin-bottom: 0.5rem;
+}
+.dd-article .dd-bar-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 0.6rem;
+  font-size: 0.88rem;
+  margin-bottom: 0.35rem;
+}
+.dd-article .dd-bar-name {
+  font-weight: 700;
+}
+.dd-article .dd-bar-val {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.dd-article .dd-bar-track {
+  position: relative;
+  height: 22px;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.dd-article .dd-bar-grid {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--border);
+  pointer-events: none;
+}
+.dd-article .dd-bar-fill {
+  position: relative;
+  height: 100%;
+  border-radius: 3px;
+}
+.dd-article .dd-bar-warn {
+  background: var(--dd-warn);
+}
+.dd-article .dd-bar-mid {
+  background: color-mix(in srgb, var(--fg) 48%, transparent);
+}
+.dd-article .dd-bar-accent {
+  background: var(--accent);
+}
+.dd-article .dd-axis {
+  position: relative;
+  height: 1.5rem;
+  margin-top: 0.45rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.dd-article .dd-tick {
+  position: absolute;
+  top: 0.25rem;
+  white-space: nowrap;
+}
+.dd-article .dd-tick-0 {
+  left: 0%;
+}
+.dd-article .dd-tick-25 {
+  left: 25%;
+  transform: translateX(-50%);
+}
+.dd-article .dd-tick-50 {
+  left: 50%;
+  transform: translateX(-50%);
+}
+.dd-article .dd-tick-75 {
+  left: 75%;
+  transform: translateX(-50%);
+}
+.dd-article .dd-tick-100 {
+  left: 100%;
+  transform: translateX(-100%);
+}
+
+/* 図3: 動くステップ図 */
+.dd-article .dd-step-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.85rem;
+}
+.dd-article .dd-step-tab {
+  cursor: pointer;
+  padding: 0.35rem 0.65rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.dd-article .dd-step-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin-bottom: 0.85rem;
+}
+.dd-article .dd-step-box {
+  display: block;
+  cursor: pointer;
+  padding: 0.6rem 0.65rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+.dd-article .dd-step-num {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 0.15rem;
+}
+.dd-article .dd-step-title {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.dd-article .dd-step-panels {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.8rem 0.9rem;
+}
+.dd-article .dd-step-detail {
+  display: none;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+.dd-article .dd-step-detail-head {
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 0.25rem;
+}
+.dd-article #dd-s1:checked ~ .dd-step-tabs label[for="dd-s1"],
+.dd-article #dd-s2:checked ~ .dd-step-tabs label[for="dd-s2"],
+.dd-article #dd-s3:checked ~ .dd-step-tabs label[for="dd-s3"],
+.dd-article #dd-s4:checked ~ .dd-step-tabs label[for="dd-s4"],
+.dd-article #dd-s5:checked ~ .dd-step-tabs label[for="dd-s5"],
+.dd-article #dd-s6:checked ~ .dd-step-tabs label[for="dd-s6"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+.dd-article #dd-s1:checked ~ .dd-step-grid label[for="dd-s1"],
+.dd-article #dd-s2:checked ~ .dd-step-grid label[for="dd-s2"],
+.dd-article #dd-s3:checked ~ .dd-step-grid label[for="dd-s3"],
+.dd-article #dd-s4:checked ~ .dd-step-grid label[for="dd-s4"],
+.dd-article #dd-s5:checked ~ .dd-step-grid label[for="dd-s5"],
+.dd-article #dd-s6:checked ~ .dd-step-grid label[for="dd-s6"] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--bg));
+}
+.dd-article #dd-s1:checked ~ .dd-step-grid label[for="dd-s1"] .dd-step-num,
+.dd-article #dd-s2:checked ~ .dd-step-grid label[for="dd-s2"] .dd-step-num,
+.dd-article #dd-s3:checked ~ .dd-step-grid label[for="dd-s3"] .dd-step-num,
+.dd-article #dd-s4:checked ~ .dd-step-grid label[for="dd-s4"] .dd-step-num,
+.dd-article #dd-s5:checked ~ .dd-step-grid label[for="dd-s5"] .dd-step-num,
+.dd-article #dd-s6:checked ~ .dd-step-grid label[for="dd-s6"] .dd-step-num {
+  color: var(--accent);
+}
+.dd-article #dd-s1:checked ~ .dd-step-panels .dd-dp-1,
+.dd-article #dd-s2:checked ~ .dd-step-panels .dd-dp-2,
+.dd-article #dd-s3:checked ~ .dd-step-panels .dd-dp-3,
+.dd-article #dd-s4:checked ~ .dd-step-panels .dd-dp-4,
+.dd-article #dd-s5:checked ~ .dd-step-panels .dd-dp-5,
+.dd-article #dd-s6:checked ~ .dd-step-panels .dd-dp-6 {
+  display: block;
+}
+
+/* 図4: リクエストログの時系列アニメーション */
+.dd-article .dd-tl-controls {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 0.6rem;
+}
+.dd-article .dd-tl-toggle {
+  cursor: pointer;
+  display: inline-block;
+  padding: 0.3rem 0.7rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.dd-article .dd-tl-toggle-on {
+  display: none;
+}
+.dd-article #dd-tl-pause:checked ~ .dd-tl-controls .dd-tl-toggle {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, var(--bg));
+}
+.dd-article #dd-tl-pause:checked ~ .dd-tl-controls .dd-tl-toggle-off {
+  display: none;
+}
+.dd-article #dd-tl-pause:checked ~ .dd-tl-controls .dd-tl-toggle-on {
+  display: inline;
+}
+.dd-article .dd-tl-bar-wrap {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.75rem 0.85rem;
+  margin-bottom: 0.75rem;
+}
+.dd-article .dd-tl-track {
+  position: relative;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.dd-article .dd-tl-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  border-radius: 999px;
+  animation: dd-prog-anim 9s linear infinite;
+}
+.dd-article .dd-tl-scale {
+  position: relative;
+  height: 1.4rem;
+  margin-top: 0.35rem;
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+.dd-article .dd-tl-mark {
+  position: absolute;
+  top: 0;
+  white-space: nowrap;
+}
+.dd-article .dd-tl-m1 {
+  left: 0%;
+}
+.dd-article .dd-tl-m2 {
+  left: 33.33%;
+}
+.dd-article .dd-tl-m3 {
+  left: 66.67%;
+}
+.dd-article .dd-tl-m4 {
+  left: 100%;
+  transform: translateX(-100%);
+}
+.dd-article .dd-tl-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+.dd-article .dd-tl-card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  padding: 0.7rem;
+  font-size: 0.85rem;
+}
+.dd-article .dd-tl-card-1 {
+  animation: dd-s1-anim 9s linear infinite;
+}
+.dd-article .dd-tl-card-2 {
+  animation: dd-s2-anim 9s linear infinite;
+}
+.dd-article .dd-tl-card-3 {
+  animation: dd-s3-anim 9s linear infinite;
+}
+.dd-article .dd-tl-step-badge {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 0.25rem;
+}
+.dd-article .dd-tl-card-title {
+  font-weight: 700;
+  margin-bottom: 0.45rem;
+  line-height: 1.35;
+}
+.dd-article .dd-tl-item {
+  border-left: 3px solid var(--accent);
+  background: var(--code-bg);
+  padding: 0.35rem 0.5rem;
+  border-radius: 0 4px 4px 0;
+  margin-top: 0.4rem;
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+.dd-article .dd-tl-item-ok {
+  border-left-color: var(--dd-ok);
+}
+.dd-article .dd-tl-item-ng {
+  border-left-color: var(--dd-ng);
+}
+.dd-article #dd-tl-pause:checked ~ .dd-tl-bar-wrap .dd-tl-fill {
+  animation: none;
+  width: 100%;
+}
+.dd-article #dd-tl-pause:checked ~ .dd-tl-cards .dd-tl-card {
+  animation: none;
+  opacity: 1;
+  border-color: var(--accent);
+}
+@keyframes dd-prog-anim {
+  0% { width: 0%; }
+  33.33% { width: 33.33%; }
+  66.67% { width: 66.67%; }
+  100% { width: 100%; }
+}
+@keyframes dd-s1-anim {
+  0%, 33.32% {
+    opacity: 1;
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 10%, var(--bg));
+  }
+  33.33%, 100% {
+    opacity: 0.48;
+    border-color: var(--border);
+    background: var(--bg);
+  }
+}
+@keyframes dd-s2-anim {
+  0%, 33.32% {
+    opacity: 0.48;
+    border-color: var(--border);
+    background: var(--bg);
+  }
+  33.33%, 66.66% {
+    opacity: 1;
+    border-color: var(--dd-ok);
+    background: color-mix(in srgb, var(--dd-ok) 10%, var(--bg));
+  }
+  66.67%, 100% {
+    opacity: 0.48;
+    border-color: var(--border);
+    background: var(--bg);
+  }
+}
+@keyframes dd-s3-anim {
+  0%, 66.66% {
+    opacity: 0.48;
+    border-color: var(--border);
+    background: var(--bg);
+  }
+  66.67%, 100% {
+    opacity: 1;
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 10%, var(--bg));
+  }
+}
+
+/* 図5: 複数サーバー統合図（HTML/CSS） */
+.dd-article .dd-merge {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1.5rem minmax(0, 1.2fr);
+  gap: 0.65rem;
+  align-items: center;
+}
+.dd-article .dd-merge-sources {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  min-width: 0;
+}
+.dd-article .dd-merge-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.65rem 0.75rem;
+  font-size: 0.84rem;
+  min-width: 0;
+}
+.dd-article .dd-merge-title {
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+.dd-article .dd-merge-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.dd-article .dd-merge-warn {
+  color: var(--dd-warn);
+}
+.dd-article .dd-merge-ok {
+  color: var(--dd-ok);
+  font-weight: 700;
+}
+.dd-article .dd-merge-arrow {
+  text-align: center;
+  font-weight: 700;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+.dd-article .dd-merge-sub {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-bottom: 0.45rem;
+}
+.dd-article .dd-merge-group {
+  background: var(--code-bg);
+  border-radius: 6px;
+  padding: 0.5rem 0.65rem;
+  margin-top: 0.45rem;
+}
+.dd-article .dd-merge-group-warn {
+  border: 1.5px solid var(--dd-warn);
+}
+.dd-article .dd-merge-group-ok {
+  border: 1.5px solid var(--dd-ok);
+}
+.dd-article .dd-merge-group-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+/* 比較表 */
+.dd-article .dd-table-wrap {
+  overflow-x: auto;
+  max-width: 100%;
+  margin: 1rem 0;
+}
+.dd-article .dd-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+.dd-article .dd-table th,
+.dd-article .dd-table td {
+  border: 1px solid var(--border);
+  padding: 0.65rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+.dd-article .dd-table th {
+  background: var(--code-bg);
+  font-weight: 700;
+}
+.dd-article .dd-table tr.dd-row-main td {
+  background: color-mix(in srgb, var(--accent) 8%, var(--bg));
+}
+
+@media (max-width: 480px) {
+  .dd-article .dd-tick-25,
+  .dd-article .dd-tick-75 {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .dd-article .dd-map-head {
+    display: none;
+  }
+  .dd-article .dd-map-row {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .dd-article .dd-map-arrow {
+    transform: rotate(90deg);
+    line-height: 1;
+  }
+  .dd-article .dd-merge {
+    grid-template-columns: 1fr;
+    gap: 0.4rem;
+  }
+  .dd-article .dd-merge-arrow {
+    transform: rotate(90deg);
+    line-height: 1;
+  }
+  .dd-article .dd-step-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dd-article .dd-tl-cards {
+    grid-template-columns: 1fr;
+  }
+  .dd-article .dd-table,
+  .dd-article .dd-table thead,
+  .dd-article .dd-table tbody,
+  .dd-article .dd-table th,
+  .dd-article .dd-table td,
+  .dd-article .dd-table tr {
+    display: block;
+    width: 100%;
+  }
+  .dd-article .dd-table {
+    border: none;
+    background: transparent;
+  }
+  .dd-article .dd-table thead {
+    display: none;
+  }
+  .dd-article .dd-table tr {
+    margin-bottom: 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    overflow: hidden;
+  }
+  .dd-article .dd-table td {
+    border: none;
+    border-bottom: 1px solid var(--border);
+    padding: 0.55rem 0.75rem;
+  }
+  .dd-article .dd-table td:last-child {
+    border-bottom: none;
+  }
+  .dd-article .dd-table td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 0.15rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dd-article .dd-step-tab,
+  .dd-article .dd-step-box {
+    transition: none;
+  }
+  .dd-article .dd-step-tabs {
+    display: none;
+  }
+  .dd-article .dd-step-box {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 10%, var(--bg));
+  }
+  .dd-article .dd-step-detail {
+    display: block;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .dd-article .dd-step-detail:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  .dd-article .dd-tl-controls {
+    display: none;
+  }
+  .dd-article .dd-tl-fill {
+    animation: none;
+    width: 100%;
+  }
+  .dd-article .dd-tl-card {
+    animation: none;
+    opacity: 1;
+    border-color: var(--accent);
+  }
+}
+</style>
+
+<h2>これはどういうものか</h2>
+
+<p><span class="dd-tag dd-tag-doc">引用</span> <code>openai/mcpfs</code> は 1 台以上の MCP サーバーを読み取り専用ファイルシステムとして見せる OpenAI の開発者向けデモである。Linux の FUSE でローカルにマウントするか、vhost-user virtio-fs で Linux ゲストへ渡す。本番向けではなく信頼できるサーバー専用である。</p>
+
+<p>2026 年 12 月 1 日 UTC 作成で、検証コミット <code>48b359f59fb58b7d679594d42dadaa205fd2e62c</code> の 1 本のみ・タグ無しの Apache-2.0 Rust 実装である。2026 年 12 月 13 日時点で版は 0.1.0、スターは 3,869 である。</p>
+
+<p><span class="dd-tag dd-tag-doc">引用</span> <code>mcpfs-fusefs</code>、<code>mcpfs-virtiofs</code>、<code>mcpfs</code> の 3 バイナリ構成で Linux 前提である。中身があるときだけ <code>resources/</code>、<code>skills/</code>、<code>tools/</code> が現れ、直下に <code>search</code> を置く。ツールは実行可能な Bash スクリプトである。</p>
+
+<figure class="dd-fig">
+  <div class="dd-map">
+    <div class="dd-map-head">
+      <span>MCP サーバー側の要素</span>
+      <span aria-hidden="true"></span>
+      <span>マウント先 tree の例</span>
+    </div>
+    <div class="dd-map-row">
+      <div class="dd-map-src"><strong>リソース</strong><span class="dd-map-sub"><code>foo://a/b/c</code></span></div>
+      <div class="dd-map-arrow" aria-hidden="true">→</div>
+      <div class="dd-map-dst"><code>resources/foo/a/b/c</code></div>
+    </div>
+    <div class="dd-map-row">
+      <div class="dd-map-src"><strong>スキル</strong><span class="dd-map-sub"><code>demo</code> と付属ファイル</span></div>
+      <div class="dd-map-arrow" aria-hidden="true">→</div>
+      <div class="dd-map-dst dd-map-dst-list">
+        <code>resources/skill/demo/SKILL.md</code>
+        <code>skills/demo/SKILL.md</code>
+        <code>skills/demo/references/guide.txt</code>
+      </div>
+    </div>
+    <div class="dd-map-row dd-map-accent">
+      <div class="dd-map-src"><strong>ツール</strong><span class="dd-map-sub"><code>do_stuff</code></span></div>
+      <div class="dd-map-arrow" aria-hidden="true">→</div>
+      <div class="dd-map-dst"><code>tools/do_stuff</code></div>
+    </div>
+    <div class="dd-map-row">
+      <div class="dd-map-src"><strong>カタログ</strong><span class="dd-map-sub">名前と説明の一覧</span></div>
+      <div class="dd-map-arrow" aria-hidden="true">→</div>
+      <div class="dd-map-dst"><code>search</code></div>
+    </div>
+    <div class="dd-map-warn">
+      <span class="dd-map-warn-title">対応物が無い MCP 機能</span>
+      プロンプト、サンプリング、対話式の elicitation、対話式の OAuth はマウント先に現れない。
+    </div>
+  </div>
+  <figcaption>README の例に基づく対応図。対応する機能は右のパスへ写像され、下段の対話機能などはマウント先に現れない。</figcaption>
+</figure>
+
+<p><span class="dd-tag dd-tag-obs">実測</span> 同梱デモ <code>./examples/fuse-single/run.sh</code> で各ディレクトリと <code>search</code> が並び、<code>tools/do_stuff --foo 7</code> で <code>{"foo":7}</code> が出た。名前に <code>/</code> を含むツールは <code>tools/bad%2Ftool</code> へパーセント符号化された。</p>
+
+<pre><code>resources
+search
+skills
+tools
+tools/bad%2Ftool
+tools/do_stuff
+tools/fail
+tools/lookup
+tools/result_format
+tools/rpc_error
+foo://a/b/c</code></pre>
+
+<details>
+  <summary>出力（ビルドの行を除く）</summary>
+  <pre><code>resources
+search
+skills
+tools
+tools/bad%2Ftool
+tools/do_stuff
+tools/fail
+tools/lookup
+tools/result_format
+tools/rpc_error
+foo://a/b/c
+---
+name: demo
+description: Fixture skill
+---
+# Demo
+{"foo":7}</code></pre>
+</details>
+
+<h2>これが解決する問題</h2>
+
+<p><span class="dd-tag dd-tag-doc">引用</span> MCP 仕様では <code>tools/list</code> で一覧を得る。Anthropic のブログ「Code execution with MCP: Building more efficient agents」は一括投入のトークン消費を指摘し、1 ツール 1 ファイルの木構造で 150,000 から 2,000 へ約 98.7% 減った例を挙げるが、これは Anthropic 側の値である。</p>
+
+<p><span class="dd-tag dd-tag-obs">実測</span> macOS から Docker Desktop の Linux コンテナへ <code>/dev/fuse</code> を渡し、<code>cargo build --workspace --locked --release</code> は 26.79 秒で 3 バイナリを生成した。</p>
+
+<p><span class="dd-tag dd-tag-obs">実測</span> 実験 B の 3 引数・200 ツール偽サーバーでは、<code>tools/list</code> 89,151 バイトに対し <code>ls</code> が 3,525 バイト、<code>search</code> と <code>--help</code> の計 900 バイトは約 1.0% だった。</p>
+
+<figure class="dd-fig">
+  <div class="dd-bar-chart">
+    <div class="dd-bar-item">
+      <div class="dd-bar-head">
+        <span class="dd-bar-name">通常の tools/list 全件</span>
+        <span class="dd-bar-val">89,151 バイト・100%</span>
+      </div>
+      <div class="dd-bar-track">
+        <div class="dd-bar-grid" style="left:25%"></div>
+        <div class="dd-bar-grid" style="left:50%"></div>
+        <div class="dd-bar-grid" style="left:75%"></div>
+        <div class="dd-bar-fill dd-bar-warn" style="width:100%"></div>
+      </div>
+    </div>
+    <div class="dd-bar-item">
+      <div class="dd-bar-head">
+        <span class="dd-bar-name">mcpfs で ls 一覧のみ</span>
+        <span class="dd-bar-val">3,525 バイト・約 4.0%</span>
+      </div>
+      <div class="dd-bar-track">
+        <div class="dd-bar-grid" style="left:25%"></div>
+        <div class="dd-bar-grid" style="left:50%"></div>
+        <div class="dd-bar-grid" style="left:75%"></div>
+        <div class="dd-bar-fill dd-bar-mid" style="width:3.954%"></div>
+      </div>
+    </div>
+    <div class="dd-bar-item">
+      <div class="dd-bar-head">
+        <span class="dd-bar-name">mcpfs で search と --help の計</span>
+        <span class="dd-bar-val">900 バイト・約 1.0%</span>
+      </div>
+      <div class="dd-bar-track">
+        <div class="dd-bar-grid" style="left:25%"></div>
+        <div class="dd-bar-grid" style="left:50%"></div>
+        <div class="dd-bar-grid" style="left:75%"></div>
+        <div class="dd-bar-fill dd-bar-accent" style="width:1.010%"></div>
+      </div>
+    </div>
+    <div class="dd-axis" aria-hidden="true">
+      <span class="dd-tick dd-tick-0">0</span>
+      <span class="dd-tick dd-tick-25">22,288</span>
+      <span class="dd-tick dd-tick-50">44,576</span>
+      <span class="dd-tick dd-tick-75">66,863</span>
+      <span class="dd-tick dd-tick-100">89,151 B</span>
+    </div>
+  </div>
+  <figcaption>実験 B の 200 ツール環境で最初に見るバイト数の比例比較。<code>search</code> 125 バイトと <code>--help</code> 775 バイトの計 900 バイトは約 1.0% にとどまる。</figcaption>
+</figure>
+
+<pre><code># tools/list result: 200 tools, 89151 bytes
+--- after mount
+requests so far: server/discover initialize notifications/initialized tools/list
+$ ls /tmp/many/tools | wc -l -c
+    200    3525
+$ /tmp/many/search --tools 'billing_create' | wc -l -c
+      5     125
+$ /tmp/many/tools/billing_create_096 --help | wc -c
+775
+--- after ls, search, --help
+requests so far: server/discover initialize notifications/initialized tools/list</code></pre>
+
+<details>
+  <summary>ログ全文</summary>
+  <pre><code># tools/list result: 200 tools, 89151 bytes
+--- after mount
+requests so far: server/discover initialize notifications/initialized tools/list
+$ ls /tmp/many/tools | wc -l -c
+    200    3525
+$ ls /tmp/many/tools | head -3
+analytics_create_021
+analytics_create_061
+analytics_create_101
+$ /tmp/many/search --tools 'billing_create' | wc -l -c
+      5     125
+$ /tmp/many/search --tools 'billing_create' | head -3
+tools/billing_create_016
+tools/billing_create_056
+tools/billing_create_096
+$ /tmp/many/tools/billing_create_096 --help | wc -c
+775
+--- after ls, search, --help
+requests so far: server/discover initialize notifications/initialized tools/list
+$ /tmp/many/tools/billing_create_096 --workspace w1 --limit 5
+{"args":{"limit":5,"workspace":"w1"},"items":[],"tool":"billing_create_096"}
+[exit 0]
+$ /tmp/many/tools/billing_create_096 --limit 5
+{"content":[{"type":"text","text":"workspace is required"}],"isError":true}
+[exit 1]
+--- after 2 tool calls
+requests so far: server/discover initialize notifications/initialized tools/list tools/call billing_create_096 tools/call billing_create_096</code></pre>
+</details>
+
+<p><span class="dd-tag dd-tag-obs">実測</span> <code>ls</code>・<code>search</code>・<code>--help</code> 中の新規リクエストは 0 本だった。公開の OpenAI Docs MCP の直接 <code>tools/list</code> も 5 ツールで 3,079 バイトだった。89,151 バイトは自作サーバーの値でツール数や説明の長さで変わる。<span class="dd-tag dd-tag-un">未確認</span> トークン数は数えていない。</p>
+
+<h2>詳細な仕組み</h2>
+
+<h3 id="dd-sec-mount-search">カタログ取得と検索の仕組み</h3>
+
+<p><span class="dd-tag dd-tag-doc">引用</span> マウント時にサーバーごとに 1 回カタログを取り写しを持つ。更新は再マウントで行う。<code>search</code> は手元の写しを大小文字の区別なく部分一致検索して通信せず、0 件でも成功する。</p>
+
+<p><span class="dd-tag dd-tag-obs">実測</span> OpenAI Docs MCP は約 0.48 秒でマウントでき、<code>tools</code> と <code>search</code> のみ読み取り・実行権限で見え、<code>fusermount3 -u</code> でアンマウントすると、デーモンは終了コード 0 で終わった。<code>search 'spec'</code> は 3 件、<code>--tools 'OpenAPI'</code> は 2 件を返した。<code>fetch_openai_doc</code> の一致箇所は説明文中の語と読めるが、どの語かまでは <span class="dd-tag dd-tag-un">未確認</span> である。</p>
+
+<pre><code>$ /tmp/openai-docs/search 'spec'
+tools/fetch_openai_doc
+tools/get_openapi_spec
+tools/list_api_endpoints
+$ /tmp/openai-docs/search --tools 'OpenAPI'
+tools/get_openapi_spec
+tools/list_api_endpoints</code></pre>
+
+<figure class="dd-fig">
+  <input type="checkbox" id="dd-tl-pause" class="dd-sr">
+  <div class="dd-tl-controls">
+    <label for="dd-tl-pause" class="dd-tl-toggle">
+      <span class="dd-tl-toggle-off">一時停止して全ステップを表示</span>
+      <span class="dd-tl-toggle-on">アニメーションを再開</span>
+    </label>
+  </div>
+  <div class="dd-tl-bar-wrap">
+    <div class="dd-tl-track">
+      <div class="dd-tl-fill"></div>
+    </div>
+    <div class="dd-tl-scale" aria-hidden="true">
+      <span class="dd-tl-mark dd-tl-m1">ステップ 1</span>
+      <span class="dd-tl-mark dd-tl-m2">ステップ 2</span>
+      <span class="dd-tl-mark dd-tl-m3">ステップ 3</span>
+      <span class="dd-tl-mark dd-tl-m4">完了</span>
+    </div>
+  </div>
+  <div class="dd-tl-cards">
+    <div class="dd-tl-card dd-tl-card-1">
+      <span class="dd-tl-step-badge">ステップ 1</span>
+      <div class="dd-tl-card-title">マウント時の初期取得</div>
+      <div class="dd-tl-item"><code>server/discover</code></div>
+      <div class="dd-tl-item"><code>initialize</code> と <code>notifications/initialized</code></div>
+      <div class="dd-tl-item"><code>tools/list</code> の計 4 本</div>
+    </div>
+    <div class="dd-tl-card dd-tl-card-2">
+      <span class="dd-tl-step-badge">ステップ 2</span>
+      <div class="dd-tl-card-title">探索と定義確認</div>
+      <div class="dd-tl-item dd-tl-item-ok"><code>ls</code>・<code>search</code>・<code>--help</code> 中は新規 0 本</div>
+    </div>
+    <div class="dd-tl-card dd-tl-card-3">
+      <span class="dd-tl-step-badge">ステップ 3</span>
+      <div class="dd-tl-card-title">ツール 2 回実行</div>
+      <div class="dd-tl-item dd-tl-item-ok">1 回目 <code>tools/call</code> は exit 0</div>
+      <div class="dd-tl-item dd-tl-item-ng">2 回目 <code>tools/call</code> は <code>isError</code> で exit 1</div>
+    </div>
+  </div>
+  <figcaption>実験 B のリクエスト推移 3 ステップ図。進行バーに同期してカードが光り、探索中は通信せず実行時だけ <code>tools/call</code> が飛ぶ。</figcaption>
+</figure>
+
+<h3 id="dd-sec-abi">ツールの実体と呼び出し ABI</h3>
+
+<p><span class="dd-tag dd-tag-obs">実測</span> ツールは Bash スクリプトで <code>head -c 600</code> で先頭コメント、<code>--help</code> で <code>INPUT SCHEMA</code> まで出る。<span class="dd-tag dd-tag-doc">引用</span> 実行時は <code>APPEND</code>・<code>RUN</code>・<code>NEXT</code> の <code>ioctl</code> を使う Invocation ABI で動き、読むだけでは実行されず、実行ごとに 1 本のリクエストを送る。<span class="dd-tag dd-tag-obs">実測</span> <code>ls</code>・<code>search</code>・<code>--help</code> の間にリクエストは無かった。2 回実行して <code>tools/call</code> が 2 本送られた。</p>
+
+<figure class="dd-fig">
+  <input type="radio" name="dd-step-flow" id="dd-s1" class="dd-sr" checked>
+  <input type="radio" name="dd-step-flow" id="dd-s2" class="dd-sr">
+  <input type="radio" name="dd-step-flow" id="dd-s3" class="dd-sr">
+  <input type="radio" name="dd-step-flow" id="dd-s4" class="dd-sr">
+  <input type="radio" name="dd-step-flow" id="dd-s5" class="dd-sr">
+  <input type="radio" name="dd-step-flow" id="dd-s6" class="dd-sr">
+  <div class="dd-step-tabs">
+    <label for="dd-s1" class="dd-step-tab">ステップ 1</label>
+    <label for="dd-s2" class="dd-step-tab">ステップ 2</label>
+    <label for="dd-s3" class="dd-step-tab">ステップ 3</label>
+    <label for="dd-s4" class="dd-step-tab">ステップ 4</label>
+    <label for="dd-s5" class="dd-step-tab">ステップ 5</label>
+    <label for="dd-s6" class="dd-step-tab">ステップ 6</label>
+  </div>
+  <div class="dd-step-grid">
+    <label for="dd-s1" class="dd-step-box">
+      <span class="dd-step-num">ステップ 1</span>
+      <span class="dd-step-title">シェルで実行</span>
+    </label>
+    <label for="dd-s2" class="dd-step-box">
+      <span class="dd-step-num">ステップ 2</span>
+      <span class="dd-step-title">Bash 分解と JSON 化</span>
+    </label>
+    <label for="dd-s3" class="dd-step-box">
+      <span class="dd-step-num">ステップ 3</span>
+      <span class="dd-step-title">ioctl APPEND</span>
+    </label>
+    <label for="dd-s4" class="dd-step-box">
+      <span class="dd-step-num">ステップ 4</span>
+      <span class="dd-step-title">RUN と tools/call</span>
+    </label>
+    <label for="dd-s5" class="dd-step-box">
+      <span class="dd-step-num">ステップ 5</span>
+      <span class="dd-step-title">ioctl NEXT で読込</span>
+    </label>
+    <label for="dd-s6" class="dd-step-box">
+      <span class="dd-step-num">ステップ 6</span>
+      <span class="dd-step-title">標準出力と終了コード</span>
+    </label>
+  </div>
+  <div class="dd-step-panels">
+    <div class="dd-step-detail dd-dp-1">
+      <div class="dd-step-detail-head">ステップ 1: シェルから <code>tools/x --a 1</code> を実行</div>
+      実行権限 <code>-r-x</code> の Bash スクリプトとして起動される。
+    </div>
+    <div class="dd-step-detail dd-dp-2">
+      <div class="dd-step-detail-head">ステップ 2: Bash がオプションを分解し <code>mcpfs</code> が JSON 化</div>
+      Bash 組み込みコマンドがヘルプと引数を処理し、同一マシンの <code>mcpfs</code> が 1 つの JSON へまとめてツールを読み取り専用で開く。
+    </div>
+    <div class="dd-step-detail dd-dp-3">
+      <div class="dd-step-detail-head">ステップ 3: <code>ioctl APPEND</code> で引数を転送</div>
+      先頭 4 バイトにリトルエンディアンの長さを添え、最大 4,092 バイトずつ計 8 MiB まで JSON を渡す。
+    </div>
+    <div class="dd-step-detail dd-dp-4">
+      <div class="dd-step-detail-head">ステップ 4: <code>ioctl RUN</code> でデーモンが <code>tools/call</code> を送信</div>
+      デーモンは inode でツールを決め、引数を確定して 1 回呼ぶ。戻り値 1 は JSON 成功、2 はエラー、3 はテキストの JSON 文字列を示す。
+    </div>
+    <div class="dd-step-detail dd-dp-5">
+      <div class="dd-step-detail-head">ステップ 5: <code>ioctl NEXT</code> で結果の塊を受信</div>
+      結果の続きを塊ずつ読み込み、長さ 0 で読み出しを終える。
+    </div>
+    <div class="dd-step-detail dd-dp-6">
+      <div class="dd-step-detail-head">ステップ 6: 標準出力と終了コードを返却</div>
+      結果は標準出力へ出る。ツールエラー、プロトコルエラー、入力誤りは 0 以外の終了コードになる。
+    </div>
+  </div>
+  <figcaption>ツールを 1 回呼び出す Invocation ABI の 6 ステップ図。ステップを選ぶと対応する説明が下に切り替わり、動きを減らす設定では全ステップの説明が一覧で並ぶ。</figcaption>
+</figure>
+
+<h3 id="dd-sec-args-errors">引数の型検査・エラー・出力形式</h3>
+
+<p><span class="dd-tag dd-tag-doc">引用</span> 引数は名前付きオプション、標準入力 JSON、引数 JSON の 3 通りがあり、数値や配列などは JSON 値で渡す。試したのは名前付きオプションのみで他は <span class="dd-tag dd-tag-un">未確認</span> である。<span class="dd-tag dd-tag-obs">実測</span> 必須 <code>--query</code> 欠落は <code>isError: true</code> と終了コード 1、<code>--limit=abc</code> は送信前に <code>mcpfs-fusefs</code> が型エラーで止めた。書き込みは <code>Read-only file system</code> で拒否された。</p>
+
+<pre><code>$ /tmp/openai-docs/tools/search_openai_docs --limit=1
+{"resultType":"complete","content":[{"type":"text","text":"Input validation error: Invalid arguments for tool search_openai_docs: query: Invalid input: expected string, received undefined"}],"isError":true,"_meta":{"io.modelcontextprotocol/serverInfo":{"name":"openai-docs-mcp","version":"1.0.0"}}}
+[exit 1]
+$ /tmp/openai-docs/tools/search_openai_docs --limit=abc --query x
+mcpfs-fusefs: --limit expects a JSON value of type integer
+[exit 1]</code></pre>
+
+<p><span class="dd-tag dd-tag-doc">引用</span> 出力は <code>structuredContent</code> があれば <code>null</code> も含め出し、無ければ <code>content</code> 配列を返す。<code>content</code> が注釈の無いテキストの塊 1 つなら本文をそのまま出す。<span class="dd-tag dd-tag-obs">実測</span> 実験 B は <code>structuredContent</code> が 1 行で出た。OpenAI Docs MCP では <code>--pretty</code> を付けても 1 行で出ており、注釈の無いテキストの塊 1 つなら本文をそのまま出すという README の記述と出力の形が合う。<span class="dd-tag dd-tag-un">未確認</span> 内部は確かめていない。</p>
+
+<h3 id="dd-sec-multi">複数サーバーの統合と名前規則</h3>
+
+<p><span class="dd-tag dd-tag-obs">実測</span> 実験 D で <code>crm</code> 3 ツールと <code>erp</code> 4 ツールを <code>--server NAME URI</code> で同時マウントすると、図のとおり重複名にサーバー名が前置され、一意な名前はそのまま配置された。<span class="dd-tag dd-tag-doc">引用</span> 元の情報は xattr で読め、<span class="dd-tag dd-tag-obs">実測</span> <code>list_api_endpoints</code> で <code>getfattr -d -m '^user\.mcp\.'</code> により <code>user.mcp.name</code> などを取得した。</p>
+
+<figure class="dd-fig">
+  <div class="dd-merge">
+    <div class="dd-merge-sources">
+      <div class="dd-merge-box">
+        <div class="dd-merge-title">crm サーバー・3 ツール</div>
+        <div class="dd-merge-list">
+          <code class="dd-merge-warn">billing_list_000</code>
+          <code class="dd-merge-warn">crm_list_001</code>
+          <code class="dd-merge-warn">tickets_list_002</code>
+        </div>
+      </div>
+      <div class="dd-merge-box">
+        <div class="dd-merge-title">erp サーバー・4 ツール</div>
+        <div class="dd-merge-list">
+          <code class="dd-merge-warn">billing_list_000</code>
+          <code class="dd-merge-warn">crm_list_001</code>
+          <code class="dd-merge-warn">tickets_list_002</code>
+          <code class="dd-merge-ok">calendar_list_003</code>
+        </div>
+      </div>
+    </div>
+    <div class="dd-merge-arrow" aria-hidden="true">→</div>
+    <div class="dd-merge-box">
+      <div class="dd-merge-title">統合マウント先 /tmp/mcp</div>
+      <div class="dd-merge-sub"><code>crm/</code>  <code>erp/</code>  <code>search</code></div>
+      <div class="dd-merge-group dd-merge-group-warn">
+        <div class="dd-merge-group-label dd-merge-warn">衝突時はサーバー名を前置</div>
+        <div class="dd-merge-list">
+          <code>tools/crm:billing_list_000</code>
+          <code>tools/crm:crm_list_001</code>
+          <code>tools/crm:tickets_list_002</code>
+          <code>tools/erp:billing_list_000</code>
+          <code>tools/erp:crm_list_001</code>
+          <code>tools/erp:tickets_list_002</code>
+        </div>
+      </div>
+      <div class="dd-merge-group dd-merge-group-ok">
+        <div class="dd-merge-group-label dd-merge-ok">一意なら元の名前のまま</div>
+        <code>tools/calendar_list_003</code>
+      </div>
+    </div>
+  </div>
+  <figcaption>実験 D で <code>crm</code> と <code>erp</code> を統合した名前解決。重複ツールには接頭辞が付き、一意な <code>calendar_list_003</code> はそのまま配置される。</figcaption>
+</figure>
+
+<h3 id="dd-sec-limits">上限・キャッシュ・タイムアウト・認証・virtio-fs</h3>
+
+<p><span class="dd-tag dd-tag-doc">引用</span> 上限は 262,144 ノード・カタログ 64 MiB・ヘルプ 64 KiB、リソースキャッシュは最大 30 秒でツール実行時に消去、5 秒無応答で取り消しを始める。ベアラートークンは <code>MCPFS_BEARER_TOKEN</code> や <code>--bearer-token-env</code> と <code>https://</code> を使い、VM は <code>mcpfs-virtiofs</code> と <code>mount -t virtiofs -o ro mcpfs /mnt/mcp</code> で渡す。<span class="dd-tag dd-tag-un">未確認</span> これらは実機で試していない。</p>
+
+<h2>似た仕組みとの違い</h2>
+
+<p>定義を一括投入せず段階的に取る他手法と、機能面の形を比較する。</p>
+
+<div class="dd-table-wrap">
+  <table class="dd-table">
+    <thead>
+      <tr>
+        <th>仕組み</th>
+        <th>最初にエージェントが見るもの</th>
+        <th>定義を読むとき</th>
+        <th>実行のしかた</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td data-label="仕組み">普通の MCP クライアント</td>
+        <td data-label="最初にエージェントが見るもの"><code>tools/list</code> の結果全量</td>
+        <td data-label="定義を読むとき">最初に一括で受け取る</td>
+        <td data-label="実行のしかた">クライアントが <code>tools/call</code> を送る</td>
+      </tr>
+      <tr>
+        <td data-label="仕組み">Anthropic の「Code execution with MCP」の例</td>
+        <td data-label="最初にエージェントが見るもの"><code>./servers/</code> のファイルツリー</td>
+        <td data-label="定義を読むとき">必要な <code>.ts</code> ファイルを読む</td>
+        <td data-label="実行のしかた">エージェントが書いたコードからツールを呼ぶ</td>
+      </tr>
+      <tr>
+        <td data-label="仕組み">Claude Code の MCP tool search</td>
+        <td data-label="最初にエージェントが見るもの">ツール名とサーバーの <code>instructions</code></td>
+        <td data-label="定義を読むとき">必要時に <code>ToolSearch</code> で読み込む</td>
+        <td data-label="実行のしかた">Claude Code が <code>tools/call</code> を送る</td>
+      </tr>
+      <tr class="dd-row-main">
+        <td data-label="仕組み">mcpfs</td>
+        <td data-label="最初にエージェントが見るもの">マウントしたフォルダを <code>ls</code> や <code>search</code> で確認</td>
+        <td data-label="定義を読むとき"><code>--help</code> かファイルを開いて読む</td>
+        <td data-label="実行のしかた">シェルから実行し、1 回 1 本の <code>tools/call</code> を送る</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p><span class="dd-tag dd-tag-doc">引用</span> 普通のクライアントの記述は MCP 仕様と Anthropic ブログに基づき、一律の挙動とは限らない。Anthropic の例は設計パターンの例示、Claude Code の MCP tool search は既定で有効である。</p>
+
+<p><span class="dd-tag dd-tag-doc">引用</span> リソースやスキルは Claude Code でも扱え、ツールをファイルで見せて必要な定義だけ読ませる考え方も Anthropic の例と同じである。サーバーに手を加えない点も Anthropic の例や Claude Code と同じであり、違いは Anthropic の例がつないだサーバーから <code>.ts</code> のファイルを生成するのに対し、mcpfs は Linux の FUSE や virtio-fs のファイルシステムとしてマウントする点にある。さらに Anthropic の例がエージェントの書いた TypeScript コードからツールを呼ぶのに対し、mcpfs はコードを書かずシェルのコマンドとして実行でき、リソースやスキルも <code>ls</code>・<code>cat</code>・<code>dd</code>・<code>getfattr</code> で読め、virtio-fs で VM ゲストへも渡せる。<span class="dd-tag dd-tag-obs">実測</span> 公開の OpenAI Docs MCP をマウントし、コマンド実行と <code>getfattr</code> を確認した。</p>
+
+<p><span class="dd-tag dd-tag-doc">引用</span> 動作には Linux が要り、プロンプト、サンプリング、対話式の elicitation、対話式の OAuth には非対応だが、ベアラートークンでの認証には対応している。シェルとファイルが使えるエージェントなら同じ形で使えるのは README の説明であり、<span class="dd-tag dd-tag-un">未確認</span> LLM エージェントでの検証や速さ・トークン数の横並び計測は行っていない。</p>
+
+<h2>注意点と今後の展望</h2>
+
+<h3 id="dd-sec-cautions">利用上の注意点と未確認項目</h3>
+
+<ul>
+  <li><span class="dd-tag dd-tag-doc">引用</span> <strong>本番向けではない</strong>: 開発者向けデモであり、信頼できるサーバー限定での利用が前提である。</li>
+  <li><span class="dd-tag dd-tag-doc">引用</span> <strong>起動失敗と遅延</strong>: 起動時に全カタログを取るため 1 台でも遅いと全体が遅れる。<span class="dd-tag dd-tag-obs">実測</span> 即終了するコマンドは <code>Broken pipe</code> で終了コード 1 によりマウントに失敗した。</li>
+  <li><span class="dd-tag dd-tag-doc">引用</span> <strong>名前やスキーマは再マウントまで固定</strong>: 名前やスキーマはマウントし直すまで変わらず、リソースは最長 30 秒のキャッシュで取り直す。<span class="dd-tag dd-tag-obs">実測</span> OpenAI Docs MCP は <code>listChanged: true</code> を返したが、README は名前の更新に再マウントを求める。</li>
+  <li><span class="dd-tag dd-tag-doc">引用</span> <strong>Linux 専用</strong>: ビルドも実行も Linux 前提である。<span class="dd-tag dd-tag-obs">実測</span> macOS では Docker の Linux コンテナで動かした。<span class="dd-tag dd-tag-un">未確認</span> macOS 直接実行は試していない。</li>
+  <li><span class="dd-tag dd-tag-doc">引用</span> <strong>時間切れとゲスト権限</strong>: 5 秒で取り消してもサーバー側が変わっている可能性があり、virtio-fs ではツールを実行できるゲストのプロセスがバックエンドの資格情報で動ける。</li>
+</ul>
+
+<p><span class="dd-tag dd-tag-un">未確認</span> virtio-fs と QEMU、認証付き HTTP、キャッシュ・購読、5 秒タイムアウト、上限到達、<code>cargo test</code>、LLM エージェント利用、トークン数計測、macOS 直接実行は未検証である。</p>
+
+<h3 id="dd-sec-outlook">今後の展望</h3>
+
+<p>2026 年 12 月 13 日時点でコミットは 2026 年 12 月 1 日 UTC の 1 本のみで、リリースタグは無く、<code>Cargo.toml</code> の版は 0.1.0、公開ロードマップも見つかっていない。</p>
+
+<h2>出典</h2>
+
+<ol>
+  <li><a href="https://github.com/openai/mcpfs" target="_blank" rel="noopener noreferrer">openai/mcpfs（GitHub リポジトリ、README）</a></li>
+  <li><a href="https://modelcontextprotocol.io/specification/2025-11-25/server/tools" target="_blank" rel="noopener noreferrer">Tools – Model Context Protocol Specification（2025-11-25）</a></li>
+  <li><a href="https://www.anthropic.com/engineering/code-execution-with-mcp" target="_blank" rel="noopener noreferrer">Code execution with MCP: Building more efficient agents（Anthropic Engineering、2025-11-04）</a></li>
+  <li><a href="https://code.claude.com/docs/en/mcp" target="_blank" rel="noopener noreferrer">Connect Claude Code to tools via MCP（Claude Code Docs）</a></li>
+  <li><a href="https://developers.openai.com/learn/docs-mcp" target="_blank" rel="noopener noreferrer">Docs MCP | OpenAI Developers</a></li>
+  <li><a href="https://skills.extensions.modelcontextprotocol.io/" target="_blank" rel="noopener noreferrer">Overview | MCP Skills Extension</a></li>
+</ol>
