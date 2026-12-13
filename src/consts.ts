@@ -57,9 +57,7 @@ export type NewsTag = keyof typeof NEWS_TAGS;
 
 export const NEWS_TAG_IDS = Object.keys(NEWS_TAGS) as [NewsTag, ...NewsTag[]];
 
-// /news の「深掘り」。吹き出しのボタンがこのリポジトリの issue 作成画面を開き、ラベルで依頼だと見分ける
-export const DEEP_DIVE_REPO = 'tadokorokantoku/blog';
-export const DEEP_DIVE_LABEL = 'deep-dive';
-
-// 「調査依頼」の送り先。Worker（src/worker.ts）がここだけ受け、Orca の webhook に渡す。Cloudflare Access でオーナーだけ通す
+// /news の「調査依頼」の送り先。Worker（src/worker.ts）がここだけ受け、Orca の webhook に渡す。
+// 合言葉（Worker の secret DEEP_DIVE_PASSPHRASE）を X-Deep-Dive-Key で付けたリクエストだけ通す
 export const DEEP_DIVE_REQUEST_PATH = '/api/deep-dive-request';
+export const DEEP_DIVE_KEY_HEADER = 'x-deep-dive-key';

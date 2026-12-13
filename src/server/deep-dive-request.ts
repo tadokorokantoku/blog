@@ -1,20 +1,28 @@
-// 「調査依頼」の受け口（POST /api/deep-dive-request）。本番は Worker（src/worker.ts）、ローカルは astro dev の口
-// （src/integrations/dev-deep-dive-request.ts）がこの関数を呼ぶ。
-// 依頼を確かめて Orca の webhook（automation「調査依頼ボタンから受け取る」）に渡すだけで、何も保存しない
-import type { DeepDiveRequest } from '../scripts/deep-dive-request';
+// 「調査依頼」の受け口。本番は Worker（src/worker.ts）、ローカルは astro dev の口（src/integrations/dev-deep-dive-request.ts）が呼ぶ。
+// POST /api/deep-dive-request で依頼を確かめ、Orca の webhook（automation「深掘り依頼を受け取る（拡張から）」）に渡す。
+// X-Deep-Dive-Key の合言葉が secret の DEEP_DIVE_PASSPHRASE と同じときだけ通す（違えば 403。ブラウザはそれを見て保存した合言葉を消す）。何も保存しない
+import { DEEP_DIVE_KEY_HEADER } from '../consts';
+
+// Orca の webhook が読む形
+export interface DeepDivePayload {
+  kind: 'deep-dive-request';
+  request: string;
+  memo: string;
+  page: string;
+  title: string;
+}
 
 export interface DeepDiveRequestEnv {
-  // Orca の webhook の URL。鍵を含むので、コードにもログにも出さない
-  webhookUrl: string | undefined;
-  // Cloudflare Access を通ってきたかを確かめるか。外すのは astro dev だけ
-  requireAccess: boolean;
+  // 合言葉。未設定なら全部 403
+  passphrase: string | undefined;
+  // 依頼を渡す先。本番は webhook への POST、dev はログに出すだけ。渡せたら true
+  deliver: (payload: DeepDivePayload) => Promise<boolean>;
 }
 
 const REQUEST_MAX = 2000;
-const FIELD_MAX = { tab: 100, tabLabel: 100, page: 500 } as const;
+const FIELD_MAX = { page: 500, title: 200 } as const;
 // 依頼文 2000 字が全部エスケープされても収まる大きさ
 const BODY_MAX = 32 * 1024;
-const WEBHOOK_TIMEOUT_MS = 10_000;
 
 function json(status: number, body: Record<string, unknown>): Response {
   return new Response(JSON.stringify(body), {
@@ -23,42 +31,37 @@ function json(status: number, body: Record<string, unknown>): Response {
   });
 }
 
-// Access はアプリの前で本人確認し、通したリクエストにこのどちらかを付ける。Access を設定し忘れても素通りさせない
-function passedAccess(request: Request): boolean {
-  return request.headers.has('cf-access-authenticated-user-email') || request.headers.has('cf-access-jwt-assertion');
+async function sha256(text: string): Promise<Uint8Array> {
+  return new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)));
 }
 
-// ログインが切れたとき、ダイアログはこの URL を新しいタブで開かせる。Access のログインを終えて戻ってくると GET でここに来る
-const LOGGED_IN_PAGE = `<!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex"><title>ログインできた</title>
-<style>:root{color-scheme:light dark}body{font-family:system-ui,'Hiragino Sans',sans-serif;max-width:32rem;margin:4rem auto;padding:0 1rem;line-height:1.8}</style>
-</head><body><h1>ログインできた</h1><p>このタブを閉じて、元のページの「調査依頼」でもう一度「送信」を押して。</p></body></html>`;
+// 長さの違いも漏らさないよう、どちらも SHA-256 にしてから全バイトを比べる（途中で抜けない）
+export async function sameKey(given: string, expected: string): Promise<boolean> {
+  const [a, b] = await Promise.all([sha256(given), sha256(expected)]);
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a[i] ^ b[i];
+  return diff === 0;
+}
 
-export function parseDeepDiveRequest(value: unknown): DeepDiveRequest | string {
+export function parseDeepDiveRequest(value: unknown): DeepDivePayload | string {
   if (typeof value !== 'object' || value === null) return 'JSON のオブジェクトで送って';
   const input = value as Record<string, unknown>;
   const request = typeof input.request === 'string' ? input.request.trim() : '';
   if (request.length === 0) return 'request が空';
   if (request.length > REQUEST_MAX) return `request は ${REQUEST_MAX} 字まで`;
-  const fields = {} as Omit<DeepDiveRequest, 'request'>;
+  const fields = { page: '', title: '' };
   for (const key of Object.keys(FIELD_MAX) as (keyof typeof FIELD_MAX)[]) {
     const field = input[key];
     if (typeof field !== 'string' || field.length > FIELD_MAX[key]) return `${key} は ${FIELD_MAX[key]} 字までの文字列`;
     fields[key] = field;
   }
-  return { request, ...fields };
+  return { kind: 'deep-dive-request', request, memo: '', ...fields };
 }
 
 export async function handleDeepDiveRequest(request: Request, env: DeepDiveRequestEnv): Promise<Response> {
-  if (env.requireAccess && !passedAccess(request)) return json(403, { error: 'Cloudflare Access を通っていない' });
-  if (request.method === 'GET') {
-    return new Response(LOGGED_IN_PAGE, {
-      headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' },
-    });
-  }
   if (request.method !== 'POST') return json(405, { error: 'POST だけ受ける' });
-  if (!env.webhookUrl) return json(503, { error: '送り先がまだ設定されていない' });
+  const key = request.headers.get(DEEP_DIVE_KEY_HEADER) ?? '';
+  if (!env.passphrase || !(await sameKey(key, env.passphrase))) return json(403, { error: '合言葉が違う' });
 
   const raw = await request.text();
   if (raw.length > BODY_MAX) return json(413, { error: '大きすぎる' });
@@ -70,21 +73,31 @@ export async function handleDeepDiveRequest(request: Request, env: DeepDiveReque
   }
   const parsed = parseDeepDiveRequest(body);
   if (typeof parsed === 'string') return json(400, { error: parsed });
-
-  try {
-    const response = await fetch(env.webhookUrl, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ kind: 'deep-dive-request', ...parsed }),
-      signal: AbortSignal.timeout(WEBHOOK_TIMEOUT_MS),
-    });
-    if (!response.ok) {
-      console.error(`deep-dive-request: webhook が ${response.status} を返した`);
-      return json(502, { error: '依頼を渡せなかった' });
-    }
-  } catch (error) {
-    console.error(`deep-dive-request: webhook に届かなかった (${error instanceof Error ? error.name : 'unknown'})`);
-    return json(502, { error: '依頼を渡せなかった' });
-  }
+  if (!(await env.deliver(parsed))) return json(502, { error: '依頼を渡せなかった' });
   return json(200, { ok: true });
+}
+
+const WEBHOOK_TIMEOUT_MS = 10_000;
+
+// 本番の deliver。URL は鍵を含むので、ログには状態だけ出す
+export function webhookDeliver(webhookUrl: string | undefined): DeepDiveRequestEnv['deliver'] {
+  return async (payload) => {
+    if (!webhookUrl) {
+      console.error('deep-dive-request: ORCA_DEEP_DIVE_WEBHOOK_URL が未設定');
+      return false;
+    }
+    try {
+      const response = await fetch(webhookUrl, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(payload),
+        signal: AbortSignal.timeout(WEBHOOK_TIMEOUT_MS),
+      });
+      if (!response.ok) console.error(`deep-dive-request: webhook が ${response.status} を返した`);
+      return response.ok;
+    } catch (error) {
+      console.error(`deep-dive-request: webhook に届かなかった (${error instanceof Error ? error.name : 'unknown'})`);
+      return false;
+    }
+  };
 }

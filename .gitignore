@@ -2,6 +2,8 @@ node_modules/
 dist/
 .astro/
 .wrangler/
+# Worker の secret のローカル用（DEEP_DIVE_PASSPHRASE など）
+.dev.vars
 .claude/*
 # 記事の書き方などの skill はリポジトリで共有する
 !.claude/skills/

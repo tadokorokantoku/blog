@@ -101,7 +101,18 @@
   font-weight: 700;
 }
 
-.dd-request-text {
+.dd-request-key {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.dd-request-key[hidden] {
+  display: none;
+}
+
+.dd-request-text,
+.dd-request-key-input {
   width: 100%;
   min-height: 7rem;
   padding: 0.5rem 0.625rem;
@@ -115,7 +126,13 @@
   resize: vertical;
 }
 
-.dd-request-text:focus {
+.dd-request-key-input {
+  min-height: 0;
+  resize: none;
+}
+
+.dd-request-text:focus,
+.dd-request-key-input:focus {
   border-color: var(--accent);
   outline: 2px solid color-mix(in srgb, var(--accent) 30%, transparent);
   outline-offset: 0;
@@ -123,6 +140,7 @@
 
 .dd-request-foot {
   display: flex;
+  align-items: center;
   justify-content: flex-end;
   gap: 0.75rem;
 }
@@ -157,7 +175,25 @@
   filter: brightness(1.1);
 }
 
-/* 送信の結果。届いた・ログイン切れ・失敗を1行で出す */
+/* 「この端末で忘れる」。目立たせず、フッターの左端に小さく置く */
+.dd-request-forget {
+  margin-right: auto;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.75rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.dd-request-forget:hover {
+  color: var(--fg);
+}
+
+/* 送信の結果。届いた・合言葉・失敗を1行で出す */
 .dd-request-status {
   margin: 0;
   padding: 0.5rem 0.75rem;
@@ -176,13 +212,9 @@
   border-color: var(--accent);
 }
 
-.dd-request-status[data-kind='failed'] {
+.dd-request-status[data-kind='failed'],
+.dd-request-status[data-kind='key'] {
   border-color: color-mix(in srgb, #d33 60%, var(--border));
-}
-
-.dd-request-status-link {
-  color: var(--accent);
-  font-weight: 700;
 }
 
 .dd-request-send:disabled {
