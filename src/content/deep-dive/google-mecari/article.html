@@ -1,0 +1,360 @@
+<style>
+.dd-article { color: var(--fg); line-height: 1.75; overflow-wrap: break-word; }
+.dd-article * { box-sizing: border-box; }
+.dd-article h2 { margin: 2.2rem 0 0.9rem; padding-bottom: 0.35rem; border-bottom: 1px solid var(--border); font-size: 1.35rem; line-height: 1.4; }
+.dd-article h2:first-of-type { margin-top: 0.5rem; }
+.dd-article h3 { margin: 1.5rem 0 0.65rem; font-size: 1.08rem; line-height: 1.45; }
+.dd-article p { margin: 0.75rem 0; }
+.dd-article ul, .dd-article ol { margin: 0.75rem 0; padding-left: 1.4rem; }
+.dd-article li { margin: 0.4rem 0; }
+.dd-article a { color: var(--accent); }
+.dd-article :not(pre) > code { background: var(--code-bg); border: 1px solid var(--border); border-radius: 4px; padding: 0.1em 0.35em; font-size: 0.88em; }
+.dd-article pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 0.85rem 1rem; overflow-x: auto; max-width: 100%; font-size: 0.84rem; line-height: 1.55; margin: 0.9rem 0; }
+.dd-article pre code { color: var(--fg); background: transparent; border: none; padding: 0; font-size: inherit; }
+.dd-article details { margin: 0.75rem 0 1.1rem; border: 1px solid var(--border); border-radius: 8px; background: var(--code-bg); padding: 0.5rem 0.85rem; }
+.dd-article details summary { cursor: pointer; font-weight: 600; font-size: 0.9rem; color: var(--muted); }
+.dd-article details pre { margin: 0.65rem 0 0.2rem; background: var(--bg); }
+.dd-article .dd-tag { display: inline-block; font-size: 0.74rem; font-weight: 700; line-height: 1.3; padding: 0.1em 0.45em; border-radius: 4px; margin-right: 0.4em; vertical-align: 0.08em; border: 1px solid var(--border); }
+.dd-article .dd-tag-obs { color: var(--dd-ok); background: color-mix(in srgb, var(--dd-ok) 14%, transparent); border-color: color-mix(in srgb, var(--dd-ok) 45%, transparent); }
+.dd-article .dd-tag-doc { color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+.dd-article .dd-tag-un { color: var(--dd-warn); background: color-mix(in srgb, var(--dd-warn) 14%, transparent); border-color: color-mix(in srgb, var(--dd-warn) 45%, transparent); }
+.dd-article figure { margin: 1.4rem 0; padding: 1rem; border: 1px solid var(--border); border-radius: 10px; background: color-mix(in srgb, var(--code-bg) 60%, transparent); }
+.dd-article figcaption { margin-top: 0.8rem; font-size: 0.86rem; color: var(--muted); line-height: 1.6; }
+.dd-article .dd-scroll { overflow-x: auto; max-width: 100%; }
+.dd-article table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+.dd-article th, .dd-article td { border: 1px solid var(--border); padding: 0.45rem 0.6rem; text-align: left; vertical-align: top; }
+.dd-article th { background: var(--code-bg); font-weight: 700; }
+.dd-article .dd-ng-text { color: var(--dd-ng); font-weight: 600; }
+.dd-article .dd-ok-text { color: var(--dd-ok); font-weight: 600; }
+
+/* 図1: 区切りの比較 */
+.dd-article .dd-seg { display: grid; grid-template-columns: 7.5rem repeat(6, minmax(0, 1fr)); gap: 0.35rem; align-items: stretch; }
+.dd-article .dd-seg-label { font-size: 0.8rem; font-weight: 700; display: flex; align-items: center; }
+.dd-article .dd-seg-ch { text-align: center; font-size: 1.2rem; font-weight: 700; padding: 0.2rem 0; }
+.dd-article .dd-seg-tok { border-radius: 6px; padding: 0.35rem 0.2rem; text-align: center; font-size: 0.8rem; line-height: 1.35; border: 2px solid var(--border); opacity: 0; animation: dd-pop 0.4s ease forwards; }
+.dd-article .dd-span2 { grid-column: span 2; }
+.dd-article .dd-seg-tok b { display: block; font-size: 0.95rem; }
+.dd-article .dd-seg-ok { border-color: var(--dd-ok); background: color-mix(in srgb, var(--dd-ok) 12%, transparent); }
+.dd-article .dd-seg-ng { border-color: var(--dd-ng); background: color-mix(in srgb, var(--dd-ng) 12%, transparent); }
+.dd-article .dd-s1 { animation-delay: 0.3s; } .dd-article .dd-s2 { animation-delay: 0.9s; } .dd-article .dd-s3 { animation-delay: 1.5s; } .dd-article .dd-s4 { animation-delay: 2.1s; }
+@keyframes dd-pop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (max-width: 560px) {
+  .dd-article .dd-seg { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .dd-article .dd-seg-label { grid-column: 1 / -1; margin-top: 0.4rem; }
+  .dd-article .dd-seg-pad { display: none; }
+  .dd-article .dd-seg-tok { font-size: 0.72rem; }
+}
+
+/* 図2: 処理の流れ */
+.dd-article .dd-flow { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.5rem; counter-reset: dd-step; }
+.dd-article .dd-flow li { margin: 0; border: 2px solid var(--border); border-radius: 8px; padding: 0.55rem 0.5rem; font-size: 0.82rem; line-height: 1.5; position: relative; animation: dd-glow 10s linear infinite; }
+.dd-article .dd-flow li::before { counter-increment: dd-step; content: "ステップ " counter(dd-step); display: block; font-size: 0.7rem; color: var(--muted); font-weight: 700; }
+.dd-article .dd-flow li b { display: block; font-size: 0.9rem; margin-bottom: 0.2rem; }
+.dd-article .dd-flow li:nth-child(1) { animation-delay: 0s; }
+.dd-article .dd-flow li:nth-child(2) { animation-delay: 2s; }
+.dd-article .dd-flow li:nth-child(3) { animation-delay: 4s; }
+.dd-article .dd-flow li:nth-child(4) { animation-delay: 6s; }
+.dd-article .dd-flow li:nth-child(5) { animation-delay: 8s; }
+@keyframes dd-glow {
+  0% { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, transparent); }
+  18% { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, transparent); }
+  20%, 100% { border-color: var(--border); background: transparent; }
+}
+@media (max-width: 720px) { .dd-article .dd-flow { grid-template-columns: 1fr; } }
+
+/* 図3: アクセント */
+.dd-article .dd-acc { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.8rem; }
+.dd-article .dd-acc-card { border: 1px solid var(--border); border-radius: 8px; padding: 0.6rem; background: var(--bg); }
+.dd-article .dd-acc-card h3 { margin: 0 0 0.3rem; font-size: 0.95rem; }
+.dd-article .dd-acc-card code { font-size: 0.82rem; }
+.dd-article .dd-acc svg { width: 100%; height: auto; display: block; margin-top: 0.4rem; }
+
+/* 図4: 部分指定（ラジオで切り替え） */
+.dd-article .dd-toggle input { position: absolute; opacity: 0; pointer-events: none; }
+.dd-article .dd-toggle-bar { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.7rem; }
+.dd-article .dd-toggle-bar label { cursor: pointer; border: 1px solid var(--border); border-radius: 999px; padding: 0.3rem 0.8rem; font-size: 0.85rem; }
+.dd-article #dd-mk-off:checked ~ .dd-toggle-bar label[for="dd-mk-off"],
+.dd-article #dd-mk-on:checked ~ .dd-toggle-bar label[for="dd-mk-on"] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, transparent); font-weight: 700; }
+.dd-article #dd-mk-off:focus-visible ~ .dd-toggle-bar label[for="dd-mk-off"],
+.dd-article #dd-mk-on:focus-visible ~ .dd-toggle-bar label[for="dd-mk-on"] { outline: 2px solid var(--accent); outline-offset: 2px; }
+.dd-article .dd-mk-rows { display: grid; gap: 0.45rem; }
+.dd-article .dd-mk-row { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 0.5rem; align-items: center; border: 1px solid var(--border); border-radius: 8px; padding: 0.45rem 0.6rem; background: var(--bg); font-size: 0.86rem; }
+.dd-article .dd-mk-out .dd-mk-on-v { display: none; }
+.dd-article #dd-mk-on:checked ~ .dd-mk-rows .dd-mk-on-v { display: inline; color: var(--dd-ok); font-weight: 700; }
+.dd-article #dd-mk-on:checked ~ .dd-mk-rows .dd-mk-off-v { display: none; }
+.dd-article .dd-mk-off-v { color: var(--fg); font-weight: 700; }
+@media (max-width: 480px) { .dd-article .dd-mk-row { grid-template-columns: 1fr; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .dd-article .dd-seg-tok { animation: none; opacity: 1; transform: none; }
+  .dd-article .dd-flow li { animation: none; }
+}
+</style>
+
+<h2>これはどういうものか</h2>
+
+<p><span class="dd-tag dd-tag-doc">引用</span> Mecari は、日本語の文から発音とピッチアクセントを予測する C++20 のライブラリだ。Google が GitHub の <code>google/mecari</code> で Apache License 2.0 のもとに公開している。CPU だけで動き、スレッドセーフで、モデルはメモリマップできる、と README にある。</p>
+
+<p><span class="dd-tag dd-tag-doc">引用</span> 入力は普通の日本語の文で、出力はひらがなの発音だ。名前に pitch が付くモデルは、アクセント句の区切りと音が下がる位置も出す。数字・日付・時刻・金額・助数詞の読み上げと、ラテン文字などをかなに直す機能も入っている。</p>
+
+<p><span class="dd-tag dd-tag-doc">引用</span> README によると、開発したのは工藤拓さんと Gleb Mazovetskiy さんで、主に 2019〜2020 年に作られた。NLP2024 の JLR ワークショップでの二人の発表資料には、Google の日本語の音声合成は 2020 年からサーバーでも端末上でも Mecari で動いている、と書かれている。一方で README には「This is not an official Google Product.」ともある。</p>
+
+<p><span class="dd-tag dd-tag-obs">実測</span> 学習済みモデルは「Mecari Models (models-20261212)」として 2026-12-12 11:53 UTC、日本時間では同じ日の 20:53 に公開されていた。</p>
+
+<p><span class="dd-tag dd-tag-doc">引用</span> モデルは東京の標準語向けで、5 種類ある。学習データは公開されていない。</p>
+
+<figure>
+<div class="dd-scroll">
+<table>
+<thead><tr><th>表記</th><th>readings（ふりがな）</th><th>prons（音声合成向け）</th><th>tenji（点字向け）</th></tr></thead>
+<tbody>
+<tr><td>東京</td><td>とうきょう</td><td>とーきょー</td><td>とーきょー</td></tr>
+<tr><td>平成</td><td>へいせい</td><td>へーせー</td><td>へいせい</td></tr>
+<tr><td>は（助詞）</td><td>は</td><td>わ</td><td>わ</td></tr>
+<tr><td>へ（助詞）</td><td>へ</td><td>え</td><td>え</td></tr>
+<tr><td>を（助詞）</td><td>を</td><td>お</td><td>を</td></tr>
+</tbody>
+</table>
+</div>
+<figcaption>モデルの 3 つの書き分け。README の表をそのまま写した。readings は辞書のふりがなの書き方、prons は実際に発音する音、tenji は点字で使う書き方になる。各列に pitch 付きのモデルがあるのは readings と prons だけだ。</figcaption>
+</figure>
+
+<h2>これが解決する問題</h2>
+
+<p><span class="dd-tag dd-tag-doc">引用</span> 発表資料は、文字から発音を出す難しさを 10 段階で比べ、スペイン語を 1、英語を 3、ヘブライ語を 5、日本語を 10 としている。理由として挙げているのは次のことだ。漢字の読みが文脈で 2〜6 通りに分かれる。単語の間に空白がない。区切りと読みが互いに決め合う。人名・地名の読みが不規則。数字の読み方がいくつもある。アクセントの違いで意味が変わる。</p>
+
+<p><span class="dd-tag dd-tag-doc">引用</span> 資料は「先に単語に区切ってから読みを決める」という従来のやり方を、日本語では区切りと読みが同時に決まる問題なので最適でない、としている。例に出しているのが「外国人参政権」だ。外国｜人参｜政権 と区切ると「外国のにんじんの政権」になり、意味が丸ごと変わる。</p>
+
+<h3>同じ文を 2 つの道具に入れる</h3>
+
+<p><span class="dd-tag dd-tag-obs">実測</span> Mecari を Linux のコンテナでビルドし、モデル <code>mecari_prons_pitch.bin</code> に「外国人参政権について議論した。」を入れた。比べる相手として、OpenJTalk の Python ラッパー pyopenjtalk 0.4.1 にも同じ文を入れた。</p>
+
+<pre><code>$ mecari_analyze_main --model=mecari_prons_pitch.bin --input=ctx.txt --output_format=mcorpus
+外国(^がいこく)人(じん)参(さん)政権(せ!ーけん)に(に)つい(^つ!い)て(て)議論(^ぎ!ろん)し(し)た(た)。{sil-m}</code></pre>
+
+<pre><code># 外国人参政権について議論した。
+  g2p(kana): ガイコクニンジンセーケンニツイテギロンシタ。
+  words: 外国/ガイコク/9/4/-1 人参/ニンジン/0/4/1 政権/セーケン/0/4/1 に/ニ/0/1/1 つい/ツイ/1/2/0 て/テ/0/1/1 議論/ギロン/1/3/0 し/シ’/2/1/0 た/タ/0/1/1 。/、/0/0/0</code></pre>
+
+<p><span class="dd-tag dd-tag-obs">実測</span> OpenJTalk は 外国｜人参｜政権 と区切り、「ガイコクニンジンセーケン」と読んだ。発表資料が NG の例に挙げた区切りと同じだ。Mecari は 外国｜人｜参｜政権 と区切り、「がいこく じん さん せーけん」と読んだ。</p>
+
+<p><span class="dd-tag dd-tag-un">未確認</span> OpenJTalk が中でなぜこう区切ったかは調べていない。ここで言えるのは、この 1 文で出力がこう分かれた、ということだけだ。</p>
+
+<figure>
+<div class="dd-seg" role="img" aria-label="外国人参政権の区切りの比較。Mecari は 外国、人、参、政権。OpenJTalk は 外国、人参、政権。">
+  <div class="dd-seg-label dd-seg-pad"></div>
+  <div class="dd-seg-ch">外</div><div class="dd-seg-ch">国</div><div class="dd-seg-ch">人</div><div class="dd-seg-ch">参</div><div class="dd-seg-ch">政</div><div class="dd-seg-ch">権</div>
+
+  <div class="dd-seg-label">Mecari</div>
+  <div class="dd-seg-tok dd-seg-ok dd-s1 dd-span2"><b>外国</b>がいこく</div>
+  <div class="dd-seg-tok dd-seg-ok dd-s2"><b>人</b>じん</div>
+  <div class="dd-seg-tok dd-seg-ok dd-s3"><b>参</b>さん</div>
+  <div class="dd-seg-tok dd-seg-ok dd-s4 dd-span2"><b>政権</b>せーけん</div>
+
+  <div class="dd-seg-label">OpenJTalk</div>
+  <div class="dd-seg-tok dd-seg-ok dd-s1 dd-span2"><b>外国</b>ガイコク</div>
+  <div class="dd-seg-tok dd-seg-ng dd-s2 dd-span2"><b>人参</b>ニンジン</div>
+  <div class="dd-seg-tok dd-seg-ok dd-s3 dd-span2"><b>政権</b>セーケン</div>
+</div>
+<figcaption>「外国人参政権」の区切りと読み。上の 6 文字に合わせて、2 つの道具が出した区切りを左から順に並べる。赤い枠の「人参」が、発表資料で NG とされた区切りだ。Mecari の区切りは、資料が OK とした 外国人｜参政｜権 とも違う。値はどちらも上のログのとおり。</figcaption>
+</figure>
+
+<h3>読みと発音は別のもの</h3>
+
+<p><span class="dd-tag dd-tag-doc">引用</span> 資料はもう 1 つの問題として、ふりがなは発音ではない、と指摘している。東京は とうきょう と書くが とーきょー と発音する。一方で 武井 は たけい のままで、たけー にはならない。音声合成には発音のほうが要る。</p>
+
+<p><span class="dd-tag dd-tag-obs">実測</span> 同じ文を readings と prons_pitch の 2 つのモデルに入れると、出力が README の表どおりに分かれた。</p>
+
+<pre><code>$ mecari_analyze_main --model=mecari_readings.bin ...
+東京{とうきょう}へ{へ}は{は}明日{あした}行き{いき}ます{ます}。{sil-m}
+$ mecari_analyze_main --model=mecari_prons_pitch.bin ...
+東京(^とーきょー)へ(え!)は(わ)明日(^あした)行き(いき)ます(ま!す)。{sil-m}</code></pre>
+
+<p><span class="dd-tag dd-tag-obs">実測</span> readings は とうきょう・へ・は と書き、prons_pitch は とーきょー・え・わ と発音で書いて、<code>^</code> と <code>!</code> でアクセントも付けた。8 文の処理はモデルの読み込みを含めて、prons_pitch が 0.150 秒、readings が 0.076 秒だった。</p>
+
+<h2>詳細な仕組み</h2>
+
+<p><span class="dd-tag dd-tag-doc">引用</span> README と発表資料によると、Mecari は形態素解析器ではない。品詞などの特徴は使わないし、予測もしない。そのかわりに、入力の文字列に対して「ここからここまでをこう読む」という候補のノードを全部並べた網（ラティス）を作る。ラティスの中の 1 本の経路が、文全体の 1 つの発音になる。</p>
+
+<figure>
+<ol class="dd-flow">
+<li><b>正規化</b>入力の文字を整える。CLI の <code>--normalize_input</code> は既定で有効</li>
+<li><b>ラティスを作る</b>辞書の語と、数字の読み・外国の文字の読みなどの生成された候補を並べる</li>
+<li><b>ノードを採点</b>線形モデルで、ノードごとに互いに独立に点数を付ける</li>
+<li><b>最良の経路</b>ビタビ探索で、文全体の点数がいちばん高い経路を選ぶ</li>
+<li><b>アクセント</b>選んだ経路に、別のモデルでアクセント句と下がり目を付ける</li>
+</ol>
+<figcaption>Mecari の処理の流れ。README・発表資料・CLI のコードから並べた。光る枠が 2 秒ごとにステップ 1 から 5 へ移る。時間の長さには比例しない。</figcaption>
+</figure>
+
+<p><span class="dd-tag dd-tag-doc">引用</span> 区切りの探索はビタビ探索で、最悪の計算量は O(n²) だ。ただ、区切りが確定する点が多いので実際は速い、と資料にある。採点モデルは手で設計した特徴を持つ大きな線形モデルで、構造化パーセプトロンで学習する。アクセントも、コードを見るとビタビのトレリスで探している。</p>
+
+<p><span class="dd-tag dd-tag-doc">引用</span> 資料が強調しているのは「ノードを互いに独立に採点する」ことだ。そのため、一部の語にしか読みが付いていない学習データでも使える。学習では、注釈と合うノードに正、合わないノードに負の信号を出し、注釈のないノードには何も流さない。学習データの区切りも注釈しない。MeCab のようなモデルで、注釈された発音に縛った形で区切り直す。とうきょう と とーきょー、ぐぁば と ぐあば のように書き方の違う注釈も、あいまい一致と整列で同じ候補に結び付ける。seq2seq を使わない理由として資料は、部分的な注釈から学習しにくいこと、制約のない seq2seq は「silly errors」を起こしやすいこと、モデルの大きさや保守のしやすさを挙げている。</p>
+
+<h3>文脈・数字・外国の文字</h3>
+
+<p><span class="dd-tag dd-tag-obs">実測</span> 読みが文脈で変わる文、数字や助数詞を含む文を入れた。</p>
+
+<pre><code>3(^さ!ん)月(がつ)1日(^ついたち!)は(わ)日曜(^にちよ!ー)日(び)で(で)祝日(^しゅくじつ)、{sil-m}晴れ(^はれ!)の(の)日(^ひ!)でし(でし)た(た)。{sil-m}
+今日(^きょ!ー)は(わ)3(^さ!ん)本(ぼん)の(の)ペン(^ぺ!ん)と(と)1(^い!っ)本(ぽん)の(の)鉛筆(^えんぴつ)を(お)買っ(^かっ)た(た)。{sil-m}
+会費(^かいひ)は(わ)1,500円(^せ!ん ^ごひゃく! えん)です(です)。{sil-m}
+Google(^ぐーぐる)の(の)Chat(^ちゃっと)GPT(じー ぴー てぃー)対抗(たいこー)モデル(も!でる)を(お)試し(^ため!し)た(た)。{sil-m}
+110(^ひゃくと!ー)番(ばん)に(に)電話(^でんわ)し(し)た(た)。{sil-m}</code></pre>
+
+<p><span class="dd-tag dd-tag-obs">実測</span> 同じ「日」が、1日 では ついたち、晴れの日 では ひ、日曜日 では び になった。3本 は さん ぼん、1本 は いっ ぽん と、助数詞の音の変化も出た。1,500円 は 1 つのまとまりとして せん ごひゃく えん、110番 は ひゃくとー ばん、ChatGPT は ちゃっと と じー ぴー てぃー に分かれた。</p>
+
+<h3>アクセントの書き方</h3>
+
+<p><span class="dd-tag dd-tag-doc">引用</span> 出力のアクセントは、Mecari の注釈用の書き方 mcorpus で表す。<code>^</code> がアクセント句の始まり、<code>!</code> は音が下がる直前のモーラの後ろに置く。資料の例は 端(^はし)、箸(^は!し)、橋(^はし!) だ。</p>
+
+<pre><code>$ mecari_analyze_main --model=mecari_prons_pitch.bin --input=hashi.txt
+橋(^はし!)が(が)見える(^みえ!る)。{sil-m}
+箸(^は!し)が(が)見える(^みえ!る)。{sil-m}
+端(^た!ん)が(が)見える(^みえ!る)。{sil-m}</code></pre>
+
+<figure>
+<div class="dd-acc">
+  <div class="dd-acc-card">
+    <h3>橋が</h3>
+    <code>^はし!</code>
+    <svg viewBox="0 0 160 70" role="img" aria-label="は、し、が の 3 モーラ。し の後ろで下がる印">
+      <rect x="6" y="22" width="44" height="30" rx="6" fill="none" stroke="var(--border)" stroke-width="2"/>
+      <rect x="58" y="22" width="44" height="30" rx="6" fill="color-mix(in srgb, var(--accent) 18%, transparent)" stroke="var(--accent)" stroke-width="2"/>
+      <rect x="110" y="22" width="44" height="30" rx="6" fill="none" stroke="var(--border)" stroke-width="2"/>
+      <text x="28" y="42" text-anchor="middle" font-size="14" fill="var(--fg)">は</text>
+      <text x="80" y="42" text-anchor="middle" font-size="14" fill="var(--fg)">し</text>
+      <text x="132" y="42" text-anchor="middle" font-size="14" fill="var(--muted)">が</text>
+      <path d="M104 8 L104 62" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="4 3"/>
+      <text x="104" y="68" text-anchor="middle" font-size="9" fill="var(--accent)">!</text>
+    </svg>
+  </div>
+  <div class="dd-acc-card">
+    <h3>箸が</h3>
+    <code>^は!し</code>
+    <svg viewBox="0 0 160 70" role="img" aria-label="は、し、が の 3 モーラ。は の後ろで下がる印">
+      <rect x="6" y="22" width="44" height="30" rx="6" fill="color-mix(in srgb, var(--accent) 18%, transparent)" stroke="var(--accent)" stroke-width="2"/>
+      <rect x="58" y="22" width="44" height="30" rx="6" fill="none" stroke="var(--border)" stroke-width="2"/>
+      <rect x="110" y="22" width="44" height="30" rx="6" fill="none" stroke="var(--border)" stroke-width="2"/>
+      <text x="28" y="42" text-anchor="middle" font-size="14" fill="var(--fg)">は</text>
+      <text x="80" y="42" text-anchor="middle" font-size="14" fill="var(--fg)">し</text>
+      <text x="132" y="42" text-anchor="middle" font-size="14" fill="var(--muted)">が</text>
+      <path d="M54 8 L54 62" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="4 3"/>
+      <text x="54" y="68" text-anchor="middle" font-size="9" fill="var(--accent)">!</text>
+    </svg>
+  </div>
+  <div class="dd-acc-card">
+    <h3>端が</h3>
+    <code>^た!ん</code>
+    <svg viewBox="0 0 160 70" role="img" aria-label="た、ん、が の 3 モーラ。た の後ろで下がる印。読みが はし ではなく たん になった">
+      <rect x="6" y="22" width="44" height="30" rx="6" fill="color-mix(in srgb, var(--dd-ng) 18%, transparent)" stroke="var(--dd-ng)" stroke-width="2"/>
+      <rect x="58" y="22" width="44" height="30" rx="6" fill="none" stroke="var(--dd-ng)" stroke-width="2"/>
+      <rect x="110" y="22" width="44" height="30" rx="6" fill="none" stroke="var(--border)" stroke-width="2"/>
+      <text x="28" y="42" text-anchor="middle" font-size="14" fill="var(--fg)">た</text>
+      <text x="80" y="42" text-anchor="middle" font-size="14" fill="var(--fg)">ん</text>
+      <text x="132" y="42" text-anchor="middle" font-size="14" fill="var(--muted)">が</text>
+      <path d="M54 8 L54 62" stroke="var(--dd-ng)" stroke-width="2.5" stroke-dasharray="4 3"/>
+      <text x="54" y="68" text-anchor="middle" font-size="9" fill="var(--dd-ng)">!</text>
+    </svg>
+  </div>
+</div>
+<figcaption>「〜が見える。」の 3 文で出たアクセント。箱は 1 モーラ、点線が <code>!</code> の位置、つまり音が下がる切れ目だ。橋 と 箸 は下がる位置が 1 モーラずれる。端 は はし ではなく たん と読み違えたので、失敗の色にした。</figcaption>
+</figure>
+
+<p><span class="dd-tag dd-tag-obs">実測</span> 橋 は 2 モーラ目の後ろ、箸 は 1 モーラ目の後ろに <code>!</code> が付き、資料の例と合った。「端が見える。」の 端 は たん と読んだ。<code>--predict_accents=false</code> を付けると記号が消え、<code>{ }</code> の発音だけになった。「橋の端で箸を拾った。」では 橋(^はし) と出て、橋 に <code>!</code> は付かなかった。</p>
+
+<h3>読みを一部だけ指定する</h3>
+
+<p><span class="dd-tag dd-tag-doc">引用</span> mcorpus では、<code>{ }</code> で発音だけを書き、<code>[ ]</code> でかける範囲を決める。範囲を書かないと、注釈は前の注釈から左の文字全部にかかる。</p>
+
+<p><span class="dd-tag dd-tag-obs">実測</span> 拡張子 <code>.mcorpus</code> のファイルに一部の語の読みを書き、<code>--input_format=corpus --apply_markup_constraints=true</code> で入れた。</p>
+
+<pre><code>$ cat markup.mcorpus
+日本{にっぽん}の首都は東京です。
+羽生{はぶ}さんが来た。
+今日{こんにち}の日本経済を考える。
+夜の公園は[人気]{ひとけ}がない。
+$ mecari_analyze_main --model=mecari_prons_pitch.bin --input=markup.mcorpus --input_format=corpus --apply_markup_constraints=true
+[日本](^にっぽん)の首都は東京です。
+[羽生](^はぶ)さんが来た。
+[今日](^こ!んにち)の日本経済を考える。
+夜の公園は[人気](^ひとけ)がない。</code></pre>
+
+<figure>
+<div class="dd-toggle">
+  <input type="radio" name="dd-mk" id="dd-mk-off" checked>
+  <input type="radio" name="dd-mk" id="dd-mk-on">
+  <div class="dd-toggle-bar">
+    <label for="dd-mk-off">指定なし</label>
+    <label for="dd-mk-on">mcorpus で指定</label>
+  </div>
+  <div class="dd-mk-rows">
+    <div class="dd-mk-row"><span>日本の首都は東京です。</span><span class="dd-mk-out">日本 → <span class="dd-mk-off-v">^にほん</span><span class="dd-mk-on-v">^にっぽん</span></span></div>
+    <div class="dd-mk-row"><span>羽生さんが来た。</span><span class="dd-mk-out">羽生 → <span class="dd-mk-off-v">^はにゅー</span><span class="dd-mk-on-v">^はぶ</span></span></div>
+    <div class="dd-mk-row"><span>今日の日本経済を考える。</span><span class="dd-mk-out">今日 → <span class="dd-mk-off-v">^きょ!ー</span><span class="dd-mk-on-v">^こ!んにち</span></span></div>
+    <div class="dd-mk-row"><span>夜の公園は人気がない。</span><span class="dd-mk-out">人気 → <span class="dd-mk-off-v">^にんき</span><span class="dd-mk-on-v">^ひとけ</span></span></div>
+  </div>
+</div>
+<figcaption>ボタンで「指定なし」と「mcorpus で指定」を切り替える。指定なしは同じ文を普通に入れた結果、指定ありは上のログの結果だ。こんにち には、指定していないアクセントの <code>!</code> も付いた。</figcaption>
+</figure>
+
+<p><span class="dd-tag dd-tag-obs">実測</span> 指定した語は指定どおりの発音になり、アクセントの記号も付いた。指定しなかった残りの部分は、LTSV 形式の出力で見ると <code>pron:*</code> と <code>token_type:LITERAL</code> のままで、読みが付かなかった。</p>
+
+<p><span class="dd-tag dd-tag-un">未確認</span> このモードで残りの部分に読みが付かない理由は確かめていない。中で解析していないのか、出力しないだけなのかは分からない。</p>
+
+<p><span class="dd-tag dd-tag-obs">実測</span> 書き方の失敗も 1 つあった。最初に <code>夜の公園は人気{ひとけ}</code> と範囲なしで書くと、<code>[夜の公園は人気](^ひとけ)</code> になった。<code>[人気]{ひとけ}</code> と範囲を書いて直った。拡張子を .txt のままにすると「LTSV field does not contain a ':'」で止まった。形式は拡張子で判定される。</p>
+
+<p><span class="dd-tag dd-tag-obs">実測</span> 速さは、18 文を 500 回くり返した 9,000 行で real 0.817 秒、user 6.242 秒だった。測ったのは Docker の arm64 コンテナで、12 コアを使える環境だ。空の入力でモデルを読むだけなら 0.133 秒だった。</p>
+
+<h2>似た仕組みとの違い</h2>
+
+<p><span class="dd-tag dd-tag-doc">引用</span> 比べた pyopenjtalk は、README によると OpenJTalk をもとにしたテキスト処理と、HTSEngine による音声合成の 2 つから成る。Mecari の README には、音を作る部分は出てこない。Mecari が受け持つのは、テキスト処理のうち発音とアクセントの予測にあたる部分だ。</p>
+
+<figure>
+<div class="dd-scroll">
+<table>
+<thead><tr><th>項目</th><th>Mecari</th><th>OpenJTalk（pyopenjtalk 0.4.1）</th></tr></thead>
+<tbody>
+<tr><td>受け持つ範囲</td><td>発音とアクセントの予測。音を作る部分は README に無い</td><td>テキスト処理と、HTSEngine による音声合成</td></tr>
+<tr><td>区切りと読み</td><td>ラティスの上で同時に決める（README）</td><td>今回の出力では、区切った単語ごとに発音とアクセント型が付いた。中の仕組みは未確認</td></tr>
+<tr><td>外国人参政権</td><td class="dd-ok-text">がいこく じん さん せーけん</td><td class="dd-ng-text">ガイコクニンジンセーケン</td></tr>
+<tr><td>ChatGPT</td><td>ちゃっと じー ぴー てぃー</td><td>シーエイチエーティージーピーティー</td></tr>
+<tr><td>日本の首都は東京です の 日本</td><td>にほん</td><td>ニッポン</td></tr>
+<tr><td>3本・1本・1,500円・110番</td><td>さんぼん・いっぽん・せんごひゃくえん・ひゃくとーばん</td><td>同じ読み</td></tr>
+<tr><td>夜の公園は人気がない の 人気</td><td>にんき</td><td>ニンキ</td></tr>
+<tr><td>橋・箸・端 が見える</td><td>はし!・は!し・た!ん</td><td>アクセント型 2・1・0</td></tr>
+<tr><td>学習・読みの直し方</td><td>公開モデルの続きから学習できる（README）。mcorpus で一部の読みを指定できた</td><td>ユーザー辞書を作って当てられる。v0.3.0 以降は marine による DNN のアクセント推定も選べる（README）。今回は試していない</td></tr>
+</tbody>
+</table>
+</div>
+<figcaption>同じ文を入れたときの 2 つの出力。外国人参政権から 橋・箸・端 までの行は手元で動かした結果だ。「受け持つ範囲」は両方の README、「区切りと読み」は Mecari 側が README で OpenJTalk 側が今回の出力、「学習・読みの直し方」は両方の README と今回の実測から書いた。赤は、発表資料が NG とした区切りによる読みだ。</figcaption>
+</figure>
+
+<p><span class="dd-tag dd-tag-obs">実測</span> 区切りで読みが崩れた「外国人参政権」と、英字の ChatGPT では出力がはっきり分かれた。助数詞や数字は、試した 4 つとも同じ読みになった。「人気がない」の 人気 は、どちらも にんき と読んだ。</p>
+
+<p><span class="dd-tag dd-tag-doc">引用</span> 読みを直す手段は OpenJTalk 側にもある。pyopenjtalk の README は、CSV のユーザー辞書を <code>mecab_dict_index</code> でコンパイルし、<code>update_global_jtalk_with_user_dict</code> で当てる手順を載せている。</p>
+
+<p><span class="dd-tag dd-tag-un">未確認</span> 比べたのは 18 文ほどで、どちらが全体として正確かは言えない。pyopenjtalk のユーザー辞書と marine は試していない。</p>
+
+<h2>注意点と今後の展望</h2>
+
+<p><span class="dd-tag dd-tag-obs">実測</span> ビルドには手間がかかった。macOS では、依存の tcmalloc が「TCMalloc is only supported on Linux.」で止まった。Linux でも Ubuntu 24.04 標準の clang 18.1.3 では、依存の gloop が「Gloop requires Clang 22 or later.」などで止まった。clang 22.1.8 と libc++ 22 を入れると、空のキャッシュから 3 分 25 秒でビルドが通った。README にも、Gloop に依存するので Clang 専用だとある。</p>
+
+<p><span class="dd-tag dd-tag-obs">実測</span> できたバイナリだけを別の場所にコピーすると、ICU のデータを Bazel の runfiles から探すところで SIGSEGV で落ちた。<code>bazel-bin</code> の runfiles ごと使うと動いた。</p>
+
+<p><span class="dd-tag dd-tag-doc">引用</span> モデルは東京の標準語だけが対象だ。学習データは公開されておらず、モデルが Apache 2 で配られている。モデルは 8 ビットに量子化し、重みの 25% を刈り込んであるが、精度はほとんど落ちない、と README は書いている。</p>
+
+<p><span class="dd-tag dd-tag-obs">実測</span> 間違いもあった。「夜の公園は人気がない」の 人気 を にんき、「端が見える」の 端 を たん と読んだ。人気 は mcorpus の部分指定で ひとけ に直せた。</p>
+
+<p><span class="dd-tag dd-tag-un">未確認</span> ブラウザで動く WebAssembly のデモ、C++ ライブラリとしての組み込み、学習、tenji モデル、スマホでの速さ、大きなコーパスでの精度は試していない。</p>
+
+<p><span class="dd-tag dd-tag-obs">実測</span> 展望として言えるのは、git の履歴とリリースに残るリポジトリの動きだけだ。中身の入った最初のコミットは 2026-11-03 で、2026-12-08 にラティスの後処理で促音まわりの不具合が直された。2026-12-12 にモデルが公開され、2026-12-13 には依存が更新された。公開されたロードマップは見つからなかった。</p>
+
+<h2>出典</h2>
+<ol>
+<li><a href="https://github.com/google/mecari" target="_blank" rel="noopener noreferrer">google/mecari（GitHub リポジトリ、README）</a></li>
+<li><a href="https://github.com/google/mecari/releases/tag/models-20261212" target="_blank" rel="noopener noreferrer">Mecari Models (models-20261212)</a></li>
+<li><a href="https://github.com/google/mecari/blob/main/mecari/mcorpus/README.md" target="_blank" rel="noopener noreferrer">mcorpus - a markup language for Japanese TTS NLP annotation</a></li>
+<li><a href="https://github.com/google/mecari/blob/main/mecari/fuzzy_pron/README.md" target="_blank" rel="noopener noreferrer">Mecari fuzzy pronunciation matching and alignment</a></li>
+<li><a href="https://jedworkshop.github.io/JLR2024/materials/b-2.pdf" target="_blank" rel="noopener noreferrer">Data processing for Japanese text-to-pronunciation models（JLR2024 発表資料、PDF）</a></li>
+<li><a href="https://github.com/r9y9/pyopenjtalk" target="_blank" rel="noopener noreferrer">r9y9/pyopenjtalk（README）</a></li>
+</ol>

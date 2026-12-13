@@ -1,0 +1,24 @@
+{
+  "title": "Mecari を動かす：Google の日本語発音・アクセント予測",
+  "term": "Mecari",
+  "summary": [
+    "Google が公開した、日本語の文から発音とピッチアクセントを出す C++ のライブラリとモデル。",
+    "区切りと読みを同時に決め、外国人参政権を OpenJTalk と違い がいこく じん さん せーけん と読んだ。",
+    "ビルドに Clang 22 と libc++ 22 が要り macOS では通らず、人気 を にんき と読む誤りもあった。"
+  ],
+  "publishedAt": "2026-12-14",
+  "source": {
+    "category": "xtrend",
+    "date": "2026-12-13",
+    "url": "https://inok.dev/news/xtrend/"
+  },
+  "verification": "tried",
+  "sources": [
+    { "title": "google/mecari（GitHub リポジトリ、README）", "url": "https://github.com/google/mecari" },
+    { "title": "Mecari Models (models-20261212)", "url": "https://github.com/google/mecari/releases/tag/models-20261212" },
+    { "title": "mcorpus - a markup language for Japanese TTS NLP annotation", "url": "https://github.com/google/mecari/blob/main/mecari/mcorpus/README.md" },
+    { "title": "Mecari fuzzy pronunciation matching and alignment", "url": "https://github.com/google/mecari/blob/main/mecari/fuzzy_pron/README.md" },
+    { "title": "Data processing for Japanese text-to-pronunciation models（JLR2024 発表資料、PDF）", "url": "https://jedworkshop.github.io/JLR2024/materials/b-2.pdf" },
+    { "title": "r9y9/pyopenjtalk（README）", "url": "https://github.com/r9y9/pyopenjtalk" }
+  ]
+}
