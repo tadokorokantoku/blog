@@ -1,0 +1,796 @@
+<style>
+.dd-article {
+  color: var(--fg);
+  line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.dd-article * {
+  box-sizing: border-box;
+}
+.dd-article h2 {
+  margin: 2.2rem 0 0.9rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 1.35rem;
+  line-height: 1.4;
+}
+.dd-article h2:first-of-type {
+  margin-top: 0.5rem;
+}
+.dd-article h3 {
+  margin: 1.5rem 0 0.65rem;
+  font-size: 1.08rem;
+  line-height: 1.45;
+}
+.dd-article p {
+  margin: 0.75rem 0;
+}
+.dd-article ul,
+.dd-article ol {
+  margin: 0.75rem 0;
+  padding-left: 1.4rem;
+}
+.dd-article li {
+  margin: 0.4rem 0;
+}
+.dd-article a {
+  color: var(--accent);
+}
+.dd-article :not(pre) > code {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+  font-size: 0.88em;
+}
+.dd-article pre {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+  overflow-x: auto;
+  max-width: 100%;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  margin: 0.9rem 0;
+}
+.dd-article pre code {
+  color: var(--fg);
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: inherit;
+}
+.dd-article details {
+  margin: 0.75rem 0 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--code-bg);
+  padding: 0.5rem 0.85rem;
+}
+.dd-article details summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.dd-article details pre {
+  margin-top: 0.65rem;
+  margin-bottom: 0.25rem;
+  background: var(--bg);
+}
+.dd-article .dd-tag {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.3;
+  padding: 0.1em 0.45em;
+  border-radius: 4px;
+  margin-right: 0.4em;
+  vertical-align: 0.08em;
+  border: 1px solid var(--border);
+}
+.dd-article .dd-tag-obs {
+  color: var(--dd-ok);
+  background: color-mix(in srgb, var(--dd-ok) 14%, transparent);
+  border-color: color-mix(in srgb, var(--dd-ok) 45%, transparent);
+}
+.dd-article .dd-tag-doc {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.dd-article .dd-tag-un {
+  color: var(--dd-warn);
+  background: color-mix(in srgb, var(--dd-warn) 14%, transparent);
+  border-color: color-mix(in srgb, var(--dd-warn) 45%, transparent);
+}
+.dd-article .dd-fig {
+  margin: 1.4rem 0;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--code-bg);
+  max-width: 100%;
+}
+.dd-article .dd-fig figcaption {
+  margin-top: 0.85rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+/* 図1: 学習ループのステップ（動く図） */
+.dd-article .dd-loop {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.5rem;
+  counter-reset: dd-step;
+}
+.dd-article .dd-loop li {
+  margin: 0;
+  padding: 0.6rem 0.55rem;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  animation: dd-step-glow 10s infinite;
+}
+.dd-article .dd-loop li::before {
+  counter-increment: dd-step;
+  content: "ステップ " counter(dd-step);
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 0.2rem;
+}
+.dd-article .dd-loop li strong {
+  display: block;
+  font-size: 0.88rem;
+  margin-bottom: 0.15rem;
+}
+.dd-article .dd-loop .dd-bg {
+  border-style: dashed;
+}
+.dd-article .dd-loop li:nth-child(1) { animation-delay: 0s; }
+.dd-article .dd-loop li:nth-child(2) { animation-delay: 2s; }
+.dd-article .dd-loop li:nth-child(3) { animation-delay: 4s; }
+.dd-article .dd-loop li:nth-child(4) { animation-delay: 6s; }
+.dd-article .dd-loop li:nth-child(5) { animation-delay: 8s; }
+@keyframes dd-step-glow {
+  0% { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, var(--bg)); }
+  18% { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, var(--bg)); }
+  22% { border-color: var(--border); background: var(--bg); }
+  100% { border-color: var(--border); background: var(--bg); }
+}
+.dd-article .dd-loop-note {
+  margin: 0.6rem 0 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* 図2: 2回目のセッションの skill 一覧 */
+.dd-article .dd-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.dd-article .dd-card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  padding: 0.7rem 0.8rem;
+  font-size: 0.85rem;
+  min-width: 0;
+}
+.dd-article .dd-card-ng {
+  border-left: 4px solid var(--dd-ng);
+}
+.dd-article .dd-card-ok {
+  border-left: 4px solid var(--dd-ok);
+}
+.dd-article .dd-card .dd-card-title {
+  margin: 0 0 0.45rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+.dd-article .dd-card p {
+  margin: 0.4rem 0;
+}
+.dd-article .dd-card pre {
+  margin: 0.4rem 0;
+  font-size: 0.74rem;
+  background: var(--code-bg);
+}
+.dd-article .dd-verdict-ng {
+  color: var(--dd-ng);
+  font-weight: 700;
+}
+.dd-article .dd-verdict-ok {
+  color: var(--dd-ok);
+  font-weight: 700;
+}
+
+/* 図3: しきい値（横棒、0〜14 回の軸に比例） */
+.dd-article .dd-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+.dd-article .dd-bar-row {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  gap: 0.6rem;
+  align-items: center;
+  font-size: 0.82rem;
+}
+.dd-article .dd-bar-label small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.74rem;
+}
+.dd-article .dd-track {
+  position: relative;
+  height: 1.7rem;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--border) 45%, transparent);
+}
+.dd-article .dd-track::after {
+  content: "";
+  position: absolute;
+  top: -0.25rem;
+  bottom: -0.25rem;
+  left: 71.43%;
+  border-left: 2px dashed var(--dd-warn);
+}
+.dd-article .dd-fill {
+  height: 100%;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 0.4rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--bg);
+  transform-origin: left center;
+  animation: dd-grow 1.6s ease-out both;
+}
+.dd-article .dd-fill-ok { background: var(--dd-ok); }
+.dd-article .dd-fill-no { background: var(--muted); }
+.dd-article .dd-fill-ng { background: var(--dd-ng); }
+.dd-article .dd-w9 { width: 64.29%; }
+.dd-article .dd-w10 { width: 71.43%; }
+.dd-article .dd-w13 { width: 92.86%; }
+@keyframes dd-grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.dd-article .dd-axis {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  gap: 0.6rem;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+.dd-article .dd-axis-scale {
+  position: relative;
+  height: 1.1rem;
+}
+.dd-article .dd-axis-scale span {
+  position: absolute;
+  transform: translateX(-50%);
+}
+.dd-article .dd-axis-scale .dd-x0 {
+  transform: none;
+}
+.dd-article .dd-axis-scale .dd-x100 {
+  transform: translateX(-100%);
+}
+.dd-article .dd-result {
+  display: block;
+  font-size: 0.74rem;
+  margin-top: 0.15rem;
+}
+
+/* 図4: 50 ミリ秒のタイムライン（0〜140 ms に比例） */
+.dd-article .dd-tl {
+  position: relative;
+  margin: 1.6rem 0.6rem 0.4rem;
+  height: 2.2rem;
+}
+.dd-article .dd-tl-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0.55rem;
+  border-top: 2px solid var(--border);
+}
+.dd-article .dd-tl-dot {
+  position: absolute;
+  top: 0;
+  width: 1.2rem;
+  height: 1.2rem;
+  margin-left: -0.6rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--bg);
+}
+.dd-article .dd-tl-main { background: var(--fg); }
+.dd-article .dd-tl-title { background: var(--muted); }
+.dd-article .dd-tl-review { background: var(--accent); }
+.dd-article .dd-tl-tick {
+  position: absolute;
+  top: 1.45rem;
+  font-size: 0.7rem;
+  color: var(--muted);
+  transform: translateX(-50%);
+}
+.dd-article .dd-tl-tick.dd-x0 {
+  transform: none;
+}
+.dd-article .dd-tl-legend {
+  list-style: none;
+  padding: 0;
+  margin: 0.6rem 0 0;
+  font-size: 0.82rem;
+}
+.dd-article .dd-tl-legend li {
+  margin: 0.25rem 0;
+}
+.dd-article .dd-tl-legend code {
+  font-size: 0.78rem;
+}
+
+.dd-article .dd-x0 { left: 0%; }
+.dd-article .dd-x19 { left: 18.57%; }
+.dd-article .dd-x36 { left: 35.71%; }
+.dd-article .dd-x71 { left: 71.43%; }
+.dd-article .dd-x86 { left: 85.71%; }
+.dd-article .dd-x100 { left: 100%; }
+
+/* 図5: 振り返りのフォークのガード */
+.dd-article .dd-guard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  font-size: 0.84rem;
+}
+.dd-article .dd-guard-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 2rem minmax(0, 1fr);
+  gap: 0.4rem;
+  align-items: center;
+}
+.dd-article .dd-guard-call,
+.dd-article .dd-guard-res {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  padding: 0.5rem 0.6rem;
+  min-width: 0;
+}
+.dd-article .dd-guard-arrow {
+  text-align: center;
+  color: var(--muted);
+}
+.dd-article .dd-guard-res-ng {
+  border-color: var(--dd-ng);
+  background: color-mix(in srgb, var(--dd-ng) 10%, var(--bg));
+}
+.dd-article .dd-guard-res-ok {
+  border-color: var(--dd-ok);
+  background: color-mix(in srgb, var(--dd-ok) 10%, var(--bg));
+}
+
+/* 図6: 比較表 */
+.dd-article .dd-table-wrap {
+  overflow-x: auto;
+  max-width: 100%;
+}
+.dd-article .dd-cmp {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+  background: var(--bg);
+}
+.dd-article .dd-cmp th,
+.dd-article .dd-cmp td {
+  border: 1px solid var(--border);
+  padding: 0.5rem 0.6rem;
+  text-align: left;
+  vertical-align: top;
+}
+.dd-article .dd-cmp thead th {
+  background: color-mix(in srgb, var(--accent) 10%, var(--bg));
+}
+.dd-article .dd-cmp tbody th {
+  white-space: nowrap;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .dd-article .dd-loop {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dd-article .dd-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dd-article .dd-bar-row,
+  .dd-article .dd-axis {
+    grid-template-columns: 6.2rem minmax(0, 1fr);
+  }
+  .dd-article .dd-guard-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dd-article .dd-guard-arrow {
+    transform: rotate(90deg);
+  }
+  .dd-article .dd-cmp thead {
+    display: none;
+  }
+  .dd-article .dd-cmp,
+  .dd-article .dd-cmp tbody,
+  .dd-article .dd-cmp tr,
+  .dd-article .dd-cmp th,
+  .dd-article .dd-cmp td {
+    display: block;
+    width: 100%;
+  }
+  .dd-article .dd-cmp tr {
+    margin-bottom: 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .dd-article .dd-cmp th,
+  .dd-article .dd-cmp td {
+    border: none;
+    border-top: 1px solid var(--border);
+  }
+  .dd-article .dd-cmp tbody th {
+    border-top: none;
+    background: color-mix(in srgb, var(--accent) 10%, var(--bg));
+    white-space: normal;
+  }
+  .dd-article .dd-cmp td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--muted);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dd-article .dd-loop li {
+    animation: none;
+    border-color: var(--accent);
+  }
+  .dd-article .dd-fill {
+    animation: none;
+    transform: none;
+  }
+}
+</style>
+
+<h2>これはどういうものか</h2>
+
+<p><span class="dd-tag dd-tag-doc">引用</span>Hermes Agent は Nous Research が作るオープンソースの AI エージェントだ。ライセンスは MIT で、中身は主に Python で書かれている。README は自分を「self-improving AI agent」と呼び、売りを「built-in learning loop」、つまり学習のループに置いている。経験から skill を作り、使いながら直し、過去の会話を検索し、セッションをまたいでユーザー像を育てる、という説明だ。</p>
+
+<p><span class="dd-tag dd-tag-doc">引用</span>v1.0.0 は「The Olympus Release」の名前で 2026-12-08 12:23 UTC に公開された。日本時間では同じ 12 月 8 日の 21:23 にあたる。リリースノートによると、v0.23.0 からの差分は約 22,110 コミット、約 5,345 件のマージ済み PR、約 2,300 人の貢献者に及ぶ。目玉は作り直した Desktop と Webapp、ログイン時に起動して常駐する動き、2,900 件を超えたプラグインカタログだ。その後 12 月 11 日に v1.0.1 と v1.0.2、12 月 12 日に v1.0.3 が出ている。</p>
+
+<p><span class="dd-tag dd-tag-doc">引用</span>モデルは Nous Portal、OpenRouter、OpenAI、自前のエンドポイントなどから選べる。端末の TUI のほか、Telegram、Discord、Slack、WhatsApp、Signal から1つの gateway プロセス経由で話しかけられる。cron での定期実行、サブエージェントでの並列実行、local・Docker・SSH・Modal・Daytona・Vercel Sandbox の6種類の実行環境にも対応する。</p>
+
+<p>機能は多いが、ほかのエージェントとの違いとして README が一番に挙げるのは学習のループだ。この記事はそこに絞る。v1.0.3 を手元に入れ、偽のモデルにつないで、ループが本当に回るか、いつ回るか、何を残すかを確かめた。</p>
+
+<h2>これが解決する問題</h2>
+
+<p>エージェントは毎回まっさらな文脈で始まる。あるセッションで手間をかけて手順を見つけても、次のセッションはそれを知らない。同じ説明を毎回やり直すことになる。Hermes はこれを「skill」と「memory」の2つで埋める。</p>
+
+<ul>
+  <li><span class="dd-tag dd-tag-doc">引用</span>skill は <code>~/.hermes/skills/</code> に置く <code>SKILL.md</code> で、作業の手順書にあたる。system prompt には名前と説明の一覧だけが載り、本文は <code>skill_view</code> ツールで必要なときに読む。docs はこれをエージェントの「procedural memory」と呼ぶ。</li>
+  <li><span class="dd-tag dd-tag-doc">引用</span>memory は <code>MEMORY.md</code> と <code>USER.md</code> の2ファイルで、上限はそれぞれ 2,200 字と 1,375 字だ。セッション開始時に system prompt へ固定のスナップショットとして入る。</li>
+</ul>
+
+<h3>実験の準備</h3>
+
+<p><span class="dd-tag dd-tag-obs">実測</span>使い捨てのフォルダに v1.0.3 をソースから入れた。実験ごとに設定の置き場所 <code>HERMES_HOME</code> を空のフォルダにした。モデルには、Python で書いた偽の OpenAI 互換サーバーをつないだ。偽サーバーは届いたリクエストをすべて記録し、台本どおりに返す。依頼に <code>sales.csv</code> が入っていれば <code>terminal</code> ツールを決まった回数呼んでから答える。振り返りの指示が届けば、<code>skill_manage</code> ツールで <code>csv-weekly-report</code> という skill を作る。課金のあるモデルは使っていない。対話のセッションは疑似端末越しに <code>hermes chat -q</code> で起動し、答えが出たら <code>/quit</code> で閉じた。</p>
+
+<h3>振り返りを切ると、次のセッションは何も知らない</h3>
+
+<p><span class="dd-tag dd-tag-obs">実測</span>まず、skill を作る振り返りを止める設定 <code>skills.creation_nudge_interval: 0</code> で試した。偽モデルに terminal を 12 回呼ばせてから答えさせ、その後に新しいセッションを開いた。skill はできず、偽サーバーには振り返りのリクエストが1本も来なかった。2回目のセッションの system prompt にも <code>csv-weekly-report</code> は無かった。なお、この設定を <code>hermes config set</code> で入れると「not a recognized config key」と警告が出た。それでも値は効いていた。</p>
+
+<pre><code>$ hermes config set skills.creation_nudge_interval 0
+✓ Set skills.creation_nudge_interval = 0 in …/exp/home-nudge0/config.yaml
+⚠ 'skills.creation_nudge_interval' is not a recognized config key — it was saved anyway, but Hermes may not read it.
+  (Use --force to skip this notice.)
+$ hermes chat -q 'sales.csv から週次レポートを作って'   # 対話セッション（pty）。偽モデルは terminal を 12 回呼んでから答える
+done after 12 tool calls
+$ find ~/.hermes/skills -name SKILL.md -path '*csv-weekly-report*'</code></pre>
+
+<h3>既定の設定なら、答えのすぐ後に skill ができる</h3>
+
+<p><span class="dd-tag dd-tag-obs">実測</span>同じことを既定の設定でやると、答えが出た直後に画面へ「Self-improvement review」の行が出た。skill のファイルもできていた。2回目のセッションでは、system prompt の skill 一覧に1行増えていた。</p>
+
+<pre><code>$ hermes chat -q 'sales.csv から週次レポートを作って'   # 対話セッション（pty）。偽モデルは terminal を 12 回呼んでから答える
+done after 12 tool calls
+💾 Self-improvement review: Skill 'csv-weekly-report' created.
+$ find ~/.hermes/skills -name SKILL.md -path '*csv-weekly-report*'
+~/.hermes/skills/csv-weekly-report/SKILL.md</code></pre>
+
+<figure class="dd-fig">
+  <div class="dd-pair">
+    <div class="dd-card dd-card-ng">
+      <p class="dd-card-title">creation_nudge_interval: 0</p>
+      <p>2回目のセッションの <code>&lt;available_skills&gt;</code></p>
+      <p>csv-weekly-report の行は無い</p>
+      <p class="dd-verdict-ng">前のセッションの手順を知らない</p>
+    </div>
+    <div class="dd-card dd-card-ok">
+      <p class="dd-card-title">既定の設定</p>
+      <p>2回目のセッションの <code>&lt;available_skills&gt;</code></p>
+      <pre><code>  - csv-weekly-report: Build the weekly sales report from sales.csv with awk.</code></pre>
+      <p class="dd-verdict-ok">一覧に載り、必要なら本文を読める</p>
+    </div>
+  </div>
+  <figcaption>同じ作業をした後の、2回目のセッションの system prompt を並べた。左は振り返りを切った場合、右は既定の場合だ。右だけ skill の名前と説明が1行増えている。skill の中身は偽モデルが返したものだ。</figcaption>
+</figure>
+
+<h2>詳細な仕組み</h2>
+
+<h3>答えを返した後、裏で会話を複製して振り返る</h3>
+
+<p><span class="dd-tag dd-tag-doc">引用</span>ソースの <code>agent/background_review.py</code> によると、ターンが終わると Hermes は会話のスナップショットを複製したエージェントを裏のスレッドで動かし、「残すべき skill や memory はあるか」を問う。複製は親と同じモデルと system prompt を使うので、親と同じプロンプトキャッシュに当たる。書き込みは skill と memory の置き場所へ直接行い、本体の会話には触らない。<code>agent/turn_finalizer.py</code> のコメントは、振り返りを答えの配達の後に回すのは、ユーザーの作業と取り合わないためだと書く。</p>
+
+<figure class="dd-fig">
+  <ol class="dd-loop">
+    <li><strong>ターンを回す</strong>モデルを呼ぶたびにカウンタを 1 足す</li>
+    <li><strong>答えを返す</strong>ユーザーには先に答えが届く</li>
+    <li class="dd-bg"><strong>裏で複製を起こす</strong>カウンタが 10 以上なら、会話を複製した振り返りを始める</li>
+    <li class="dd-bg"><strong>skill を書く</strong>複製が会話を読み直し、<code>skill_manage</code> で作るか直す</li>
+    <li><strong>次のセッション</strong>system prompt の skill 一覧に載る</li>
+  </ol>
+  <p class="dd-loop-note">点線の枠は、ユーザーへの答えとは別に裏で動く部分。</p>
+  <figcaption>学習ループの流れ。ステップ 1 から 5 へ順に2秒ずつ光る。光る間隔は実際の時間に比例しない。実際の時間は次の図で示す。</figcaption>
+</figure>
+
+<p><span class="dd-tag dd-tag-obs">実測</span>偽サーバーの記録では、本体の最後のリクエストから 50 ミリ秒後に振り返りの最初のリクエストが届いた。その間に、会話のタイトルを作るリクエストが1本入った。振り返りのリクエストは 28 件の messages を持っていた。本体が最後に送った 26 件に、最終回答と振り返りの指示を足した数で、会話をそのまま読み直していることが分かる。指示文は英語で約 9,400 字あり、冒頭は「Be ACTIVE — most sessions produce at least one skill update, even if small.」だ。</p>
+
+<pre><code>12 15:14:30.708 main   msgs=26 tool=-            system_prompt_has_csv-weekly-report=False
+13 15:14:30.734 title  msgs= 2 tool=-            system_prompt_has_csv-weekly-report=False
+14 15:14:30.758 review msgs=28 tool=skill_manage system_prompt_has_csv-weekly-report=False
+15 15:14:30.828 review msgs=30 tool=-            system_prompt_has_csv-weekly-report=False
+16 15:14:53.181 main   msgs= 2 tool=-            system_prompt_has_csv-weekly-report=True</code></pre>
+
+<details>
+  <summary>ログ全文</summary>
+  <pre><code>$ hermes --version
+Hermes Agent v1.0.3 (2026.9.24) · stable · local 0d1146454c1f
+$ hermes chat -q 'sales.csv から週次レポートを作って'   # 対話セッション（pty）。偽モデルは terminal を 12 回呼んでから答える
+Messages:       26 (1 user, 24 tool calls)
+done after 0 tool calls
+done after 12 tool calls
+💻 $ echo step 1
+💻 $ echo step 10
+💻 $ echo step 11
+💻 $ echo step 12
+💻 $ echo step 2
+💻 $ echo step 3
+💻 $ echo step 4
+💻 $ echo step 5
+💻 $ echo step 6
+💻 $ echo step 7
+💻 $ echo step 8
+💻 $ echo step 9
+💾 Self-improvement review: Skill 'csv-weekly-report' created.
+$ find ~/.hermes/skills -name SKILL.md -path '*csv-weekly-report*'
+~/.hermes/skills/csv-weekly-report/SKILL.md
+$ ls work-dir   # 振り返りが terminal を試した跡
+$ hermes chat -q 'こんにちは'   # 2回目のセッション（pty）
+# 偽サーバーが受けた POST /v1/chat/completions（時刻 UTC, 種類, messages 数, 返した tool）
+ 0 15:14:29.746 main   msgs= 2 tool=terminal     system_prompt_has_csv-weekly-report=False
+ 1 15:14:29.862 main   msgs= 4 tool=terminal     system_prompt_has_csv-weekly-report=False
+ 2 15:14:29.920 main   msgs= 6 tool=terminal     system_prompt_has_csv-weekly-report=False
+ 3 15:14:29.987 main   msgs= 8 tool=terminal     system_prompt_has_csv-weekly-report=False
+ 4 15:14:30.223 main   msgs=10 tool=terminal     system_prompt_has_csv-weekly-report=False
+ 5 15:14:30.319 main   msgs=12 tool=terminal     system_prompt_has_csv-weekly-report=False
+ 6 15:14:30.388 main   msgs=14 tool=terminal     system_prompt_has_csv-weekly-report=False
+ 7 15:14:30.440 main   msgs=16 tool=terminal     system_prompt_has_csv-weekly-report=False
+ 8 15:14:30.491 main   msgs=18 tool=terminal     system_prompt_has_csv-weekly-report=False
+ 9 15:14:30.540 main   msgs=20 tool=terminal     system_prompt_has_csv-weekly-report=False
+10 15:14:30.600 main   msgs=22 tool=terminal     system_prompt_has_csv-weekly-report=False
+11 15:14:30.652 main   msgs=24 tool=terminal     system_prompt_has_csv-weekly-report=False
+12 15:14:30.708 main   msgs=26 tool=-            system_prompt_has_csv-weekly-report=False
+13 15:14:30.734 title  msgs= 2 tool=-            system_prompt_has_csv-weekly-report=False
+14 15:14:30.758 review msgs=28 tool=skill_manage system_prompt_has_csv-weekly-report=False
+15 15:14:30.828 review msgs=30 tool=-            system_prompt_has_csv-weekly-report=False
+   review tool result: {&quot;success&quot;: true, &quot;message&quot;: &quot;Skill 'csv-weekly-report' created.&quot;, &quot;path&quot;: &quot;csv-weekly-report&quot;, &quot;skill_md&quot;: &quot;…/exp/home-on/skills/csv-weekly-report/SKILL.md&quot;, &quot;_change&quot;: {&quot;descriptio
+16 15:14:53.181 main   msgs= 2 tool=-            system_prompt_has_csv-weekly-report=True
+17 15:14:53.192 title  msgs= 2 tool=-            system_prompt_has_csv-weekly-report=False</code></pre>
+</details>
+
+<figure class="dd-fig">
+  <div class="dd-tl" role="img" aria-label="0 ミリ秒に本体の最後のリクエスト、26 ミリ秒にタイトル作り、50 ミリ秒に振り返りの1本目、120 ミリ秒に振り返りの2本目">
+    <div class="dd-tl-line"></div>
+    <span class="dd-tl-dot dd-tl-main dd-x0">1</span>
+    <span class="dd-tl-dot dd-tl-title dd-x19">2</span>
+    <span class="dd-tl-dot dd-tl-review dd-x36">3</span>
+    <span class="dd-tl-dot dd-tl-review dd-x86">4</span>
+    <span class="dd-tl-tick dd-x0">0 ms</span>
+    <span class="dd-tl-tick dd-x36">50 ms</span>
+    <span class="dd-tl-tick dd-x71">100 ms</span>
+  </div>
+  <ol class="dd-tl-legend">
+    <li>1. 0 ms：本体の最後のリクエスト（<code>15:14:30.708</code>）</li>
+    <li>2. 26 ms：会話のタイトル作り（<code>15:14:30.734</code>）</li>
+    <li>3. 50 ms：振り返りの1本目。<code>skill_manage</code> を返した（<code>15:14:30.758</code>）</li>
+    <li>4. 120 ms：振り返りの2本目。作った結果を受けて終わる（<code>15:14:30.828</code>）</li>
+  </ol>
+  <figcaption>偽サーバーが受けたリクエストの時刻を、本体の最後のリクエストを 0 として 0〜140 ミリ秒の軸に置いた。点の位置は時刻に比例する。値は偽モデルにつないだときのものだ。</figcaption>
+</figure>
+
+<h3>しきい値は「1ターンのモデル呼び出し 10 回」</h3>
+
+<p><span class="dd-tag dd-tag-doc">引用</span>振り返りはターンごとに毎回走るわけではない。ソースの <code>agent/turn_iteration_prep.py</code> は、ターンの中でモデルを1回呼ぶたびにカウンタを1足す。<code>agent/review_signals.py</code> は、カウンタが <code>skills.creation_nudge_interval</code> 以上なら振り返りを出す。既定値は 10 だ。エージェントが自分で <code>skill_manage</code> を使うと、カウンタは 0 に戻る。memory の振り返りは別に数え、ユーザーの発言の回数が <code>memory.nudge_interval</code> に届いたときに出る。こちらの既定値も 10 だ。</p>
+
+<p><span class="dd-tag dd-tag-obs">実測</span>terminal を呼ばせる回数を 8 回と 9 回にして境目を調べた。答えを返す最後の呼び出しも1回に数えるので、モデルの呼び出しはそれぞれ 9 回と 10 回になる。9 回では振り返りは来ず、10 回で来た。</p>
+
+<figure class="dd-fig">
+  <div class="dd-bars">
+    <div class="dd-bar-row">
+      <div class="dd-bar-label">terminal 8 回<small>既定の設定</small></div>
+      <div class="dd-track"><div class="dd-fill dd-fill-no dd-w9">9</div></div>
+    </div>
+    <div class="dd-bar-row">
+      <div class="dd-bar-label">terminal 9 回<small>既定の設定</small></div>
+      <div class="dd-track"><div class="dd-fill dd-fill-ok dd-w10">10</div></div>
+    </div>
+    <div class="dd-bar-row">
+      <div class="dd-bar-label">terminal 12 回<small>既定の設定</small></div>
+      <div class="dd-track"><div class="dd-fill dd-fill-ok dd-w13">13</div></div>
+    </div>
+    <div class="dd-bar-row">
+      <div class="dd-bar-label">terminal 12 回<small>interval: 0</small></div>
+      <div class="dd-track"><div class="dd-fill dd-fill-ng dd-w13">13</div></div>
+    </div>
+    <div class="dd-axis">
+      <span></span>
+      <div class="dd-axis-scale">
+        <span class="dd-x0">0</span>
+        <span class="dd-x36">5</span>
+        <span class="dd-x71">10</span>
+        <span class="dd-x100">14</span>
+      </div>
+    </div>
+  </div>
+  <p class="dd-loop-note">緑は振り返りが来て skill ができた。灰は来なかった。赤は回数が足りても設定で止めたので来なかった。点線は 10 回の線。</p>
+  <figcaption>1ターンのモデル呼び出しの回数を 0〜14 の軸で比べた。棒の長さは回数に比例し、表示時に左から伸びる。10 回の点線に届いた緑の棒だけで skill ができた。</figcaption>
+</figure>
+
+<h3>振り返りの複製は terminal を使えない</h3>
+
+<p><span class="dd-tag dd-tag-obs">実測</span>振り返りの複製が何でもできるなら危ない。そこで偽モデルに、振り返りの最初の返事で <code>terminal</code> の <code>touch review-was-here</code> を呼ばせた。結果はエラーで、作業フォルダにファイルはできなかった。その後の <code>skill_manage</code> は通った。振り返りのリクエストには本体と同じ 20 個のツールの定義が載っていた。止めているのは、モデルに見せるツールの一覧ではなく、ツールを実行する側だ。ソースの docstring も「dispatch-side tool whitelist」と書いている。</p>
+
+<pre><code>14 15:16:53.677 review msgs=28 tool=terminal     system_prompt_has_csv-weekly-report=False
+15 15:16:53.689 review msgs=30 tool=skill_manage system_prompt_has_csv-weekly-report=False
+   review tool result: {"error": "Background review denied non-whitelisted tool: terminal. Allowed here: skill_view/skills_list/read_file/search_files to read, skill_manage(action='patch'|...) to change skills. Do not retry terminal."}</code></pre>
+
+<figure class="dd-fig">
+  <div class="dd-guard">
+    <div class="dd-guard-row">
+      <div class="dd-guard-call">振り返りが <code>terminal</code> を呼ぶ</div>
+      <div class="dd-guard-arrow">→</div>
+      <div class="dd-guard-res dd-guard-res-ng">拒否。「Background review denied non-whitelisted tool: terminal」。ファイルはできない</div>
+    </div>
+    <div class="dd-guard-row">
+      <div class="dd-guard-call">振り返りが <code>skill_manage</code> で create</div>
+      <div class="dd-guard-arrow">→</div>
+      <div class="dd-guard-res dd-guard-res-ok">成功。「Skill 'csv-weekly-report' created.」</div>
+    </div>
+  </div>
+  <figcaption>振り返りの複製が呼んだツールと結果。赤は拒否、緑は通った呼び出しだ。エラー文によると、使えるのは読むための skill_view・skills_list・read_file・search_files と、skill を変える skill_manage。</figcaption>
+</figure>
+
+<h3>そのほかの決まり</h3>
+
+<ul>
+  <li><span class="dd-tag dd-tag-doc">引用</span>memory はセッションの途中で書いても、その場の system prompt は変わらない。次のセッションの開始時に読み込まれる。プロンプトキャッシュを保つための設計だと docs は書く。</li>
+  <li><span class="dd-tag dd-tag-doc">引用</span>会話の途中で skill が増えたときは、次のメッセージに短い通知が付く。system prompt 自体は次に会話を圧縮するときに更新される。</li>
+  <li><span class="dd-tag dd-tag-doc">引用</span>振り返りを安いモデルに回す設定 <code>auxiliary.background_review</code> がある。別のモデルに回すと、会話の全文ではなく、最近のターンと古いターンの要約を送る。docs はベンチマークで 3〜5 倍安くなったと書く。</li>
+  <li><span class="dd-tag dd-tag-un">未確認</span>会話途中の通知と、別のモデルに回す設定は試していない。</li>
+</ul>
+
+<h2>似た仕組みとの違い</h2>
+
+<p><span class="dd-tag dd-tag-doc">引用</span>比べる相手には、同じく「次のセッションに持ち越すメモ」と「必要なときだけ読む手順書」を持つ Claude Code を選んだ。Claude Code の auto memory は、Claude が作業しながら自分用のメモを <code>~/.claude/projects/&lt;project&gt;/memory/</code> に残す仕組みだ。docs は、コードから分かること、たとえばアーキテクチャやファイルパス、debugging fixes は残さないと書く。skill は <code>SKILL.md</code> を置くと使われ、本文は使うときだけ読み込まれる。この「一覧だけ先に、本文は後で」という形は Hermes と同じだ。</p>
+
+<figure class="dd-fig">
+  <div class="dd-table-wrap">
+    <table class="dd-cmp">
+      <thead>
+        <tr><th></th><th>Hermes Agent v1.0.3</th><th>Claude Code</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>持ち越すメモ</th>
+          <td data-label="Hermes Agent v1.0.3"><code>MEMORY.md</code> 2,200 字と <code>USER.md</code> 1,375 字。開始時に全体を固定で読む</td>
+          <td data-label="Claude Code">user・feedback・project・reference の4種のメモ。開始時に <code>MEMORY.md</code> の最初の 200 行か 25KB を読む。詳しい内容はトピックのファイルに分け、それを必要なときに読む</td>
+        </tr>
+        <tr>
+          <th>手順書（skill）を誰が書くか</th>
+          <td data-label="Hermes Agent v1.0.3">エージェント自身が <code>skill_manage</code> で書く。ターン後の振り返りでも書く</td>
+          <td data-label="Claude Code">利用者が <code>SKILL.md</code> を置く。<code>/run-skill-generator</code> はアプリを動かす手順を skill に記録する。<code>/verify</code> も、記録された手順が無いときに書くことがある</td>
+        </tr>
+        <tr>
+          <th>いつ書くか</th>
+          <td data-label="Hermes Agent v1.0.3">作業中と、答えを返した後の裏の振り返り。skill はモデル呼び出し 10 回、memory は発言 10 回が既定のしきい値</td>
+          <td data-label="Claude Code">auto memory は作業しながら書く。毎回書くわけではなく、次の会話で役立つかで決める</td>
+        </tr>
+        <tr>
+          <th>止め方</th>
+          <td data-label="Hermes Agent v1.0.3"><code>skills.creation_nudge_interval: 0</code>、<code>auxiliary.background_review.enabled: false</code>、書き込みを保留させる <code>write_approval: true</code></td>
+          <td data-label="Claude Code"><code>/memory</code> のトグル、または <code>CLAUDE_CODE_DISABLE_AUTO_MEMORY=1</code></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <figcaption>両方の公式 docs から、持ち越すメモと手順書の扱いを並べた。違いが大きいのは3行目で、Hermes は答えを返した後の振り返りで、回数のしきい値を区切って skill を自動で作る。Claude Code は2ページの docs だけを読んで比べた。</figcaption>
+</figure>
+
+<p><span class="dd-tag dd-tag-doc">引用</span>Hermes の README は「It's the only agent with a built-in learning loop」とうたう。これは Nous の主張だ。<span class="dd-tag dd-tag-un">未確認</span>ほかのエージェントに同じ仕組みが無いかは、Claude Code の memory と skills の2ページしか確かめていない。その2ページには、ターン後に会話を複製して振り返る仕組みの記述は無かった。</p>
+
+<p><span class="dd-tag dd-tag-doc">引用</span>README によると、OpenClaw、Claude Code、Codex CLI、Cursor から設定・memory・skill を取り込む <code>hermes import-agent</code> もある。</p>
+
+<h2>注意点と今後の展望</h2>
+
+<h3>1回きりの実行では学ばない</h3>
+
+<p><span class="dd-tag dd-tag-obs">実測</span>既定の設定のまま、同じ 12 回の台本を <code>hermes chat --oneshot -q</code> で回した。振り返りのリクエストは来ず、skill もできなかった。<code>--oneshot</code> では、答えの後の振り返りが走らない。</p>
+
+<p><span class="dd-tag dd-tag-doc">引用</span>これは設計だ。ソースの <code>agent/oneshot_footprint.py</code> は、1回で終わるセッションには後で学ぶ相手がいないので、自己改善のループは無駄だと書く。ただし <code>skill_manage</code> 自体は残り、作業の中で skill を書くことはできる。根拠として、21 本の one-shot のベンチマークで、エージェントが作業の途中に skill を新しく 7 個作り、約 215 回のツール呼び出しのうち 37 回が skill の読み書きで、ツール結果のバイトの 34% が skill の文章だったという数字を挙げている。</p>
+
+<h3>そのほかの注意点</h3>
+
+<ul>
+  <li><span class="dd-tag dd-tag-doc">引用</span>振り返りはトークンを使う。docs は、忙しいホストでは振り返りの複製が全体のトークンのかなりの割合を使うことがあると書く。止める <code>auxiliary.background_review.enabled</code> と、上限を付ける <code>max_input_tokens</code> がある。</li>
+  <li><span class="dd-tag dd-tag-doc">引用</span>既定では振り返りは承認なしに skill を書く。<code>skills.write_approval: true</code> にすると、書き込みは <code>~/.hermes/pending/skills/</code> に保留され、<code>/skills approve</code> で反映する。<span class="dd-tag dd-tag-un">未確認</span>この承認の流れは試していない。</li>
+  <li><span class="dd-tag dd-tag-obs">実測</span><code>hermes chat --oneshot -q</code> を初めて動かしたとき、macOS の launchd に <code>com.nousresearch.hermes.runtime.</code> で始まる名前のジョブが登録され、裏で gateway が起動していた。docs によると、<code>hermes chat</code> は端末の中でエージェントを動かさず、gateway に接続するクライアントだ。1回きりの実行が自分で起こした gateway は、暇になると自分で終わる。実験では毎回 <code>launchctl bootout</code> で消した。</li>
+  <li><span class="dd-tag dd-tag-obs">実測</span>ディスクの空きが少ないと、対話のセッションの最初に古い履歴を自動で消すかを聞かれて止まった。</li>
+  <li><span class="dd-tag dd-tag-un">未確認</span>本物のモデルが振り返りでどんな skill を書くかは確かめていない。今回の skill の中身は偽モデルの台本だ。memory の振り返り、curator、Desktop と Webapp、メッセージングの gateway も試していない。</li>
+</ul>
+
+<h3>今後の展望</h3>
+
+<ul>
+  <li><span class="dd-tag dd-tag-doc">引用</span>v1.0.0 の後、12 月 11 日から 12 日にかけて v1.0.1・v1.0.2・v1.0.3 の3つのパッチが出た。毎日 canary 版も出ている。</li>
+  <li><span class="dd-tag dd-tag-doc">引用</span>v1.0.0 では、system prompt に載せる skill の説明の長さを決める <code>skills.index_desc_limit</code> が入った。範囲は 60〜1024 で、既定は 60 だ。説明の後ろの方にきっかけの語がある skill も選ばれるようにするためだとリリースノートは書く。</li>
+</ul>
+
+<h2>出典</h2>
+
+<ol>
+  <li><a href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noopener noreferrer">NousResearch/hermes-agent（GitHub、README）</a></li>
+  <li><a href="https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">Hermes Agent v1.0.0 — The Olympus Release（リリースノート）</a></li>
+  <li><a href="https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.3" target="_blank" rel="noopener noreferrer">Hermes Agent v1.0.3（リリースノート）</a></li>
+  <li><a href="https://hermes-agent.nousresearch.com/docs/user-guide/features/skills" target="_blank" rel="noopener noreferrer">Skills System（Hermes Agent docs）</a></li>
+  <li><a href="https://hermes-agent.nousresearch.com/docs/user-guide/features/memory" target="_blank" rel="noopener noreferrer">Persistent Memory（Hermes Agent docs）</a></li>
+  <li><a href="https://hermes-agent.nousresearch.com/docs/user-guide/cli" target="_blank" rel="noopener noreferrer">CLI Interface（Hermes Agent docs）</a></li>
+  <li><a href="https://github.com/NousResearch/hermes-agent/blob/v1.0.3/agent/background_review.py" target="_blank" rel="noopener noreferrer">agent/background_review.py（v1.0.3 のソース）</a></li>
+  <li><a href="https://github.com/NousResearch/hermes-agent/blob/v1.0.3/agent/review_signals.py" target="_blank" rel="noopener noreferrer">agent/review_signals.py（v1.0.3 のソース）</a></li>
+  <li><a href="https://github.com/NousResearch/hermes-agent/blob/v1.0.3/agent/oneshot_footprint.py" target="_blank" rel="noopener noreferrer">agent/oneshot_footprint.py（v1.0.3 のソース）</a></li>
+  <li><a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener noreferrer">How Claude remembers your project（Claude Code Docs）</a></li>
+  <li><a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener noreferrer">Extend Claude with skills（Claude Code Docs）</a></li>
+</ol>

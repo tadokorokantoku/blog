@@ -1,0 +1,29 @@
+{
+  "title": "Hermes Agent v1 の学習ループを偽モデルで動かす",
+  "term": "Hermes Agent",
+  "summary": [
+    "Nous Research の Hermes Agent は、答えの後に裏で会話を振り返り skill を自分で書く。",
+    "既定では1ターンのモデル呼び出しが 10 回に届くと走り、次のセッションの一覧に載った。",
+    "振り返りの複製は terminal を拒否され、1回きりの --oneshot 実行では走らなかった。"
+  ],
+  "publishedAt": "2026-12-14",
+  "source": {
+    "category": "xtrend",
+    "date": "2026-12-10",
+    "url": "https://x.com/Teknium/status/2130397664890245569"
+  },
+  "verification": "tried",
+  "sources": [
+    { "title": "NousResearch/hermes-agent（GitHub、README）", "url": "https://github.com/NousResearch/hermes-agent" },
+    { "title": "Hermes Agent v1.0.0 — The Olympus Release（リリースノート）", "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.0" },
+    { "title": "Hermes Agent v1.0.3（リリースノート）", "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.3" },
+    { "title": "Skills System（Hermes Agent docs）", "url": "https://hermes-agent.nousresearch.com/docs/user-guide/features/skills" },
+    { "title": "Persistent Memory（Hermes Agent docs）", "url": "https://hermes-agent.nousresearch.com/docs/user-guide/features/memory" },
+    { "title": "CLI Interface（Hermes Agent docs）", "url": "https://hermes-agent.nousresearch.com/docs/user-guide/cli" },
+    { "title": "agent/background_review.py（v1.0.3 のソース）", "url": "https://github.com/NousResearch/hermes-agent/blob/v1.0.3/agent/background_review.py" },
+    { "title": "agent/review_signals.py（v1.0.3 のソース）", "url": "https://github.com/NousResearch/hermes-agent/blob/v1.0.3/agent/review_signals.py" },
+    { "title": "agent/oneshot_footprint.py（v1.0.3 のソース）", "url": "https://github.com/NousResearch/hermes-agent/blob/v1.0.3/agent/oneshot_footprint.py" },
+    { "title": "How Claude remembers your project（Claude Code Docs）", "url": "https://code.claude.com/docs/en/memory" },
+    { "title": "Extend Claude with skills（Claude Code Docs）", "url": "https://code.claude.com/docs/en/skills" }
+  ]
+}
