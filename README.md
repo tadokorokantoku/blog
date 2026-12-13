@@ -228,7 +228,7 @@ git add src/content/weekly-videos.json && git commit -m "$WEEK の週のまと�
 - 鍵は合言葉。ブラウザは `X-Deep-Dive-Key` ヘッダーで付け、Worker が secret の `DEEP_DIVE_PASSPHRASE` と定数時間で比べる。違う・secret が未設定なら 403、`request` が空か 2000 字超えなら 400、webhook に渡せなければ 502
 - 合言葉はその端末の localStorage にだけ持つ。無い端末ではダイアログに合言葉の欄が出て、送信が通ったら保存する。403 が返ったら保存していた合言葉を消して聞き直す。ダイアログの左下の「この端末で忘れる」で消せる
 - Worker の secret は2つ。`ORCA_DEEP_DIVE_WEBHOOK_URL`（Orca の automation の Copy URL）と `DEEP_DIVE_PASSPHRASE`（合言葉）。`npx wrangler secret put <名前>` か、Cloudflare のダッシュボードの Workers & Pages → blog → Settings → Variables and Secrets で入れる。どちらの値もコードやログに出さない
-- `pnpm dev` では同じ口を dev サーバーが受け、webhook は呼ばずに受け取った body をログに出すだけ。合言葉は env の `DEEP_DIVE_PASSPHRASE`、無ければ `.dev.vars`（git に入れない）、それも無ければ `dev-deep-dive`
+- `pnpm dev` では同じ口を dev サーバーが受ける（`src/integrations/dev-deep-dive-request.ts`）。設定は依頼のたびに env、無ければ `.dev.vars`（git に入れない）から読む。`ORCA_DEEP_DIVE_WEBHOOK_URL` に値があれば本番と同じ処理でその webhook に送り（ローカルからも本当に依頼できる）、無ければ受け取った body をログに出すだけ。合言葉は `DEEP_DIVE_PASSPHRASE`、無いか空なら `dev-deep-dive`。ログに URL は出さず、送れたかと HTTP 状態だけ出す
 
 - 記事は `src/content/deep-dive/<slug>/` に2ファイル。`meta.json`（メタデータ）と `article.html`（本文）。一覧は `/news/deep-dive/`、記事は `/news/deep-dive/<slug>/`
 - `meta.json` の形は `src/content.config.ts` の `deep-dive` が正。`title`・`term`（深掘りした語）・`summary`（3行まとめ、ちょうど3つ）・`publishedAt`・`source`（`category`・`date`・`url`。`url` は元のニュースの項目の `url`）・`issue`（任意）・`verification`（`tried` / `partial` / `sources-only`）・`sources`（`title` と `url`）

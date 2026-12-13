@@ -79,11 +79,17 @@ export async function handleDeepDiveRequest(request: Request, env: DeepDiveReque
 
 const WEBHOOK_TIMEOUT_MS = 10_000;
 
-// 本番の deliver。URL は鍵を含むので、ログには状態だけ出す
-export function webhookDeliver(webhookUrl: string | undefined): DeepDiveRequestEnv['deliver'] {
+// webhook に POST する deliver。本番の Worker と、.dev.vars に URL があるときの astro dev が使う。
+// URL は鍵を含むので、ログには送れたかどうかと HTTP 状態だけ出す
+export interface DeliverLog {
+  info: (message: string) => void;
+  error: (message: string) => void;
+}
+
+export function webhookDeliver(webhookUrl: string | undefined, log: DeliverLog = console): DeepDiveRequestEnv['deliver'] {
   return async (payload) => {
     if (!webhookUrl) {
-      console.error('deep-dive-request: ORCA_DEEP_DIVE_WEBHOOK_URL が未設定');
+      log.error('deep-dive-request: ORCA_DEEP_DIVE_WEBHOOK_URL が未設定');
       return false;
     }
     try {
@@ -93,10 +99,11 @@ export function webhookDeliver(webhookUrl: string | undefined): DeepDiveRequestE
         body: JSON.stringify(payload),
         signal: AbortSignal.timeout(WEBHOOK_TIMEOUT_MS),
       });
-      if (!response.ok) console.error(`deep-dive-request: webhook が ${response.status} を返した`);
+      if (response.ok) log.info(`deep-dive-request: webhook に送った (HTTP ${response.status})`);
+      else log.error(`deep-dive-request: webhook が HTTP ${response.status} を返した`);
       return response.ok;
     } catch (error) {
-      console.error(`deep-dive-request: webhook に届かなかった (${error instanceof Error ? error.name : 'unknown'})`);
+      log.error(`deep-dive-request: webhook に届かなかった (${error instanceof Error ? error.name : 'unknown'})`);
       return false;
     }
   };
