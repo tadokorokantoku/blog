@@ -22,6 +22,41 @@
       "source": "X, @superalesha",
       "summary": "Hugging FaceやGitHubからのダウンロード時にパスポートによる本人確認を義務付ける法案が提出されたとされ、個人には1万ドルの罰金が科される内容だという。法案の原文は確認できていない。",
       "publishedAt": "2026-12-12T15:03:04Z"
+    },
+    {
+      "title": "OpenAIが数学の未解決問題の証明を発表したとされ、話題に",
+      "url": "https://x.com/rintaro11750504/status/2131872394231119939",
+      "source": "X, @rintaro11750504",
+      "summary": "abc予想、Vojta予想、Mumford–Tate予想、p進Schanuel予想の証明を、OpenAI独自の「算術的テンソル幾何学」を構築して示したとされている。別の投稿ではe+πなどの超越性の証明も挙がっている。いずれも伝聞で、OpenAIの原発表や専門家の検証は確認できていない。",
+      "publishedAt": "2026-12-12T22:02:41Z"
+    },
+    {
+      "title": "Rustでゼロから作ったブラウザのレンダリングエンジン「Affogato」v0",
+      "url": "https://x.com/itsnoahd/status/2131897215505363370",
+      "source": "X, @itsnoahd",
+      "summary": "4か月以上かけて開発したレンダリングエンジンのv0が完成したと発表。browserbenchの結果にも触れている。",
+      "publishedAt": "2026-12-12T23:41:19Z"
+    },
+    {
+      "title": "GPT-6.3 Astraの価格がHaikuより安いと話題に",
+      "url": "https://x.com/kenn/status/2131962265146732979",
+      "source": "X, @kenn",
+      "summary": "「これだけ強いAstraがHaikuより安くなるとは予想できなかった」という反応。具体的な価格は投稿からは確認できていない。",
+      "publishedAt": "2026-12-13T03:59:48Z"
+    },
+    {
+      "title": "レーベンシュタイン距離のベンチマークで、SIMD実装がCやRustを大きく上回る",
+      "url": "https://x.com/studio_yebisu/status/2131880116699721955",
+      "source": "X, @studio_yebisu",
+      "summary": "C言語が391.5ms、Rustが399.3msに対し、最新言語のSIMD実装は58.4msと報じる動画を見て、「プログラムはオートクチュールになるかも」と述べている。",
+      "publishedAt": "2026-12-12T22:33:22Z"
+    },
+    {
+      "title": "17億パラメータの推論モデル「Minico M2」を発表",
+      "url": "https://x.com/morriszdweck/status/2131948617267302502",
+      "source": "X, @morriszdweck",
+      "summary": "推論の努力レベルをlow・high・maxから選べる。ファンレスのMacBook Air M5で約99トークン/秒（Q4_K_M GGUF、1.10GB）と投稿している。数字は投稿者自身の報告。",
+      "publishedAt": "2026-12-13T03:05:34Z"
     }
   ]
 }
