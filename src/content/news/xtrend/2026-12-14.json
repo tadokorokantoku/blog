@@ -1,0 +1,27 @@
+{
+  "category": "xtrend",
+  "collectedAt": "2026-12-14T07:04+09:00",
+  "items": [
+    {
+      "title": "trq212氏、エージェントで複雑な新規プロジェクトを作るときの進め方を共有",
+      "url": "https://x.com/trq212/status/2132202069406994826",
+      "source": "X, @trq212",
+      "summary": "詳細な仕様書を書いてモデルに自分へインタビューさせる、主要なフローやデザインを網羅した操作できるHTMLモックアップを納得いくまで作り込む、といった手順を勧めている。続きの手順は投稿の全文を参照。",
+      "publishedAt": "2026-12-13T19:52:42Z"
+    },
+    {
+      "title": "freeeのQAが、AIの文章が目が滑る原因を1つずつ潰してCLAUDE.mdにルール化",
+      "url": "https://x.com/koder_dev/status/2132053667423605107",
+      "source": "X, @koder_dev",
+      "summary": "マニュアル1000ページ分の経験から「体言止め禁止」「本丸のような比喩禁止」などを指摘し、Claudeにルール化させてCLAUDE.mdに入れたとされている。",
+      "publishedAt": "2026-12-13T10:03:00Z"
+    },
+    {
+      "title": "Hermes Agent、サブエージェントごとに別モデルを選べるAdvanced Delegationプラグイン",
+      "url": "https://x.com/HermesWatcher/status/2132146110525505823",
+      "source": "X, @HermesWatcher",
+      "summary": "Nousが公式に提供しているプラグインとされている。投稿者は公式アカウントではないため、一次情報は未確認。",
+      "publishedAt": "2026-12-13T16:10:20Z"
+    }
+  ]
+}
