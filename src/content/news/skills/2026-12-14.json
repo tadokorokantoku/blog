@@ -1,0 +1,15 @@
+{
+  "category": "skills",
+  "collectedAt": "2026-12-14T08:35",
+  "items": [
+    {
+      "title": "skill setup-matt-pocock-skills が、用語集でない CONTEXT.md を改名せず、シンボリックリンクはリンク先を編集するよう修正",
+      "url": "https://github.com/mattpocock/skills/compare/8497ce434abe59d36dc159ef47d46b4f84912c4f...dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf",
+      "source": "GitHub Commits",
+      "tag": "mattpocock-skills",
+      "publishedAt": "2026-12-14",
+      "summary": "mattpocock/skills の skill `setup-matt-pocock-skills` で、`CONTEXT.md` を `GLOSSARY.md` へ改名する提案を用語集の場合に限り、シンボリックリンクの `CLAUDE.md` や `AGENTS.md` はリンク先を編集するよう修正された。README にはコミットを固定して skill を1つだけ入れる手順が加わった。skill の追加や削除は無い。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>0</strong> 件</span><span>不具合修正 <strong>2</strong> 件</span></p>\n\n- skill `setup-matt-pocock-skills` は、`CONTEXT.md` が用語集である場合に限って `GLOSSARY.md` への改名を提案するようになった\n- 書き込み先の `CLAUDE.md` や `AGENTS.md` がシンボリックリンクの場合は、リンク先のファイルを編集する\n- README に、コミットを固定して skill を1つだけインストールする手順が加わった\n\n## 不具合修正\n\n- `setup-matt-pocock-skills` は、旧形式の `CONTEXT.md` / `CONTEXT-MAP.md` があると `GLOSSARY` の名前へ `git mv` するよう提案していた。`CLAUDE.md` がリンクするエージェント用のコンテキストファイルも対象になっていたため、ドメインの用語集である場合だけ提案するよう `skills/engineering/setup-matt-pocock-skills/SKILL.md` の手順を改めた（#1593 を解決）\n- 同じ skill の手順に、選んだファイルがシンボリックリンクならリンク先のファイルを編集する、という一文が加わった。変更の要約は `.changeset/setup-context-symlink.md` に patch として記録された\n\n## そのほかの変更\n\n- README に、インストーラーのバージョンを固定し、完全な SHA を指定して skill を1つだけ入れる手順が加わった。例として `npx skills@1.10.1 add https://github.com/mattpocock/skills/tree/<full-sha>/skills/engineering/domain-modeling --copy` を示し、取得元のコミットは `skills-lock.json` に記録されると説明している\n\n## コミット\n\n- [7dd7987](https://github.com/mattpocock/skills/commit/7dd7987c1ed67ba8703b93955830fc755546ec21) README: install one skill at a pinned commit (#1589)（12/13）\n- [dc4eb4d](https://github.com/mattpocock/skills/commit/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf) setup-matt-pocock-skills: don't rename an agent-context CONTEXT.md; edit symlinks through their target (#1598)（12/14）"
+    }
+  ]
+}

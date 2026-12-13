@@ -1,0 +1,24 @@
+{
+  "category": "coding-agent",
+  "collectedAt": "2026-12-14T08:50",
+  "items": [
+    {
+      "title": "Antigravity CLI v1.5.30 をリリース、ローカル MCP サーバー向けに同梱の Python への自動切り替えを追加し、セキュリティ面を強化",
+      "url": "https://antigravity.google/changelog",
+      "source": "Antigravity Changelog",
+      "tag": "gemini",
+      "summary": "Google は Antigravity CLI（agy）v1.5.30 を公開した。PATH に Python が無い環境で、公式プラグインなどのローカル MCP サーバーが CLI 同梱の Python で動くようになり、コンテキスト使用量の表示がパーセント表記に変わった。シェルコマンドの権限判定やブラウザ MCP の URL ポリシーの強化と、24件の不具合修正を含む。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>1</strong> 件</span><span>不具合修正 <strong>24</strong> 件</span></p>\n\n- 公式 Marketplace のプラグインと組織管理のプラグインのローカル MCP サーバーが、使える `python3` や `python` が PATH に無いときに CLI 同梱の Python で動く\n- `/config` の Usage Indicators で、コンテキストウィンドウの表示がトークン数から `ctx 42%` のような丸めたパーセント表記に変わった\n- 実行の乗っ取りに使える環境変数を設定するシェルコマンドは、保存済みの前方一致の許可ルールではなく、コマンド全体の完全一致を求めるようになった\n\n## 新機能\n\n- Linux、macOS、Windows で、公式の Marketplace プラグインと組織管理のプラグインに含まれるローカル MCP サーバーが、使える `python3` や `python` が PATH に無い場合に CLI 同梱の Python ランタイムへ自動で切り替える。未インストールの Windows Store のエイリアスや未設定の macOS Command Line Tools のシムは、OS のインストール画面を開かずに飛ばす。PATH にインストール済みの Python があればそちらを優先する\n\n## 影響の大きい機能改善\n\n- `/config` の Usage Indicators のコンテキストウィンドウ表示を、トークン数から丸めたパーセント表記（`ctx 42%` など）に変更した。`/context` と、カスタム statusLine の JSON の `context_window.used_percentage` / `remaining_percentage` は、有効な自動コンパクションの上限に合わせて計算する。`AGY_CLI_AUTO_COMPACT_OVERRIDE` も反映し、`context_window.context_window_size` はモデル本来の容量のまま\n- Usage Indicators で Space キーを押して切り替えると、Context window、Model quota、Quota reset time をプロンプト下の区切り線と組み込みのステータスラインでその場でプレビューできる。Esc で保存済みの状態に戻る\n- Google Cloud の従量課金と Application Default Credentials（`AGY_ADC_AUTH`）のセッションが、既定で Google Cloud の default-config エンドポイントからモデル一覧と機能設定を取得するようになった。従来の `AGY_ADC_AUTH` のセッションは、明示的に有効にしない限り組み込みの一覧を使っていた。サービスが無効なプロジェクトでは組み込みの一覧に戻る\n- Streamable HTTP の MCP と MCP OAuth のリクエストで、既定の User-Agent を `Go-http-client` から `antigravity-client/<version>` に変えた。サーバーごとに設定した User-Agent は引き続き使われる\n\n## セキュリティの強化\n\n- POSIX シェルで、`PATH`、`HOME`、`LD_*`、`DYLD_*`、`BASH_ENV`、`GIT_CONFIG*`、`GIT_SSH_COMMAND`、`NODE_OPTIONS`、`PYTHONPATH` など実行の乗っ取りに使える環境変数を直接または `env` などのラッパー経由で設定するコマンドは、保存済みの前方一致の許可ルールに当てはめず、コマンド全体の完全一致を求める\n- Chrome DevTools や Playwright、Puppeteer、Selenium、Browserbase、browser-use などのブラウザ操作の MCP サーバーで、管理者のポリシー（`browser_enabled` と `actuation_allowed_urls`）を MCP のツール呼び出し、リソースの読み込み、タブの切り替え、遷移後の出力に直接適用する。ポリシーを確認できない場合は拒否する\n- OS のランチャーに URL を渡す前に検証し、http/https 以外のスキーム、埋め込まれた認証情報、ホスト名の欠落、制御文字、エスケープされていないシェルのメタ文字を含む URL を拒否する\n- `agy install` が PATH をシェルの起動ファイルに書き込む際に、シェルのメタ文字をエスケープし、改行や NUL、`:` を含む `--dir` のパスを拒否する\n\n## 注目すべき不具合修正\n\n- `hooks.json` の PreToolUse フックが終了コード 0 で `decision` の無い JSON（`{}` など）を返したときに、ツールの呼び出しが拒否されていた問題。現在は通常の権限確認のうえで許可として扱う\n- `agy acp` が `settings.json` に保存した権限ルール（allow、deny、ask）を無視していた問題\n- 組み込みの skill が利用者のカスタマイズ用の 20,000 トークンの枠に数えられ、利用者の skill などが早めに切り詰められることがあった問題\n- `skills.json` などの設定ファイルで、先頭の `~` や `~/` がホームディレクトリに展開されなかった問題\n- `.git` の無い Jujutsu（`.jj` のみ）のリポジトリや `jj workspace add` で作ったワークスペースで、リポジトリのルートを検出できなかった問題\n- ヘッドレスの `-p \"/config\"` と `-p \"/settings\"` が、設定済みの `sandboxProxy.http.password` を伏せ字にせず平文で出力していた問題\n- `/resume` と `--continue` がアーカイブ済みの会話を一覧に出したり再開したりしていた問題\n- `/logout` やアカウントの切り替え後も、`--remote-control` が以前のアカウントのトンネルやキャッシュした機能フラグを使い続けていた問題",
+      "publishedAt": "2026-12-12"
+    },
+    {
+      "title": "ChatGPT と Codex でエラー率が上昇、Codex の Web 版や CLI、VS Code 拡張、API に影響",
+      "url": "https://status.openai.com/incidents/01M9RNR3B60NGC52DM88NQ673R",
+      "source": "OpenAI Status",
+      "tag": "codex",
+      "summary": "日本時間12月14日朝、ChatGPT と Codex でエラー率が上昇した。Codex は Web 版、Codex API、CLI、VS Code 拡張が、ChatGPT は ChatGPT Work と Dots が影響を受けた。OpenAI は緩和策を適用して回復を監視しているとしており、原因は公表していない。",
+      "detail": "- 影響範囲: Codex の Codex on Web、Codex API、CLI、VS Code 拡張と、ChatGPT の ChatGPT Work、Dots。いずれもパフォーマンス低下（Degraded performance）\n- 影響時間: 日本時間12月14日6時43分に問題を特定と発表。6時56分に緩和策を適用し、8時30分ごろの時点でも回復の監視（Monitoring）が続いている\n- 原因: 公表されていない\n\n## 時系列（日本時間）\n\n- 06:43 影響を受けるサービスで利用者のエラーが増えていることを特定し、緩和策の実施に取りかかっていると発表（Identified）\n- 06:56 緩和策を適用し、影響を受けたサービスの回復を確認するために監視していると発表（Monitoring）",
+      "publishedAt": "2026-12-14"
+    }
+  ]
+}

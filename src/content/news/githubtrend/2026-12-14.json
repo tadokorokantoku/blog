@@ -1,0 +1,96 @@
+{
+  "category": "githubtrend",
+  "collectedAt": "2026-12-14T08:35",
+  "items": [
+    {
+      "title": "mksglu/context-mode",
+      "url": "https://github.com/mksglu/context-mode",
+      "source": "GitHub, JavaScript",
+      "summary": "コーディングエージェントのツール出力をローカルのサンドボックスで実行して SQLite に索引化し、エージェントには必要な部分だけを渡すことでコンテキストウィンドウの消費を抑える無料のプラグイン。Claude Code、Codex、OpenCode、Gemini CLI、Copilot CLI など11のエージェントに対応し、テレメトリは送らない。",
+      "image": "https://opengraph.githubassets.com/1/mksglu/context-mode",
+      "rank": 1,
+      "stars": 1067
+    },
+    {
+      "title": "DietrichGebert/ponytail",
+      "url": "https://github.com/DietrichGebert/ponytail",
+      "source": "GitHub, JavaScript",
+      "summary": "AI エージェントに、必要なコードだけを書かせるための skill。作り直した Ponytail 5 では、Claude Code での比較でコード量が53%、時間が41%、コストが26%、トークンが45%減ったとしている。検証、エラー処理、セキュリティ、アクセシビリティは削らないことを原則にしている。",
+      "image": "https://opengraph.githubassets.com/1/DietrichGebert/ponytail",
+      "rank": 2,
+      "stars": 1323
+    },
+    {
+      "title": "cloudflare/security-audit-skill",
+      "url": "https://github.com/cloudflare/security-audit-skill",
+      "source": "GitHub, JavaScript",
+      "summary": "コーディングエージェントをセキュリティ監査役にする Cloudflare の skill。コードベース全体の監査、CI での変更ごとのレビュー、サンドボックスで指摘を再現する6段階のワークフローを備え、各指摘は独立したもう一つのチェックで検証される。Cloudflare の脆弱性発見ハーネスの出発点になった skill だという。",
+      "image": "https://opengraph.githubassets.com/1/cloudflare/security-audit-skill",
+      "rank": 3,
+      "stars": 835
+    },
+    {
+      "title": "twobirdsfly/Hentai-Park",
+      "url": "https://github.com/twobirdsfly/Hentai-Park",
+      "source": "GitHub, TypeScript",
+      "summary": "第三者のサイトにある成人向けの画像、動画、音声、小説、ゲームをまとめて検索・閲覧できるクロスプラットフォームのクライアント。お気に入りと更新の追跡、オフラインのダウンロード、アプリロックなどのプライバシー機能を備える。日常利用を推奨しているのは Android のスマートフォン版で、iOS、Windows、Web などは試作段階としている。",
+      "image": "https://opengraph.githubassets.com/1/twobirdsfly/Hentai-Park",
+      "rank": 4,
+      "stars": 1651
+    },
+    {
+      "title": "koala73/worldmonitor",
+      "url": "https://github.com/koala73/worldmonitor",
+      "source": "GitHub, TypeScript",
+      "summary": "ニュースの集約、地政学や紛争、海上輸送の要衝、市場、国ごとのリスクをリアルタイムで表示するオープンソースのダッシュボード。Web アプリ、デスクトップアプリ、ターミナル版、CLI、各言語の SDK、MCP サーバーとして使え、Ollama でローカルの AI を使う構成にも対応する。",
+      "image": "https://opengraph.githubassets.com/1/koala73/worldmonitor",
+      "rank": 5,
+      "stars": 606
+    },
+    {
+      "title": "KeygraphHQ/shannon",
+      "url": "https://github.com/KeygraphHQ/shannon",
+      "source": "GitHub, TypeScript",
+      "summary": "Keygraph が開発する、Web アプリケーションと API 向けの自律型 AI ペネトレーションテスター。ソースコードを解析して攻撃経路を特定し、実際にエクスプロイトを実行して脆弱性を証明する。`npx @keygraph/shannon@latest` でローカルのコマンドラインから起動でき、GitHub Actions との連携にも対応する。",
+      "image": "https://opengraph.githubassets.com/1/KeygraphHQ/shannon",
+      "rank": 6,
+      "stars": 78
+    },
+    {
+      "title": "AlexsJones/llmfit",
+      "url": "https://github.com/AlexsJones/llmfit",
+      "source": "GitHub, Rust",
+      "summary": "CPU、メモリ、GPU、VRAM を検出し、手元のハードウェアで快適に動かせるオープンソースの LLM と量子化の組み合わせを推奨するツール。品質、速度、収まり具合、コンテキスト長で各モデルを採点し、TUI、CLI、Web ダッシュボード、REST API で使える。Kubernetes や Ray の GPU クラスター向けのクラスターモードも加わった。",
+      "image": "https://opengraph.githubassets.com/1/AlexsJones/llmfit",
+      "rank": 7,
+      "stars": 193
+    },
+    {
+      "title": "NousResearch/hermes-agent",
+      "url": "https://github.com/NousResearch/hermes-agent",
+      "source": "GitHub, Python",
+      "summary": "Nous Research が開発する、経験から skill を作り、使いながら改善する学習ループを備えた AI エージェント。ターミナルの TUI のほか Telegram、Discord、Slack などから1つのゲートウェイで使え、cron による定期実行、サブエージェントでの並列処理、ローカルや Docker、SSH など6種類の実行環境に対応する。",
+      "image": "https://opengraph.githubassets.com/1/NousResearch/hermes-agent",
+      "rank": 8,
+      "stars": 579
+    },
+    {
+      "title": "shiyu-coder/Kronos",
+      "url": "https://github.com/shiyu-coder/Kronos",
+      "source": "GitHub, Python",
+      "summary": "世界の45以上の取引所のデータで学習した、金融市場のローソク足（K ライン）向けのオープンソース基盤モデル。OHLCV のデータを階層的な離散トークンに変換するトークナイザーと自己回帰型の Transformer の2段構成で、Hugging Face で mini、small、base の3モデルを公開している。論文は AAAI 2026 に採択された。",
+      "image": "https://opengraph.githubassets.com/1/shiyu-coder/Kronos",
+      "rank": 9,
+      "stars": 65
+    },
+    {
+      "title": "MervinPraison/PraisonAI",
+      "url": "https://github.com/MervinPraison/PraisonAI",
+      "source": "GitHub, Python",
+      "summary": "自分のコンピューター上で、完全なオフラインでも動かせる AI エージェントのオープンソース Python フレームワーク。チーム、ワークフロー、メモリ、ツールを扱い、Telegram、Discord、Slack、WhatsApp 上のボットやターミナルのコーディングエージェントとしても使える。規制の厳しい業界向けの Private AI も早期提供している。",
+      "image": "https://opengraph.githubassets.com/1/MervinPraison/PraisonAI",
+      "rank": 10,
+      "stars": 27
+    }
+  ]
+}
