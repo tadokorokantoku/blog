@@ -1,5 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { MEDIA_ORIGIN, NEWS_CATEGORIES } from '../consts';
+import { MEDIA_ORIGIN } from '../consts';
 
 export type DeepDive = CollectionEntry<'deep-dive'>;
 export type Verification = DeepDive['data']['verification'];
@@ -81,10 +81,4 @@ export async function getDeepDivesFor(url: string): Promise<DeepDive[]> {
 
 export function deepDiveHref(entry: DeepDive) {
   return `/news/deep-dive/${entry.id}/`;
-}
-
-// 元のニュースが載っているページ。snapshot のカテゴリはその日のページ、ほかは最新の一覧（古い項目は押し出されている）
-export function sourcePage({ category, date }: DeepDive['data']['source']) {
-  const info = NEWS_CATEGORIES[category];
-  return { label: info.label, href: 'snapshot' in info ? `/news/${category}/${date}/` : `/news/${category}/` };
 }

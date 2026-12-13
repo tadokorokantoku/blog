@@ -6,7 +6,7 @@ import '../../../styles/news-weekly.css';
 import DeepDiveRequest from '../../../components/DeepDiveRequest.astro';
 import NewsTabs from '../../../components/NewsTabs.astro';
 import Base from '../../../layouts/Base.astro';
-import { deepDiveHref, getDeepDives, sourcePage, VERIFICATION_LABELS } from '../../../lib/deep-dive';
+import { deepDiveHref, getDeepDives, VERIFICATION_LABELS } from '../../../lib/deep-dive';
 import { formatDate } from '../../../lib/posts';
 
 const entries = await getDeepDives();
@@ -27,16 +27,14 @@ const entries = await getDeepDives();
   <ul class="news-list">
     {
       entries.map((entry) => {
-        const { title, term, summary, publishedAt, source, verification } = entry.data;
+        const { title, summary, publishedAt, verification } = entry.data;
         return (
-          <li class="news-item deep-dive-item">
+          <li class="news-item">
             <a class="news-card" href={deepDiveHref(entry)}>
               <div class="news-body">
-                <p class="deep-dive-term">{term}</p>
                 <h2 class="news-title">{title}</h2>
                 <p class="news-from">
                   <span class:list={['deep-dive-verification', `is-${verification}`]}>{VERIFICATION_LABELS[verification]}</span>
-                  <span>元: {sourcePage(source).label}・{source.date}</span>
                   <time datetime={publishedAt.toISOString()}>{formatDate(publishedAt)}</time>
                 </p>
                 <p class="news-summary">{summary[0]}</p>
