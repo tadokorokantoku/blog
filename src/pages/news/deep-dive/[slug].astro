@@ -6,8 +6,7 @@ import DeepDiveRequest from '../../../components/DeepDiveRequest.astro';
 import DeepDiveToc from '../../../components/DeepDiveToc.astro';
 import NewsTabs from '../../../components/NewsTabs.astro';
 import Base from '../../../layouts/Base.astro';
-import { DEEP_DIVE_REPO } from '../../../consts';
-import { articleHtml, getDeepDives, narrationOf, sourcePage, VERIFICATION_LABELS, withToc } from '../../../lib/deep-dive';
+import { articleHtml, getDeepDives, narrationOf, VERIFICATION_LABELS, withToc } from '../../../lib/deep-dive';
 import { formatDate } from '../../../lib/posts';
 
 export async function getStaticPaths() {
@@ -15,8 +14,7 @@ export async function getStaticPaths() {
 }
 
 const { entry } = Astro.props;
-const { title, term, summary, publishedAt, source, issue, verification } = entry.data;
-const page = sourcePage(source);
+const { title, term, summary, publishedAt, verification } = entry.data;
 const narration = narrationOf(entry);
 const article = withToc(articleHtml(entry));
 ---
@@ -28,20 +26,10 @@ const article = withToc(articleHtml(entry));
   </Fragment>
   <article class="deep-dive">
     <header class="deep-dive-header">
-      <p class="deep-dive-term">{term}</p>
       <h1 class="deep-dive-title">{title}</h1>
       <p class="news-from">
         <span class:list={['deep-dive-verification', `is-${verification}`]}>{VERIFICATION_LABELS[verification]}</span>
         <time datetime={publishedAt.toISOString()}>{formatDate(publishedAt)}</time>
-        <a href={page.href}>元のニュース: {page.label}・{source.date}</a>
-        <a href={source.url} target="_blank" rel="noopener noreferrer">元記事 ↗</a>
-        {
-          issue && (
-            <a href={`https://github.com/${DEEP_DIVE_REPO}/issues/${issue}`} target="_blank" rel="noopener noreferrer">
-              依頼 #{issue} ↗
-            </a>
-          )
-        }
       </p>
     </header>
     {narration && <DeepDiveNarration narration={narration} />}

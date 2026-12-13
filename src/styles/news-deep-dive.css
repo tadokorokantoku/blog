@@ -22,14 +22,6 @@
   line-height: 1.4;
 }
 
-.deep-dive-header .news-from a {
-  color: var(--muted);
-}
-
-.deep-dive-header .news-from a:hover {
-  color: var(--accent);
-}
-
 /* どこまで確かめたか。動かしたものだけ色を濃くする */
 .deep-dive-verification {
   padding: 0 0.375rem;
