@@ -2,6 +2,7 @@
 // <audio> を鳴らし、いま読んでいる文の下にペンで線を引く（pen.ts。本文の DOM は書き換えない）。
 // 文の切り方は音声づくりと同じ segments.ts。並びと文字が narration.json と食い違うときは、音声だけ鳴らしてハイライトしない
 import { createPen } from './pen';
+import { bindSpaceToggle } from './space-key';
 import { narrationRoots, narrationSegments, type NarrationSegment } from './segments';
 
 type Timing = [text: string, start: number, end: number];
@@ -167,7 +168,9 @@ export function mountNarration() {
   audio.defaultPlaybackRate = audio.playbackRate = Number(rate.value);
   audio.preservesPitch = true;
 
-  play.addEventListener('click', () => (audio.paused ? void audio.play() : audio.pause()));
+  const toggle = () => (audio.paused ? void audio.play() : audio.pause());
+  play.addEventListener('click', toggle);
+  const unbindSpace = bindSpaceToggle(toggle);
   rate.addEventListener('change', () => {
     audio.defaultPlaybackRate = audio.playbackRate = Number(rate.value);
     saveRate(audio.playbackRate);
@@ -191,6 +194,7 @@ export function mountNarration() {
   teardown = () => {
     audio.pause();
     pen?.destroy();
+    unbindSpace();
     document.removeEventListener('click', onClick);
     window.removeEventListener('wheel', onHandScroll);
     window.removeEventListener('touchmove', onHandScroll);
