@@ -1,0 +1,96 @@
+{
+  "category": "githubtrend",
+  "collectedAt": "2026-12-15T08:32",
+  "items": [
+    {
+      "title": "heygen-com/hyperframes",
+      "url": "https://github.com/heygen-com/hyperframes",
+      "source": "GitHub, TypeScript",
+      "summary": "HeyGen が公開する、HTML、CSS、JavaScript、動画素材、アニメーションから MP4 を決定的に書き出すオープンソースの動画編集フレームワーク（Apache 2.0）。CLI のほか、Claude Code、Codex、Cursor などのコーディングエージェントから skill として使え、ブラウザ版やデスクトップ版の HyperFrames Studio も用意されている。",
+      "image": "https://opengraph.githubassets.com/1/heygen-com/hyperframes",
+      "rank": 1,
+      "stars": 1923
+    },
+    {
+      "title": "mksglu/context-mode",
+      "url": "https://github.com/mksglu/context-mode",
+      "source": "GitHub, JavaScript",
+      "summary": "コーディングエージェントのツール出力をローカルのサンドボックスで実行して SQLite に索引化し、エージェントには必要な部分だけを渡すことでコンテキストウィンドウの消費を抑える無料のプラグイン。Claude Code、Codex、OpenCode、Gemini CLI、Copilot CLI など11のエージェントに対応し、テレメトリは送らない。",
+      "image": "https://opengraph.githubassets.com/1/mksglu/context-mode",
+      "rank": 2,
+      "stars": 1524
+    },
+    {
+      "title": "abhinavxd/libredesk",
+      "url": "https://github.com/abhinavxd/libredesk",
+      "source": "GitHub, Go",
+      "summary": "メール、Web サイトのライブチャット、WhatsApp の問い合わせを1つの受信箱で扱える、オープンソースでセルフホスト型のカスタマーサポートソフトウェア。単一のバイナリで配布され、ナレッジベースを使う AI アシスタント、自動振り分け、SLA 管理、CSAT 集計、SSO などを備える。",
+      "image": "https://opengraph.githubassets.com/1/abhinavxd/libredesk",
+      "rank": 3,
+      "stars": 773
+    },
+    {
+      "title": "horizon-rust/horizon",
+      "url": "https://github.com/horizon-rust/horizon",
+      "source": "GitHub, Rust",
+      "summary": "Minecraft: Java Edition 26.3 を Rust でゼロから書き直したクライアントとサーバー。既存のワールドやサーバーでそのまま遊べ、独自の Mod システムやシェーダーパック、最大1,024チャンクの描画距離に対応する。利用には正規の Minecraft: Java Edition が必要で、Mojang や Microsoft の公式製品ではない。",
+      "image": "https://opengraph.githubassets.com/1/horizon-rust/horizon",
+      "rank": 4,
+      "stars": 131
+    },
+    {
+      "title": "openai/skills",
+      "url": "https://github.com/openai/skills",
+      "source": "GitHub, Python",
+      "summary": "OpenAI が Codex 向けの Agent Skills をまとめたカタログ。`.system` の skill は最新の Codex に自動で入り、curated や experimental の skill は `$skill-installer` で導入する。現在は非推奨となっており、新しい例は openai/plugins リポジトリに移っている。",
+      "image": "https://opengraph.githubassets.com/1/openai/skills",
+      "rank": 5,
+      "stars": 185
+    },
+    {
+      "title": "Alishahryar1/free-claude-code",
+      "url": "https://github.com/Alishahryar1/free-claude-code",
+      "source": "GitHub, Python",
+      "summary": "Claude Code、Codex、OpenCode など12種類のハーネスから、61のプロバイダのモデルを使えるようにする非公式のプロキシ。Anthropic Messages と OpenAI 互換の API で中継し、無料、有料、サブスクリプション、ローカルのプロバイダに対応する。",
+      "image": "https://opengraph.githubassets.com/1/Alishahryar1/free-claude-code",
+      "rank": 6,
+      "stars": 500
+    },
+    {
+      "title": "twobirdsfly/Hentai-Park",
+      "url": "https://github.com/twobirdsfly/Hentai-Park",
+      "source": "GitHub, TypeScript",
+      "summary": "第三者のサイトにある成人向けの画像、動画、音声、小説、ゲームをまとめて検索・閲覧できるクロスプラットフォームのクライアント。お気に入りと更新の追跡、オフラインのダウンロード、アプリロックなどのプライバシー機能を備える。日常利用を推奨しているのは Android のスマートフォン版で、iOS、Windows、Web などは試作段階としている。",
+      "image": "https://opengraph.githubassets.com/1/twobirdsfly/Hentai-Park",
+      "rank": 7,
+      "stars": 3388
+    },
+    {
+      "title": "AlexsJones/llmfit",
+      "url": "https://github.com/AlexsJones/llmfit",
+      "source": "GitHub, Rust",
+      "summary": "CPU、メモリ、GPU、VRAM を検出し、手元のハードウェアで快適に動かせるオープンソースの LLM と量子化の組み合わせを推奨するツール。品質、速度、収まり具合、コンテキスト長で各モデルを採点し、TUI、CLI、Web ダッシュボード、REST API で使える。Kubernetes や Ray の GPU クラスター向けのクラスターモードも加わった。",
+      "image": "https://opengraph.githubassets.com/1/AlexsJones/llmfit",
+      "rank": 8,
+      "stars": 553
+    },
+    {
+      "title": "KeygraphHQ/shannon",
+      "url": "https://github.com/KeygraphHQ/shannon",
+      "source": "GitHub, TypeScript",
+      "summary": "Keygraph が開発する、Web アプリケーションと API 向けの自律型 AI ペネトレーションテスター。ソースコードを解析して攻撃経路を特定し、実際にエクスプロイトを実行して脆弱性を証明する。`npx @keygraph/shannon@latest` でローカルのコマンドラインから起動でき、GitHub Actions との連携にも対応する。",
+      "image": "https://opengraph.githubassets.com/1/KeygraphHQ/shannon",
+      "rank": 9,
+      "stars": 672
+    },
+    {
+      "title": "NousResearch/hermes-agent",
+      "url": "https://github.com/NousResearch/hermes-agent",
+      "source": "GitHub, Python",
+      "summary": "Nous Research が開発する、経験から skill を作り、使いながら改善する学習ループを備えた AI エージェント。ターミナルの TUI のほか Telegram、Discord、Slack などから1つのゲートウェイで使え、cron による定期実行、サブエージェントでの並列処理、ローカルや Docker、SSH など6種類の実行環境に対応する。",
+      "image": "https://opengraph.githubassets.com/1/NousResearch/hermes-agent",
+      "rank": 10,
+      "stars": 676
+    }
+  ]
+}

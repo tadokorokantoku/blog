@@ -1,0 +1,18 @@
+{
+  "category": "skills",
+  "collectedAt": "2026-12-15T08:32",
+  "items": [
+    {
+      "title": "skill setup-pre-commit を削除、teach は開いた URL だけを引用し、code-review のサブエージェントの報告の文字数上限を撤廃",
+      "url": "https://github.com/mattpocock/skills/compare/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf...665a2d04a818b88e57e5f535f958794134857c25",
+      "source": "GitHub Commits",
+      "tag": "mattpocock-skills",
+      "summary": "mattpocock/skills で、無関係な変更までコミットに含めていた skill `setup-pre-commit` が削除された。`teach` はそのセッションで開いた URL だけを引用するようになり、`code-review` はサブエージェントの報告の400語の上限を外した。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>1</strong> 件</span><span>新機能 <strong>2</strong> 件</span><span>不具合修正 <strong>1</strong> 件</span></p>\n\n- skill `setup-pre-commit` が削除された\n- skill `teach` は、そのセッションで開いた URL だけを引用するようになった\n- skill `code-review` のサブエージェントへの指示から「Under 400 words」の上限が外れた\n\n## 破壊的変更\n\n- skill `setup-pre-commit` が削除された。Husky の pre-commit フックを lint-staged（Prettier）、型チェック、テストとともに設定する skill だった。`misc/` で凍結されていたうえ、最後の手順が変更されたファイルをすべてステージしてコミットし、無関係な作業中の変更までコミットに含めていた（#1597）。代わりの skill は無く、エージェントに Husky と lint-staged の設定を直接頼むか、インストール済みのコピーを使い続けるよう案内している\n\n## 新機能\n\n- `teach`: 「Only cite URLs you have opened this session.」の一文を加え、そのセッションで開いた URL だけを引用するようにした。存在しないページや作られたアンカーへのリンクを防ぐ（#1599）\n- `code-review`: Standards と Spec のサブエージェントへの指示から「Under 400 words」の上限を外した。大きな差分で指摘が黙って落ちていたため（#1594）\n\n## 不具合修正\n\n- `improve-codebase-architecture`: `SKILL.md` と `HTML-REPORT.md` で、`codebase-design` を `/codebase-design` のスラッシュコマンドではなく skill の名前で参照するようにした。スラッシュコマンドを持たないハーネスでは従えなかったため（#1595）\n\n## コミット\n\n- [1320975](https://github.com/mattpocock/skills/commit/1320975ca8826bf14b81e57e8368199f49b639f0) Remove the setup-pre-commit skill (#1602)（12/15）\n- [6227b3e](https://github.com/mattpocock/skills/commit/6227b3e6ec195c38463dce2f11b1ad15a4c7d383) teach: only cite URLs opened this session (#1603)（12/15）\n- [257dd28](https://github.com/mattpocock/skills/commit/257dd28df846e3efef340922a6053963467a3d1f) improve-codebase-architecture: name the codebase-design skill, not a slash command (#1604)（12/15）\n- [665a2d0](https://github.com/mattpocock/skills/commit/665a2d04a818b88e57e5f535f958794134857c25) code-review: drop the 400-word cap on sub-agent reports (#1605)（12/15）",
+      "publishedAt": "2026-12-15",
+      "skillsRemoved": [
+        "setup-pre-commit"
+      ]
+    }
+  ]
+}

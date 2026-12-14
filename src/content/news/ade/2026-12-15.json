@@ -1,0 +1,33 @@
+{
+  "category": "ade",
+  "collectedAt": "2026-12-15T08:32",
+  "items": [
+    {
+      "title": "v1.4.310: Orca がマルチウィンドウに対応、Antigravity の新しいサインインと Telegram のコネクターを追加",
+      "url": "https://github.com/stablyai/orca/releases/tag/v1.4.310",
+      "source": "GitHub Releases",
+      "tag": "orca",
+      "summary": "Orca v1.4.310 で、ボット、プロジェクト、ワークスペース、タブを別のウィンドウで開けるマルチウィンドウに対応した。Antigravity の新しいサインイン（agy login）と Telegram のコネクターが加わり、多数のエージェントやワークスペースを使う場合の動作も軽くなった。ボットの New Home Chat ボタンは削除された。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>1</strong> 件</span><span>新機能 <strong>12</strong> 件</span><span>不具合修正 <strong>8</strong> 件</span></p>\n\n- ボット、プロジェクト、ワークスペース、タブを右クリックから別のウィンドウで開けるようになり、Orca を複数のウィンドウで使える\n- Antigravity の新しいサインイン（agy login）に Orca から対応し、その方法でサインインした Google アカウントを保存・切り替えできる\n- Telegram のコネクターが加わった\n\n<div class=\"note\"><strong>更新時の注意</strong> ボットの New Home Chat ボタンは削除された。最初からやり直すには、ボットの Home Chat で <code>/clear</code> を実行する。Windows ARM64 はこのリリースでは 1.4.308 のまま据え置かれる。スマートフォンの変更は、デスクトップの Orca を更新してスマートフォンのアプリを開き直すと反映される。</div>\n\n## 破壊的変更\n\n- ボットの New Home Chat ボタンを、画面を簡潔にするため削除した。最初からやり直すには、ボットの Home Chat で `/clear` を実行する\n\n## 新機能\n\n- **マルチウィンドウ**: Bots の一覧でボットを右クリックして **Open Bot in New Window**、サイドバーでプロジェクトを右クリックして **Open Project in New Window**、ワークスペースを右クリックして **Open in New Window**、タブを右クリックして **Move to New Window** を選ぶと、それぞれ別のウィンドウで開く。**Move Back to Main Window** でメインのウィンドウに戻せる。各ウィンドウはサイドバーを個別に持ち、タブが1つのウィンドウはサイドバーを畳んだ状態で開き、ウィンドウは前回の位置で再び開く\n- **Antigravity の新しいサインイン**: Orca からのサインインが Antigravity の新しい agy login を使うようになった。この方法でサインインした Google アカウントは、macOS、Windows、Linux、WSL でほかのアカウントと同じように保存・切り替えできる。アカウントのカードには Antigravity の2つの割り当てグループを表示し、API キーやサインインを変えても実行中のチャットはそのターンを終えてから切り替わる\n- **Telegram のコネクター**: Connectors で Add から Telegram を選ぶとボットを接続できる。サインインの有無にかかわらず使え、手元のコンピューターかペアリングしたホストで動く\n- **AI プロバイダーのアカウントの一覧**: Settings > AI Provider Accounts で、各プロバイダーの現在のアカウントと使用量を一覧で表示する。プロバイダーを展開するか全体を検索し、アカウントを選んで Switch で切り替える。OpenCode と Devin のチャットは使用量の上限に達すると次の保存済みのアカウントに移る\n- **エージェントの CLI の更新**: 更新の通知がサイドバーに残り続けなくなり、ステータスバーと作り直したポップオーバーに控えめに表示する。更新をこのコンピューターだけで行うか、接続したマシン全体で行うかを選べる\n- **スマートフォン**: MP4 と MOV のプレビューはファイル全体のダウンロードを待たずに再生を始める。ボットの項目やチャットの HTML の添付はページとして開き、Automations の一覧を検索できる\n- **使用量のマシン切り替え**: Usage のポップオーバーの見出しに表示中のマシン名を示し、1クリックで切り替えられる。Detailed と Compact の切り替えはオプションのメニューに移った\n- **チャット**: インラインの PR のプレビューに CI の状態を表示する。Claude の Artifact ツールはチャットの設定になり、既定では無効になった\n- **Cleanup タブ**: 孤立したターミナル、ワークスペース、Space を Resources のポップオーバーの Cleanup タブにまとめ、終了できるものがあると件数を表示する\n- **ブラウザ**: 新しいタブのメニューに PDF、画像、フォルダなどのローカルの `file://` リンクを貼り付けると、Orca のブラウザで開く\n- **シェルの履歴**: Settings > Terminal > Advanced > Save shell history by workspace を無効にすると、新しいターミナルでシェル本来の履歴を使える\n- **コードナビゲーション**: Go to Symbol が Java、C#、C++、Python、PHP、Ruby、Rust、Go のフィールド、プロパティ、コンストラクター、デストラクターを一覧に出す。Go to Definition は Python の相対・絶対 import、Rust のグループ化した import、名前空間の import、TypeScript の `${configDir}` のパスをたどる\n\n## 影響の大きい改善\n\n- エージェントが状態を更新するたびの処理を大きく減らし、多数のエージェントやワークスペースがあっても Activity、チャット、サイドバーの応答を保つ。非常に大きなチャット履歴はページ単位で読み込み、メモリ不足にならないようにした\n- macOS と Windows で Codex のデスクトップアプリに同梱された Codex CLI を見つけるようになり、保存済みの引数に `--full-auto` を含んでいても Codex のチャットを開ける。サインアウトした Claude のアカウントに切り替えると Sign in を表示する\n\n## 注目すべき不具合修正\n\n- ソース管理、SSH、プロジェクト、ファイル、ブラウザ、設定などのエラーメッセージとトーストが、内部のラッパーではなく実際の原因を表示する\n- ペアリングした Windows のサーバーを経由する WSL のホストで、ポート、アップロード、ダウンロード、画像の貼り付け、チャットの添付が動くようになった\n- ターミナルで、Rust、Fortran、OCaml、MSBuild、gdb などのエラー形式から正しい行を開けるようになり、全画面のツールで日本語などの IME 入力が隠れなくなった\n- Windows で、別ウィンドウに未保存のファイルがある状態で終了すると、固まらずに確認するようになった",
+      "publishedAt": "2026-12-14"
+    },
+    {
+      "title": "release/2026-12-14: Threadbear、Codex の Persistent モードに対応、回答ごとの説明とプールのモデル切り替えを追加",
+      "url": "https://threadbear.mikecann.app/changelog",
+      "source": "Threadbear Changelog",
+      "tag": "threadbear",
+      "summary": "Threadbear の 2026-12-14 のリリースで、対応する Codex のモデルで1つのスレッドを数時間続けられる Persistent モードを使えるようになった。エージェントが選択を求める際に回答ごとの説明が付き、プールのログインに余裕が無い場合は別のモデルで続ける。同梱の Codex の更新が止まっていた問題も直った。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>1</strong> 件</span><span>不具合修正 <strong>4</strong> 件</span></p>\n\n- 対応する Codex のモデルで、モデル選択の推論の強さの下にある Persistent モードを有効にすると、Codex が1つのスレッドで数時間作業できる\n- エージェントが選択を求める際、各回答に選んだ場合に何が起きるかを説明する行が付いた\n- プールのどのログインにも選んだモデルの余裕が無い場合、スレッドは別のモデルで続く\n\n## 追加された機能\n\n- **Codex の Persistent モード**: 対応する Codex のモデルで、モデル選択の推論の強さの下にある Persistent モードを有効にできる。Codex はそのスレッドで数時間作業でき、その間は利用枠を消費する\n\n## 変更\n\n- **回答ごとの説明**: エージェントが選択を求める際、各回答に、選んだ場合に何が起きるかを説明する行が付く。行をクリックすると選択できる\n- **プールのモデル切り替え**: プール内のどのログインにも選んだモデルの余裕が無い場合、スレッドは別のモデルで続く。まず同じプロバイダーのモデルを試す\n\n## 主な不具合修正\n\n- Threadbear に同梱された Codex が古いバージョンのまま更新されていなかった問題が直り、ログインで提供されていれば GPT-6.3-Astra を選べるようになった",
+      "publishedAt": "2026-12-14"
+    },
+    {
+      "title": "0.12.1: Capy、ゼロデータリテンションのモードと PR の自動承認を追加、デスクトップアプリを高速化",
+      "url": "https://capy.ai/changelog/0.12.1",
+      "source": "Capy Changelog",
+      "tag": "capy",
+      "summary": "Capy 0.12.1 で、管理者がデータを保持しないモデルだけを使うよう強制できるモードと、リポジトリごとに問題の無いプルリクエストを自動承認する設定が加わった。GPT-6.3 Astra が使えるようになり、デスクトップのウィンドウが起動時に読み込むコードは85%減った。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>5</strong> 件</span><span>不具合修正 <strong>2</strong> 件</span></p>\n\n- 管理者が Settings の Models で **Require zero data retention** を有効にすると、スレッド、サブエージェント、レビュー、要約をデータを保持しないモデルに限定できる\n- Settings の Review の **Auto-approve** 列で、リポジトリごとに問題の無いプルリクエストを自動承認できる\n- GPT-6.3 Astra が Persistent の推論と音声入力に対応して使えるようになった\n\n## 新機能\n\n- **ゼロデータリテンションのモード**: 管理者が Settings の Models で **Require zero data retention** を有効にすると、スレッド、サブエージェント、レビュー、要約がデータを保持しないモデルだけで動く\n- **PR の自動承認**: Settings の Review の **Auto-approve** 列で、リポジトリごとに問題の無いプルリクエストを自動承認する。重大度のしきい値と除外するパスを指定できる\n- **Markdown の表示**: Settings の Appearance の **Markdown view** で、差分の Markdown ファイルを Preview と Source のどちらで表示するかを選べる。プルリクエストは GitHub のアラートと絵文字のショートコードを描画する\n- **オートメーションのテスト**: オートメーションの **Test** ボタンで、スレッドを始めずクレジットも使わずにサンプルのペイロードでトリガーを試せる。失敗した実行は **Fix in chat** で Capy に送れる\n- **GPT-6.3 Astra**: Persistent の推論と音声入力に対応して使えるようになった。モデルの読み込みに失敗した場合、モデル選択に **Retry** が表示される\n\n## 高速化\n\n- デスクトップのウィンドウが起動時に読み込むコードを85%減らし、多数のタブを開いたときのメモリ使用量も大きく減った。長いスレッド、PR のガイド、ファイル一覧、スクロールが速くなった\n- 多数のリポジトリを持つマシンのセットアップが大幅に速くなり、Capy Drive の同期が大きなフォルダや遅い回線でも遅れなくなった\n\n## 主な不具合修正\n\n- 依頼を開き直しても入力済みの回答が残り、送信したメッセージはタブをまたいでも送信済みのままになる。ファイルを **Reviewed** にしても表示位置が保たれ、メンバーは **Projects & setup** でプロジェクトを確認できる\n- デスクトップアプリは、切断された Windows のドライブのような到達できないフォルダを待たずに接続・終了する。Linux の `capy://` リンクは更新後も使え、`capy dock` が Oracle Linux で動く",
+      "publishedAt": "2026-12-14"
+    }
+  ]
+}
