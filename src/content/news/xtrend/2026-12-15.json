@@ -1,0 +1,34 @@
+{
+  "category": "xtrend",
+  "collectedAt": "2026-12-15T07:10+09:00",
+  "items": [
+    {
+      "title": "ChatGPTに「Skydive」が登場、話しかけるか文字で頼むとコンピューターを高速に操作",
+      "url": "https://x.com/OpenAI/status/2132557293476823050",
+      "source": "X, @OpenAI",
+      "summary": "OpenAIが、ChatGPTで話しかけるか文字を入力するだけで、コンピューターの操作を目を見張る速さで実行する新機能「Skydive」を発表した。",
+      "publishedAt": "2026-12-14T19:24:00Z"
+    },
+    {
+      "title": "Claude Codeのローカルセッション、自動コンパクトがバックグラウンドで始まり待ち時間が大幅短縮",
+      "url": "https://x.com/ClaudeDevs/status/2132513194094846332",
+      "source": "X, @ClaudeDevs",
+      "summary": "ローカルのClaude Codeセッションで、自動コンパクトがバックグラウンドで開始されるようになり、待ち時間が大幅に短縮されるとされている。",
+      "publishedAt": "2026-12-14T16:29:00Z"
+    },
+    {
+      "title": "Claudeで自分用のホーム画面ウィジェットを作成、iOS・Androidでベータ提供",
+      "url": "https://x.com/claudeai/status/2132534213522149429",
+      "source": "X, @claudeai",
+      "summary": "表示したい内容を伝えるとClaudeがウィジェットを作り、接続したアプリから情報を取得して最新の状態を保つ。iOSとAndroidでベータ版を提供中。",
+      "publishedAt": "2026-12-14T17:52:00Z"
+    },
+    {
+      "title": "トップチームではコードの大半をエージェントが書く時代、変更を1つずつレビューする方法は限界か",
+      "url": "https://x.com/build/status/2132587857533690062",
+      "source": "X, @build",
+      "summary": "トップチームではすでにコードの大半をエージェントが書いているのに、ほとんどのエンジニアは今も変更を1つずつレビューしている、という問題提起。",
+      "publishedAt": "2026-12-14T21:25:00Z"
+    }
+  ]
+}
