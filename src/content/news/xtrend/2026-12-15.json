@@ -29,6 +29,34 @@
       "source": "X, @build",
       "summary": "トップチームではすでにコードの大半をエージェントが書いているのに、ほとんどのエンジニアは今も変更を1つずつレビューしている、という問題提起。",
       "publishedAt": "2026-12-14T21:25:00Z"
+    },
+    {
+      "title": "Addy Osmani氏の記事「How I use Claude Code to build apps」、大きな仕事を丸ごと任せて検証手段も渡す",
+      "url": "https://x.com/addyosmani/status/2132737146096353512",
+      "source": "X, @addyosmani",
+      "summary": "Claude Codeでアプリを作るコツとして、無理だと思うくらい大きなタスクを丸ごと頼むこと、アプリを動かして試せるなど自分の作業を検証する手段を渡すことを挙げている。",
+      "publishedAt": "2026-12-15T07:18:00Z"
+    },
+    {
+      "title": "Claude Codeの/eval-builder、過去のPRからコードレビューの評価を作れる",
+      "url": "https://x.com/ClaudeDevs/status/2132635379463537078",
+      "source": "X, @ClaudeDevs",
+      "summary": "過去のプルリクエストを評価用データに変換し、既知のバグを含むPRに/code-reviewを実行して、どのバグを検出し、どれを見逃したかを表示する。",
+      "publishedAt": "2026-12-15T00:34:00Z"
+    },
+    {
+      "title": "Sakana AIがオープンソースのコーディングエージェント「Sakana Code」をFugu Max v2とともに公開",
+      "url": "https://x.com/SakanaAILabs/status/2132652765755359386",
+      "source": "X, @SakanaAILabs",
+      "summary": "Apache 2.0のコーディングエージェントSakana Codeを、ハーネスとモデルの共進化をうたうFugu Max v2とともに公開した。",
+      "publishedAt": "2026-12-15T01:43:00Z"
+    },
+    {
+      "title": "OpenAI Skydiveのオープンソース代替「Freefall」を公開したとする投稿",
+      "url": "https://x.com/WalidBou07/status/2132636600739778992",
+      "source": "X, @WalidBou07",
+      "summary": "Skydiveを使ってリバースエンジニアリングし、30分で作ったとされている。話しかけると画面を見て動き、どんなモデルでも使える完全オープンソースをうたっているが、動作は未確認。",
+      "publishedAt": "2026-12-15T00:39:00Z"
     }
   ]
 }
