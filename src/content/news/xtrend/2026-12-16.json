@@ -1,0 +1,41 @@
+{
+  "category": "xtrend",
+  "collectedAt": "2026-12-16T07:10+09:00",
+  "items": [
+    {
+      "title": "GitHubのプルリクエストに「Artifacts」タブ、コミットに紐づく分析・デモ・レポートを添付できる",
+      "url": "https://x.com/GHchangelog/status/2132868349537263904",
+      "source": "X, @GHchangelog",
+      "summary": "PRに、特定のコミットに関連する分析、デモ、ビジュアルレポートなどのMarkdownやHTMLの証跡を添付できるArtifactsタブが追加された。",
+      "publishedAt": "2026-12-15T16:00:00Z"
+    },
+    {
+      "title": "Claude Codeで音声会話ができるように、デスクトップ版とWeb版でベータ提供",
+      "url": "https://x.com/ClaudeDevs/status/2132951643415367772",
+      "source": "X, @ClaudeDevs",
+      "summary": "音波ボタンを押して作りたいものや変更したいことを話すと、Claudeが音声で答え、内容をセッションに反映する。Pro、Max、Ultra、Teamプランが対象。",
+      "publishedAt": "2026-12-15T21:31:00Z"
+    },
+    {
+      "title": "Goチームが「LLM時代におけるGoの貢献」を公開",
+      "url": "https://x.com/golang/status/2132850840289382586",
+      "source": "X, @golang",
+      "summary": "Goチームによるgo.devのブログ記事「Go contributions in the LLM era」の告知。",
+      "publishedAt": "2026-12-15T14:50:00Z"
+    },
+    {
+      "title": "Sandflow、3D向け基盤モデル「Dust 9B」を公開、3Dをコードとして記述",
+      "url": "https://x.com/Sandflow_ai/status/2132808165926285680",
+      "source": "X, @Sandflow_ai",
+      "summary": "90億パラメータで、推論なしの一度の生成で3DベンチマークでOpus 5.5の98%の水準に達するとされている。数字は投稿者の主張で、第三者の検証は未確認。",
+      "publishedAt": "2026-12-15T12:01:00Z"
+    },
+    {
+      "title": "CloudflareがMCP Server Portals経由のAgent Skills配信に対応",
+      "url": "https://x.com/HajimariNoKenja/status/2132952550370586885",
+      "source": "X, @HajimariNoKenja",
+      "summary": "複数のMCPサーバーが提供する業務手順や判断基準、専門知識、スクリプトなどを、1つの接続先から取得できるようになるとされている。公式ではない投稿者による紹介。",
+      "publishedAt": "2026-12-15T21:34:00Z"
+    }
+  ]
+}
