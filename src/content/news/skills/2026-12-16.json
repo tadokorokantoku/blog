@@ -1,0 +1,21 @@
+{
+  "category": "skills",
+  "collectedAt": "2026-12-16T08:32",
+  "items": [
+    {
+      "title": "skill chief-of-staff を ea に改名、implement はセッション中の全コミットを code-review に渡すように",
+      "url": "https://github.com/mattpocock/skills/compare/665a2d04a818b88e57e5f535f958794134857c25...4cf254eb8ad1036500595515332f8b3030c25cce",
+      "source": "GitHub Commits",
+      "tag": "mattpocock-skills",
+      "summary": "mattpocock/skills で、開発中の skill `chief-of-staff` が `ea` に改名され、何でも任せられるエグゼクティブアシスタントとして位置付け直された。skill `implement` は、作業の最後にそのセッションで作ったすべてのコミットを `code-review` にレビューさせるようになった。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>2</strong> 件</span><span>新機能 <strong>1</strong> 件</span><span>不具合修正 <strong>0</strong> 件</span></p>\n\n- skill `chief-of-staff` が `ea` に改名された（旧名の削除と新名の追加）\n- skill `implement` は、`code-review` にそのセッションで作ったすべてのコミットをレビューさせるようになった\n\n## 破壊的変更\n\n- skill `chief-of-staff` が削除された。作業を新しいサブエージェントに任せ、そこで学んだことを日付付きの wiki に記録して次のセッションに引き継ぐ skill だった（`in-progress` グループ）\n- skill `ea` が追加された。`chief-of-staff` を改名したもので、description は「Your executive assistant: hand it anything, it remembers what it learns, and you never manage its context.」。何でも任せられ、学んだことを覚え、利用者がコンテキストを管理しなくて済むエグゼクティブアシスタントとして位置付け直した。Delegate、Remember、After friction の各節は変わらず、`/ea` で呼び出す（#1612）\n\n## 新機能\n\n- `implement`: 作業の最後に `code-review` を呼ぶ際、「そのセッションで作ったすべてのコミット」をレビューするよう指示するようになった。レビューの起点が決まるため、`code-review` が起点を尋ねて止まらなくなる（#1608、#1606）\n\n## コミット\n\n- [c3674cb](https://github.com/mattpocock/skills/commit/c3674cb29712e7ba0d9786212cf51b464bcad33e) out-of-scope: metadata on grilling questions (#1607)（12/15）\n- [830563b](https://github.com/mattpocock/skills/commit/830563b137a12139f022e76a3cdea95617620e44) implement: review all commits made in this session (#1608)（12/15）\n- [295a2de](https://github.com/mattpocock/skills/commit/295a2de07ad67c3a37665d2784377a030dcffac4) out-of-scope: list #1386 under grilling question metadata (#1609)（12/15）\n- [4cf254e](https://github.com/mattpocock/skills/commit/4cf254eb8ad1036500595515332f8b3030c25cce) Rename the chief-of-staff skill to ea (#1612)（12/15）",
+      "publishedAt": "2026-12-15",
+      "skillsAdded": [
+        "ea"
+      ],
+      "skillsRemoved": [
+        "chief-of-staff"
+      ]
+    }
+  ]
+}

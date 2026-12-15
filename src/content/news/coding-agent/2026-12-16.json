@@ -1,0 +1,209 @@
+{
+  "category": "coding-agent",
+  "collectedAt": "2026-12-16T08:32",
+  "items": [
+    {
+      "title": "Claude Code v2.1.348 をリリース、`UserPromptSubmit` フックに添付ファイルを渡す変更やセルフホストランナーの破壊的変更4件、不具合修正72件",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.348",
+      "source": "GitHub Releases",
+      "tag": "claude-code",
+      "summary": "Claude Code v2.1.348 で、`UserPromptSubmit` フックの入力に画像や文書の添付が加わり、フルスクリーンモードでテキストの選択とリンクを開くキー操作が追加された。セルフホストランナーの git 読み取りなどに関する破壊的変更が4件あり、2.1.347 で生じたゲートウェイ経由の 403 や 400 の回帰を含む72件の不具合が修正された。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>4</strong> 件</span><span>新機能 <strong>10</strong> 件</span><span>不具合修正 <strong>72</strong> 件</span></p>\n\n- セルフホストランナーで、`--nested-model-access` の扱いと、ワークスペースを信頼していない状態での git 読み取りの挙動が変わる破壊的変更が4件ある\n- `UserPromptSubmit` フックの入力に `attachments`（プロンプトと一緒に送った画像と文書、画像ごとのファイルパス）が加わった\n- ゲートウェイやクラウドのプロキシ経由で新しいモデルへのメッセージがすべて 403 で失敗する問題など、2.1.347 で生じた回帰が修正された\n\n<div class=\"note\"><strong>更新時の注意</strong> セルフホストランナーでは、ワークスペースを信頼していない状態の git 読み取りがクローンのフィルターの大半を飛ばすようになり、差分の失敗や誤った編集表示が起きる場合がある。部分クローンでは完全な fetch が必要になる場合がある。独自の <code>git</code> ラッパーを使っている場合は、<code>--exec-path</code>、<code>rev-parse</code>、<code>config</code> を許可し、<code>PATH</code> と <code>GIT_*</code> 変数を引き継ぐ必要がある。</div>\n\n## 破壊的変更\n\nいずれもセルフホストランナーが対象。\n\n- `--nested-model-access` が 2.1.346 と同じ動作に戻り、サーバー管理の設定や Anthropic 管理の git の下ではネストしたモデルへのアクセスを行わない\n- ワークスペースを信頼していない状態の git 読み取りが、通常の Git LFS を除くクローンのフィルターの大半を飛ばすようになった。差分が失敗したり、実際には無い編集が表示されたりする場合があり、部分クローンでは完全な fetch が必要になる場合がある\n- 同じ読み取りが、シンボリックリンクになった `.git/index` や `.git/objects` の項目で失敗し、`timeout` などの前置きの後や Windows での `git ls-remote` では先に確認を求めるようになった\n- 独自の `git` ラッパーには、`--exec-path`、`rev-parse`、`config` の許可と、`PATH` と `GIT_*` 変数の引き継ぎが必要になった\n\n## 新機能\n\n- `UserPromptSubmit` フックの入力に `attachments` を追加した。プロンプトと一緒に送った画像と文書が入り、画像にはそれぞれファイルパスが付く\n- フルスクリーンモードで、空のプロンプトで `Shift+Left` を押すとカーソルが表示されてテキストを選択でき、`Ctrl+]` でカーソル位置のリンクを開ける\n- `CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP` を設定すると、`claude -p` は壊れた `~/.claude.json` を終了せずに最新の正常なバックアップから復元する\n- 管理フックが実行できない、タイムアウトした、不正な JSON を返したにもかかわらず `claude -p` が続行する場合に、stderr に警告を出す\n- スクリーンリーダーモードの許可のプロンプトにメモ欄を追加した。選択肢を選んで Tab を押す\n- Windows で、Git Bash のコマンドに直接入力されたホームフォルダの `rm` を拒否するチェックを追加した。スクリプト、`bash -c`、PowerShell の中のものは対象外\n- セルフホストランナーに、`spawn-runner` フックの枠がすべて使用中のときや、Anthropic に報告できなかった失敗を示すオーケストレーターのメトリクスを追加した\n- VS Code で、auto モードや権限のバイパスモードで Claude が Bash コマンドによって変更したファイルを Review Session Changes に加えた（Git リポジトリのみ）\n- Claude Code on the web の一部のクラウドと Remote Control のセッションに Copy conversation ボタンを追加した。長い会話のコピーで一部のメッセージが欠ける場合に表示される\n- Claude Code on the web の一部のクラウドセッションに `/memory` を追加し、セッションが読み込んだ `CLAUDE.md` を表示する\n\n## 主な変更\n\n- ターミナルとクラウドの `/code-review` は、Opus 5.5 と Fable で max 未満の effort の場合、見落としたバグを探して軽微な指摘を隠す。表示するには `--include-nits` か `--include-pre-existing` を付ける\n- auto memory の `MEMORY.md` を、厳密に従うべき指示としては Claude に提示しなくなった。厳密なルールは `CLAUDE.md` に書く\n- VS Code と `claude -p` は、Claude のプランの会話が Console の API キーで続く前に止まる。続けるには VS Code で `/fork`、`claude -p` で `--fork-session` か `--allow-account-switch` を使う\n- Claude にサインインしている場合、OpenTelemetry のコスト、トークン、API リクエストのデータにサードパーティのプラグインとその skill の名前が入る。除外するには `OTEL_LOG_TOOL_DETAILS=0` を設定する\n- `.credentials.json` をマウントしたコンテナでサインアウトすると、ホストもサインアウトされ、保存されたプラグインのシークレットが消去される\n- `claude -p` とパイプでの実行で、パイプの引数を使う skill やコマンドの `!` のシェル行は、1語を超える場合は Claude の実行に任される\n- Artifact ツールで公開できるページとファイルの上限が 23 MiB になった（これまではページとテキストファイルが 16 MiB、その他が 15 MiB）\n- auto モードがコマンドをブロックした後のプロンプトで、パイプや `&&` を含むコマンドも、1回だけでなくセッション中ずっと許可できるようになった\n- VS Code の新しい見た目では、自分のメッセージが右側の吹き出しになり、選択したコード、ターミナルの出力、ブラウザのタブがその中のチップとして表示される\n\n## 主な不具合修正\n\n- 新しい beta ヘッダーを拒否して 403 を返すゲートウェイやクラウドのプロキシの背後で、新しいモデルへのメッセージがすべて失敗する問題（2.1.347 の回帰）\n- 一部の HTTP の MCP サーバーが、短いネットワーク断の後にツールを失う問題（2.1.347 の回帰）\n- ゲートウェイの背後の auto モードで、説明の無い 400 や 422 が返るとメッセージが最大13回送信される問題（2.1.347 の回帰）\n- 停止したバックグラウンドのコマンド、エージェント、モニター、MCP の呼び出しを、アプリの再起動やセッションの再開後に Claude が再び始める問題\n- 2.1.341〜2.1.346 で始めた会話で、記憶するよう頼んだパスワードやコードを Claude が auto memory から削除する問題\n- `gh` の呼び出しをトークン更新中に止めたことで、GitHub CLI（`gh` 2.103 以降）からサインアウトされる問題。Linux で `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB` を使う場合は `gh` 2.104 以降への更新も必要\n- プラグインのマーケットプレイスの更新が、そのフォルダ内の未 push の変更を削除する問題。削除分は一定期間 `~/.claude/plugins/.trash` に移る",
+      "publishedAt": "2026-12-15"
+    },
+    {
+      "title": "Claude Code の Web 版とデスクトップ版で音声での会話がベータ提供に",
+      "url": "https://claude.com/ja/changelog/voice-conversations-in-claude-code",
+      "source": "Claude Changelog",
+      "tag": "claude-code",
+      "summary": "Claude Code の Web 版とデスクトップ版で、Claude と音声で会話できるようになった。Pro、Max、Ultra、Team の各プランでベータとして提供され、クラウドとローカルのどちらのセッションでも使える。",
+      "detail": "- Claude Code の Web 版とデスクトップ版で、Claude と音声で会話できる\n- Pro、Max、Ultra、Team の各プランでベータとして提供する\n\n## 使い方\n\nセッションで **Talk to Claude** を選ぶと会話が始まる。Claude Code は会話を続けながら、頼まれた作業を行い、その結果を報告する。\n\n音声はクラウドのセッションとローカルのセッションの両方で使える。",
+      "image": "https://assets.claude.com/1ea85fa4b321b4534a622c4eb455cd9cdc0c99d9.png?rect=0%2C72%2C3840%2C2016&w=2400&h=1260&fit=crop",
+      "publishedAt": "2026-12-15"
+    },
+    {
+      "title": "Claude Desktop の Code タブで SSH セッションが一般提供に",
+      "url": "https://claude.com/ja/changelog/ssh-sessions-in-claude-desktop-are-generally-available",
+      "source": "Claude Changelog",
+      "tag": "claude-code",
+      "summary": "Claude Desktop の Code タブで、自分で管理するリモートマシン上で Claude Code を動かす SSH セッションが一般提供になった。Pro、Max、Ultra、Team、Enterprise の各プランで使え、リモートマシンは Linux、macOS、Windows のいずれにも対応する。",
+      "detail": "- Claude Desktop の Code タブで、SSH セッションが一般提供になった\n- 自分で管理するリモートマシン上で Claude Code を実行する\n- Pro、Max、Ultra、Team、Enterprise の各プランで使え、リモートマシンの OS は Linux、macOS、Windows に対応する\n\n## 始め方\n\nプロンプトボックスの下にある環境セレクターを開き、「SSH 接続を追加」を選ぶ（「その他のマシン」の中にある場合がある）。次に、リモートマシン上のフォルダを選ぶ。\n\n## 注意点\n\nClaude Code はユーザー本人としてリモートマシンにサインインし、コマンドを実行する。そのため、SSH セッションは信頼できるマシンで使うことを前提としている。",
+      "image": "https://assets.claude.com/f66071070c4701ea2c37fc01b3c0f83623cf29d3.jpg?w=2400&h=1260&fit=crop",
+      "publishedAt": "2026-12-15"
+    },
+    {
+      "title": "Claude Code が MCP サーバーのイベントを購読できるベータを開始、`CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1` で有効に",
+      "url": "https://claude.com/ja/changelog/mcp-event-subscriptions-in-claude-code",
+      "source": "Claude Changelog",
+      "tag": "claude-code",
+      "summary": "Claude Code が、イベントを提供する MCP サーバーのイベントを購読し、ビルドの完了などに応じて動けるようになった。Pro、Max、Ultra プラン向けのオプトイン方式のベータで、Claude Code v2.1.345 以降で環境変数を設定して有効にする。",
+      "detail": "- Claude Code が、イベントを提供する MCP サーバーのイベントを購読できるようになった\n- ビルドの完了などのイベントが届くと、Claude がそれに応じて対応する\n- Pro、Max、Ultra プランで使えるオプトイン方式のベータ\n\n## 試し方\n\nローカルのターミナルで環境変数 `CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1` を設定し、Claude Code v2.1.345 以降を起動する。\n\nベータの内容はフィードバックをもとに変わる場合がある。不具合や改善点は GitHub の Issue で受け付けている。",
+      "image": "https://assets.claude.com/f66071070c4701ea2c37fc01b3c0f83623cf29d3.jpg?w=2400&h=1260&fit=crop",
+      "publishedAt": "2026-12-15"
+    },
+    {
+      "title": "Claude Code の `/buddy` が1月3日までの期間限定で復活",
+      "url": "https://claude.com/ja/changelog/buddy-is-now-available-in-claude-code",
+      "source": "Claude Changelog",
+      "tag": "claude-code",
+      "summary": "Claude Code の `/buddy` が、Pro、Max、Ultra の各アカウントで1月3日までの期間限定で再び使えるようになった。Claude Code で `/buddy` と入力すると始められる。",
+      "detail": "- Claude Code の `/buddy` が再び使えるようになった\n- Pro、Max、Ultra の各アカウントで、1月3日まで提供する\n\nClaude Code で `/buddy` と入力すると始められる。対象はデスクトップ、CLI、Web の Claude Code。",
+      "image": "https://assets.claude.com/c6f6486ea29cf02bcd0d5c715d4e3767dd844a8c.png?rect=0%2C72%2C3840%2C2016&w=2400&h=1260&fit=crop",
+      "publishedAt": "2026-12-15"
+    },
+    {
+      "title": "Codex CLI 0.178.0 をリリース、モデル未設定の新しいチャットの既定を GPT-6.3 Astra に、`/goal` と `/persistent` を追加",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.178.0",
+      "source": "GitHub Releases",
+      "tag": "codex",
+      "summary": "Codex CLI 0.178.0 で、モデルを設定していない対象アカウントの新しいチャットが GPT-6.3 Astra を既定で使うようになった。対応するチャットで `/goal` と `/persistent` が使えるようになり、`/status` には対応するプロバイダーやゲートウェイの月間の支出が表示される。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>6</strong> 件</span><span>不具合修正 <strong>6</strong> 件</span></p>\n\n- モデルを設定していない対象の個人・法人アカウントで、新しいチャットの既定のモデルが GPT-6.3 Astra になった\n- 対応するチャットで `/goal` を単独で実行してからタスクを送れるようになり、`/persistent` で Persistent モードを切り替えられる\n- `/status` が対応するプロバイダーとゲートウェイの月間の支出を表示し、支出上限の70%と85%で警告する\n\n## 新機能\n\n- **GPT-6.3 Astra を既定に**: モデルを設定していない対象の個人・法人アカウントでは、新しいチャットが GPT-6.3 Astra を既定で使う。**Try in this thread** を選ぶと、保存された既定を変えずにそのチャットだけ切り替えられる\n- **`/goal` と `/persistent`**: 対応するチャットで `/goal` を単独で実行し、その後にタスクを送る。`/persistent` で Persistent モードを切り替え、`Tab` で実行中のターンを、スリープ中であっても誘導できる\n- **Windows の Cloud チャット**: Windows で、実験的な `/agents` 連携から Cloud チャットを開ける。Cloud チャットでは `$` を入力して、アップロードした skill、ChatGPT の組み込み skill、インストール済みプラグインの skill を選べる\n- **MCP のフッター**: ローカルのチャットで、実験的な設定の有効化や Codex の再起動をせずに、`/statusline` から独自の MCP のフッターを選べる\n- **月間の支出の表示**: `/status` が対応するプロバイダーとゲートウェイの月間の支出を表示し、支出上限の70%と85%で警告する\n- **`codex exec --json` の出力**: これまで欠けていたツール呼び出し、フックのプロンプト、サブエージェントの動きを出力し、警告にはエラーと区別できるラベルを付ける\n\n## 主な不具合修正\n\n- チャットの切り替え、再開、フォークで、各チャットの権限とワークスペースのフォルダが保たれるようになった。再接続後に権限の変更を確認できない場合、Codex はキューのプロンプトを保留する\n- `codex exec resume` と `codex exec fork` が、上書きしない限り保存されたモデル、プロバイダー、推論の強さを引き継ぐ。どちらもパイプの入力を明示したプロンプトの後ろに付け加える\n- `codex exec` は、有効な goal の続きのターンを待ってから最終的な回答を返す\n- Cloud への再接続で取りこぼした返信を回復し、下書きを編集できる状態に保つ\n- Linux と macOS のサンドボックスで、書き込み可能なフォルダが重なっても、保護されたワークスペースのメタデータを読み取り専用に保つ\n- Unix で、ローカルの MCP サーバーが残した子プロセスを、終了時や起動失敗後に停止する\n\n## その他\n\n- Linux x86-64 の musl ビルドが、AVX や BMI2 を持たない古い CPU でも動くようになった\n- exec サーバーが既定で1接続あたり最大32件のリクエストを並行して処理する。ファイルの変更と各プロセスの標準入力への書き込みは順に実行される",
+      "publishedAt": "2026-12-15"
+    },
+    {
+      "title": "ChatGPT と Codex でエラー率が上昇、約1時間で解消",
+      "url": "https://status.openai.com/incidents/01M9VJT5YX934SDTK57YZT3N62",
+      "source": "OpenAI Status",
+      "tag": "codex",
+      "summary": "12月15日（UTC）、ChatGPT と Codex でエラーが増える障害が起きた。00:49（UTC）に OpenAI が原因を特定して緩和策の実施に入ったと報告し、01:43（UTC）に解消した。原因の詳細は公表されていない。",
+      "detail": "- ChatGPT と Codex で、エラーが増える障害が起きた\n- 2026年12月15日 00:49（UTC）に問題を特定したと報告し、01:43（UTC）に解消した\n- 原因の詳細は公表されていない\n\n## 影響範囲\n\n影響を受けたコンポーネントとして、Login、File uploads、Voice mode、Search、Conversations、Compliance API、Image Generation、Agent、Deep Research、Plugins、Codex in ChatGPT Desktop、ChatGPT Work、Sites、Space、Dots が挙げられている。\n\n## 時系列（UTC）\n\n- 12月15日 00:49: ChatGPT と Codex で利用者にエラーが増えていることを特定し、緩和策を実施していると報告\n- 12月15日 01:43: 解消（Resolved）。影響を受けたサービスはすべて通常どおり動作していると報告\n\n特定の報告から解消までは約1時間。障害ページには、問題が始まった時刻と原因の詳細は書かれていない。",
+      "publishedAt": "2026-12-15"
+    },
+    {
+      "title": "Responses API のバックグラウンドモードでエラーが増加、約4時間で解消",
+      "url": "https://status.openai.com/incidents/01M9WHGEF3X6GW7EP189WBZ7A3",
+      "source": "OpenAI Status",
+      "tag": "codex",
+      "summary": "12月15日（UTC）、OpenAI の Responses API のバックグラウンドモードでエラーが増える障害が起きた。09:49（UTC）に調査を始め、緩和策の適用を経て13:48（UTC）に解消した。原因は公表されていない。",
+      "detail": "- Responses API のバックグラウンドモードで、エラーが増える障害が起きた\n- 2026年12月15日 09:49（UTC）に調査を始め、13:48（UTC）に解消した\n- 原因は公表されていない\n\n## 影響範囲\n\n影響を受けたコンポーネントは API の Responses。\n\n## 時系列（UTC）\n\n- 12月15日 09:49: 調査中（Investigating）\n- 12月15日 10:22: 緩和策の実施を続けていると報告（Identified）\n- 12月15日 10:52: 緩和策を適用し、回復を監視（Monitoring）\n- 12月15日 13:48: 解消（Resolved）\n\n調査開始から解消までは約4時間。",
+      "publishedAt": "2026-12-15"
+    },
+    {
+      "title": "Antigravity CLI（agy）1.5.31 をリリース、`agy acp` で `/usage` に対応しモデルごとの既定の推論の強さを反映",
+      "url": "https://antigravity.google/changelog",
+      "source": "Antigravity Changelog",
+      "tag": "gemini",
+      "summary": "Antigravity CLI 1.5.31 で、`agy acp` が `/usage` に対応し、モデルを切り替える際にモデルファミリーごとにサーバーで設定された既定の推論の強さを使うようになった。ツールの許可やターミナル出力のセキュリティが強化され、MCP、プラグイン、Remote Control などの不具合28件が修正された。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>1</strong> 件</span><span>不具合修正 <strong>28</strong> 件</span></p>\n\n- `agy acp` が `/usage` に対応し、モデルを呼び出さずにセッションのコンテキスト使用量、累計トークン数、アカウントの割り当てを返す\n- `/model`、`--model`、`agy acp` で既定以外のモデルファミリーを選ぶと、これまでの medium 固定ではなく、ファミリーごとにサーバーで設定された既定の推論の強さを使う\n- 広すぎるワイルドカードの永続的な許可を拒否するなど、ツールの許可とターミナル出力のセキュリティを強化した\n\n## 新機能\n\n- **`agy acp` の `/usage`**: `available_commands_update` で通知され、モデルを呼び出さずに、セッションのコンテキスト使用量、再開・フォークした履歴を含む累計トークン数、更新したアカウントの割り当てを返す\n\n## 主な改善\n\n- **既定の推論の強さ**: `/model`、`--model <model>`、`agy acp` で既定以外のモデルファミリーを選ぶと、そのファミリーにサーバーで設定された既定の推論の強さを使う。これまでは常に medium になっていた。明示した `--effort` とファミリーごとに保存した選択はそのまま使われる\n- **`/projects`**: 現在のセッションのプロジェクトを「+ New project...」のすぐ下に表示する。ローカルと `--remote-agent` のどちらのセッションでも同じ\n- **`/swarm`**: モデルの切り替えで、管理下のすべてのワーカー（`all`）や番号のワーカーグループを一度に対象にでき、停止中のワーカーを新しいモデルで直接再開できる\n- **マルチモーダル**: モデルごとのメディアの形式とサイズの制限を適用し、Claude のモデルでの BMP、TIFF、HEIC の画像など、扱えない添付はターンを失敗させずに説明の文字に置き換える\n- **メモリと応答性**: 読み込まれていないサブエージェントが多いセッションで、すべてをメモリに読み込まずに子孫の許可を区切って調べ、ターンのキャンセルにも応じる\n- **ツールの許可**: コマンドの完全一致のプロンプトや、組織のポリシーでレビューが必要な場合に、広すぎる永続的なワイルドカードのコマンドの許可や、ルートやワイルドカードのファイルの許可を拒否する。`write_file` のプロンプトで `read_file` の絞った許可を選んでも、書き込みの範囲が広がらないようにした\n- **ターミナル出力**: `agy models`、`agy usage`、`-p \"/usage\"` などのヘッドレスの出力から ANSI エスケープシーケンスや制御文字を取り除き、`--remote-agent` のセッションでブラウザを開く前に OAuth のサインイン URL を検証する\n\n## 主な不具合修正\n\n- 最初の割り当ての取得に失敗すると、`/usage`（`/quota`）のパネルが「Loading quota summary...」のまま止まる問題\n- `/logout`、アカウントの切り替え、プランやライセンスの変更の後も、MCP サーバーの接続や状態が残る問題\n- 認証情報のルールが無いのに、サンドボックス外のシェルコマンドに `HTTP_PROXY`、`HTTPS_PROXY`、`SSL_CERT_FILE` が注入され、WebSocket のクライアントなどが動かなくなる問題\n- `agy plugin import` で Gemini CLI の拡張機能を取り込む際、リモートの MCP サーバーの独自の HTTP ヘッダーが落ちる問題。取り込んだ `mcp_config.json` は所有者のみの `0600` の権限で書かれるようになった（これまでは `0644`）\n- `/add-dir`、`/open`、`@` のファイル検索などで、`~backup` のような `~` で始まる相対名がホームフォルダに展開される問題\n- 会話をアーカイブしても実行中のターンやバックグラウンドのコマンド、スケジュールしたジョブが動き続ける問題",
+      "publishedAt": "2026-12-15"
+    },
+    {
+      "title": "Google、決定モデル Gemini Decision 2 を公開、Artificial Analysis Decision Index で首位タイ",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+      "source": "Google Blog",
+      "tag": "gemini",
+      "summary": "Google DeepMind が、入力と決まった質問から各選択肢の確率を1ステップで返す決定モデル Gemini Decision 2 を公開した。Artificial Analysis Decision Index で79点の首位タイとなり、API のレイテンシは120〜170ミリ秒。価格は Gemini Decision 1 と同じ入力100万トークンあたり0.10ドルで、出力トークンは0ドル。",
+      "detail": "- 決定モデル Gemini Decision 2（`gemini-decision-2`）を、Google AI Studio の Gemini Decisions API と、Gemini for business のパブリックプレビューで公開した\n- Artificial Analysis Decision Index で79点の首位タイ。API のエンドツーエンドのレイテンシは120〜170ミリ秒で、Gemini Decision 1 より速い\n- 価格は入力100万トークンあたり0.10ドル、出力トークンは0ドルで据え置き\n\n## 決定モデルとは\n\n文章を1語ずつ書き出す生成モデルとは異なり、決定モデルはテキスト、画像、音声、動画、PDF の入力と決まった質問を受け取り、各選択肢の確率を1ステップで返す。1つの入力に対して、はい/いいえ、多肢選択、ルーブリックでの採点の質問を数百件、ミリ秒単位で問える。Gemini Decisions API は前月に公開され、Google の社内外でこれまでに300億件を超える判定に使われたという。\n\n## 改善点\n\n評価では、複数段階の推論、256K の長いコンテキストの評価、ルーブリックでの採点、多言語の理解、ネイティブのマルチモーダルのタスクで伸びが大きかった。実用面では次の5つを挙げている。\n\n- **長い文書や記録の評価**: 最大256K トークンの契約書、PDF、エージェントの複数ターンの履歴に対し、コンプライアンスやルーブリックのチェックを1回のリクエストで数十件行える\n- **画像と動画の判断**: エージェントがクリックの前に画面の状態を確かめたり、動画のフレームを直接採点したりできる\n- **知識を要する複雑なタスク**: AA-Omniscience-Decision や MMLU-Pro などのベンチマークのスコアが上がった\n- **エージェントのルーティングとツールの選択**: ツールを呼ぶか、より速い Gemini のモデルに回すか、より深い推論に上げるかを判断できる\n- **コンテキスト内のランキングと検索**: 検索や RAG のパイプラインで、候補の文書や商品を1回のリクエストで並べ替えられる\n\n## API での使い方\n\nGemini API の変更履歴によると、`gemini-decision-2` は Decisions API（`v1beta`）で Gemini Decision 1 と並んで提供される。はい/いいえの質問（`noul`）は0〜1の確率を、`score` の質問は予測のばらつきを示す信頼度を返す。ブログでは、Python の SDK で `client.decisions.create()` を呼び、1本の動画に対して `noul`、`choice`、`score` の3種類の質問を1回でまとめて問う例を示している。\n\n## Google 社内での利用\n\nYouTube はおすすめのためのコンテンツの品質の評価に、Google Shopping の検索チームは送料が高い出品より信頼でき価格の競争力がある出品を選ぶ判定に、Decisions API を使っている。",
+      "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-decision-2__key-artlockup__light.width-1300.png",
+      "publishedAt": "2026-12-15"
+    },
+    {
+      "title": "Gemini の Mac アプリでコンピューター操作が無料ユーザーにも拡大、Apple の標準アプリとの連携も",
+      "url": "https://gemini.google/release-notes/",
+      "source": "Gemini Release Notes",
+      "tag": "gemini",
+      "summary": "Gemini の Mac アプリのコンピューター操作が、有料プランに加えて無料ユーザーにも提供され始めた。米国、インド、日本、韓国の18歳以上の個人の Google アカウントに英語で展開する。Mac アプリでは Apple の メール、メモ、リマインダー、カレンダー、メッセージとの連携も加わった。",
+      "detail": "- Gemini の Mac アプリのコンピューター操作を、無料ユーザーにも提供し始めた\n- Mac アプリが Apple の メール、メモ、リマインダー、カレンダー、メッセージに直接つながるようになった\n- Windows アプリにはミニチャット（`Alt+G`）、ウィンドウの共有、ローカルフォルダの接続が加わった\n\n## Mac アプリのコンピューター操作\n\nこれまで有料プラン向けだったコンピューター操作を、無料ユーザーにも広げた。ローカルのファイル、デスクトップのアプリ、Web をまたぐ繰り返しの作業を Gemini に任せられる。例として、PDF から仕様を抜き出して Web のフォームに入力し送料の見積もりを比べる、写真編集アプリで人物写真をまとめて編集する、といった使い方を挙げている。\n\n作業は専用の仮想ディスプレイで行うため、利用者の画面とカーソルは使える状態のまま残る。Gemini がアクセスできるアプリは利用者が選び、作業はチャットでライブで確認でき、ワンクリックで止められる。重要な操作の前には確認を求める。\n\n米国、インド、日本、韓国の18歳以上の個人の Google アカウントに、英語で無料で展開している。\n\n## Apple のアプリとの連携\n\nMac アプリの Gemini が Apple の メール、メモ、リマインダー、カレンダー、メッセージに直接つながる。最近のメッセージやメールから約束したフォローアップをリマインダーに入れる、メモの旅行の予定をカレンダーの予定にする、といった使い方ができる。米国の18歳以上の個人の Google アカウントに英語で展開し、ほかの国にも順次広げる。\n\n## ファイルの作成と横並びの作業\n\n接続したフォルダ、CSV、メモ、PDF から、文書、スライド、スプレッドシート、PDF、インタラクティブな Web アプリを作れる。Google Workspace の形式のほか、.docx、.pptx、.xlsx、.csv、.md、.pdf でも出力できる。作ったファイルはチャットの横のタブで開き、Google ドキュメントとスプレッドシートはその場で編集して Drive に保存できる。\n\n## Windows アプリ\n\n- **ミニチャット（`Alt+G`）**: 使っているアプリの上に軽量のチャット画面を浮かべて使う\n- **ウィンドウの共有**: 開いているウィンドウを Gemini と共有し、手順の案内やレビューを受ける\n- **ローカルフォルダの接続**: Task モードで PC のフォルダを接続し、自動バックアップ付きの安全なサンドボックスの中でファイルを整理・更新する",
+      "publishedAt": "2026-12-15"
+    },
+    {
+      "title": "GitHub Copilot CLI v1.0.127 をリリース、ACP の手動許可モードで読み取り専用のシェルコマンドにも確認を求めるように",
+      "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.127",
+      "source": "GitHub Releases",
+      "tag": "copilot",
+      "summary": "GitHub Copilot CLI v1.0.127 で、ACP のセッションが手動許可モードのとき、読み取り専用のシェルコマンドの実行前にも確認を求めるようになった。GPT のホスト型ツール検索で MCP のツールを読み込んだ後にコンテキスト使用量が多く見積もられる問題など、多数の不具合が修正された。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>1</strong> 件</span><span>新機能 <strong>1</strong> 件</span><span>不具合修正 <strong>11</strong> 件</span></p>\n\n- ACP のセッションが手動許可モードのとき、読み取り専用のシェルコマンドの実行前にも確認を求めるようになった\n- Assisted Permissions の自動レビューが失敗した理由を、セッションのタイムラインと非対話のプロンプトモード（`-p`）に表示する\n- GPT のホスト型ツール検索で MCP のツールを読み込んだ後に、コンテキスト使用量が多く見積もられる問題を修正した\n\n<div class=\"note\"><strong>更新時の注意</strong> 手動許可モードの ACP のセッションでは、読み取り専用のシェルコマンド（<code>_meta[\"github.com/copilot\"].readOnly: true</code> が付いたもの）の実行前に確認を求める。確認を省くには、ルールで承認するか、クライアント側で <code>approveReadOnlyShellCommands: true</code> を指定する。組み込みのファイル読み取りでは確認を求めない。</div>\n\n## 破壊的変更\n\n- 手動許可モードの ACP のセッションで、`_meta[\"github.com/copilot\"].readOnly: true` が付いた読み取り専用のシェルコマンドの実行前に確認を求める。ルールで承認されているか、クライアントが `approveReadOnlyShellCommands: true` で有効にした場合は求めない。組み込みのファイル読み取りでは確認を求めない\n\n## 新機能・改善\n\n- Assisted Permissions の自動レビューが失敗した理由を、セッションのタイムラインと非対話のプロンプトモード（`-p`）に表示する\n- ツールをセッションや場所の単位で承認すると、その承認で対象になる、ほかの保留中の許可のプロンプトも閉じる\n- Windows の Assisted Permissions で、一時ファイルや一時フォルダを使う対象の PowerShell コマンドで不要な承認のプロンプトを出さない\n\n## 主な不具合修正\n\n- GPT のホスト型ツール検索で MCP のツールを読み込んだ後に、コンテキスト使用量が多く見積もられる問題\n- `copilot --host-environment` を再起動すると、接続したクライアントが追加したプロジェクトが同じ ID で同じワークスペースに残らない問題\n- Copilot が行の一部を編集する際に、依頼された範囲の外のインデントや空白が崩れる問題。Windows の改行コードのファイルも含む\n- Assisted Permissions を有効にしていると、Autopilot がプラグインの起動のプロンプトで止まる問題\n- ツールを使った後にモデルが空の最終応答を返すと、非対話の実行が失敗する問題\n- Microsoft 365 Copilot でサインインした場合、`/model` の一覧に選択できないモデルが表示される問題",
+      "publishedAt": "2026-12-15"
+    },
+    {
+      "title": "GitHub Copilot で Claude Haiku 4.5 など5モデルが2026年12月14日付で廃止された",
+      "url": "https://github.blog/changelog/2026-12-15-github-copilot-models-deprecated-on-december-14-2026/",
+      "source": "GitHub Changelog",
+      "tag": "copilot",
+      "summary": "GitHub Copilot で Claude Fable 5、Claude Haiku 4.5、Gemini 3.8 Flash、Gemini 4 Argon、Grok 4.6 の5モデルが2026年12月14日付で廃止された。事前告知に含まれていた Kimi K3 は12月18日に廃止される。",
+      "detail": "- Claude Fable 5、Claude Haiku 4.5、Gemini 3.8 Flash、Gemini 4 Argon、Grok 4.6 が12月14日付で廃止\n- Copilot Chat、インライン編集、ask／agent モード、コード補完など大半の機能が対象\n- Kimi K3 は12月18日に廃止予定\n- 年額プランの個人契約者は引き続き Claude Haiku 4.5 を利用できる\n\n## 廃止されたモデルと移行先\n\n廃止は11月13日に予告されていた。各モデルの推奨移行先は次のとおり。\n\n| 廃止モデル | 推奨移行先 |\n| --- | --- |\n| Claude Fable 5 | Claude Fable 5.2 |\n| Claude Haiku 4.5 | Claude Haiku 5.5 |\n| Gemini 3.8 Flash | Gemini 4 Hydrogen |\n| Gemini 4 Argon | Gemini 4 Carbon |\n| Grok 4.6 | Grok 4.7 |\n\n## 管理者向けの扱い\n\nCopilot Business と Copilot Enterprise では、管理者が既定のモデルアクセスや特定モデルを無効にしていない限り、推奨移行先のモデルは既定で有効になっている。必要に応じて Copilot 設定のモデルポリシーから有効にでき、有効化後はモデル選択画面に表示される。廃止されたモデルを削除する作業は不要。\n\n<div class=\"note\"><strong>更新時の注意</strong> 廃止されたモデルを指定しているワークフローや連携は、サポート対象の移行先モデルに切り替える必要がある。Kimi K3 も12月18日に廃止される。</div>",
+      "image": "https://blog.github.com/media/changelog/github-copilot-models-deprecated-on-december-14-2026/social.jpg",
+      "publishedAt": "2026-12-15"
+    },
+    {
+      "title": "Moonshot AI のオープンウェイトモデル Kimi K3.1 Pro が GitHub Copilot で一般提供された",
+      "url": "https://github.blog/changelog/2026-12-15-kimi-k3-1-pro-is-now-available-in-github-copilot/",
+      "source": "GitHub Changelog",
+      "tag": "copilot",
+      "summary": "Moonshot AI の複数ステップのコーディング向けオープンウェイトモデル Kimi K3.1 Pro が、GitHub Copilot で一般提供された。利用量に応じた課金のプランが対象で、Copilot Business と Copilot Enterprise では既定で無効になっている。",
+      "detail": "- Kimi K3.1 Pro が GitHub Copilot で一般提供（GA）\n- GitHub は Fireworks AI 上でモデルをホストする\n- 使用量は Moonshot AI のトークン単価で GitHub AI Credits として計上される\n- Business／Enterprise では既定で無効\n\n## 対象プランと利用できる環境\n\n使用量ベース課金の Copilot Pro、Copilot Pro+、Copilot Max、Copilot Business、Copilot Enterprise に順次展開される。premium requests を使い続けている年額契約は対象外。\n\nVS Code、Visual Studio、Copilot CLI、Copilot cloud agent、GitHub Copilot app、github.com、GitHub Mobile（iOS／Android）、JetBrains IDE、Xcode、Eclipse で選択できる。まだ表示されない場合は展開が進むのを待つよう案内されている。\n\n## Business／Enterprise での有効化\n\nCopilot Business と Copilot Enterprise では、Copilot のポリシー設定でモデルを有効にする必要がある。GitHub は、オープンウェイトモデルを有効にする前に組織のセキュリティ、コンプライアンス、データガバナンス要件に照らして確認するよう求めている。",
+      "image": "https://blog.github.com/media/changelog/kimi-k3-1-pro-is-now-available-in-github-copilot/header-kimi-k3-1-pro.png",
+      "publishedAt": "2026-12-15"
+    },
+    {
+      "title": "GitHub Copilot のクラウドセッションでコンピューター操作（computer use）が使えるようになった",
+      "url": "https://github.blog/changelog/2026-12-15-github-copilot-computer-use-available-on-linux-and-in-the-cloud-select-an-option/",
+      "source": "GitHub Changelog",
+      "tag": "copilot",
+      "summary": "GitHub Copilot がクラウドセッションでコンピューター操作に対応し、手元で環境を用意せずにアプリの実行、テスト、デバッグを任せられるようになった。操作の様子はスクリーンショットや動画で共有される。",
+      "detail": "- Copilot がクラウドのサンドボックス内でデスクトップアプリとブラウザを操作できる\n- 操作内容をスクリーンショットや動画で共有する\n- GitHub Copilot app、VS Code、github.com、GitHub Mobile で利用できる\n\n## できること\n\ncomputer use を使うと、Copilot はクラウドサンドボックス内のデスクトップアプリケーションを直接操作し、プリインストールされた Web ブラウザも使える。変更後の見た目や挙動は、Copilot が共有するスクリーンショットや動画で確認できる。\n\nクラウドセッションに対応した Copilot の各画面で利用でき、GitHub Copilot app、Visual Studio Code、github.com、GitHub Mobile が含まれる。",
+      "image": "https://blog.github.com/media/changelog/github-copilot-computer-use-available-on-linux-and-in-the-cloud-select-an-option/social.png",
+      "publishedAt": "2026-12-15"
+    },
+    {
+      "title": "プルリクエストに解析結果やデモを添付できる「Artifacts」タブがパブリックプレビューになった",
+      "url": "https://github.blog/changelog/2026-12-15-pull-request-artifacts-public-preview/",
+      "source": "GitHub Changelog",
+      "tag": "copilot",
+      "summary": "プルリクエストに Markdown や HTML の添付物を置ける Artifacts タブがパブリックプレビューとして公開された。人、アプリ、エージェントが変更の解析結果やデモを添付でき、Copilot code review の概要もここに掲載される。",
+      "detail": "- プルリクエストに新しい Artifacts タブが追加された（パブリックプレビュー）\n- Markdown（画像・動画を含められる）と HTML（インタラクティブにできる）の添付物を置ける\n- 各 artifact は特定のコミットに紐づけられる\n- REST API、GitHub CLI 拡張、GitHub MCP Server から公開できる\n\n## Artifacts の位置づけ\n\nartifact はプルリクエスト上に置く Markdown または HTML の添付物で、決まった種類のレポートに限られない。短い Markdown の要約から自己完結した HTML レポートまで作れる。エージェントが artifact を読み、リグレッションの調査や改善提案、修正の確認に使うこともできる。\n\n例として、デスクトップとモバイルの UI の変更前後比較、ページ読み込み時間などの性能分析、アーキテクチャ図、プルリクエストの要点をまとめたコードツアーが挙げられている。Copilot code review は、指摘内容の概要を artifact として公開する。\n\n## 有効化と公開方法\n\ngithub.com で誰でも利用できる。Feature Preview タブで「Pull Request Artifacts」を有効にすると、プルリクエストに Artifacts タブが表示される。artifact は次の方法で公開できる。\n\n- REST API: `PUT /repos/{owner}/{repo}/pulls/{pr_number}/artifacts/{name}` で作成・更新\n- GitHub CLI: `gh-pr-artifact` 拡張（`gh pr-artifact`）で端末やエージェントから公開\n- GitHub MCP Server: v2.3.0 以降で `pull_request_artifacts` 機能を有効にすると、エージェントが読み書きできる\n\nGitHub Actions、Agentic Workflows、Copilot automations から artifact を公開する自動化も組める。",
+      "image": "https://blog.github.com/media/changelog/pull-request-artifacts-public-preview/header.png",
+      "publishedAt": "2026-12-15"
+    },
+    {
+      "title": "クラウドの Agent Merge がレビュー指摘とコードスキャンのアラートに自動対応し、ポリシーで一括有効化できるようになった",
+      "url": "https://github.blog/changelog/2026-12-15-agent-merge-in-the-cloud-adds-review-fixes-and-easier-rollout-at-scale/",
+      "source": "GitHub Changelog",
+      "tag": "copilot",
+      "summary": "クラウドで動く Agent Merge が、Copilot code review や人のレビュー指摘、GitHub Advanced Security のコードスキャンアラートに自動で対応するようになった。プルリクエストポリシーで、リポジトリや組織単位で Agent Merge を自動的に有効にすることもできる。",
+      "detail": "- 対応範囲に Copilot code review と人のレビュー指摘、コードスキャンのアラートが加わった\n- プルリクエストポリシーで Agent Merge をリポジトリ単位・組織単位で自動有効化できる\n- 使用量はプルリクエストを作成したユーザーに課金される\n\n## 自動で対応する問題の追加\n\nAgent Merge は、Copilot がプルリクエストを監視してマージの妨げになっている問題を自動で修正する機能で、クラウドのほか GitHub Copilot App と VS Code でローカルにも動く。クラウドの Agent Merge は、これまでの失敗した Actions ワークフローの修正とマージコンフリクトの解消に加え、次の項目にも自動で対応する。\n\n- Copilot code review によるレビュー\n- 人のレビュアーによるレビュー\n- GitHub Advanced Security のコードスキャンアラート\n\nどの問題に自動対応させるかは有効化の際に選べる。対象の問題が起きると Copilot はクラウドの開発環境で修正を始め、作業開始時にプルリクエストのタイムラインへ更新を投稿する。進捗はマージボックスで確認できる。\n\n## ポリシーによる自動有効化\n\nプルリクエストポリシーで Agent Merge を自動的に有効にし、Copilot が対応する問題も指定できるようになった。開発者がプルリクエストごとに Watch and fix を押す必要はなくなる。\n\n- リポジトリ管理者は、リポジトリ内の対象となるすべてのプルリクエストで有効にできる\n- 組織オーナーは、1つのポリシーで複数のリポジトリに適用できる。対象はリポジトリを個別に選ぶか、ルールセットと同様に名前やプロパティで指定する\n\nCopilot ライセンスを持たないユーザー（ボットを含む）が作成したプルリクエストは自動では対象にならない。\n\n## 使い始め方\n\nプルリクエストのマージボックスで Watch and fix を押すと試せる。ユーザー設定から、自分が作成するすべてのプルリクエストで有効にすることもできる。クラウドの Agent Merge は GitHub Copilot のすべての有料プランで利用できる。",
+      "image": "https://blog.github.com/media/changelog/agent-merge-in-the-cloud-adds-review-fixes-and-easier-rollout-at-scale/header.png",
+      "publishedAt": "2026-12-15"
+    },
+    {
+      "title": "Copilot automations がリポジトリ間のコピーとリンク共有、artifact の読み書き、ブランチ切り替えに対応した",
+      "url": "https://github.blog/changelog/2026-12-15-copilot-automations-easier-sharing-and-new-tools/",
+      "source": "GitHub Changelog",
+      "tag": "copilot",
+      "summary": "Copilot automations を別のリポジトリへコピーしたり、リンクで共有したりできるようになった。Issue やプルリクエストの artifact を扱うツールと、ブランチを切り替える Change branch ツールも加わった。",
+      "detail": "- automation を書き込み権限のある別リポジトリへコピー、またはリンクで共有できる\n- Issue／プルリクエストの artifact を読み書きするツールが追加された\n- Change branch ツールで実行中にブランチを切り替えられる\n\n## コピーと共有\n\n作成した automation は、書き込み権限のある別のリポジトリへ直接コピーするか、リンクで共有して相手のリポジトリに取り込ませることができる。どちらの方法でもトリガー、ツール、プロンプトが引き継がれる。共有リンクは作成時点のスナップショットなので、後から加えた変更を共有するには新しいリンクを作る必要がある。\n\n## Issue とプルリクエストの artifact\n\nautomation が Issue とプルリクエストの artifact を読み取り、作成、管理できるようになり、Copilot が出力や調査結果を直接添付できる。利用するには Read issue artifacts、Write issue artifacts、Read PR artifacts、Write PR artifacts のいずれかのツールを automation に追加する。\n\n例として、`bug` ラベルの Issue が作られたときに再現を試みて手順と証拠を artifact として添付する automation や、プルリクエストがレビュー可能になったときにブラウザで変更を試し、動画を含む結果を添付する automation が挙げられている。\n\n## ブランチの切り替え\n\nautomation の実行は既定で1つのブランチに固定される。プルリクエストから起動したものはそのブランチを使い、それ以外はデフォルトブランチから作られたランダムな名前の新しいブランチで始まる。Change branch ツールを与えると、定期実行の automation が同じ長期のプルリクエストを複数回にわたって更新したり、チームのブランチ命名規則に従わせたりできる。\n\n## 利用条件\n\nCopilot のすべての有料プランで、プライベートリポジトリと内部リポジトリで利用できる。automation は github.com のリポジトリの Agents タブ、GitHub Copilot app の Automations タブ、VS Code の Agents ウィンドウにある Automations タブから作成・管理できる。",
+      "image": "https://blog.github.com/media/changelog/copilot-automations-easier-sharing-and-new-tools/header.jpg",
+      "publishedAt": "2026-12-15"
+    },
+    {
+      "title": "Copilot code review の Max・Adaptive とセキュリティスキャン3種が一般提供になり、Adaptive の自動レビューが年末まで30%引きになった",
+      "url": "https://github.blog/changelog/2026-12-15-copilot-code-review-max-adaptive-security-scans-and-holiday-discount/",
+      "source": "GitHub Changelog",
+      "tag": "copilot",
+      "summary": "Copilot code review で、レビュー強度の Adaptive と Max、Secret Protection AI Scan、依存関係の脆弱性チェック、ライセンス準拠チェックの5機能が一般提供になった。12月15日から31日まで、Adaptive で実行される自動レビューが30%引きになる。",
+      "detail": "- Adaptive、Max、Secret Protection AI Scan、Dependency vulnerabilities、License compliance が一般提供（GA）\n- 12月15日〜31日（太平洋時間）に実行される Adaptive の自動レビューは30%引き\n- 2027年1月14日に組み込みの既定レビュー強度が Balanced から Adaptive に変わる\n\n## Adaptive の自動レビューの割引\n\n2026年12月15日から31日（太平洋時間）に実行される、Adaptive 強度の自動 Copilot code review は費用が30%安くなる。期限は12月31日23時59分（PT）。自動レビューをいつどう有効にしたかは問わない。手動レビューと、Lite、Balanced、Max での自動レビューは対象外。割引を受けるには、自動レビューを有効にしてレビュー強度を Adaptive にする。\n\n## Adaptive\n\nAdaptive は、プルリクエストの複雑さとリスクを見て Lite、Balanced、Max のいずれかでレビューする。企業、組織、リポジトリで設定した最大レビュー強度を超える段階は選ばず、各レビューにはどの段階を選んだかが表示される。レビューを依頼するときに自分で段階を指定することもできる。\n\n## Max\n\nMax は Copilot で最も入念なレビューで、異なるプロバイダーのモデルで独立したレビューを行い、その結果を1つのレビューにまとめる。1回あたりの AI credits の目安は、Lite が 0.25 米ドル、Balanced が 1.50 米ドル、Max が 10 米ドル。新しい push への自動レビューを含め、レビューのたびにクレジットを消費する。単一のプルリクエストでは「Reviewers」バーから Max を選べる。\n\n## セキュリティ関連のスキャン\n\n- Secret Protection AI Scan: プレビュー時の名称は secret detection。プルリクエストで追加された行から露出したシークレットを検出する。150以上のパートナーと作った500種類以上の既知形式を正規表現などで検出するほか、LLM と GitHub 独自のモデルで形式の決まっていないシークレットも検出する。Secret Protection AI credits を消費する\n- Dependency vulnerabilities: パッケージの追加・更新時に GitHub Advisory Database のレビュー済みアドバイザリと照合し、深刻度と最初の修正版をコメントする。深刻度が低いものは報告しない\n- License compliance: 追加・更新されたパッケージのライセンスが、一般に許容されるオープンソースライセンスの組み込みセットに含まれない場合にコメントする。企業のライセンスポリシーは使わない\n\n3つとも既定では無効で、組織またはリポジトリの設定で Copilot、Code review の順に開いて有効にする。Dependency vulnerabilities と License compliance はレビューの AI credits 消費に上乗せされる。\n\n<div class=\"note\"><strong>更新時の注意</strong> プレビュー中に保存された Max、Adaptive、各スキャンの設定は、プレビュー機能を無効にしていた組織でも適用されるようになり、AI credits の消費が増える場合がある。また2027年1月14日から、ほかに指定がない場合の既定レビュー強度が Balanced から Adaptive に変わり、Max が選ばれることもある。Balanced を維持するには設定でレビュー強度に Balanced を選ぶ。</div>",
+      "image": "https://blog.github.com/media/changelog/copilot-code-review-max-adaptive-security-scans-and-holiday-discount/header.jpeg",
+      "publishedAt": "2026-12-15"
+    },
+    {
+      "title": "GitHub、Copilot Fusion Max のエネルギー消費を推計し、Terminal-Bench 4.1 で次点より1回あたり約41%少ないと発表した",
+      "url": "https://github.blog/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/",
+      "source": "GitHub Blog",
+      "tag": "copilot",
+      "summary": "GitHub は Microsoft の AI for Good Lab と共同で、Terminal-Bench 4.1 のタスクにかかるエネルギーを推計した。Copilot Fusion Max は次点の Claude Code（Opus 5.5 Max）と比べ、1回の試行あたりのコストが58%、推定エネルギーが41%少なかった。",
+      "detail": "- Copilot Fusion Max は330回の試行のうち235回（71.2%）成功し、1回あたり平均6.02ドル、推定471Wh\n- 次点の Claude Code（Opus 5.5 Max）は217回（65.8%）成功、14.30ドル、推定800Wh\n- エネルギーはトークン使用量からの推計で、実測値ではない\n\n## Copilot Fusion の仕組み\n\nCopilot Fusion は、長いコーディングセッションで毎回同じモデルを使うのではなく、どのモデルをいつ呼ぶかを判断して組み合わせる。たとえば cascade と呼ばれるパターンでは、効率の良いモデルが解答案を作り、別のモデルがそれを確認して採用するか、より強いモデルにやり直させるかを決める。今回の推計では、確認にかかる分も含め Copilot Fusion Max が使ったすべてのモデルの処理を数えている。\n\n## 結果\n\nTerminal-Bench 4.1 の66タスクをそれぞれ5回ずつ、計330回試行し、失敗した試行も含めて平均した。オープンウェイトモデルで最も成績が良かった Claude Code（Kimi K3.1 Pro）は197回（59.7%）成功し、1回あたり3.29ドル、推定258Wh だった。Copilot Fusion Max はこれより成功が38回多く、コストと推定エネルギーは上回った。次点を800Wh に固定した場合、Copilot Fusion Max の削減幅は36〜46%と推計された。\n\n## 削減の要因\n\nCopilot Fusion Max の1回あたりの総トークン数は次点より56%少なかったが、出力トークンは3%少ないだけだった。差の大半は新規入力とキャッシュ入力のトークンにあった。\n\n| 1回あたり平均 | Copilot Fusion Max | 次点 | 最良のオープンウェイト |\n| --- | --- | --- | --- |\n| 新規入力トークン | 557,075 | 744,202 | 323,587 |\n| キャッシュ入力トークン | 9,852,386 | 23,332,368 | 9,180,807 |\n| 出力トークン | 261,396 | 269,135 | 80,956 |\n| 合計 | 10,670,857 | 24,345,704 | 9,585,350 |\n\n37,447回のリクエストのうち、Copilot Fusion Max の出力の約3分の2は低コストのモデルが生成していた。すべてのトークンが次点と同じエネルギーを要したと仮定して比べると、推計削減量の約3分の2はモデルの組み合わせによるもので、残りは読み込み、再利用、出力したトークン数の差によるものだった。Artificial Analysis の Coding Agent Index でも、Copilot Fusion Max は Claude Code（Opus 5.5 Max）の約半分のトークンで、タスクあたりの時間は約40%短かったという。\n\n## 推計の方法\n\nMicrosoft の AI for Good Lab が Joule 誌に発表した LLM のエネルギー推計手法を、1つのタスクで複数のモデルを呼ぶエージェント向けに拡張した。モデルごとに出力、新規入力、キャッシュ入力のトークン数に重みを付けて合計し、データセンターの PUE を掛けて求める。オープンウェイトモデルの値は、NVIDIA Blackwell B300 GPU 上の SemiAnalysis InferenceX のトレースで較正した。クローズドモデルは性能などが近いオープンウェイトモデルに対応付けて推計しており、これは推計上の仮定とされている。1万回のモンテカルロシミュレーションで、Copilot Fusion Max の四分位範囲は1回あたり428〜516Wh となった。\n\n## 利用方法\n\nCopilot Fusion はモデル選択画面から選べる。日常的な作業には Fusion Standard、難しい変更には Fusion High、深い推論が必要なタスクには Fusion Max が案内されている。管理者はアクセスと既定値を管理できる。",
+      "image": "https://blog.github.com/media/blog/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/header.jpg",
+      "publishedAt": "2026-12-15"
+    },
+    {
+      "title": "VS Code 1.151: GitHub environments が一般提供、クライアント未接続でも定期 automation を実行可能に",
+      "url": "https://code.visualstudio.com/updates/v1_151",
+      "source": "VS Code Release Notes",
+      "tag": "copilot",
+      "summary": "VS Code 1.151 で、開発マシンを共有して別の端末からエージェントセッションを続けられる GitHub environments が一般提供になった。クライアントが接続していなくても定期 automation を動かせる設定や、クラウドセッションでの computer use とポート転送（プレビュー）、Copilot の画像生成の一般提供も加わった。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>1</strong> 件</span><span>新機能 <strong>15</strong> 件</span><span>不具合修正 <strong>0</strong> 件</span></p>\n\n- GitHub environments が一般提供になり、別の端末からエージェントセッションを続けられる\n- automation を GitHub environments 上で管理でき、クライアント未接続でも定期実行できる（プレビュー）\n- macOS 13／14 と 32 ビット ARM Linux のサポートが終了した\n\n## 破壊的変更\n\nVS Code デスクトップは macOS Ventura（13）、macOS Sonoma（14）、32 ビット ARM Linux（armhf）をサポートしなくなった。これらのプラットフォーム向けの最後のリリースは 1.150。\n\n<div class=\"note\"><strong>更新時の注意</strong> macOS 13／14 と armhf の Linux では 1.151 以降を利用できない。また Local harness は非推奨となり、2027年2月に削除される予定。</div>\n\n## 新機能: エージェントセッション\n\n- GitHub environments（一般提供）: 開発マシンを共有し、GitHub Mobile など別の端末からエージェントセッションを続けられる。セッションはホスト側で動くため、ホストはオンラインのままにしておく必要がある\n- GitHub environments 上の automation（プレビュー）: `chat.automations.githubEnvironments.enabled` を両方のコンピューターで有効にすると、共有したホスト上で動く automation を管理できる。既定は無効\n- クライアント未接続での定期 automation（プレビュー）: `chat.automations.runInBackground` を有効にすると `code agent host` でホストが起動し、クライアントがつながっていなくてもコンピューターが動いている限り定期タスクを実行する\n- クイックチャットの一括完了: Chats 見出しの Mark All as Done でまとめて完了にでき、取り消しや Done からの復元もできる\n- クラウドセッションでの computer use（プレビュー）: Copilot がクラウドサンドボックス内のデスクトップアプリとブラウザを操作し、アプリの実行、テスト、デバッグを行う。Agents ウィンドウの Desktop で様子を確認できる\n- クラウドセッションのポート転送（プレビュー）: Ports パネルの Forward a Port で、クラウドセッションで動く Web アプリや API をブラウザで開ける。アドレスは GitHub アカウントでサインインした本人だけがアクセスできる\n\n## 新機能: エージェント\n\n- Apple container での Dev Containers（実験的）: macOS 26 以降の Apple silicon Mac で、Docker なしで Agents ウィンドウの Dev Containers を動かせる。設定は `chat.agentHost.devContainer.appleContainer.enabled` と `chat.agentHost.devContainer.containerEngine`。Docker Compose 構成とターミナルのサンドボックスには対応しない\n- Agent Host でのカスタムエージェントのハンドオフ（実験的）: `chat.agentHost.handoffs.enabled` を有効にすると、カスタムエージェントの設定ファイルで `request_agent_handoff` ツールを使った引き継ぎを定義でき、計画から実装へ同じチャットのまま移れる\n- プログラムによるツール呼び出し（プレビュー）: `chat.copilot.programmaticToolCalling.enabled` を有効にすると、Copilot が短い JavaScript を書いて `run_program` ツールで実行し、依存する呼び出しの連結やループ、大きな出力の絞り込みを行う。モデルには最終結果だけが返る。プログラムはローカルの制限された環境で動き、ツール呼び出しは通常の権限、フック、サンドボックス設定に従う\n\n## 新機能: チャットとエディター\n\n- Copilot の画像生成（一般提供）: VS Code 1.144 でプレビューとして入った機能。既定モデルは GPT Image 2.5 Flare で、`chat.copilot.imageGeneration.model` を `off` にすると無効にできる。`chat.copilot.imageGeneration.watermark` で「Made with AI」の透かしを付けられる。Copilot Pro、Pro+、Business、Enterprise で使え、AI credits を別途消費する\n- Markdown エディターのガター挿入: `markdown.editor.insertActions.enabled`。空行で + を押すか Alt+Insert（macOS は ⌥Insert）で、表、コードブロック、Mermaid 図を挿入できる\n- Mermaid フローチャートの直接編集（実験的）: `markdown-mermaid.interactiveEditing.enabled` を有効にすると、ノードや矢印のラベル編集、ドラッグによる接続ができ、ソースも更新される\n- リンクの開き方の選択: チャットと Markdown エディターで、Alt+クリックで横に開き、`workbench.editor.openLinksInModalOnMiddleClick` を有効にすると中クリックでモーダルエディターに開く\n- エージェントを使ったテスト: Test Explorer などの Add to Chat で失敗内容を添付したり、Fix Test Failure でエージェントに修正を任せたりできる。対応するテスト拡張があれば `runTests` ツールでテストの実行とカバレッジ取得もできる\n- ブラウザー内リモートデバッグへの対応: Edge と Chrome の `edge://inspect`／`chrome://inspect` で有効にしたリモートデバッグに、JavaScript デバッガーから attach できる\n\n## 改善\n\n- Rust 製の WebAssembly 差分アルゴリズム（`@vscode/diff`）が全体の既定になった（設定は `diffEditor.diffAlgorithm`、`mergeEditor.diffAlgorithm`）。大きなファイルや複数ファイルの差分表示で速く安定して計算する\n- デバッガーの起動時のオーバーヘッドが前バージョンより約45%減った。ファイルやソースマップの多いプロジェクトで差が大きい",
+      "image": "https://code.visualstudio.com/assets/updates/1_151/release-highlights.webp",
+      "publishedAt": "2026-12-15"
+    }
+  ]
+}

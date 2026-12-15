@@ -1,0 +1,96 @@
+{
+  "category": "githubtrend",
+  "collectedAt": "2026-12-16T08:32",
+  "items": [
+    {
+      "title": "BitterSecurity/Decepticon",
+      "url": "https://github.com/BitterSecurity/Decepticon",
+      "source": "GitHub, Python",
+      "summary": "レッドチーム向けの自律型ハッキングエージェント（Apache 2.0）。Docker Compose でローカルに LiteLLM、PostgreSQL、Neo4j、LangGraph、サンドボックスなどのサービス群を立ち上げてターミナル CLI から操作し、BloodHound CE、Sliver C2、Ghidra は必要に応じて起動する。MCP サーバーとして Claude Code や Codex から使えるほか、PyPI の SDK としても提供され、現在は Rust への移植とデスクトップアプリの開発が進められている。",
+      "image": "https://opengraph.githubassets.com/1/BitterSecurity/Decepticon",
+      "rank": 1,
+      "stars": 1689
+    },
+    {
+      "title": "heygen-com/hyperframes",
+      "url": "https://github.com/heygen-com/hyperframes",
+      "source": "GitHub, TypeScript",
+      "summary": "HeyGen が公開する、HTML、CSS、JavaScript、動画素材、アニメーションから MP4 を決定的に書き出すオープンソースの動画編集フレームワーク（Apache 2.0）。CLI のほか、Claude Code、Codex、Cursor などのコーディングエージェントから skill として使え、ブラウザ版やデスクトップ版の HyperFrames Studio も用意されている。",
+      "image": "https://opengraph.githubassets.com/1/heygen-com/hyperframes",
+      "rank": 2,
+      "stars": 3188
+    },
+    {
+      "title": "NousResearch/hermes-agent",
+      "url": "https://github.com/NousResearch/hermes-agent",
+      "source": "GitHub, Python",
+      "summary": "Nous Research が開発する、経験からスキルを作成・改善し、過去の会話検索やセッションをまたいだユーザーモデルの構築を行う学習ループを組み込んだ AI エージェント。Nous Portal、OpenRouter、OpenAI など任意のモデルを使え、TUI のほか Telegram、Discord、Slack などから単一のゲートウェイ経由で利用できる。cron によるスケジュール実行やサブエージェントでの並列処理に対応し、ローカル、Docker、SSH、Modal などのバックエンドで動かせる。",
+      "image": "https://opengraph.githubassets.com/1/NousResearch/hermes-agent",
+      "rank": 3,
+      "stars": 671
+    },
+    {
+      "title": "horizon-rust/horizon",
+      "url": "https://github.com/horizon-rust/horizon",
+      "source": "GitHub, Rust",
+      "summary": "Minecraft: Java Edition 26.3 を Rust でゼロから書き直したクライアント兼サーバー。既存のワールドや vanilla サーバーでそのまま遊べ、独自の Mod システムやシェーダーパック、最大 1,024 チャンクの描画距離、HDR、コントローラー操作に対応する。Minecraft のファイルは同梱せず、利用には購入済みの Java Edition が必要。",
+      "image": "https://opengraph.githubassets.com/1/horizon-rust/horizon",
+      "rank": 4,
+      "stars": 1215
+    },
+    {
+      "title": "twobirdsfly/Hentai-Park",
+      "url": "https://github.com/twobirdsfly/Hentai-Park",
+      "source": "GitHub, TypeScript",
+      "summary": "画像集、動画、音声、小説、ゲームを扱う成人向けコンテンツの集約クライアント（AGPL-3.0）。複数サイトの横断検索、ランキング、閲覧・再生、作者やキーワードの購読、オフラインダウンロードなどに対応し、コンテンツ自体は第三者のサイトのものでホストはしない。Android、iOS、Windows 向けに配布されているが、日常利用を推奨しているのは Android スマートフォン版のみ。",
+      "image": "https://opengraph.githubassets.com/1/twobirdsfly/Hentai-Park",
+      "rank": 5,
+      "stars": 2655
+    },
+    {
+      "title": "obra/superpowers",
+      "url": "https://github.com/obra/superpowers",
+      "source": "GitHub, Shell",
+      "summary": "組み合わせ可能なスキル群と初期指示で構成された、コーディングエージェント向けのソフトウェア開発手法（MIT ライセンス）。エージェントがまず要件を聞き出して仕様をまとめ、承認後に TDD、YAGNI、DRY を重視した実装計画を立て、サブエージェントに各タスクを実行・レビューさせる流れを自動で進める。Claude Code、Codex、Cursor、Gemini CLI、GitHub Copilot CLI など多数のエージェントに対応する。",
+      "image": "https://opengraph.githubassets.com/1/obra/superpowers",
+      "rank": 6,
+      "stars": 589
+    },
+    {
+      "title": "mksglu/context-mode",
+      "url": "https://github.com/mksglu/context-mode",
+      "source": "GitHub, JavaScript",
+      "summary": "コーディングエージェントのツール出力をコンテキストウィンドウに流さないための、無料でローカル動作するプラグイン。コマンド実行やファイル読み込みをローカルのサンドボックスで行い、全出力を SQLite FTS5 のインデックスに保存して、エージェントには必要な部分だけを返す。Claude Code、Codex、Gemini CLI、OpenCode、Copilot CLI など 11 種のエージェントに対応し、テレメトリは送信しない。",
+      "image": "https://opengraph.githubassets.com/1/mksglu/context-mode",
+      "rank": 7,
+      "stars": 970
+    },
+    {
+      "title": "shiyu-coder/Kronos",
+      "url": "https://github.com/shiyu-coder/Kronos",
+      "source": "GitHub, Python",
+      "summary": "金融市場のローソク足（K 線）データに特化した、オープンソースのデコーダー型基盤モデル（MIT ライセンス）。45 以上の取引所のデータで学習しており、OHLCV データを階層的な離散トークンに量子化するトークナイザーと自己回帰型 Transformer の 2 段構成で各種の定量タスクに使える。Kronos-mini、small、base の各モデルが Hugging Face で公開され、ファインチューニング用スクリプトも用意されている。",
+      "image": "https://opengraph.githubassets.com/1/shiyu-coder/Kronos",
+      "rank": 8,
+      "stars": 109
+    },
+    {
+      "title": "mattpocock/skills",
+      "url": "https://github.com/mattpocock/skills",
+      "source": "GitHub, Shell",
+      "summary": "Matt Pocock が日常の開発で使っているエージェント用スキル集（MIT ライセンス）。プロセス全体を管理する手法とは異なり、小さく改変しやすく組み合わせて使えるスキルとして作られており、モデルを問わず利用できる。Claude Code や Codex ではプラグインとして、skills.sh 経由では編集可能なファイルとしてプロジェクトに導入できる。",
+      "image": "https://opengraph.githubassets.com/1/mattpocock/skills",
+      "rank": 9,
+      "stars": 1126
+    },
+    {
+      "title": "danieldaeschle/rusty-teams",
+      "url": "https://github.com/danieldaeschle/rusty-teams",
+      "source": "GitHub, Rust",
+      "summary": "Rust で書かれた、Windows、Linux、macOS 向けの非公式 Microsoft Teams ネイティブクライアント（MIT ライセンス）。Teams Web アプリと同じ Web API を使い、職場アカウントでサインインするだけで利用でき、ローカルキャッシュから起動してリアルタイムソケットで同期する。チャットとチャネル、メッセージの編集やリアクション、予約送信、オフライン全文検索のほか、1 対 1 やグループの通話、会議への参加に対応する。",
+      "image": "https://opengraph.githubassets.com/1/danieldaeschle/rusty-teams",
+      "rank": 10,
+      "stars": 616
+    }
+  ]
+}
