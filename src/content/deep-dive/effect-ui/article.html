@@ -1,0 +1,304 @@
+<style>
+.dd-article { color: var(--fg); line-height: 1.75; overflow-wrap: break-word; }
+.dd-article * { box-sizing: border-box; }
+.dd-article h2 { margin: 2.2rem 0 0.9rem; padding-bottom: 0.35rem; border-bottom: 1px solid var(--border); font-size: 1.35rem; line-height: 1.4; }
+.dd-article h2:first-of-type { margin-top: 0.5rem; }
+.dd-article h3 { margin: 1.6rem 0 0.65rem; font-size: 1.08rem; line-height: 1.45; }
+.dd-article p { margin: 0.75rem 0; }
+.dd-article ul, .dd-article ol { margin: 0.75rem 0; padding-left: 1.4rem; }
+.dd-article li { margin: 0.4rem 0; }
+.dd-article a { color: var(--accent); }
+.dd-article :not(pre) > code { background: var(--code-bg); border: 1px solid var(--border); border-radius: 4px; padding: 0.1em 0.35em; font-size: 0.88em; overflow-wrap: anywhere; }
+.dd-article pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 0.85rem 1rem; overflow-x: auto; max-width: 100%; font-size: 0.8rem; line-height: 1.55; margin: 0.9rem 0; }
+.dd-article pre code { color: var(--fg); background: transparent; border: none; padding: 0; font-size: inherit; }
+.dd-article details { margin: 0.75rem 0 1.1rem; border: 1px solid var(--border); border-radius: 8px; background: var(--code-bg); padding: 0.5rem 0.85rem; }
+.dd-article details summary { cursor: pointer; font-weight: 600; font-size: 0.9rem; color: var(--muted); }
+.dd-article details pre { background: var(--bg); }
+.dd-article .dd-tag { display: inline-block; font-size: 0.74rem; font-weight: 700; line-height: 1.3; padding: 0.1em 0.45em; border-radius: 4px; margin-right: 0.4em; vertical-align: 0.08em; border: 1px solid var(--border); }
+.dd-article .dd-tag-obs { color: var(--dd-ok); background: color-mix(in srgb, var(--dd-ok) 14%, transparent); border-color: color-mix(in srgb, var(--dd-ok) 45%, transparent); }
+.dd-article .dd-tag-doc { color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+.dd-article .dd-tag-un { color: var(--dd-warn); background: color-mix(in srgb, var(--dd-warn) 14%, transparent); border-color: color-mix(in srgb, var(--dd-warn) 45%, transparent); }
+.dd-article .dd-fig { margin: 1.4rem 0; padding: 1rem; border: 1px solid var(--border); border-radius: 10px; background: var(--code-bg); }
+.dd-article .dd-fig figcaption { margin-top: 0.75rem; font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+/* 図1: Component のループ */
+.dd-article .dd-loop { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+.dd-article .dd-node { border: 2px solid var(--border); border-radius: 10px; padding: 0.6rem 0.7rem; background: var(--bg); animation: dd-glow 8s infinite; }
+.dd-article .dd-node b { display: block; font-size: 0.92rem; }
+.dd-article .dd-node span { display: block; font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
+.dd-article .dd-node-1 { animation-delay: 0s; }
+.dd-article .dd-node-2 { animation-delay: 2s; }
+.dd-article .dd-node-3 { animation-delay: 4s; grid-column: 2; grid-row: 2; }
+.dd-article .dd-node-4 { animation-delay: 6s; grid-column: 1; grid-row: 2; }
+.dd-article .dd-loop-note { margin-top: 0.6rem; font-size: 0.8rem; color: var(--muted); text-align: center; }
+@keyframes dd-glow {
+  0% { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, var(--bg)); }
+  22% { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, var(--bg)); }
+  25% { border-color: var(--border); background: var(--bg); }
+  100% { border-color: var(--border); background: var(--bg); }
+}
+
+/* 図2: 競合の時間軸 */
+.dd-article .dd-radio { position: absolute; opacity: 0; pointer-events: none; }
+.dd-article .dd-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.8rem; }
+.dd-article .dd-tabs label { cursor: pointer; font-size: 0.82rem; padding: 0.25rem 0.65rem; border: 1px solid var(--border); border-radius: 999px; background: var(--bg); }
+.dd-article #dd-race-naive:checked ~ .dd-tabs .dd-lb-naive,
+.dd-article #dd-race-con:checked ~ .dd-tabs .dd-lb-con,
+.dd-article #dd-race-sw:checked ~ .dd-tabs .dd-lb-sw { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+.dd-article .dd-radio:focus-visible ~ .dd-tabs label { outline: 1px dashed var(--muted); }
+.dd-article .dd-race { display: grid; grid-template-columns: 4.2rem 1fr; row-gap: 0.55rem; align-items: center; font-size: 0.8rem; }
+.dd-article .dd-track { position: relative; height: 1.5rem; border-left: 1px solid var(--border); border-right: 1px solid var(--border); background: repeating-linear-gradient(to right, transparent 0, transparent calc(100% / 6 - 1px), color-mix(in srgb, var(--border) 70%, transparent) calc(100% / 6 - 1px), color-mix(in srgb, var(--border) 70%, transparent) calc(100% / 6)); }
+.dd-article .dd-bar { position: absolute; top: 0.25rem; height: 1rem; border-radius: 4px; }
+.dd-article .dd-bar-a { left: 0; width: 83.333%; background: color-mix(in srgb, var(--muted) 45%, transparent); }
+.dd-article .dd-bar-ab { left: 8.333%; width: 16.667%; background: color-mix(in srgb, var(--dd-ok) 55%, transparent); }
+.dd-article .dd-mark { position: absolute; top: 0; width: 2px; height: 1.5rem; }
+.dd-article .dd-mark-a { left: 83.333%; background: var(--dd-ng); }
+.dd-article .dd-mark-ab { left: 25%; background: var(--dd-ok); }
+.dd-article .dd-axis { position: relative; height: 1.2rem; font-size: 0.72rem; color: var(--muted); }
+.dd-article .dd-axis span { position: absolute; transform: translateX(-50%); }
+.dd-article .dd-result { margin-top: 0.8rem; padding: 0.5rem 0.7rem; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); font-size: 0.85rem; }
+.dd-article .dd-result-ng, .dd-article .dd-result-ok, .dd-article .dd-note-sw, .dd-article .dd-note-ng { display: none; }
+.dd-article #dd-race-naive:checked ~ .dd-race-body .dd-result-ng,
+.dd-article #dd-race-con:checked ~ .dd-race-body .dd-result-ng,
+.dd-article #dd-race-naive:checked ~ .dd-race-body .dd-note-ng,
+.dd-article #dd-race-con:checked ~ .dd-race-body .dd-note-ng { display: block; }
+.dd-article #dd-race-sw:checked ~ .dd-race-body .dd-result-ok,
+.dd-article #dd-race-sw:checked ~ .dd-race-body .dd-note-sw { display: block; }
+.dd-article .dd-result-ng { border-color: var(--dd-ng); color: var(--dd-ng); }
+.dd-article .dd-result-ok { border-color: var(--dd-ok); color: var(--dd-ok); }
+.dd-article #dd-race-sw:checked ~ .dd-race-body .dd-bar-a { width: 8.333%; background: repeating-linear-gradient(45deg, color-mix(in srgb, var(--dd-warn) 55%, transparent) 0 4px, transparent 4px 8px); }
+.dd-article #dd-race-sw:checked ~ .dd-race-body .dd-mark-a { left: 8.333%; background: var(--dd-warn); }
+.dd-article .dd-note-ng, .dd-article .dd-note-sw { font-size: 0.78rem; color: var(--muted); }
+
+/* 図3: explore の手順 */
+.dd-article .dd-steps { list-style: none; margin: 0; padding: 0; counter-reset: dd-step; }
+.dd-article .dd-steps li { counter-increment: dd-step; position: relative; margin: 0 0 0.45rem; padding: 0.45rem 0.6rem 0.45rem 2.3rem; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); font-size: 0.85rem; }
+.dd-article .dd-steps li::before { content: counter(dd-step); position: absolute; left: 0.6rem; top: 0.45rem; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: var(--accent); color: var(--bg); font-size: 0.75rem; font-weight: 700; text-align: center; line-height: 1.3rem; }
+.dd-article .dd-steps li.dd-step-ng { border-color: var(--dd-ng); }
+.dd-article .dd-steps li.dd-step-ng::before { background: var(--dd-ng); }
+.dd-article .dd-state { margin-top: 0.6rem; padding: 0.5rem 0.7rem; border: 2px solid var(--dd-ng); border-radius: 8px; font-size: 0.85rem; background: color-mix(in srgb, var(--dd-ng) 10%, var(--bg)); }
+
+/* 表 */
+.dd-article .dd-table-wrap { overflow-x: auto; }
+.dd-article table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+.dd-article th, .dd-article td { border: 1px solid var(--border); padding: 0.45rem 0.55rem; text-align: left; vertical-align: top; }
+.dd-article th { background: color-mix(in srgb, var(--accent) 10%, var(--bg)); }
+.dd-article td { background: var(--bg); }
+
+/* 図6: 性能 */
+.dd-article .dd-perf { display: grid; grid-template-columns: 5.5rem 1fr 3rem; gap: 0.35rem 0.5rem; align-items: center; font-size: 0.82rem; }
+.dd-article .dd-perf-track { height: 0.9rem; background: color-mix(in srgb, var(--border) 50%, transparent); border-radius: 4px; position: relative; }
+.dd-article .dd-perf-bar { height: 100%; border-radius: 4px; background: color-mix(in srgb, var(--muted) 55%, transparent); }
+.dd-article .dd-perf-me { background: var(--accent); }
+.dd-article .dd-axis .dd-t0 { left: 0%; }
+.dd-article .dd-axis .dd-t1 { left: 16.667%; }
+.dd-article .dd-axis .dd-t2 { left: 33.333%; }
+.dd-article .dd-axis .dd-t3 { left: 50%; }
+.dd-article .dd-axis .dd-t4 { left: 66.667%; }
+.dd-article .dd-axis .dd-t5 { left: 83.333%; }
+.dd-article .dd-axis .dd-t6 { left: 100%; }
+.dd-article .dd-w-v { width: 14.286%; }
+.dd-article .dd-w-so { width: 26.714%; }
+.dd-article .dd-w-sv { width: 34.429%; }
+.dd-article .dd-w-vu { width: 53.571%; }
+.dd-article .dd-w-eu { width: 58.857%; }
+.dd-article .dd-w-re { width: 92%; }
+.dd-article .dd-perf-val { text-align: right; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 480px) {
+  .dd-article .dd-loop { grid-template-columns: 1fr; }
+  .dd-article .dd-node-3, .dd-article .dd-node-4 { grid-column: auto; grid-row: auto; }
+  .dd-article .dd-node-3 { order: 3; }
+  .dd-article .dd-node-4 { order: 4; }
+  .dd-article .dd-race { grid-template-columns: 3.2rem 1fr; }
+  .dd-article .dd-perf { grid-template-columns: 4.6rem 1fr 2.8rem; }
+  .dd-article table, .dd-article tbody, .dd-article tr, .dd-article td { display: block; width: 100%; }
+  .dd-article thead { display: none; }
+  .dd-article tr { margin-bottom: 0.6rem; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  .dd-article td { border: none; border-bottom: 1px solid var(--border); }
+  .dd-article td:last-child { border-bottom: none; }
+  .dd-article td:first-child { font-weight: 700; background: color-mix(in srgb, var(--accent) 10%, var(--bg)); }
+  .dd-article td::before { content: attr(data-label); display: block; font-size: 0.72rem; color: var(--muted); font-weight: 400; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dd-article .dd-node { animation: none; border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--bg)); }
+  .dd-article * { transition: none; }
+}
+</style>
+
+<h2>これはどういうものか</h2>
+<p><span class="dd-tag dd-tag-doc">引用</span>Effect UI は、Effect と Elm Architecture の上に作ったフロントエンドのライブラリだ。公式の紹介ページ「Introducing Effect UI」は 2026年11月26日に公開され、12月2日に更新された。状態は public preview で、まだ実験的と書いてある。</p>
+<p><span class="dd-tag dd-tag-doc">引用</span>単独のパッケージではなく、<code>effect</code> パッケージの 4.2.0 に同梱された。4.2.0 のリリースノートには、Effect-TS/ui リポジトリから移した UI ライブラリで、API は安定しておらずマイナーリリースで変わりうる、とある。コアは <code>effect/ui</code>、ブラウザ向けは <code>effect/ui/html</code>、部品は <code>effect/ui/kit</code> から読み込む。DevTools、ターミナル向け、ネイティブ向けは別パッケージだ。</p>
+<p><span class="dd-tag dd-tag-doc">引用</span>アプリは Component の組み合わせで作る。Component は小さな Elm Architecture のプログラムで、自分の Model、Messages、update、view を持つ。Message はその Component の update に直接届き、その Component だけを描き直す。副作用は Command という値として update から返す。Command の Effect が返した Message が、また update に届く。</p>
+<figure class="dd-fig">
+  <div class="dd-loop">
+    <div class="dd-node dd-node-1"><b>1. Message</b><span>クリックや入力が Message になる</span></div>
+    <div class="dd-node dd-node-2"><b>2. update</b><span>純粋関数。$.evolve で Model を変え、$.run で Command を出す</span></div>
+    <div class="dd-node dd-node-3"><b>3. 新しい Model と Command</b><span>view が描き直す。Command はランタイムが走らせる</span></div>
+    <div class="dd-node dd-node-4"><b>4. Command の Effect</b><span>終わると Message を返し、1 に戻る</span></div>
+  </div>
+  <p class="dd-loop-note">1 → 2 → 3 → 4 → 1 の順に回る</p>
+  <figcaption>Component の中のループ。光る枠が 1 から 4 へ順に移るステップ表示で、時間には比例しない。副作用が update の外、Command の中にあるところを見る。</figcaption>
+</figure>
+<p><span class="dd-tag dd-tag-doc">引用</span>経緯も押さえておく。Foldkit の作者 Devin Jameson は 2026年11月19日に「Foldkit Joins Effect」を公開し、Effect のコアメンテナーになって Foldkit を持っていくと書いた。11月30日の追記で、Effect UI が public preview になったこと、新しく始めるプロジェクトに Foldkit 0.x を勧めないことを告げている。/news の X トレンドでは 2026年11月27日に、全アプリを React から effect ui に移したという投稿が話題になった。/news の要約によれば、個人用とフリーランスのクライアント向けのアプリだという。</p>
+
+<h2>これが解決する問題</h2>
+<p><span class="dd-tag dd-tag-doc">引用</span>紹介ページは、フロントエンドが難しくなる理由として、絡まった状態、非同期処理の競合、コールバックに散らばった副作用の3つを挙げる。React のドキュメントも、入力のたびに fetch すると応答の順番に保証がなく、古い応答が後から届くと間違った検索結果を出すと書いている。React での直し方は、cleanup 関数で古い応答を無視するフラグを自分で立てることだ。</p>
+<p><span class="dd-tag dd-tag-obs">実測</span>この競合を手元で再現した。偽の検索は "a" に 500ms、"ab" に 100ms かかる。"a" を打って 50ms 後に "ab" を打つ。まず、キャンセルしない素の JS で書いた。</p>
+<pre><code>   0ms start q=a
+  54ms start q=ab
+ 157ms done  q=ab
+ 504ms done  q=a
+ 704ms final: q=ab shownFor=a</code></pre>
+<p><span class="dd-tag dd-tag-obs">実測</span>入力欄は "ab" なのに、表示は "a" の結果になった。後から返った "a" が上書きしたからだ。</p>
+<p><span class="dd-tag dd-tag-obs">実測</span>次に、同じ流れを effect@4.2.1 の Effect UI で書いた。入力の Message ごとに update から検索の Command を出す Component を2つ作り、Command の mode だけを concurrent と switch で変えた。テストは Play テストで、時計は TestClock で進める。</p>
+<pre><code>[mode=concurrent] start q=a | start q=ab | done  q=ab | done  q=a
+[mode=switch] start q=a | interrupted q=a | start q=ab | done  q=ab</code></pre>
+<pre><code> × src/Search.play.test.ts &gt; race &gt; mode=concurrent: type "a" then "ab" 50ms later 24ms
+ ✓ src/Search.play.test.ts &gt; race &gt; mode=switch: type "a" then "ab" 50ms later 14ms
+Error: HtmlPlay.expect(role "status").toHaveText("results for \"ab\": ab-1, ab-2"): its text is "results for \"a\": a-1, a-2"; elements:</code></pre>
+<p><span class="dd-tag dd-tag-obs">実測</span>concurrent では素の JS と同じく "a" が勝ち、テストは落ちた。switch では "ab" を出した時点で "a" の実行が割り込まれ、表示は "ab" の結果になった。1 秒ぶん以上の時計を進めるテストだが、1件 14〜24ms で終わった。</p>
+<p>ここで大事なのは、Effect UI でも黙っていれば競合は起きることだ。<span class="dd-tag dd-tag-doc">引用</span>Command の型定義には、mode の既定は concurrent と書いてある。違いは、競合への対処が「cleanup で古い応答を無視するフラグを書く」から「Command に mode を1つ指定する」に変わる点にある。</p>
+<figure class="dd-fig">
+  <input type="radio" class="dd-radio" name="dd-race" id="dd-race-naive" checked>
+  <input type="radio" class="dd-radio" name="dd-race" id="dd-race-con">
+  <input type="radio" class="dd-radio" name="dd-race" id="dd-race-sw">
+  <div class="dd-tabs">
+    <label for="dd-race-naive" class="dd-lb-naive">素の JS</label>
+    <label for="dd-race-con" class="dd-lb-con">mode: concurrent</label>
+    <label for="dd-race-sw" class="dd-lb-sw">mode: switch</label>
+  </div>
+  <div class="dd-race-body">
+    <div class="dd-race">
+      <span>q="a"</span>
+      <div class="dd-track"><div class="dd-bar dd-bar-a"></div><div class="dd-mark dd-mark-a"></div></div>
+      <span>q="ab"</span>
+      <div class="dd-track"><div class="dd-bar dd-bar-ab"></div><div class="dd-mark dd-mark-ab"></div></div>
+      <span></span>
+      <div class="dd-axis"><span class="dd-t0">0</span><span class="dd-t1">100</span><span class="dd-t2">200</span><span class="dd-t3">300</span><span class="dd-t4">400</span><span class="dd-t5">500</span><span class="dd-t6">600ms</span></div>
+    </div>
+    <p class="dd-note-ng">"ab" が 150ms で返った後、"a" が 500ms で返って上書きする。</p>
+    <p class="dd-note-sw">"ab" を出した 50ms で "a" が割り込まれ、何も届けない。</p>
+    <div class="dd-result dd-result-ng">表示: results for "a" ／ 入力欄は "ab"</div>
+    <div class="dd-result dd-result-ok">表示: results for "ab" ／ 入力欄は "ab"</div>
+  </div>
+  <figcaption>検索2本の時間軸。目盛りは 0〜600ms で値に比例し、50ms は 8.3%、150ms は 25%、500ms は 83.3% の位置にある。バーは実験で決めた遅さ 0〜500ms と 50〜150ms で描いた。素の JS の実測は 54ms、157ms、504ms だった。ボタンで切り替え、赤い線で古い結果が上書きする瞬間を、switch では黄色の斜線で割り込まれた "a" を見る。</figcaption>
+</figure>
+
+<h2>詳細な仕組み</h2>
+<h3>update と Command</h3>
+<p><span class="dd-tag dd-tag-doc">引用</span>Component は <code>Html.component({ name, model, message })</code> に <code>.make({ init, update, subscriptions, view })</code> をつないで作る。update は Message ごとのハンドラーで、<code>$.evolve</code> で Model の一部を変え、<code>$.run</code> で Command を出す。両方は <code>$.evolve({...}).run(...)</code> とつなげる。<span class="dd-tag dd-tag-obs">実測</span>前の節の実験はこの形で動いた。</p>
+<p><span class="dd-tag dd-tag-doc">引用</span>Command の mode は3つある。同じインスタンス、同じ Command 名、同じ group のなかで、concurrent は全部を同時に走らせる。switch は前の実行を割り込んで止め、その fiber が終わってから新しいものを始める。queue は前の実行が終わってから始める。止められた実行は何も届けない。新しい実行を無視する mode は無い。</p>
+<p><span class="dd-tag dd-tag-doc">引用</span>view からは <code>h.isRunning(DelayReset)</code> で Command が実行中かを読める。ランタイムが追うので、Model に実行中のフラグを持たなくてよい。データ取得には Query もあり、引数が変わると取り直して古い取得を割り込み、全 Component で1つのキャッシュを共有する。<span class="dd-tag dd-tag-un">未確認</span>Query は今回動かしていない。</p>
+<h3>テストの3種類</h3>
+<p><span class="dd-tag dd-tag-doc">引用</span>Component がブラウザの DOM に直接結びつかず、ホストを通して描くので、テスト用のホストでメモリ上に木を作れる。テストは3種類ある。</p>
+<figure class="dd-fig">
+  <div class="dd-table-wrap">
+    <table>
+      <thead><tr><th>種類</th><th>どう操作するか</th><th>Command</th></tr></thead>
+      <tbody>
+        <tr><td data-label="種類">Story</td><td data-label="どう操作するか">Message を update に直接送る</td><td data-label="Command">テストが手で resolve する</td></tr>
+        <tr><td data-label="種類">Scene</td><td data-label="どう操作するか">view を通してクリックなどをする</td><td data-label="Command">テストが手で resolve する</td></tr>
+        <tr><td data-label="種類">Play</td><td data-label="どう操作するか">テスト用のホストに載せてユーザーの流れ全体を走らせる</td><td data-label="Command">本物を、メモリ上の Layer に対して走らせる。時間は TestClock</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figcaption>テストの3種類の違い。「Command」の欄で、Command を手で決着させるか本物を走らせるかを見る。</figcaption>
+</figure>
+<p><span class="dd-tag dd-tag-obs">実測</span>紹介ページの Counter とそのテストをそのまま写して走らせた。Story と Scene は通ったが、Play テストは TestHost が無いと言って落ちた。<code>layer(TestHost.layer())</code> で包むと通った。</p>
+<pre><code> ✓ src/Counter.story.test.ts &gt; resets after the delay 4ms
+ ✓ src/Counter.scene.test.ts &gt; resets after the delay 6ms
+ × src/Counter.play.test.ts &gt; resets one second after the click 4ms
+   → Service not found: effect/ui/testing/TestHost
+ ✓ src/Counter.play.fixed.test.ts &gt; Counter &gt; resets one second after the click 20ms</code></pre>
+<p><span class="dd-tag dd-tag-doc">引用</span>同じページの別の Play テストの例や、パッケージに入っている ai-docs の例は <code>TestHost.layer()</code> を与えている。<span class="dd-tag dd-tag-un">未確認</span>Counter の例がページ上で省略された抜粋なのかは分からない。</p>
+<h3>Story.explore で競合を探す</h3>
+<p><span class="dd-tag dd-tag-doc">引用</span><code>Story.explore</code> は、Message の送信と Command の決着の順番を総当たりで探し、最短の失敗手順を出す。同期的に走る。</p>
+<p><span class="dd-tag dd-tag-obs">実測</span>さっきの2つの Component に、"a" と "ab" の2つの Message と検索の結果を与えた。「実行中の検索が無くなったら、表示中の結果は入力中の語のもの」という条件で depth 6 まで探させた。concurrent では次の手順を返して失敗した。</p>
+<pre><code>Story.start(SearchBoxConcurrent, {})
+  .send({"_tag":"UpdatedQuery","q":"a"})
+  .keepPending(Search)
+  .send({"_tag":"UpdatedQuery","q":"ab"})
+  .resolve(Search({"q":"ab"}), {"q":"ab","hits":["ab-1"],"_tag":"GotResults"})
+  .resolve(Search, {"q":"a","hits":["a-1"],"_tag":"GotResults"})
+
+  model: {"q":"ab","shownFor":"a","hits":["a-1"]}
+  pending: nothing</code></pre>
+<details><summary>ログ全文</summary><pre><code>[mode=concurrent] FAILED:
+Story.explore: the invariant returned false:
+
+Story.start(SearchBoxConcurrent, {})
+  .send({"_tag":"UpdatedQuery","q":"a"})
+  .keepPending(Search)
+  .send({"_tag":"UpdatedQuery","q":"ab"})
+  .resolve(Search({"q":"ab"}), {"q":"ab","hits":["ab-1"],"_tag":"GotResults"})
+  .resolve(Search, {"q":"a","hits":["a-1"],"_tag":"GotResults"})
+
+  model: {"q":"ab","shownFor":"a","hits":["a-1"]}
+  pending: nothing
+[mode=switch] passed: states=9 closed=true</code></pre></details>
+<figure class="dd-fig">
+  <ol class="dd-steps">
+    <li>"a" を送る。検索 a が始まる</li>
+    <li>検索 a を実行中のまま残す</li>
+    <li>"ab" を送る。検索 ab が始まる</li>
+    <li>検索 ab が結果を返す。表示は "ab"</li>
+    <li class="dd-step-ng">検索 a が遅れて結果を返す。表示が "a" に戻る</li>
+  </ol>
+  <div class="dd-state">最後の状態: 入力 q は "ab"、表示 shownFor は "a"、実行中の検索は無し</div>
+  <figcaption>Story.explore が concurrent の Component で見つけた最短の失敗手順を、日本語に直して並べた図。5 番目の赤い手順で条件が破れる。switch では 9 個の状態を調べ尽くして失敗が無かった。</figcaption>
+</figure>
+<p><span class="dd-tag dd-tag-obs">実測</span>switch の方は <code>states=9 closed=true</code> で通った。9 個の状態を調べ尽くし、どの順番でも条件が成り立ったという意味だ。前の節で時間を決めて1通りだけ試した競合を、explore は順番の組み合わせから自分で見つけた。</p>
+<h3>そのほか</h3>
+<p><span class="dd-tag dd-tag-doc">引用</span>Effect UI と Kit はサードパーティの実行時依存がゼロとされる。<span class="dd-tag dd-tag-obs">実測</span><code>npm view effect@4.2.1 dependencies</code> と <code>peerDependencies</code> は何も出さなかった。<span class="dd-tag dd-tag-doc">引用</span>Kit は 57 モジュールで、キーボード、フォーカス、ARIA を受け持ち、マークアップとスタイルは自分で書く。<span class="dd-tag dd-tag-doc">引用</span>エージェント向けに、<code>node_modules/effect/AGENTS.md</code> にガイドが入り、Effect UI の章は <code>node_modules/effect/ai-docs/src/90_ui</code> にある。<span class="dd-tag dd-tag-obs">実測</span>入れてみると AGENTS.md があり、90_ui の下に 01_basics から 12_hosts まで 12 のフォルダがあった。<span class="dd-tag dd-tag-doc">引用</span>DevTools にはタイムライン、原因と結果の追跡、タイムトラベルがあり、MCP サーバー経由でエージェントがログや状態を読める。<span class="dd-tag dd-tag-un">未確認</span>DevTools は動かしていない。</p>
+
+<h2>似た仕組みとの違い</h2>
+<p><span class="dd-tag dd-tag-doc">引用</span>Elm のガイドによると、Elm Architecture の核は Model、View、Update の3つで、Redux もこれに影響を受けた。Elm も HTTP リクエストなどの外とのやりとりを Cmd と Sub という値でランタイムに渡す。副作用を値として返す点は同じで、Effect UI はこの形を Component ごとに持たせ、副作用を Command として Effect で書く。React の欄は、ドキュメント「You Might Not Need an Effect」の記述だけで比べる。同じページは、古い応答を捨てる ignore フラグの処理をカスタム Hook に切り出すことや、フレームワークの組み込みのデータ取得を使うことも勧めている。React 向けのデータ取得ライブラリは調べていないので、表には入れない。</p>
+<figure class="dd-fig">
+  <div class="dd-table-wrap">
+    <table>
+      <thead><tr><th>仕組み</th><th>状態の置き場所</th><th>副作用</th><th>古い非同期の結果</th></tr></thead>
+      <tbody>
+        <tr><td data-label="仕組み">Effect UI</td><td data-label="状態の置き場所">Component ごとの Model。遷移は update という純粋関数</td><td data-label="副作用">Command を値として返す。Subscription、Query</td><td data-label="古い非同期の結果">Command の mode で決める。既定は concurrent、switch で前を止める。Query は古い取得を割り込む</td></tr>
+        <tr><td data-label="仕組み">Elm Architecture</td><td data-label="状態の置き場所">Model</td><td data-label="副作用">Cmd と Sub という値をランタイムに渡す</td><td data-label="古い非同期の結果">ガイドの2つの章には記述が無い</td></tr>
+        <tr><td data-label="仕組み">React と useEffect の fetch</td><td data-label="状態の置き場所">コンポーネントの state</td><td data-label="副作用">Effect の中で fetch する</td><td data-label="古い非同期の結果">cleanup で ignore フラグを立てて古い応答を捨てる。カスタム Hook やフレームワークに任せる道もある</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figcaption>3つの仕組みの比較。「古い非同期の結果」の欄で、古い結果をどこで扱うかの違いを見る。Elm の欄はガイドの Architecture と Commands and Subscriptions の章に書いてある範囲だけ。</figcaption>
+</figure>
+<p><span class="dd-tag dd-tag-doc">引用</span>速さは紹介ページが js-framework-benchmark の数字を出している。9 つの操作の幾何平均で、Effect UI の JavaScript 時間は vanilla JS の 4.12 倍だった。Solid、Svelte、Vue より遅く、React より速い。圧縮サイズは Effect UI が 52.8 kB、React が 51.4 kB、初回描画は Effect UI が 381 ms、React が 419 ms だ。<span class="dd-tag dd-tag-un">未確認</span>ベンチマークは手元で走らせていない。</p>
+<figure class="dd-fig">
+  <div class="dd-perf">
+    <span>Vanilla JS</span><div class="dd-perf-track"><div class="dd-perf-bar dd-w-v"></div></div><span class="dd-perf-val">1.00×</span>
+    <span>Solid</span><div class="dd-perf-track"><div class="dd-perf-bar dd-w-so"></div></div><span class="dd-perf-val">1.87×</span>
+    <span>Svelte</span><div class="dd-perf-track"><div class="dd-perf-bar dd-w-sv"></div></div><span class="dd-perf-val">2.41×</span>
+    <span>Vue</span><div class="dd-perf-track"><div class="dd-perf-bar dd-w-vu"></div></div><span class="dd-perf-val">3.75×</span>
+    <span>Effect UI</span><div class="dd-perf-track"><div class="dd-perf-bar dd-perf-me dd-w-eu"></div></div><span class="dd-perf-val">4.12×</span>
+    <span>React</span><div class="dd-perf-track"><div class="dd-perf-bar dd-w-re"></div></div><span class="dd-perf-val">6.44×</span>
+  </div>
+  <figcaption>JavaScript 時間を vanilla JS の何倍かで並べた横棒。棒の長さは 0〜7 倍の軸に比例する。短いほど速い。数字は紹介ページの表のもので、手元では測っていない。</figcaption>
+</figure>
+
+<h2>注意点と今後の展望</h2>
+<ul>
+  <li><span class="dd-tag dd-tag-doc">引用</span>public preview で実験的だ。4.2.0 のリリースノートは、API がマイナーリリースで変わりうると書く。<span class="dd-tag dd-tag-obs">実測</span>型定義の API にも <code>@stability experimental</code> が付いていた。</li>
+  <li><span class="dd-tag dd-tag-obs">実測</span>Command の既定 mode は concurrent で、何もしなければ古い結果が勝つ。競合を避けるには switch などを自分で選ぶ。</li>
+  <li><span class="dd-tag dd-tag-obs">実測</span>紹介ページの Counter の Play テストは、そのまま1ファイルで走らせると TestHost が無くて落ちた。</li>
+  <li><span class="dd-tag dd-tag-doc">引用</span>ネイティブ向けの <code>@effect/ui-native</code> とターミナル向けの <code>@effect/ui-opentui</code> は、4.2.0 のリリースノートで experimental とされている。</li>
+  <li><span class="dd-tag dd-tag-un">未確認</span>ブラウザでの描画、サーバー描画、DevTools と MCP、ターミナルとネイティブのホスト、Query、Kit の部品、Foldkit からの移行は試していない。</li>
+</ul>
+<p><span class="dd-tag dd-tag-doc">引用</span>展望として公式が書いている事実は次のとおりだ。紹介ページは、DB、HTTP と RPC の API、認証、バックグラウンド処理、可観測性、UI が1つのプログラミングモデルを共有する full-stack の Effect フレームワークに向けて作っているとし、共有の HttpApi を使ったサーバー描画と事前描画はすでに動くと書く。Effect UI は Effect のモノレポにあり、Effect と同じ版で一緒にリリースされる。Foldkit 0.x は、Effect UI が移行ガイドとともに出るまで致命的なバグの修正を続け、移行は書き直しではなくアップグレードになるとしている。2026年12月6日に出た effect@4.2.1 のリリースノートにも、<code>HtmlMount.OnScreen</code> の追加やハイドレーションの修正など、effect/ui の変更が並んでいる。</p>
+
+<h2>出典</h2>
+<ol>
+  <li><a href="https://ui.effect.website/" target="_blank" rel="noopener noreferrer">Introducing Effect UI</a></li>
+  <li><a href="https://ui.effect.website/article.md" target="_blank" rel="noopener noreferrer">Introducing Effect UI（Markdown 版）</a></li>
+  <li><a href="https://github.com/Effect-TS/effect/releases/tag/effect%404.2.0" target="_blank" rel="noopener noreferrer">effect@4.2.0 リリースノート</a></li>
+  <li><a href="https://github.com/Effect-TS/effect/releases/tag/effect%404.2.1" target="_blank" rel="noopener noreferrer">effect@4.2.1 リリースノート</a></li>
+  <li><a href="https://github.com/Effect-TS/effect/tree/main/examples/ui" target="_blank" rel="noopener noreferrer">Effect UI のサンプル（examples/ui）</a></li>
+  <li><a href="https://foldkit.dev/blog/foldkit-joins-effect" target="_blank" rel="noopener noreferrer">Foldkit Joins Effect</a></li>
+  <li><a href="https://guide.elm-lang.org/architecture/" target="_blank" rel="noopener noreferrer">The Elm Architecture（An Introduction to Elm）</a></li>
+  <li><a href="https://guide.elm-lang.org/effects/" target="_blank" rel="noopener noreferrer">Commands and Subscriptions（An Introduction to Elm）</a></li>
+  <li><a href="https://react.dev/learn/you-might-not-need-an-effect" target="_blank" rel="noopener noreferrer">You Might Not Need an Effect（React）</a></li>
+</ol>

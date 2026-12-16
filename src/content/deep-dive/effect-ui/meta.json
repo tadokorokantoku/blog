@@ -1,0 +1,54 @@
+{
+  "title": "Effect UI を動かして見る：Elm 型の UI と競合のテスト",
+  "term": "Effect UI",
+  "summary": [
+    "Effect と Elm Architecture の上に作った UI ライブラリで、effect 4.2.0 に同梱された。",
+    "副作用は Command として返し、mode を switch にすると古い検索の実行が割り込まれて止まった。",
+    "既定の concurrent では古い結果が勝ち、Story.explore がその最短の失敗手順を出した。"
+  ],
+  "publishedAt": "2026-12-16",
+  "source": {
+    "category": "xtrend",
+    "date": "2026-11-27",
+    "url": "https://x.com/dillon_mulroy/status/2125993366089273373"
+  },
+  "verification": "tried",
+  "sources": [
+    {
+      "title": "Introducing Effect UI",
+      "url": "https://ui.effect.website/"
+    },
+    {
+      "title": "Introducing Effect UI（Markdown 版）",
+      "url": "https://ui.effect.website/article.md"
+    },
+    {
+      "title": "effect@4.2.0 リリースノート",
+      "url": "https://github.com/Effect-TS/effect/releases/tag/effect%404.2.0"
+    },
+    {
+      "title": "effect@4.2.1 リリースノート",
+      "url": "https://github.com/Effect-TS/effect/releases/tag/effect%404.2.1"
+    },
+    {
+      "title": "Effect UI のサンプル（examples/ui）",
+      "url": "https://github.com/Effect-TS/effect/tree/main/examples/ui"
+    },
+    {
+      "title": "Foldkit Joins Effect",
+      "url": "https://foldkit.dev/blog/foldkit-joins-effect"
+    },
+    {
+      "title": "The Elm Architecture（An Introduction to Elm）",
+      "url": "https://guide.elm-lang.org/architecture/"
+    },
+    {
+      "title": "Commands and Subscriptions（An Introduction to Elm）",
+      "url": "https://guide.elm-lang.org/effects/"
+    },
+    {
+      "title": "You Might Not Need an Effect（React）",
+      "url": "https://react.dev/learn/you-might-not-need-an-effect"
+    }
+  ]
+}
