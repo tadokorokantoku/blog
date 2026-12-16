@@ -36,6 +36,20 @@
       "source": "X, @HajimariNoKenja",
       "summary": "複数のMCPサーバーが提供する業務手順や判断基準、専門知識、スクリプトなどを、1つの接続先から取得できるようになるとされている。公式ではない投稿者による紹介。",
       "publishedAt": "2026-12-15T21:34:00Z"
+    },
+    {
+      "title": "State of JavaScript 2026が公開、HonoはSランク入り、ViteやAstroもSランク",
+      "url": "https://x.com/yusukebe/status/2133022641078559062",
+      "source": "X, @yusukebe",
+      "summary": "Hono作者の投稿。HonoはSランク入りしたが、昨年満足度1位だったところを3つのフレームワークに抜かれたとして改善を課題にしている。ViteやAstroなどCloudflare傘下のライブラリもSランクに入ったとしている。",
+      "publishedAt": "2026-12-16T02:13:00Z"
+    },
+    {
+      "title": "AIエージェントがゲームを作る前提で設計されたRust製ゲームエンジン「Talos Engine」が登場したとする投稿",
+      "url": "https://x.com/nayuengin/status/2133006857606463594",
+      "source": "X, @nayuengin",
+      "summary": "人間が作る前提から離れて設計されたとされるエンジンで、シミュレーションが決定的なため、バグが出たときの入力をそのまま再生して直ったか検証できるという。投稿者の紹介で、公式情報は未確認。",
+      "publishedAt": "2026-12-16T01:10:00Z"
     }
   ]
 }
