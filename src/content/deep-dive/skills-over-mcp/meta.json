@@ -1,0 +1,62 @@
+{
+  "title": "Skills over MCP の仕組みと実測：MCP サーバーがスキルを配る",
+  "term": "Skills over MCP",
+  "summary": [
+    "MCP サーバーがツールと一緒に SKILL.md のフォルダを配る拡張で、仕様は SEP-2640。",
+    "一覧では名前・説明・digest だけを渡し、本文と補助ファイルは使うときに1つずつ読む。",
+    "途中で書き換えた SKILL.md は SDK のクライアントが size と digest の不一致で止めた。"
+  ],
+  "publishedAt": "2026-12-16",
+  "source": {
+    "category": "xtrend",
+    "date": "2026-12-16",
+    "url": "https://x.com/HajimariNoKenja/status/2132952550370586885"
+  },
+  "verification": "tried",
+  "sources": [
+    {
+      "title": "SEP-2640: Skills Extension（MCP 仕様リポジトリ）",
+      "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/seps/2640-skills-extension.md"
+    },
+    {
+      "title": "SEP-2640 の PR #2640",
+      "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/pull/2640"
+    },
+    {
+      "title": "Skills（MCP の拡張の概要ページ）",
+      "url": "https://modelcontextprotocol.io/extensions/skills/overview"
+    },
+    {
+      "title": "MCP servers can now ship skills, run tasks, and more with Claude（Claude Blog）",
+      "url": "https://claude.com/resources/articles/skills-over-mcp-tasks-and-more"
+    },
+    {
+      "title": "Connect Claude Code to tools via MCP（Claude Code Docs）",
+      "url": "https://code.claude.com/docs/en/mcp"
+    },
+    {
+      "title": "Extend Claude with skills（Claude Code Docs）",
+      "url": "https://code.claude.com/docs/en/skills"
+    },
+    {
+      "title": "MCP server portals support Skills over MCP（Cloudflare changelog）",
+      "url": "https://developers.cloudflare.com/changelog/post/2026-12-14-mcp-portals-skills/"
+    },
+    {
+      "title": "MCP server portals（Cloudflare Docs）",
+      "url": "https://developers.cloudflare.com/cloudflare-one/access-controls/ai-controls/mcp-portals/"
+    },
+    {
+      "title": "Skills over MCP with the TypeScript SDK（TypeScript SDK のスキル文書）",
+      "url": "https://github.com/modelcontextprotocol/typescript-sdk/blob/main/skills/mcp-typescript-sdk-skills/SKILL.md"
+    },
+    {
+      "title": "@modelcontextprotocol/server CHANGELOG（TypeScript SDK）",
+      "url": "https://github.com/modelcontextprotocol/typescript-sdk/blob/main/packages/server/CHANGELOG.md"
+    },
+    {
+      "title": "Example Implementations（ext-skills）",
+      "url": "https://github.com/modelcontextprotocol/ext-skills/blob/main/docs/implementations.md"
+    }
+  ]
+}
