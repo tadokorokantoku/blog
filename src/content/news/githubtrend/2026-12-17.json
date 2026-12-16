@@ -1,0 +1,96 @@
+{
+  "category": "githubtrend",
+  "collectedAt": "2026-12-17T08:33",
+  "items": [
+    {
+      "title": "openai/plugins",
+      "url": "https://github.com/openai/plugins",
+      "source": "GitHub, JavaScript",
+      "summary": "OpenAI が公開する、Codex 向けプラグインの例を集めたリポジトリ。各プラグインは `plugins/<name>/` に `.codex-plugin/plugin.json` のマニフェストを置き、skill、MCP、エージェント、コマンド、フックなどを同梱できる。Figma、Notion、iOS / macOS アプリ開発、Web アプリ開発、Expo、Netlify、Remotion、Google Slides などのプラグインが含まれる。",
+      "image": "https://opengraph.githubassets.com/1/openai/plugins",
+      "rank": 1,
+      "stars": 621
+    },
+    {
+      "title": "danieldaeschle/rusty-teams",
+      "url": "https://github.com/danieldaeschle/rusty-teams",
+      "source": "GitHub, Rust",
+      "summary": "Rust で書かれた、Windows、Linux、macOS 向けの非公式 Microsoft Teams ネイティブクライアント（MIT ライセンス）。Teams Web アプリと同じ Web API を使い、職場アカウントでサインインするだけで利用でき、ローカルキャッシュから起動してリアルタイムソケットで同期する。チャットとチャネル、メッセージの編集やリアクション、予約送信、オフライン全文検索のほか、1 対 1 やグループの通話、会議への参加に対応する。",
+      "image": "https://opengraph.githubassets.com/1/danieldaeschle/rusty-teams",
+      "rank": 2,
+      "stars": 830
+    },
+    {
+      "title": "heygen-com/hyperframes",
+      "url": "https://github.com/heygen-com/hyperframes",
+      "source": "GitHub, TypeScript",
+      "summary": "HeyGen が公開する、HTML、CSS、JavaScript、動画素材、アニメーションから MP4 を決定的に書き出すオープンソースの動画編集フレームワーク（Apache 2.0）。CLI のほか、Claude Code、Codex、Cursor などのコーディングエージェントから skill として使え、ブラウザ版やデスクトップ版の HyperFrames Studio も用意されている。",
+      "image": "https://opengraph.githubassets.com/1/heygen-com/hyperframes",
+      "rank": 3,
+      "stars": 2126
+    },
+    {
+      "title": "shanraisshan/claude-code-best-practice",
+      "url": "https://github.com/shanraisshan/claude-code-best-practice",
+      "source": "GitHub, HTML",
+      "summary": "Claude Code の機能と使い方のベストプラクティスをまとめたリポジトリ（MIT ライセンス）。ワークフロー、フック、MCP サーバー、プラグイン、設定、メモリ、ステータスラインなどの機能ごとに公式ドキュメントへのリンクと実装例を並べ、Ultrareview、Auto Mode、Fast Mode、Advisor などの新しい機能も一覧にしている。",
+      "image": "https://opengraph.githubassets.com/1/shanraisshan/claude-code-best-practice",
+      "rank": 4,
+      "stars": 899
+    },
+    {
+      "title": "mattpocock/skills",
+      "url": "https://github.com/mattpocock/skills",
+      "source": "GitHub, Shell",
+      "summary": "Matt Pocock が日常の開発で使っているエージェント用スキル集（MIT ライセンス）。プロセス全体を管理する手法とは異なり、小さく改変しやすく組み合わせて使えるスキルとして作られており、モデルを問わず利用できる。Claude Code や Codex ではプラグインとして、skills.sh 経由では編集可能なファイルとしてプロジェクトに導入できる。",
+      "image": "https://opengraph.githubassets.com/1/mattpocock/skills",
+      "rank": 5,
+      "stars": 1313
+    },
+    {
+      "title": "BitterSecurity/Decepticon",
+      "url": "https://github.com/BitterSecurity/Decepticon",
+      "source": "GitHub, Python",
+      "summary": "レッドチーム向けの自律型ハッキングエージェント（Apache 2.0）。Docker Compose でローカルに LiteLLM、PostgreSQL、Neo4j、LangGraph、サンドボックスなどのサービス群を立ち上げてターミナル CLI から操作し、BloodHound CE、Sliver C2、Ghidra は必要に応じて起動する。MCP サーバーとして Claude Code や Codex から使えるほか、PyPI の SDK としても提供され、現在は Rust への移植とデスクトップアプリの開発が進められている。",
+      "image": "https://opengraph.githubassets.com/1/BitterSecurity/Decepticon",
+      "rank": 6,
+      "stars": 2615
+    },
+    {
+      "title": "Zaneris/passenger",
+      "url": "https://github.com/Zaneris/passenger",
+      "source": "GitHub, C#",
+      "summary": "Avalonia で作られた、Windows、macOS、Linux 向けの C# と .NET の IDE（MIT ライセンス）。Roslyn ベースのエディター、停止位置から過去の呼び出しをさかのぼれるデバッガーと Hot Reload、CPU とメモリのプロファイラー、データベース操作の DB Deck、Avalonia や WPF の XAML プレビューを備える。MCP サーバーを内蔵し、Claude Code や Codex などのエージェントから IDE のビルド、テスト、デバッグを使える。",
+      "image": "https://opengraph.githubassets.com/1/Zaneris/passenger",
+      "rank": 7,
+      "stars": 521
+    },
+    {
+      "title": "horizon-rust/horizon",
+      "url": "https://github.com/horizon-rust/horizon",
+      "source": "GitHub, Rust",
+      "summary": "Minecraft: Java Edition 26.3 を Rust でゼロから書き直したクライアント兼サーバー。既存のワールドや vanilla サーバーでそのまま遊べ、独自の Mod システムやシェーダーパック、最大 1,024 チャンクの描画距離、HDR、コントローラー操作に対応する。Minecraft のファイルは同梱せず、利用には購入済みの Java Edition が必要。",
+      "image": "https://opengraph.githubassets.com/1/horizon-rust/horizon",
+      "rank": 8,
+      "stars": 1040
+    },
+    {
+      "title": "jamwithai/production-agentic-rag-course",
+      "url": "https://github.com/jamwithai/production-agentic-rag-course",
+      "source": "GitHub, Python",
+      "summary": "arXiv の論文を自動で取得して質問に答える研究アシスタントを作りながら、本番向けの RAG システムを学ぶ講座のリポジトリ（MIT ライセンス）。Docker、FastAPI、PostgreSQL、OpenSearch、Airflow の基盤から始め、BM25 検索、ハイブリッド検索、ローカル LLM による RAG、Langfuse でのトレース、LangGraph を使ったエージェント型 RAG と Telegram ボットまでを週ごとに進める。",
+      "image": "https://opengraph.githubassets.com/1/jamwithai/production-agentic-rag-course",
+      "rank": 9,
+      "stars": 170
+    },
+    {
+      "title": "vllm-project/vllm-ascend",
+      "url": "https://github.com/vllm-project/vllm-ascend",
+      "source": "GitHub, Python",
+      "summary": "vLLM を Huawei の Ascend NPU で動かすための、コミュニティが保守するハードウェアプラグイン（Apache 2.0）。vLLM のハードウェアプラガブルの RFC に沿って Ascend のバックエンドを分離して統合し、Transformer 系、MoE、埋め込み、マルチモーダルのモデルを Ascend で実行できる。2026年12月に v0.30.0.post2 が公開された。",
+      "image": "https://opengraph.githubassets.com/1/vllm-project/vllm-ascend",
+      "rank": 10,
+      "stars": 6
+    }
+  ]
+}

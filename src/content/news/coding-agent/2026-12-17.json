@@ -1,0 +1,149 @@
+{
+  "category": "coding-agent",
+  "collectedAt": "2026-12-17T08:33",
+  "items": [
+    {
+      "title": "Claude Code v2.1.349 をリリース、MCP サーバーのイベント購読と組み込みプラグイン Claude Platform を追加、不具合修正58件",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.349",
+      "source": "GitHub Releases",
+      "tag": "claude-code",
+      "summary": "Claude Code v2.1.349 で、MCP サーバーからのイベントを購読する機能が Pro、Max、Ultra でオプトインのベータとして加わり、Claude API のドキュメントを検索する組み込みプラグイン Claude Platform が追加された。同時に実行できるサブエージェントの既定の上限が20から64に引き上げられ、サンドボックスやプラグインの読み込みに関する挙動変更と、58件の不具合修正が含まれる。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>2</strong> 件</span><span>新機能 <strong>6</strong> 件</span><span>不具合修正 <strong>58</strong> 件</span></p>\n\n- MCP サーバーからのイベントの購読が、Pro、Max、Ultra でオプトインのベータとして使えるようになった\n- Claude API のドキュメントを開発中に検索する組み込みプラグイン Claude Platform が、Pro、Max、Ultra の対話型ターミナルセッションで有効になった（`/plugin` で無効にできる）\n- セッション内で同時に動くサブエージェントの既定の上限が20から64（メモリ 4 GB 以下では32）に変わった\n\n<div class=\"note\"><strong>更新時の注意</strong> 単体の Claude Design の終了に伴い、<code>/design-login</code>、<code>/design consent</code>、<code>/design revoke</code> が削除された。プロジェクトの <code>enabledPlugins</code> にある未インストールのプラグインは、<code>extraKnownMarketplaces</code> が設定されていると読み込まれなくなったため、インストールするか <code>/reload-plugins</code> を実行する必要がある。macOS と Linux のサンドボックスではシェルの起動ファイルが空のフォルダーで実行されるようになり、プロジェクト専用のエイリアスや関数は読み込まれない。</div>\n\n## 破壊的変更\n\n- 単体の Claude Design が終了したため、`/design-login`、`/design consent`、`/design revoke` が削除された。`/design-sync` は Design System のアーティファクトにだけ公開する\n- セルフホストランナーで、ワークスペースを信頼していないセッションは、`Explore` のように組み込みのエージェントと同じ名前を持つリポジトリのエージェントを、そのツールやターン数の制限ごと無視するようになった。該当するエージェントは名前を変える必要がある\n\n## 新機能\n\n- **MCP のイベント購読**: MCP サーバーからのイベントを購読できる（Pro、Max、Ultra でオプトインのベータ）\n- **Claude Platform**: Claude API のドキュメントを検索する組み込みプラグイン。Pro、Max、Ultra の対話型ターミナルセッションで使え、`/plugin` から無効にできる\n- **ツール呼び出し中のサインイン**: MCP サーバーや claude.ai のコネクターがツール呼び出しの途中で認証を求めたとき、サインインの案内を表示する\n- **`CLAUDE_CODE_WEB_SEARCH_MODEL`**: Web 検索の実行と結果の要約に使うモデルを指定する環境変数\n- **VS Code**: `claudeCode.transcriptWidth` に、新しい見た目でチャットをパネル全体に広げる `full` を追加した。`CLAUDE_CONFIG_DIR` の設定によって `~/.claude/CLAUDE.md` が読み込まれなくなった場合に、一度だけ通知を表示する\n\n## 主な挙動の変更\n\n- **サブエージェントの同時実行数**: 既定の上限が20から64に、メモリが 4 GB 以下の環境では32になった。`CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` で変更できる\n- **サンドボックスのネットワーク確認**: 許可していないサイトへのコマンドはすぐに失敗し、ターンの後にカードで許可を尋ねる。`Ctrl+X O` でそのセッションだけ、`Ctrl+X Y` で常に許可し、Claude が再試行する\n- **長い `sleep`**: `sleep` の長いコマンドはブロックされずに実行され、タイムアウトかメッセージの送信でバックグラウンドに移る。この場合 `PostToolUse` フックが受け取る出力はほとんど無くなる\n- **プラグインの読み込み**: プロジェクトの `enabledPlugins` にある未インストールのプラグインは、`extraKnownMarketplaces` が設定されていると対話型セッションで読み込まれなくなった。自分の `enabledPlugins` にあるプラグインも、マーケットプレイスをプロジェクトだけが宣言している場合などは起動時にダウンロードされず、`claude plugin install` が必要になる\n- **サンドボックスとシェルの起動ファイル**: macOS と Linux では、シェルの起動ファイルを空のフォルダーで実行する。プロジェクト専用のエイリアスと関数は読み込まれず、Claude Desktop では変数も読み込まれない（設定の `env` を使う）。`allowRead` と `allowWrite` の末尾が空白のパスは、その名前どおりのパスだけを開く\n- **git の読み取り**: `git status`、`diff`、`log` は実行前に確認を求める。auto mode ではリポジトリの内側のフォルダーだけを信頼している場合に限る\n- **自動モードとバックグラウンド**: auto mode はサブエージェント内でブロックしたコマンドについて、サブエージェントの終了後に利用者へ確認するようになった。2時間の上限に達したバックグラウンドのコマンドや、メモリ不足で止められたコマンドを、Claude が待ち続けたり再開したりできる\n\n## 注目の不具合修正\n\n- 引用符付きのヒアドキュメント（コミットメッセージなど）が `deny` や `ask` のルールにあるコマンドに触れているだけで、10,000 文字を超える Bash コマンドがブロックされていた問題（2.1.347 の回帰）\n- 返信の途中で Claude Code が強制終了やクラッシュした後、再開したセッションがコマンドや編集をもう一度実行することがあった問題。実行済みの可能性があることを Claude に伝えるようになった\n- `\\u00e9` のように書いた Unicode エスケープが、ファイル、編集、コマンドの中で文字に変換されていた問題\n- アイドル時の要約を無効にしていても、戻ったときに長い会話が要約に置き換えられていた問題\n- アイドル状態のプロンプトでの Ctrl+C がバックグラウンドのエージェントを完全に止めていた問題。依頼すれば `claude --resume` の後でも再開できる\n- 1つのツールの定義が不正なだけで、MCP サーバーのすべてのツールが失われていた問題（Bedrock、Vertex、Foundry、API キー、最新の MCP プロトコルのサーバー）\n- macOS で、蓋を閉じた MacBook が短いスリープ解除のたびに同じ長いリクエストを再送し、夜の間に利用枠を使い切っていた問題\n- Linux で Claude Code がシステムのファイル監視を使い切り、開発サーバーなどが「No space left on device」で止まっていた問題\n- OpenTelemetry の `api_request` イベントの `cost_usd` が以前の試行分を含んでいた問題。試行ごとにイベントが分かれるため、合計はすべてのイベントを足して求める",
+      "publishedAt": "2026-12-17"
+    },
+    {
+      "title": "Claude Code v2.1.350 と v2.1.351 をリリース、不具合修正と信頼性の改善",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.351",
+      "source": "GitHub Releases",
+      "tag": "claude-code",
+      "summary": "Claude Code の v2.1.350 と v2.1.351 が日本時間12月17日に続けて公開された。リリースノートと CHANGELOG の記載はどちらも「Bug fixes and reliability improvements」の1行だけで、個別の変更内容は示されていない。",
+      "detail": "- v2.1.350 と v2.1.351 は、v2.1.349 に続いて日本時間12月17日に公開された\n- リリースノートと CHANGELOG の記載はどちらも「Bug fixes and reliability improvements」だけで、新機能や個別の修正は記載されていない",
+      "publishedAt": "2026-12-17"
+    },
+    {
+      "title": "Copilot CLI v1.0.128 をリリース、Agent Plugins 1.1 に対応し GPT-6.3 Astra で音声ファイルの添付が可能に",
+      "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.128",
+      "source": "GitHub Releases",
+      "tag": "copilot",
+      "summary": "GitHub Copilot CLI v1.0.128 で、移植できるフックと skill、MCP のプロファイルと拡張を含む Agent Plugins 1.1 に対応した。GPT-6.3 Astra を使う場合はプロンプトに WAV や MP3 などの録音を添付でき、使っているモデルが廃止されると利用できる Copilot のモデルに切り替わる。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>3</strong> 件</span><span>新機能 <strong>8</strong> 件</span><span>不具合修正 <strong>6</strong> 件</span></p>\n\n- Agent Plugins 1.1 に対応し、移植できるフックと skill、MCP のプロファイルと拡張を使えるようになった\n- GPT-6.3 Astra を使う場合、プロンプトに WAV、MP3、M4A、WebM、Ogg の録音を添付できる\n- 使っているモデルが廃止されるか無効にされたとき、利用できる Copilot のモデルに切り替わる\n\n<div class=\"note\"><strong>更新時の注意</strong> <code>RUNNER_LOG_LEVEL_NONE</code> などの <code>RUNNER_LOG_LEVEL_*</code> は <code>RunnerLogLevel</code> の値に置き換えられた。PowerShell 7.6 以降では、Copilot が起動したシェルに既定の名前付きパイプ経由でデバッガーを接続できなくなった。</div>\n\n## 破壊的変更\n\n- `RUNNER_LOG_LEVEL_NONE`、`RUNNER_LOG_LEVEL_ERROR`、`RUNNER_LOG_LEVEL_WARNING`、`RUNNER_LOG_LEVEL_INFO`、`RUNNER_LOG_LEVEL_DEBUG` が `RunnerLogLevel` の値に置き換えられた\n- Windows の PowerShell コマンドの起動が速くなった一方、PowerShell 7.6 以降では Copilot が起動したシェルに既定の名前付きパイプ経由でデバッガーを接続できなくなった\n- デバイスポリシーがある場合、Copilot は設定を読み込んだ後に代替画面に入る。代替画面に入るのを待つターミナルのホストは、プロセスの終了も扱う必要がある\n\n## 新機能\n\n- **Agent Plugins 1.1**: 移植できるフックと skill、MCP のプロファイルと拡張に対応した\n- **音声の添付**: GPT-6.3 Astra を使う場合、WAV、MP3、M4A、WebM、Ogg の録音をプロンプトに添付できる\n- **モデルの選択**: 組織の設定で、新しい CLI セッションが組織の既定より利用者の保存したモデルを優先するようにできる。使用中のモデルが廃止または無効になった場合は、利用できる Copilot のモデルに切り替わる\n- **`/model` の選択画面**: モデルの読み込み中であることを表示し、読み込みに失敗したときは再試行できる\n- **Assisted Permissions**: 長いコマンドや複合コマンドについて、実行前の確認画面で内容を要約する。読み取り専用の PowerShell コマンドと、`git -C` でワークスペースのディレクトリを調べる Git コマンドでは確認が減った\n- **定期スケジュール**: アクセス拒否か不正なリクエストボディが8回続くと、理由を示す警告を出して停止する\n\n## 注目の不具合修正\n\n- 自動のコンテキスト圧縮で容量が空かない場合に圧縮が繰り返されないようにし、会話履歴が足りないセッションでのモデル切り替え時には圧縮を行わない\n- リモートの CLI セッションが、ローカルのマシンではなくホストの承認とプラグインのポリシーに従うようになった\n- 実行中の `!` のシェルコマンドが終わるまで、バックグラウンドタスクの完了に応答しないようになった",
+      "publishedAt": "2026-12-16"
+    },
+    {
+      "title": "Anthropic、Claude Code のベストプラクティスを改訂、プロンプト中心から権限・サンドボックス・検証の設定中心に",
+      "url": "https://claude.dev/blog/rethinking-claude-code-best-practices/",
+      "source": "claude.dev Blog",
+      "tag": "claude-code",
+      "summary": "Anthropic が Claude Code のベストプラクティスを書き直した記事を公開した。長時間・並行で動くセッションを前提に、指示の書き方より、auto mode、deny ルール、サンドボックス、クラウドのセッション、フックと CI による検証といった環境の設定を重視する内容に変わった。",
+      "detail": "- 推奨の重心がプロンプトから設定に移り、「指示」「承認」「検証」「オーケストレーション」の4部構成で手順を示した\n- CLAUDE.md の古い指示を洗い出す `/doctor prompt-audit`、auto mode の設定を下書きする `/auto-mode-setup`、取り消せない操作の deny ルール、`/sandbox` を推奨\n- 終了時にチェックを走らせる Stop フック、全 PR での同じ CI、`/code-review` や `/ship` による PR の確認までを一連の流れとして紹介した\n\n## 指示（Steering）\n\nOpus 5.5 のような新しいモデルでは、CLAUDE.md の `IMPORTANT` や `NEVER` といった強い指示が広く適用されすぎて逆効果になる場合があるとしている。`/doctor prompt-audit` は、実行中のモデルに対して CLAUDE.md とスキルを照らし合わせ、不要になった指示を提案する（承認するまで変更はしない）。フォルダ構成の説明、「think hard」、手順の羅列、リンターで確認できることは削れる候補に挙げられ、破れない規則は deny ルール、フック、CI のチェックに移すよう勧めている。\n\n## 承認（Approving）\n\n8月から auto mode が既定の権限モードになっている。分類器が安全と判断したコマンドは通し、force push や `git reset --hard` などは既定でブロックする。3回連続（または合計20回）ブロックされると利用者に承認を求める。\n\n- 過去に保存した allow ルールは `/permissions` で確認して整理する。`Bash(git push *)` のような具体的なルールは `git push --force` にも一致し、分類器を通らない\n- `autoMode` 設定の `environment`、`allow`、`soft_deny`、`hard_deny` に、信頼するリポジトリや操作を自然文で書ける。`\"$defaults\"` を残さないと既定のルールが置き換わる\n- `claude auto-mode critique` でルールのあいまいさや重複を確認できる。`claude -p` では `--permission-mode auto` を明示する必要がある\n- 社内の検証では、危険なコマンドを人が見抜いた割合が約14%だったのに対し、auto mode は89%をブロックした。ただし auto mode はリスクを下げるもので、なくすものではないと注記している\n\n## deny ルールとサンドボックス\n\n取り消せない操作（`.env` の読み取り、`git clean`、`gh pr merge` など）は `.claude/settings.json` の `permissions.deny` に書く。deny ルールに一致したツール呼び出しは分類器に渡らない。Bash のルールはコマンドの文字列だけを見るため、`sh -c` 経由などは一致しない点も示している。\n\n`/sandbox` を有効にすると、コマンドが起動したプロセスも含めて、読めるファイル、書けるフォルダ、接続先を OS が制限する。推奨設定として `autoAllowBashIfSandboxed: false`、`allowUnsandboxedCommands: false`、`failIfUnavailable: true`、`credentials.envVars` を挙げた。サンドボックスはセキュリティ境界ではないと明記している。\n\n## クラウドのセッション\n\n長時間のセッションは、リポジトリの新しいクローンで動くクラウドのセッションで実行することを勧めている。GitHub のトークンや network secret はリクエストがマシンを出た後に付与され、Claude からは見えない。ターミナルからは `/remote-env` で環境を選び、`claude --cloud \"...\"` で開始する。\n\n## 検証と PR\n\n- `/verify` で変更を実際に動かして確認し、プロジェクト用の verify スキルを作る\n- Stop フックで `scripts/check.sh` を実行し、通るまで終了できないようにする。フックやチェックのスクリプトは deny ルールで編集を禁じる\n- 同じ `scripts/check.sh` を全 PR の CI で実行し、CODEOWNERS で設定ファイルを保護する\n- PR の前に `/code-review`、PR では Code Review か GitHub Action、`/security-review` で確認する。`/ship` は PR を開いて `/code-review` を実行し、失敗したチェックやコメントに対応する。開いている PR の監視だけなら `/steward` を使う",
+      "image": "https://claude.dev/blog/rethinking-claude-code-best-practices/og.png",
+      "publishedAt": "2026-12-16"
+    },
+    {
+      "title": "Claude API 向け Rust SDK がパブリックベータに",
+      "url": "https://claude.com/ja/changelog/rust-sdk-for-claude-api",
+      "source": "Claude Changelog",
+      "tag": "claude-code",
+      "summary": "Anthropic が Claude API 向けの Rust SDK をパブリックベータとして公開した。`cargo add anthropic` で crates.io から導入でき、型付きのリクエストとレスポンス、ストリーミング、構造化出力などに対応する。",
+      "detail": "- Claude API 向けの Rust SDK をパブリックベータとして公開した\n- `cargo add anthropic` で crates.io からインストールする\n- 1.0 より前のマイナーリリースには破壊的変更が含まれる場合がある\n\n## 対応する機能\n\nリクエストとレスポンスは型付けされ、ストリーミング、構造化出力、リトライ、ページネーション、OpenTelemetry によるトレーシングに対応する。\n\n## 対応する提供元\n\nClaude API のほか、Amazon Bedrock、Claude Platform on AWS、Google Cloud 上の Claude モデル（Anthropic 管理と Google 管理）、Microsoft Foundry で動作する。",
+      "publishedAt": "2026-12-16"
+    },
+    {
+      "title": "Claude Platform の OpenTelemetry トレーシングが一般提供に",
+      "url": "https://claude.com/ja/changelog/opentelemetry-for-claude-platform-is-generally-available",
+      "source": "Claude Changelog",
+      "tag": "claude-code",
+      "summary": "Claude Platform の OpenTelemetry トレーシングが一般提供になった。Claude へのリクエストを既存のオブザーバビリティ基盤でトレースでき、Message Batches API のリクエストや MCP サーバー内のツール利用も追える。",
+      "detail": "- Claude Platform の OpenTelemetry トレーシングが一般提供になった\n- 対象は Claude Platform、Claude Platform on AWS、Claude Models on Google Cloud（Anthropic 管理）。Claude Managed Agents も製品の対象に挙がっている\n- OpenTelemetry 互換のツールで利用でき、パートナー各社のセットアップガイドがある\n\n## できること\n\n- Message Batches API のリクエストのトレース\n- ツールの使用を MCP サーバーの内部まで追跡\n- エンドユーザーごとのトークン使用量とエラーの確認",
+      "publishedAt": "2026-12-16"
+    },
+    {
+      "title": "「Claude でサインイン」がベータに、開発者はプラグインやアプリのログイン手段に Claude アカウントを追加可能",
+      "url": "https://claude.com/ja/changelog/sign-in-with-claude-is-now-available",
+      "source": "Claude Changelog",
+      "tag": "claude-code",
+      "summary": "Claude アカウントで対応プラグインに新規登録・サインインできる機能がベータで始まった。開発者は Claude Console でアプリを作成すると、自分のプラグイン、アプリ、Web サイトに Claude をサインインの選択肢として追加できる。",
+      "detail": "- 対応プラグインに、Claude アカウントで新規登録・サインインできるようになった（ベータ）\n- Free、Pro、Max、Ultra、Team プランが対象で、用途はアカウントの作成とログインに限られる\n- 開発者は Claude Console でアプリを作成し、ドキュメントの手順に従って Claude をサインインの選択肢に追加する\n\n## 利用者側\n\nプラグインを追加する際に、別のログイン情報を作らずに Claude アカウントで登録できる。\n\n## 開発者側\n\n自身のプラグインだけでなく、アプリや Web サイトにも Claude でのサインインを組み込める。Claude Blog でも同日に「Let users sign up and connect to your plugin with their Claude account」として案内された。",
+      "publishedAt": "2026-12-16"
+    },
+    {
+      "title": "Antigravity CLI（agy）1.5.32 をリリース、MDM で配布した管理設定の強制に対応し不具合40件を修正",
+      "url": "https://antigravity.google/changelog",
+      "source": "Antigravity Changelog",
+      "tag": "gemini",
+      "summary": "Antigravity CLI 1.5.32 で、Gemini Enterprise のクラウド管理設定を使わない組織でも、MDM で配布した `admin_settings.json` からエージェント、ブラウザ、MCP などの管理設定を強制できるようになった。Remote Control の WebRTC の安定性やメディアの添付の扱いが改善され、ターミナル、Remote Control、ADC 認証、MCP などの不具合40件が修正された。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>1</strong> 件</span><span>不具合修正 <strong>40</strong> 件</span></p>\n\n- MDM で配布した `admin_settings.json` から、エージェント、ブラウザ、MCP、機能の管理設定を強制できるようになった\n- Remote Control の WebRTC セッションに、OS のスリープも考慮した2分間の接続断の猶予を設けた\n- `/logout` 後もターンやバックグラウンドのタスクが動き続ける問題など、不具合40件を修正した\n\n## 新機能\n\n- **MDM による管理設定**: Gemini Enterprise のクラウド管理設定を使っていない組織向けに、MDM で配布した `admin_settings.json` から `agentControls`、`browserControls`、`mcpControls`、`featureControls` を強制できる。クラウド管理設定が適用される場合はそちらが優先される\n\n## 主な改善\n\n- **Remote Control**: 進行中の WebRTC セッションは、シグナリングやポリシーの更新などの短い途切れでは閉じず、2分間の猶予の間は新しい接続を受け付けない。長く続く障害では閉じる。ホスト側では DTLS フィンガープリント（sha-256）の SDP 解析を厳格にした\n- **`Esc` の扱い**: 実行中のターンを中断する前に、`!` のシェルモードや選択中の項目から抜けるようにした\n- **メディアの添付**: 保存したメディアを会話履歴にインラインで持たずにアーティファクトとして保存し、リクエストあたり 24 MiB を超える古い添付は元のパスを示す説明の文字に置き換える\n- **権限の確認**: `regex:` のコマンド許可をすべてワイルドカードとして扱い、ファイルシステムのルートを指す POSIX、Windows、URI の表記も広すぎる許可として検出する\n- **ローカルサーバー**: 同梱していた自己署名の localhost の TLS 証明書を削除し、ループバックの HTTP サーバーと並べてランダムなポートで HTTPS を開かないようにした\n\n## 注目の不具合修正\n\n- `/logout` 後に実行中のターンとバックグラウンドのタスクが動き続ける問題\n- 起動時に有効な `settings.json` を書き換えていた問題と、シンボリックリンクの設定ファイルを通常のファイルに置き換えていた問題\n- `-i` / `--prompt-interactive` のプロンプトが、サインインやワークスペースの信頼の確認より前に送られていた問題\n- `AGENTS.md`、`GEMINI.md`、`.agents/rules/*.md` の `@[label](path)` によるインクルードで、ワークスペースの外のファイルを読み込めた問題\n- `agy acp` が `AGY_CLI_AUTO_COMPACT_OVERRIDE` を無視していた問題と、`session/list` が `cwd` での絞り込みを無視していた問題\n- Gemini Enterprise などのセッションが、起動時と割り当ての確認のリクエストを一般向けのエンドポイントに送っていた問題\n- 大きな PDF のトークン数を多く見積もり、早すぎるコンテキストの圧縮が起きていた問題",
+      "publishedAt": "2026-12-16"
+    },
+    {
+      "title": "Google、リアルタイム音声・映像対話モデル Gemini Live 1 と全二重の Gemini Live Duplex 1 を公開、Live Interactions API で利用可能に",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+      "source": "Google Blog",
+      "tag": "gemini",
+      "summary": "Google が、リアルタイムの音声・映像対話モデル Gemini Live 1 と、聞く・見る・話すを同時に行う全二重モデル Gemini Live Duplex 1 を発表した。Gemini Live 1 は Gemini API で一般提供となり、両モデルとも Google AI Studio と新しい Live Interactions API（WebRTC / WebSocket）で使える。",
+      "detail": "- `gemini-live-1` が Gemini API で一般提供になった。無料枠と有料枠の両方で、Live Interactions API と `BidiGenerateContent` で提供される\n- `gemini-live-duplex-1` を `v1beta` の Live Interactions API で公開した。聞く、1 FPS のカメラや画面の映像を見る、考える、話すを1本の全二重のタイムラインで行う\n- 両モデルで暗黙のコンテキストキャッシュに対応し、キャッシュされた入力トークンは95%割引になる\n\n## Gemini Live 1\n\nGemini 4 Live を基にした本番向けのリアルタイム対話モデルで、70以上の言語と2,000以上のプリセット音声に対応する。複数ステップのツール呼び出しの完了率、推論中の話し方の滑らかさ、長い複数ターンでの声の安定性が上がった。Gemini アプリのモバイル版の Gemini Live にも搭載された。既存の `BidiGenerateContent` の統合で使われている `gemini-4-live` は引き続き提供され、終了日は発表されていない。\n\n## Gemini Live Duplex 1\n\nターン制ではなく、利用者が話している間も相づちを打ち、必要なら割り込んで誤りを指摘する全二重のモデル。主に英語向けに最適化されている。無料枠と有料枠で使えるが、同時セッション数には段階的な上限があり、常時接続の用途は対象外とされている。Full-Duplex-Bench v1.5 で平均88.4%、Artificial Analysis Speech-to-Speech Index で1位（Gemini Live 1 は3位）と発表している。\n\n## Live Interactions API\n\nGemini API の変更履歴によると、WebRTC（`/v1beta/interactions/{id}:webrtc`）と WebSocket（`wss://generativelanguage.googleapis.com/v1beta/interactions/live`）のストリーミングが加わった。インタラクション単位の一時的な `auth_tokens` と、`@google/genai` の `InteractionWebRTCTransport` を使う。",
+      "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-live-duplex-1-and-gemini-live-1-bundle.width-1300_xoCI79j.png",
+      "publishedAt": "2026-12-16"
+    },
+    {
+      "title": "Google、サイバー防御向けのモデル Gemini Titanium を発表、審査を経たパートナーに限定提供",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+      "source": "Google Blog",
+      "tag": "gemini",
+      "summary": "Google がサイバーセキュリティに特化したモデル Gemini Titanium を発表した。脆弱性の発見、悪用可能性の検証、ペネトレーションテスト、パッチ作成などを対象とし、Fairwind Program の新しい上位枠 Fairwind Beacon で審査を通ったパートナーにだけ提供する。",
+      "detail": "- サイバー防御向けのモデル Gemini Titanium を発表した\n- 提供先は Fairwind Program に新設した Fairwind Beacon 枠の承認済みパートナー（重要インフラの事業者、同盟国の政府、認可されたレッドチームやセキュリティ研究の事業者）に限られる\n- SEC-bench Pro で pass@1 92.2%、ExploitBench PLUS で Chrome の任意コード実行の成功率63.5% などの結果を公表した\n\n## 社内とパートナーでの利用例\n\n- **Chrome**: 自動で脆弱性を見つけて修正する CodeMender のエージェントで Chromium のコードを対象に試し、未知の脆弱性140件を見つけた。パッチの品質は、比較した他のモデルより97%超のケースで高かったとしている\n- **Wiz**: AI のペネトレーションテスター Red Agent に組み込み、本番のワークフローへの展開を進めている\n- **Mandiant**: 37件の脆弱性を含む9台構成の検証用ネットワークで、既知の権限昇格の経路をすべて2時間以内に見つけた\n- 5つの研究者・研究グループに48時間提供したところ、100件を超えるゼロデイが見つかり、責任ある開示の手続きに入っている\n\n## 対象とする能力\n\n脆弱性の発見、悪用、ペネトレーションテスト、パッチ作成、マルウェアのリバースエンジニアリング、セキュリティ運用の支援、AI のレッドチーミングの7つを挙げている。Fairwind Beacon のパートナーには、CodeMender のような自動パッチのエージェントの中核として、開発ツールや CI/CD のパイプラインに組み込む形で提供するとしている。\n\n## 提供の枠組み\n\n既存の Fairwind 枠は、審査済みの企業、AppSec と SOC のチーム、防御側のセキュリティベンダー向けに引き続き提供される。Fairwind Beacon には、より厳しい資格要件とガバナンス、追加の安全策が設けられる。",
+      "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-titanium__blog-cover__16-9.width-1300.png",
+      "publishedAt": "2026-12-16"
+    },
+    {
+      "title": "GitHub Copilot アプリで MCP Apps がパブリックプレビューに、ツールが返すグラフやフォームを会話の中で操作可能に",
+      "url": "https://github.blog/changelog/2026-12-16-mcp-apps-in-ghcp-app-public-preview/",
+      "source": "GitHub Changelog",
+      "tag": "copilot",
+      "summary": "GitHub Copilot アプリで、MCP サーバーのツールが返すインタラクティブな MCP Apps がパブリックプレビューとして使えるようになった。会話の中でグラフやダッシュボード、フォームを操作でき、対応するビューはセッションのサイドパネルに開いたままにできる。",
+      "detail": "- GitHub Copilot アプリで MCP Apps がパブリックプレビューになった\n- 接続したサーバーのツールが MCP App を返すと、会話の中で直接操作できる\n- 対応するビューはセッションのサイドパネルで開き、チャットを続けながら表示しておける\n\n## 使い方\n\nMCP App を提供する MCP サーバーを接続すると使える。例として、Datadog の MCP サーバーでレイテンシのグラフを操作する、Excalidraw の MCP サーバーでアーキテクチャ図を開く、といった使い方を挙げている。インタラクティブなビューを持たないツールは従来どおり動作する。",
+      "image": "https://blog.github.com/changelog-social/new-releases.jpg",
+      "publishedAt": "2026-12-16"
+    },
+    {
+      "title": "コードスキャンのアラートを REST API でエージェント型の自動修正に割り当て可能に",
+      "url": "https://github.blog/changelog/2026-12-16-assign-code-scanning-alerts-to-agentic-autofix-with-github-rest-api/",
+      "source": "GitHub Changelog",
+      "tag": "copilot",
+      "summary": "GitHub の REST API で、同じリポジトリのコードスキャンのアラートを最大25件まとめて、1つのエージェント型の自動修正（agentic autofix）のセッションに割り当てられるようになった。アラート一覧で選んで Copilot に割り当てる操作を自動化できる。",
+      "detail": "- 同じリポジトリのコードスキャンのアラートを、最大25件まで1つの agentic autofix のセッションに割り当てられる\n- エンドポイントは `POST /repos/{owner}/{repo}/code-scanning/agentic-autofixes` で、`alert_numbers` の配列を渡す\n- `202 Accepted` が返るとセッションがキューに入る\n\n## 必要な条件\n\nリポジトリへの書き込み権限、コードスキャンのアラートを管理する権限、リポジトリで agentic autofix が有効になっていることが必要。\n\n## 提供範囲\n\nGitHub Code Security と GitHub Advanced Security の利用者向けで、GitHub Enterprise Cloud（データレジデンシーを含む）で使える。GitHub Enterprise Server では提供されない。",
+      "image": "https://blog.github.com/media/changelog/assign-code-scanning-alerts-to-agentic-autofix-with-github-rest-api/assignment-api.png",
+      "publishedAt": "2026-12-16"
+    },
+    {
+      "title": "リポジトリ全体の AI Scan を毎週自動で実行する設定がパブリックプレビューに",
+      "url": "https://github.blog/changelog/2026-12-16-code-scanning-automatic-triggers-for-full-repo-ai-scans-public-preview/",
+      "source": "GitHub Changelog",
+      "tag": "copilot",
+      "summary": "GitHub のリポジトリ向け AI Scan を、既定のブランチに対して毎週自動で実行できるようになった（パブリックプレビュー）。リポジトリの設定か REST API で有効にでき、各スキャンは Code Security の AI クレジットと GitHub Actions の実行時間を消費する。",
+      "detail": "- AI Scan for repositories を、既定のブランチで毎週実行するようスケジュールできる\n- リポジトリの設定か、REST API の `scheduled_repository_scan`（`enabled` / `disabled`）で切り替える\n- GitHub Team と GitHub Enterprise Cloud でパブリックプレビュー。GitHub Enterprise Server では使えない\n\n## スケジュールの動き\n\nAI Scan を有効にしたリポジトリで、管理者とセキュリティマネージャーが毎週のスケジュールをオンにできる。スキャンは週内に分散して割り当てられるため、初回はすぐに実行されない場合がある。初回の後は毎週同じ曜日と時刻に実行される。\n\n- 単一のリポジトリはアラート一覧から、組織のアラート一覧からは最大20リポジトリを選んで、手動でもスキャンを始められる。手動の実行は毎週のスケジュールを変えない\n- 手動のスキャンが実行中に毎週のスキャンの時刻が来た場合、毎週のスキャンは飛ばされる\n- コードスキャンのページに、前回の実行が定期か手動かと、次回の予定が表示される\n\n## 料金\n\n定期・手動を問わず、各スキャンが Code Security の AI クレジットと、GitHub ホストのランナーの GitHub Actions の実行時間を消費する。",
+      "image": "https://blog.github.com/media/changelog/code-scanning-automatic-triggers-for-full-repo-ai-scans-public-preview/weekly-scan-status-social.png",
+      "publishedAt": "2026-12-16"
+    },
+    {
+      "title": "GitHub Enterprise Cloud の enterprise team の上限が1万5,000人に、Copilot のシートを大きなグループに一括割り当て可能に",
+      "url": "https://github.blog/changelog/2026-12-16-enterprise-teams-now-support-up-to-15000-members/",
+      "source": "GitHub Changelog",
+      "tag": "copilot",
+      "summary": "GitHub Enterprise Cloud の enterprise team のメンバー上限が、既定で5,000人から1万5,000人に引き上げられた。GitHub Copilot のシートやアクセス権を、複数のチームに分けずに大きなグループへ割り当てられる。",
+      "detail": "- enterprise team のメンバー上限が、既定で5,000人から1万5,000人になった。特別な申請は不要\n- 1つのチームを割り当てられる組織は、引き続き最大1,000\n- メンバー上限をさらに上げる代わりに割り当てられる組織数を減らすチームの作成が、別のパブリックプレビューとして予定されている",
+      "image": "https://blog.github.com/changelog-social/improvements.jpg",
+      "publishedAt": "2026-12-16"
+    },
+    {
+      "title": "GitHub、Copilot のスキルを評価・改善する GitHub Copilot Evals の手順を解説",
+      "url": "https://github.blog/ai-and-ml/github-copilot/how-to-use-evals-to-make-github-copilot-more-effective/",
+      "source": "GitHub Blog",
+      "tag": "copilot",
+      "summary": "GitHub が、Copilot のスキルが期待どおりに動くかを評価する GitHub Copilot Evals の使い方を手順で解説した。作業と成功の基準を決めて評価を作り、スキルを作って評価を実行し、結果を基に修正し、モデルごとの結果も比べる流れを示している。",
+      "detail": "- GitHub Copilot Evals で、スキルの出力を期待する結果と比べる評価を作り、実行し、結果を確認する手順を示した\n- 対応する環境は VS Code の拡張機能、VS Code Agents、Visual Studio、GitHub Copilot アプリ、Copilot CLI\n- 評価の実行と、AI モデルに判定させる採点器は Copilot の AI クレジットを消費する。既定では承認なしに実行されない\n\n## 進め方\n\n1. 普段繰り返している作業を選ぶ。過去の Copilot のセッションから、よく頼む作業や毎回直している点を Copilot に探させることもできる\n2. 作業の内容、入力、成功の基準、情報が足りない場合の扱いを書いた「ジョブの説明」を Copilot に下書きさせ、判定できる具体的な基準に直す\n3. 名前と説明だけの空の `SKILL.md` を作り、先に評価を作ってから、スキルの指示を書く\n4. 評価を実行して足りない点を確かめ、Copilot Evals の助けを借りて直す。モデルごとの結果も比べる\n\n評価の作成、実行、結果の確認は、チャットのほか GitHub Copilot Evals Canvas でも行える。例として、会議のメモから担当者と期限つきのアクションアイテムを作るスキルを使っている。",
+      "image": "https://blog.github.com/media/blog/how-to-use-evals-to-make-github-copilot-more-effective/header.png",
+      "publishedAt": "2026-12-16"
+    }
+  ]
+}

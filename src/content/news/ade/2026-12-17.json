@@ -1,0 +1,43 @@
+{
+  "category": "ade",
+  "collectedAt": "2026-12-17T08:33",
+  "items": [
+    {
+      "title": "v1.4.312: Orca、App rail と Activity Center、チャットの /usage、プラグインのマーケットプレイス表示を追加",
+      "url": "https://github.com/stablyai/orca/releases/tag/v1.4.312",
+      "source": "GitHub Releases",
+      "tag": "orca",
+      "summary": "Orca v1.4.312 で、新しい画面構成の App rail と Activity Center が加わり、既存の利用者は案内に沿って試してから残すか元に戻すかを選べるようになった。Claude と Antigravity のチャットで /usage を入力するとアカウントと残りの利用枠を確認でき、Popular や New this week を一覧するプラグインのマーケットプレイス表示も追加された。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>7</strong> 件</span><span>不具合修正 <strong>6</strong> 件</span></p>\n\n- App rail と Activity Center が新しい利用者では既定で有効になり、既存の利用者は短いガイド付きツアーで試してから、1クリックで残すか元の設定に戻せる\n- Claude と Antigravity のチャットで `/usage` を入力すると、アカウントと残りの利用枠を表示する\n- 1つのフォルダープロジェクトを複数のマシンのフォルダーに結び付ける、マシンをまたいだフォルダーワークスペースが動作するようになった\n\n<div class=\"note\"><strong>更新時の注意</strong> Windows ARM64 は、このリリースでも 1.4.308 のまま据え置かれる。スマートフォン向けの修正は、デスクトップの Orca を更新してアプリを開き直せば反映され、ストアでの更新は要らない。</div>\n\n## 新機能\n\n- **App rail と Activity Center**: 新しい利用者では既定で有効。以前から Orca を使っている利用者は、自分のワークスペースで短いガイド付きツアーを受けてから、1クリックで残すか、元の設定のまま戻すかを選べる\n- **チャットの表示**: チャット内の画像のパスにカーソルを合わせると、画像とそのサイズをプレビューする。ボードは完了した作業にチェックを付け、読むまで新しい結果を強調し、作業中のボットはアバターに回転するリングが付く\n- **プラグインのマーケットプレイス表示**: Popular なツール、Top themes、New this week を一覧でき、すべてのカタログをインストール数、新しい順、名前順で並べて見られる\n- **利用枠とアカウント**: Claude と Antigravity のチャットで `/usage` を入力すると、アカウントと残りの利用枠を表示する。Antigravity の + メニューにすべてのサインイン方法が並び、自動切り替えを有効にすると、チャットとターミナルが保存済みの別のアカウントで続行する\n- **マシンをまたいだフォルダーワークスペース**: フォルダープロジェクトを別のホストにある既存のフォルダーに結び付け、同じプロジェクトをどのマシンでも使える。ホームのプロジェクトには家のアイコンが付き、プロジェクトの自動の色は紫から始まる\n- **タスク、GitHub、エミュレーター**: Linear のタスクに期日を表示し、期限を過ぎると赤くなる。閉じた GitHub の issue には閉じた理由を表示し、Android エミュレーターでコピーしたテキストがコンピューターのクリップボードに入る\n- **速度と安定性**: 起動、ワークスペースの切り替え、終了が速くなり、チャットのストリーミングが軽くなった。ターミナルはアプリの更新やバックエンドの再起動の間も接続を保つ",
+      "publishedAt": "2026-12-16"
+    },
+    {
+      "title": "release/2026-12-16: Threadbear、⌘K で言葉からスレッドを探す機能と Live ページの一覧、エージェント間で共有できる接続を追加",
+      "url": "https://threadbear.mikecann.app/changelog",
+      "source": "Threadbear Changelog",
+      "tag": "threadbear",
+      "summary": "Threadbear の 2026-12-16 のリリースで、⌘K で覚えている内容を入力すると librarian が最大3つのスレッドを提案する機能と、エージェントが表示したページを新しい順に並べる Live ページの一覧が加わった。Settings の Connectors で追加したサービスは、一度サインインすればそのランナーの新しいセッションがプロバイダーをまたいで使える。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>3</strong> 件</span><span>不具合修正 <strong>5</strong> 件</span></p>\n\n- ⌘K を押して覚えていることを入力すると、librarian が最大3つのスレッドを提案し、どこまで進めていたかを伝える\n- ⌘6 で、エージェントが表示したページを新しい順に一覧できる\n- Settings の Connectors で追加したサービスは、一度サインインすれば、そのランナーの新しいセッションがプロバイダーをまたいで使える\n\n## 追加された機能\n\n- **言葉でスレッドを探す**: ⌘K を押して覚えている内容を書くと、librarian が最大3つのスレッドを提案し、どこまで進めていたかを伝える\n- **Live ページの一覧**: ⌘6 で、エージェントが表示したページを新しい順に見られる。タイトルで検索でき、一度しか開いていないページは隠せる\n- **エージェント間で共有する接続**: Settings の Connectors でサービスを追加して一度サインインすると、そのランナーの新しいセッションがプロバイダーをまたいで使える\n\n## 変更\n\n- **1回だけ Persistent mode で送信**: 対応する Codex のモデルでは、Send の横の小さな矢印から「Send once in Persistent mode」を選べる。次のメッセージは通常の effort に戻る\n- **⌘K の並び順**: スレッドのタイトルの単語に完全に一致するものが、長い単語の先頭に一致するものより上に来る。同順位では最近のスレッドが優先される\n- **レビュー結果が返らない場合**: Threadbear が再度問い合わせ、可能であれば予備の手段を試す。どちらからも結果が得られない場合、返信に「Not reviewed」と表示する\n- **表示の変更**: 図や HTML プレビューの操作ボタンはポインターを重ねたときだけ表示する。Inbox を開いていても中のスレッド数が見え、メッセージ欄の下の権限ボタンの横にスレッドが使ったコンテキストの量を表示する",
+      "publishedAt": "2026-12-16"
+    },
+    {
+      "title": "Devin、繁体字中国語の UI とライブ共有の自動公開に対応、レッドチームのスキャンが LLM エージェントと Webhook を対象に",
+      "url": "https://docs.devin.ai/release-notes/overview",
+      "source": "Devin Release Notes",
+      "tag": "devin",
+      "summary": "Devin の12月15日付のリリースノートで、表示言語に繁体字中国語が加わり、アーティファクトのライブ共有に更新を自動で公開する設定が付いた。レッドチームのスキャンが、製品の LLM エージェントと受信 Webhook を独立した攻撃対象として扱うようになり、Slack と Teams から `!free` で Free モードのセッションを始められる。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>11</strong> 件</span><span>不具合修正 <strong>0</strong> 件</span></p>\n\n- レッドチームのスキャンが、製品の LLM エージェントと受信 Webhook のエンドポイントを独立した攻撃対象として扱うようになった\n- アーティファクトのライブ共有に Autopublish updates の切り替えが加わった\n- Slack と Microsoft Teams で `!free` と書くと、Free モード（SWE-2.1）でセッションを始める\n\n## 新機能\n\n### セッションとワークスペース\n\n- **繁体字中国語の UI**: Preferences で表示言語に繁體中文を選べる。ブラウザの言語設定から自動で判定し、日時、数値、通知の文言も合わせる\n- **添付ファイルの一括ダウンロード**: メッセージに3件以上の添付があると、Download all の操作が表示される\n- **ライブ共有の自動公開**: Web アプリのアーティファクトのライブ共有に Autopublish updates の切り替えが加わった。既定はオフで、オンにするとブラウザを閉じていても新しい版が共有リンクに反映され、Live のバッジが付く。親セッションのページから子セッションのファイルを直接公開することもできる\n- **DM の展開表示**: セッションの記録で送信と受信の Slack の DM を区別し、Slack、Teams、Bot-to-Bot の DM をその場で展開できる\n\n### セキュリティ\n\n- **LLM エージェントと Webhook のスキャン**: プロンプトインジェクション、クライアントが送る ID の信用、特権的なエージェントの操作、プロンプトとデータの漏えい、安全でないエージェントの出力、コストが膨らむ挙動、Webhook の署名検証の欠如を対象にする\n- **スキャン要求の取り下げ**: レビュー待ちのスキャン要求を Red Teaming のページで開き、レビューが終わる前に取り下げられる\n- **取り込んだ指摘の日付**: スキャナーとの連携で取り込んだ指摘が、取り込んだ時刻ではなく元のスキャナーが最初に報告した日付を保つ\n- **v3 の findings API**: コードスキャンの指摘一覧の API が、各指摘のタグ（構造化されたフィールドのタグと自由形式のタグ）を返す\n\n### Enterprise と設定\n\n- **複数の enterprise ロール**: 1人のメンバーや IdP のグループに、複数の enterprise 全体のロールを割り当てられる\n- **スナップショットのビルドのスケジュール**: Settings > Snapshots のスケジュールが、ローカルのタイムゾーンで表示・選択できる。UTC で曜日がずれる場合は自動で変換する\n\n### Slack と Microsoft Teams\n\n- **`!free`**: メッセージに `!free` と書くと、Free モード（SWE-2.1）でセッションを始める。Free モードの利用資格が必要",
+      "publishedAt": "2026-12-15"
+    },
+    {
+      "title": "Cognition、セキュリティ研究企業 Zellic と自律型の脆弱性調査システム V12 を買収、Devin Security に統合",
+      "url": "https://cognition.com/blog/zellic-joining-cognition",
+      "source": "Cognition Blog",
+      "tag": "devin",
+      "summary": "Cognition が、競技ハッカーが立ち上げたセキュリティ研究企業 Zellic と、その自律型セキュリティシステム V12 を買収すると発表した。V12 の能力は、Devin Red Teaming を含む Devin Security に使われる。",
+      "detail": "- Cognition が Zellic と V12 の買収を発表した\n- Zellic は CTF チーム perfect blue のメンバーが作ったセキュリティ研究企業で、過去5年は暗号資産の分野で活動してきた\n- V12 は Zellic の DARPA AI Cyber Challenge の研究から生まれた自律型の脆弱性調査エージェントで、Devin Red Teaming を含む Devin Security の基盤になる\n\n## Zellic と V12 の実績として挙げられたもの\n\n- Telegram のアプリ内アプリの公開から24時間以内に、パッチを回避するリモートコード実行を発見\n- Signal のセキュアエンクレーブから秘密鍵を取り出した\n- Microsoft が Edge の安全性のために作ったインタプリタで、リモートコード実行のバグ23件を発見\n- 完全に自律で見つけた重大なバグで、AI エージェントへの支払いとして最大の250万ドルのバグ報奨金を獲得\n- 過去6か月で、Linux カーネル、Cloudflare、Signal、GitHub を含む100を超える組織に脆弱性を開示\n\n## 背景\n\nCognition は、今後6〜12か月で企業が直面する最も差し迫った脅威はサイバーセキュリティだとし、悪意あるエージェントが常にあらゆるエンドポイントを攻撃する状況に備えるための買収だと説明している。",
+      "image": "https://cognition.com/images/zellic-joining-cognition/cover.jpg",
+      "publishedAt": "2026-12-16"
+    }
+  ]
+}
