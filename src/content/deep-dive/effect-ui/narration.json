@@ -1,0 +1,533 @@
+{
+  "audio": "deep-dive/effect-ui/narration-d1a2677ff8.m4a",
+  "duration": 723.872,
+  "voice": {
+    "engine": "AivisSpeech Engine",
+    "speaker": "morioki",
+    "style": "ノーマル",
+    "styleId": 497929760,
+    "speedScale": 0.92
+  },
+  "segments": [
+    {
+      "text": "これはどういうものか",
+      "start": 0,
+      "end": 2.075
+    },
+    {
+      "text": "引用Effect UI は、Effect と Elm Architecture の上に作ったフロントエンドのライブラリだ。",
+      "start": 2.775,
+      "end": 9.842
+    },
+    {
+      "text": "公式の紹介ページ「Introducing Effect UI」は 2026年11月26日に公開され、12月2日に更新された。",
+      "start": 10.092,
+      "end": 21.106
+    },
+    {
+      "text": "状態は public preview で、まだ実験的と書いてある。",
+      "start": 21.356,
+      "end": 26.089
+    },
+    {
+      "text": "引用単独のパッケージではなく、effect パッケージの 4.2.0 に同梱された。",
+      "start": 26.589,
+      "end": 32.6
+    },
+    {
+      "text": "4.2.0 のリリースノートには、Effect-TS/ui リポジトリから移した UI ライブラリで、API は安定しておらずマイナーリリースで変わりうる、とある。",
+      "start": 32.85,
+      "end": 44.835
+    },
+    {
+      "text": "コアは effect/ui、ブラウザ向けは effect/ui/html、部品は effect/ui/kit から読み込む。",
+      "start": 45.085,
+      "end": 56.575
+    },
+    {
+      "text": "DevTools、ターミナル向け、ネイティブ向けは別パッケージだ。",
+      "start": 56.825,
+      "end": 61.637
+    },
+    {
+      "text": "引用アプリは Component の組み合わせで作る。",
+      "start": 62.137,
+      "end": 65.651
+    },
+    {
+      "text": "Component は小さな Elm Architecture のプログラムで、自分の Model、Messages、update、view を持つ。",
+      "start": 65.901,
+      "end": 74.478
+    },
+    {
+      "text": "Message はその Component の update に直接届き、その Component だけを描き直す。",
+      "start": 74.728,
+      "end": 82.001
+    },
+    {
+      "text": "副作用は Command という値として update から返す。",
+      "start": 82.251,
+      "end": 86.984
+    },
+    {
+      "text": "Command の Effect が返した Message が、また update に届く。",
+      "start": 87.234,
+      "end": 92.292
+    },
+    {
+      "text": "引用経緯も押さえておく。",
+      "start": 92.792,
+      "end": 94.611
+    },
+    {
+      "text": "Foldkit の作者 Devin Jameson は 2026年11月19日に「Foldkit Joins Effect」を公開し、Effect のコアメンテナーになって Foldkit を持っていくと書いた。",
+      "start": 94.861,
+      "end": 108.489
+    },
+    {
+      "text": "11月30日の追記で、Effect UI が public preview になったこと、新しく始めるプロジェクトに Foldkit 0.x を勧めないことを告げている。",
+      "start": 108.739,
+      "end": 120.958
+    },
+    {
+      "text": "/news の X トレンドでは 2026年11月27日に、全アプリを React から effect ui に移したという投稿が話題になった。",
+      "start": 121.208,
+      "end": 132.234
+    },
+    {
+      "text": "/news の要約によれば、個人用とフリーランスのクライアント向けのアプリだという。",
+      "start": 132.484,
+      "end": 138.855
+    },
+    {
+      "text": "これが解決する問題",
+      "start": 139.355,
+      "end": 141.673
+    },
+    {
+      "text": "引用紹介ページは、フロントエンドが難しくなる理由として、絡まった状態、非同期処理の競合、コールバックに散らばった副作用の3つを挙げる。",
+      "start": 142.373,
+      "end": 153.457
+    },
+    {
+      "text": "React のドキュメントも、入力のたびに fetch すると応答の順番に保証がなく、古い応答が後から届くと間違った検索結果を出すと書いている。",
+      "start": 153.707,
+      "end": 165.539
+    },
+    {
+      "text": "React での直し方は、cleanup 関数で古い応答を無視するフラグを自分で立てることだ。",
+      "start": 165.789,
+      "end": 173.274
+    },
+    {
+      "text": "実測この競合を手元で再現した。",
+      "start": 173.774,
+      "end": 176.615
+    },
+    {
+      "text": "偽の検索は \"a\" に 500ms、\"ab\" に 100ms かかる。",
+      "start": 176.865,
+      "end": 182.551
+    },
+    {
+      "text": "\"a\" を打って 50ms 後に \"ab\" を打つ。",
+      "start": 182.801,
+      "end": 186.373
+    },
+    {
+      "text": "まず、キャンセルしない素の JS で書いた。",
+      "start": 186.623,
+      "end": 190.149
+    },
+    {
+      "text": "実測入力欄は \"ab\" なのに、表示は \"a\" の結果になった。",
+      "start": 190.649,
+      "end": 195.232
+    },
+    {
+      "text": "後から返った \"a\" が上書きしたからだ。",
+      "start": 195.482,
+      "end": 198.706
+    },
+    {
+      "text": "実測次に、同じ流れを effect@4.2.1 の Effect UI で書いた。",
+      "start": 199.206,
+      "end": 205.019
+    },
+    {
+      "text": "入力の Message ごとに update から検索の Command を出す Component を2つ作り、Command の mode だけを concurrent と switch で変えた。",
+      "start": 205.269,
+      "end": 215.92
+    },
+    {
+      "text": "テストは Play テストで、時計は TestClock で進める。",
+      "start": 216.17,
+      "end": 220.718
+    },
+    {
+      "text": "実測concurrent では素の JS と同じく \"a\" が勝ち、テストは落ちた。",
+      "start": 221.218,
+      "end": 226.651
+    },
+    {
+      "text": "switch では \"ab\" を出した時点で \"a\" の実行が割り込まれ、表示は \"ab\" の結果になった。",
+      "start": 226.901,
+      "end": 233.956
+    },
+    {
+      "text": "1 秒ぶん以上の時計を進めるテストだが、1件 14〜24ms で終わった。",
+      "start": 234.206,
+      "end": 240.786
+    },
+    {
+      "text": "ここで大事なのは、Effect UI でも黙っていれば競合は起きることだ。",
+      "start": 241.286,
+      "end": 247.041
+    },
+    {
+      "text": "引用Command の型定義には、mode の既定は concurrent と書いてある。",
+      "start": 247.291,
+      "end": 252.442
+    },
+    {
+      "text": "違いは、競合への対処が「cleanup で古い応答を無視するフラグを書く」から「Command に mode を1つ指定する」に変わる点にある。",
+      "start": 252.692,
+      "end": 262.805
+    },
+    {
+      "text": "詳細な仕組み",
+      "start": 263.305,
+      "end": 264.985
+    },
+    {
+      "text": "update と Command",
+      "start": 265.685,
+      "end": 267.714
+    },
+    {
+      "text": "引用Component は Html.component に name、model、message を渡し、続く .make に init、update、subscriptions、view を渡して作る。",
+      "start": 268.414,
+      "end": 281.31
+    },
+    {
+      "text": "update は Message ごとのハンドラーで、$.evolve で Model の一部を変え、$.run で Command を出す。",
+      "start": 281.56,
+      "end": 288.859
+    },
+    {
+      "text": "両方は $.evolve(...).run(...) の形でつなげる。",
+      "start": 289.109,
+      "end": 292.437
+    },
+    {
+      "text": "実測前の節の実験はこの形で動いた。",
+      "start": 292.687,
+      "end": 296.248
+    },
+    {
+      "text": "引用Command の mode は3つある。",
+      "start": 296.748,
+      "end": 299.031
+    },
+    {
+      "text": "同じインスタンス、同じ Command 名、同じ group のなかで、concurrent は全部を同時に走らせる。",
+      "start": 299.281,
+      "end": 307.799
+    },
+    {
+      "text": "switch は前の実行を割り込んで止め、その fiber が終わってから新しいものを始める。",
+      "start": 308.049,
+      "end": 314.884
+    },
+    {
+      "text": "queue は前の実行が終わってから始める。",
+      "start": 315.134,
+      "end": 318.381
+    },
+    {
+      "text": "止められた実行は何も届けない。",
+      "start": 318.631,
+      "end": 321.704
+    },
+    {
+      "text": "新しい実行を無視する mode は無い。",
+      "start": 321.954,
+      "end": 324.98
+    },
+    {
+      "text": "引用view からは h.isRunning(DelayReset) で Command が実行中かを読める。",
+      "start": 325.48,
+      "end": 330.237
+    },
+    {
+      "text": "ランタイムが追うので、Model に実行中のフラグを持たなくてよい。",
+      "start": 330.487,
+      "end": 335.406
+    },
+    {
+      "text": "データ取得には Query もあり、引数が変わると取り直して古い取得を割り込み、全 Component で1つのキャッシュを共有する。",
+      "start": 335.656,
+      "end": 345.428
+    },
+    {
+      "text": "未確認Query は今回動かしていない。",
+      "start": 345.678,
+      "end": 348.298
+    },
+    {
+      "text": "テストの3種類",
+      "start": 348.798,
+      "end": 350.501
+    },
+    {
+      "text": "引用Component がブラウザの DOM に直接結びつかず、ホストを通して描くので、テスト用のホストでメモリ上に木を作れる。",
+      "start": 351.201,
+      "end": 360.832
+    },
+    {
+      "text": "テストは3種類ある。",
+      "start": 361.082,
+      "end": 362.994
+    },
+    {
+      "text": "実測紹介ページの Counter とそのテストをそのまま写して走らせた。",
+      "start": 363.494,
+      "end": 368.634
+    },
+    {
+      "text": "Story と Scene は通ったが、Play テストは TestHost が無いと言って落ちた。",
+      "start": 368.884,
+      "end": 374.638
+    },
+    {
+      "text": "layer(TestHost.layer()) で包むと通った。",
+      "start": 374.888,
+      "end": 378.135
+    },
+    {
+      "text": "引用同じページの別の Play テストの例や、パッケージに入っている ai-docs の例は TestHost.layer() を与えている。",
+      "start": 378.635,
+      "end": 387.386
+    },
+    {
+      "text": "未確認Counter の例がページ上で省略された抜粋なのかは分からない。",
+      "start": 387.636,
+      "end": 392.764
+    },
+    {
+      "text": "Story.explore で競合を探す",
+      "start": 393.264,
+      "end": 396.221
+    },
+    {
+      "text": "引用Story.explore は、Message の送信と Command の決着の順番を総当たりで探し、最短の失敗手順を出す。",
+      "start": 396.921,
+      "end": 406.041
+    },
+    {
+      "text": "同期的に走る。",
+      "start": 406.291,
+      "end": 408.18
+    },
+    {
+      "text": "実測さっきの2つの Component に、\"a\" と \"ab\" の2つの Message と検索の結果を与えた。",
+      "start": 408.68,
+      "end": 416.06
+    },
+    {
+      "text": "「実行中の検索が無くなったら、表示中の結果は入力中の語のもの」という条件で depth 6 まで探させた。",
+      "start": 416.31,
+      "end": 425.409
+    },
+    {
+      "text": "concurrent では次の手順を返して失敗した。",
+      "start": 425.659,
+      "end": 429.556
+    },
+    {
+      "text": "実測switch の方は states=9 closed=true で通った。",
+      "start": 430.056,
+      "end": 434.8
+    },
+    {
+      "text": "9 個の状態を調べ尽くし、どの順番でも条件が成り立ったという意味だ。",
+      "start": 435.05,
+      "end": 440.957
+    },
+    {
+      "text": "前の節で時間を決めて1通りだけ試した競合を、explore は順番の組み合わせから自分で見つけた。",
+      "start": 441.207,
+      "end": 449.734
+    },
+    {
+      "text": "そのほか",
+      "start": 450.234,
+      "end": 451.589
+    },
+    {
+      "text": "引用Effect UI と Kit はサードパーティの実行時依存がゼロとされる。",
+      "start": 452.289,
+      "end": 457.545
+    },
+    {
+      "text": "実測npm view effect@4.2.1 dependencies と peerDependencies は何も出さなかった。",
+      "start": 457.795,
+      "end": 464.804
+    },
+    {
+      "text": "引用Kit は 57 モジュールで、キーボード、フォーカス、ARIA を受け持ち、マークアップとスタイルは自分で書く。",
+      "start": 465.054,
+      "end": 473.303
+    },
+    {
+      "text": "引用エージェント向けに、node_modules/effect/AGENTS.md にガイドが入り、Effect UI の章は node_modules/effect/ai-docs/src/90_ui にある。",
+      "start": 473.553,
+      "end": 483.854
+    },
+    {
+      "text": "実測入れてみると AGENTS.md があり、90_ui の下に 01_basics から 12_hosts まで 12 のフォルダがあった。",
+      "start": 484.104,
+      "end": 493.724
+    },
+    {
+      "text": "引用DevTools にはタイムライン、原因と結果の追跡、タイムトラベルがあり、MCP サーバー経由でエージェントがログや状態を読める。",
+      "start": 493.974,
+      "end": 504.466
+    },
+    {
+      "text": "未確認DevTools は動かしていない。",
+      "start": 504.716,
+      "end": 507.29
+    },
+    {
+      "text": "似た仕組みとの違い",
+      "start": 507.79,
+      "end": 509.876
+    },
+    {
+      "text": "引用Elm のガイドによると、Elm Architecture の核は Model、View、Update の3つで、Redux もこれに影響を受けた。",
+      "start": 510.576,
+      "end": 519.754
+    },
+    {
+      "text": "Elm も HTTP リクエストなどの外とのやりとりを Cmd と Sub という値でランタイムに渡す。",
+      "start": 520.004,
+      "end": 527.86
+    },
+    {
+      "text": "副作用を値として返す点は同じで、Effect UI はこの形を Component ごとに持たせ、副作用を Command として Effect で書く。",
+      "start": 528.11,
+      "end": 538.857
+    },
+    {
+      "text": "React の欄は、ドキュメント「You Might Not Need an Effect」の記述だけで比べる。",
+      "start": 539.107,
+      "end": 545.361
+    },
+    {
+      "text": "同じページは、古い応答を捨てる ignore フラグの処理をカスタム Hook に切り出すことや、フレームワークの組み込みのデータ取得を使うことも勧めている。",
+      "start": 545.611,
+      "end": 556.637
+    },
+    {
+      "text": "React 向けのデータ取得ライブラリは調べていないので、表には入れない。",
+      "start": 556.887,
+      "end": 562.306
+    },
+    {
+      "text": "引用速さは紹介ページが js-framework-benchmark の数字を出している。",
+      "start": 562.806,
+      "end": 568.456
+    },
+    {
+      "text": "9 つの操作の幾何平均で、Effect UI の JavaScript 時間は vanilla JS の 4.12 倍だった。",
+      "start": 568.706,
+      "end": 577.153
+    },
+    {
+      "text": "Solid、Svelte、Vue より遅く、React より速い。",
+      "start": 577.403,
+      "end": 582.159
+    },
+    {
+      "text": "圧縮サイズは Effect UI が 52.8 kB、React が 51.4 kB、初回描画は Effect UI が 381 ms、React が 419 ms だ。",
+      "start": 582.409,
+      "end": 596.964
+    },
+    {
+      "text": "未確認ベンチマークは手元で走らせていない。",
+      "start": 597.214,
+      "end": 600.368
+    },
+    {
+      "text": "注意点と今後の展望",
+      "start": 600.868,
+      "end": 603.5
+    },
+    {
+      "text": "引用public preview で実験的だ。",
+      "start": 604.2,
+      "end": 607.053
+    },
+    {
+      "text": "4.2.0 のリリースノートは、API がマイナーリリースで変わりうると書く。",
+      "start": 607.303,
+      "end": 613.232
+    },
+    {
+      "text": "実測型定義の API にも @stability experimental が付いていた。",
+      "start": 613.482,
+      "end": 619.422
+    },
+    {
+      "text": "実測Command の既定 mode は concurrent で、何もしなければ古い結果が勝つ。",
+      "start": 619.922,
+      "end": 625.735
+    },
+    {
+      "text": "競合を避けるには switch などを自分で選ぶ。",
+      "start": 625.985,
+      "end": 629.708
+    },
+    {
+      "text": "実測紹介ページの Counter の Play テストは、そのまま1ファイルで走らせると TestHost が無くて落ちた。",
+      "start": 630.208,
+      "end": 637.949
+    },
+    {
+      "text": "引用ネイティブ向けの @effect/ui-native とターミナル向けの @effect/ui-opentui は、4.2.0 のリリースノートで experimental とされている。",
+      "start": 638.449,
+      "end": 649.31
+    },
+    {
+      "text": "未確認ブラウザでの描画、サーバー描画、DevTools と MCP、ターミナルとネイティブのホスト、Query、Kit の部品、Foldkit からの移行は試していない。",
+      "start": 649.81,
+      "end": 662.067
+    },
+    {
+      "text": "引用展望として公式が書いている事実は次のとおりだ。",
+      "start": 662.567,
+      "end": 666.848
+    },
+    {
+      "text": "紹介ページは、DB、HTTP と RPC の API、認証、バックグラウンド処理、可観測性、UI が1つのプログラミングモデルを共有する full-stack の Effect フレームワークに向けて作っているとし、共有の HttpApi を使ったサーバー描画と事前描画はすでに動くと書く。",
+      "start": 667.098,
+      "end": 690.72
+    },
+    {
+      "text": "Effect UI は Effect のモノレポにあり、Effect と同じ版で一緒にリリースされる。",
+      "start": 690.97,
+      "end": 697.782
+    },
+    {
+      "text": "Foldkit 0.x は、Effect UI が移行ガイドとともに出るまで致命的なバグの修正を続け、移行は書き直しではなくアップグレードになるとしている。",
+      "start": 698.032,
+      "end": 710.009
+    },
+    {
+      "text": "2026年12月6日に出た effect@4.2.1 のリリースノートにも、HtmlMount.OnScreen の追加やハイドレーションの修正など、effect/ui の変更が並んでいる。",
+      "start": 710.259,
+      "end": 723.872
+    }
+  ]
+}

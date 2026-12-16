@@ -187,7 +187,7 @@ Error: HtmlPlay.expect(role "status").toHaveText("results for \"ab\": ab-1, ab-2
 
 <h2>詳細な仕組み</h2>
 <h3>update と Command</h3>
-<p><span class="dd-tag dd-tag-doc">引用</span>Component は <code>Html.component({ name, model, message })</code> に <code>.make({ init, update, subscriptions, view })</code> をつないで作る。update は Message ごとのハンドラーで、<code>$.evolve</code> で Model の一部を変え、<code>$.run</code> で Command を出す。両方は <code>$.evolve({...}).run(...)</code> とつなげる。<span class="dd-tag dd-tag-obs">実測</span>前の節の実験はこの形で動いた。</p>
+<p><span class="dd-tag dd-tag-doc">引用</span>Component は <code>Html.component</code> に name、model、message を渡し、続く <code>.make</code> に init、update、subscriptions、view を渡して作る。update は Message ごとのハンドラーで、<code>$.evolve</code> で Model の一部を変え、<code>$.run</code> で Command を出す。両方は <code>$.evolve(...).run(...)</code> の形でつなげる。<span class="dd-tag dd-tag-obs">実測</span>前の節の実験はこの形で動いた。</p>
 <p><span class="dd-tag dd-tag-doc">引用</span>Command の mode は3つある。同じインスタンス、同じ Command 名、同じ group のなかで、concurrent は全部を同時に走らせる。switch は前の実行を割り込んで止め、その fiber が終わってから新しいものを始める。queue は前の実行が終わってから始める。止められた実行は何も届けない。新しい実行を無視する mode は無い。</p>
 <p><span class="dd-tag dd-tag-doc">引用</span>view からは <code>h.isRunning(DelayReset)</code> で Command が実行中かを読める。ランタイムが追うので、Model に実行中のフラグを持たなくてよい。データ取得には Query もあり、引数が変わると取り直して古い取得を割り込み、全 Component で1つのキャッシュを共有する。<span class="dd-tag dd-tag-un">未確認</span>Query は今回動かしていない。</p>
 <h3>テストの3種類</h3>
