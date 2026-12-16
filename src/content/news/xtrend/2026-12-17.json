@@ -1,0 +1,34 @@
+{
+  "category": "xtrend",
+  "collectedAt": "2026-12-17T07:12+09:00",
+  "items": [
+    {
+      "title": "AnthropicのRust SDKがパブリックベータで公開、Messages APIとManaged Agentsを利用可能",
+      "url": "https://x.com/ClaudeDevs/status/2133275978743087178",
+      "source": "X, @ClaudeDevs",
+      "summary": "RustからMessages APIとClaude Managed Agentsをフルに使える。`cargo add anthropic`で導入できる。",
+      "publishedAt": "2026-12-16T19:00:00Z"
+    },
+    {
+      "title": "Cloudflare Workersが静的キーなしでAWS・Google Cloud・Anthropic・OpenAIに認証できるように",
+      "url": "https://x.com/Cloudflare/status/2133209320821018806",
+      "source": "X, @Cloudflare",
+      "summary": "OIDC JWTや短命のアクセストークンをコード、ログ、依存関係に露出させずに、Workersから各クラウドやAPIへ認証できるとしている。",
+      "publishedAt": "2026-12-16T14:35:00Z"
+    },
+    {
+      "title": "TanStack Hotkeys 1.0が安定版に",
+      "url": "https://x.com/tan_stack/status/2133200666776457717",
+      "source": "X, @tan_stack",
+      "summary": "キーボードショートカットの設定はエッジケースが多く、ほとんどのアプリで結局対応されないとして、その課題に取り組むライブラリが1.0に到達した。",
+      "publishedAt": "2026-12-16T14:00:00Z"
+    },
+    {
+      "title": "AnthropicがMessages APIをPythonからRustへ移行した経緯、Claudeに目標・ログ・テレメトリを与えて検証した",
+      "url": "https://x.com/ClaudeDevs/status/2133294172589232285",
+      "source": "X, @ClaudeDevs",
+      "summary": "Rustをほとんど知らないエンジニアが、Claudeに目標とログ、作業の検証に使うテレメトリを与えて移行を進めた話を、動画で紹介している。",
+      "publishedAt": "2026-12-16T20:12:00Z"
+    }
+  ]
+}
