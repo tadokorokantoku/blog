@@ -29,6 +29,34 @@
       "source": "X, @ClaudeDevs",
       "summary": "Rustをほとんど知らないエンジニアが、Claudeに目標とログ、作業の検証に使うテレメトリを与えて移行を進めた話を、動画で紹介している。",
       "publishedAt": "2026-12-16T20:12:00Z"
+    },
+    {
+      "title": "Claude Code側のbcherny氏「モデルが賢くなるほど、機能の実装を次のモデルまで先送りする傾向が出てきた」",
+      "url": "https://x.com/bcherny/status/2133385146942529738",
+      "source": "X, @bcherny",
+      "summary": "チームの人が、より新しいモデルなら楽にこなせるだろうと、今すぐ機能を実装せず1〜2か月後まで作業を先送りするようになった、という最近の傾向を挙げている。",
+      "publishedAt": "2026-12-17T02:13:00Z"
+    },
+    {
+      "title": "AnthropicがClaude Codeの最新ベストプラクティス記事を公開、人間が細かく指示する前提が変わったとされる",
+      "url": "https://x.com/oikon48/status/2133402867147169836",
+      "source": "X, @oikon48",
+      "summary": "oikon48氏による概要の紹介。以前は人間が細かく指示し、コマンドを承認し、結果を確認していたが、ベストプラクティスが変わったとされている。元記事の全文は未確認。",
+      "publishedAt": "2026-12-17T03:24:00Z"
+    },
+    {
+      "title": "poteto氏「PRやコミット数を数えるのは、突出した成果を出す人との対話を始めるための役に立つ指標」",
+      "url": "https://x.com/poteto/status/2133398629218210138",
+      "source": "X, @poteto",
+      "summary": "PRやコミットの数を数えることを馬鹿にする見方に対し、目的は大量のPRを出すことではなく、エンジニアリングのリーダーが突出した成果を出す人と対話を始めるための指標になる点だと主張している。",
+      "publishedAt": "2026-12-17T03:07:00Z"
+    },
+    {
+      "title": "BunのAoTコンパイルされたTypeScript関数のマシンコードはどんな見た目か",
+      "url": "https://x.com/jarredsumner/status/2133451137768685751",
+      "source": "X, @jarredsumner",
+      "summary": "BunのAoT（事前コンパイル）でコンパイルしたTypeScript関数が、どんなマシンコードになるかを紹介する投稿。",
+      "publishedAt": "2026-12-17T06:36:00Z"
     }
   ]
 }
