@@ -1,0 +1,15 @@
+{
+  "category": "skills",
+  "collectedAt": "2026-12-18T08:33",
+  "items": [
+    {
+      "title": "wayfinder で research チケットが常に grilling チケットをブロックするようにし、Not yet specified が空になるまでマップを完了としない",
+      "url": "https://github.com/mattpocock/skills/compare/0cf239c83ccd814b53e8d526dd7bef0e9a49aca3...61703f8f71d668e40369940cc95e0d758d02e67b",
+      "source": "GitHub Commits",
+      "tag": "mattpocock-skills",
+      "summary": "mattpocock/skills の wayfinder の SKILL.md が2回更新された。research チケットは、その結果を話し合う grilling チケットを常にブロックするようになり、残りのフロンティアのチケットが無いときは Not yet specified をチケットにする方法を利用者に尋ねる。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>1</strong> 件</span><span>不具合修正 <strong>1</strong> 件</span></p>\n\n- research チケットは、その結果を話し合う grilling チケットを常にブロックし、調査結果が利用者の決めていない決定として記録されないようにした\n- フロンティアのチケットが残っていないとき、エージェントは **Not yet specified** をチケットに変える方法を利用者に尋ね、それが空になるまでマップは完了しない\n\n## 新機能\n\n- `wayfinder`: マップを渡されて次のチケットを選ぶ手順で、フロンティアのチケットが無い場合は Not yet specified をチケットにする方法を利用者に尋ねるようにした。マップは Not yet specified が空になるまで完了しない\n\n## 不具合修正\n\n- `wayfinder`: research チケットの説明に「結果を話し合う grilling チケットを常にブロックする」を加え、調査結果が利用者の決めていない決定として記録されることを防いだ\n\n## コミット\n\n- [58a9c78](https://github.com/mattpocock/skills/commit/58a9c78923dc201690c7e39e61d7bde3f393cb5c) wayfinder: research tickets always block a grilling ticket (#1620)（12/17）\n- [61703f8](https://github.com/mattpocock/skills/commit/61703f8f71d668e40369940cc95e0d758d02e67b) wayfinder: a map isn't done until Not yet specified is empty (#1621)（12/17）",
+      "publishedAt": "2026-12-17"
+    }
+  ]
+}

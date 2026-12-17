@@ -1,0 +1,96 @@
+{
+  "category": "githubtrend",
+  "collectedAt": "2026-12-18T08:33",
+  "items": [
+    {
+      "title": "openai/plugins",
+      "url": "https://github.com/openai/plugins",
+      "source": "GitHub, JavaScript",
+      "summary": "OpenAI が公開する、Codex 向けプラグインの例を集めたリポジトリ。各プラグインは `plugins/<name>/` に `.codex-plugin/plugin.json` のマニフェストを置き、skill、MCP、エージェント、コマンド、フックなどを同梱できる。Figma、Notion、iOS / macOS アプリ開発、Web アプリ開発、Expo、Netlify、Remotion、Google Slides などのプラグインが含まれる。",
+      "image": "https://opengraph.githubassets.com/1/openai/plugins",
+      "rank": 1,
+      "stars": 1238
+    },
+    {
+      "title": "mattpocock/skills",
+      "url": "https://github.com/mattpocock/skills",
+      "source": "GitHub, Shell",
+      "summary": "Matt Pocock が日常の開発で使っているエージェント用スキル集（MIT ライセンス）。プロセス全体を管理する手法とは異なり、小さく改変しやすく組み合わせて使えるスキルとして作られており、モデルを問わず利用できる。Claude Code や Codex ではプラグインとして、skills.sh 経由では編集可能なファイルとしてプロジェクトに導入できる。",
+      "image": "https://opengraph.githubassets.com/1/mattpocock/skills",
+      "rank": 2,
+      "stars": 1341
+    },
+    {
+      "title": "shanraisshan/claude-code-best-practice",
+      "url": "https://github.com/shanraisshan/claude-code-best-practice",
+      "source": "GitHub, HTML",
+      "summary": "Claude Code の機能と使い方のベストプラクティスをまとめたリポジトリ（MIT ライセンス）。ワークフロー、フック、MCP サーバー、プラグイン、設定、メモリ、ステータスラインなどの機能ごとに公式ドキュメントへのリンクと実装例を並べ、Ultrareview、Auto Mode、Fast Mode、Advisor などの新しい機能も一覧にしている。",
+      "image": "https://opengraph.githubassets.com/1/shanraisshan/claude-code-best-practice",
+      "rank": 3,
+      "stars": 1270
+    },
+    {
+      "title": "google-gemini/gemini-skills",
+      "url": "https://github.com/google-gemini/gemini-skills",
+      "source": "GitHub, Python",
+      "summary": "Gemini API と SDK を使ったアプリ開発向けのエージェント用スキル集（Apache 2.0）。Interactions API や関数呼び出し、構造化出力、画像・音楽・音声の生成などを扱う `gemini-api-dev`、シェルから API を呼ぶ `gemini-api-cli`、埋め込みと File Search で RAG を組む `gemini-embeddings-rag` などを収録する。README によると、スキルを加えるとベストプラクティスに沿った正しい API コードを生成できる割合が Gemini 3 Flash で 87%、Gemini 3.1 Pro で 96% になった。",
+      "image": "https://opengraph.githubassets.com/1/google-gemini/gemini-skills",
+      "rank": 4,
+      "stars": 242
+    },
+    {
+      "title": "danieldaeschle/rusty-teams",
+      "url": "https://github.com/danieldaeschle/rusty-teams",
+      "source": "GitHub, Rust",
+      "summary": "Rust で書かれた、Windows、Linux、macOS 向けの非公式 Microsoft Teams ネイティブクライアント（MIT ライセンス）。Teams Web アプリと同じ Web API を使い、職場アカウントでサインインするだけで利用でき、ローカルキャッシュから起動してリアルタイムソケットで同期する。チャットとチャネル、メッセージの編集やリアクション、予約送信、オフライン全文検索のほか、1 対 1 やグループの通話、会議への参加に対応する。",
+      "image": "https://opengraph.githubassets.com/1/danieldaeschle/rusty-teams",
+      "rank": 5,
+      "stars": 669
+    },
+    {
+      "title": "gofiber/fiber",
+      "url": "https://github.com/gofiber/fiber",
+      "source": "GitHub, Go",
+      "summary": "Express に着想を得た Go の Web フレームワーク（MIT ライセンス）。Go 向けの HTTP エンジン Fasthttp の上に作られており、メモリ割り当てを抑えた高速な処理と、手早く開発できることを設計の目標にしている。",
+      "image": "https://opengraph.githubassets.com/1/gofiber/fiber",
+      "rank": 6,
+      "stars": 388
+    },
+    {
+      "title": "commaai/openpilot",
+      "url": "https://github.com/commaai/openpilot",
+      "source": "GitHub, Python",
+      "summary": "comma.ai が開発する、ロボティクス向けのオペレーティングシステム（MIT ライセンス）。現在は 325 車種以上の運転支援システムを置き換えて機能を拡張する用途で使われ、車載デバイスの comma four と車種ごとのハーネスを使って導入する。",
+      "image": "https://opengraph.githubassets.com/1/commaai/openpilot",
+      "rank": 7,
+      "stars": 264
+    },
+    {
+      "title": "aquasecurity/trivy",
+      "url": "https://github.com/aquasecurity/trivy",
+      "source": "GitHub, Go",
+      "summary": "Aqua Security が開発するセキュリティスキャナー（Apache 2.0）。コンテナイメージ、ファイルシステム、リモートの Git リポジトリ、仮想マシンイメージ、Kubernetes を対象に、既知の脆弱性（CVE）、IaC の設定ミス、シークレット、ソフトウェアのライセンス、SBOM を検出する。`brew install trivy` や Docker イメージで導入でき、GitHub Actions や VS Code 向けの連携も用意されている。",
+      "image": "https://opengraph.githubassets.com/1/aquasecurity/trivy",
+      "rank": 8,
+      "stars": 366
+    },
+    {
+      "title": "Zaneris/passenger",
+      "url": "https://github.com/Zaneris/passenger",
+      "source": "GitHub, C#",
+      "summary": "Avalonia で作られた、Windows、macOS、Linux 向けの C# と .NET の IDE（MIT ライセンス）。Roslyn ベースのエディター、停止位置から過去の呼び出しをさかのぼれるデバッガーと Hot Reload、CPU とメモリのプロファイラー、データベース操作の DB Deck、Avalonia や WPF の XAML プレビューを備える。MCP サーバーを内蔵し、Claude Code や Codex などのエージェントから IDE のビルド、テスト、デバッグを使える。",
+      "image": "https://opengraph.githubassets.com/1/Zaneris/passenger",
+      "rank": 9,
+      "stars": 388
+    },
+    {
+      "title": "BitterSecurity/Decepticon",
+      "url": "https://github.com/BitterSecurity/Decepticon",
+      "source": "GitHub, Python",
+      "summary": "レッドチーム向けの自律型ハッキングエージェント（Apache 2.0）。Docker Compose でローカルに LiteLLM、PostgreSQL、Neo4j、LangGraph、サンドボックスなどのサービス群を立ち上げてターミナル CLI から操作し、BloodHound CE、Sliver C2、Ghidra は必要に応じて起動する。MCP サーバーとして Claude Code や Codex から使えるほか、PyPI の SDK としても提供され、現在は Rust への移植とデスクトップアプリの開発が進められている。",
+      "image": "https://opengraph.githubassets.com/1/BitterSecurity/Decepticon",
+      "rank": 10,
+      "stars": 1432
+    }
+  ]
+}

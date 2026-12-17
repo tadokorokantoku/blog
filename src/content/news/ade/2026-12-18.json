@@ -1,0 +1,33 @@
+{
+  "category": "ade",
+  "collectedAt": "2026-12-18T08:33",
+  "items": [
+    {
+      "title": "v1.4.313: Orca、ボットが Telegram、Feishu/Lark、iMessage にファイルを送信可能に、ターミナルごとのアカウント切り替えにも対応",
+      "url": "https://github.com/stablyai/orca/releases/tag/v1.4.313",
+      "source": "GitHub Releases",
+      "tag": "orca",
+      "summary": "Orca v1.4.313 で、ボットがワークスペースの画像やファイルを Telegram、Feishu/Lark、iMessage の返信で送れるようになった。利用上限に達したターミナルだけが次の保存済みアカウントに移るようになり、起動の高速化とアイドル時のメモリ削減、Settings の4分類への再編も行われた。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>7</strong> 件</span><span>不具合修正 <strong>7</strong> 件</span></p>\n\n- ボットが Telegram、Feishu/Lark、iMessage の返信でワークスペースの画像やファイルを送れるようになり、定期的な更新もそれらのチャットに直接届く\n- 各ターミナルは自分の利用上限に達したときだけ次の保存済みアカウントに移り、1つのモデルの上限で他のモデルは止まらない\n- Settings が Agents、Connections、Workspace、App の4つに分かれた\n\n<div class=\"note\"><strong>更新時の注意</strong> Windows ARM64 は、このリリースでも 1.4.308 のまま据え置かれる。</div>\n\n## 新機能\n\n- **チャットアプリへのファイル送信**: ボットが Telegram、Feishu/Lark、iMessage の返信で画像やファイルを送る。新しい Telegram の接続ではプライベートチャットのトピックが使え、Feishu/Lark のグループでは @メンションで質問できる\n- **起動の高速化**: 機能を使うときに読み込むようにして、起動を速くし、アイドル時のメモリ使用量を減らした。サイドバー、Jump、Settings、長いチャットの反応が速くなり、ブラウザーと PDF のグラフィックメモリも減った\n- **アカウントの切り替え**: ターミナルごとに、そのターミナルが上限に達したときだけ次の保存済みアカウントへ移る。キューに入った Codex のチャットと再起動した Antigravity のチャットは選んだアカウントのまま動く\n- **エージェント CLI の更新**: Homebrew、mise、Volta、npm、システムのパッケージマネージャー、単体の Codex のどれで入れた CLI も Orca から更新でき、更新できない場合は理由を表示する\n- **Settings の再編**: Agents、Connections、Workspace、App に分け、AI Provider Accounts に1クリックで移動できる。入力欄の横に修正すべき内容を表示する\n- **リモートサーバーと SSH**: Update remote Orca servers のダイアログから SSH で管理するサーバーを更新でき、PIN やタッチを求めるハードウェアの SSH 鍵で接続できる。サーバー上のプロジェクト作成で Folder も選べる\n- **チャットとエディター**: 応答中のチャットにも Send all で送れ、貼り付けたファイルがカーソル位置に入る。OMP のチャットはコンテキストの内訳を表示し、Markdown のコードブロックが Word Wrap に従う",
+      "publishedAt": "2026-12-18"
+    },
+    {
+      "title": "Devin、完了したセッションに Finished 表示、停止したセッションへのメッセージで自動再開、セキュリティスキャンの対話型レビューを廃止",
+      "url": "https://docs.devin.ai/release-notes/overview",
+      "source": "Devin Release Notes",
+      "tag": "devin",
+      "summary": "Devin の12月16日のリリースノートで、完了を明示したセッションがサイドバーに Finished と表示されるようになり、停止したセッションにメッセージを送ると自動で再開されるようになった。セキュリティスキャンの対話型レビューモードは廃止され、スキャンは人の確認を待たずに最後まで実行される。",
+      "detail": "- 完了を明示したセッションが、セッションのサイドバーに Finished と表示される\n- 停止したセッションにメッセージを送ると、自動で再開とアーカイブ解除が行われる\n- Security のスキャンから対話型レビューモードが削除され、v3 API の該当フィールドは非推奨となり無視される\n\n<div class=\"note\"><strong>更新時の注意</strong> セキュリティスキャンの対話型レビューモードが削除された。スキャンのフォームと MCP からのスキャン作成で interactive の切り替えが無くなり、v3 API の該当フィールドは非推奨で無視される。</div>\n\n## 破壊的変更\n\n- **セキュリティスキャンの対話型レビューを廃止**: スキャンは人の承認で止まらず最後まで実行される。スキャンのフォームと MCP からの作成で interactive の切り替えが無くなり、v3 API のフィールドは非推奨で無視される\n\n## 新機能\n\n- **Finished の表示**: 完了を明示したセッションに控えめな Finished の表示が付き、ターンの合間で止まっているセッションと見分けられる\n- **停止したセッションの自動再開**: 停止したセッションにメッセージを送ると自動で再開し、アーカイブも解除する\n- **Computer タブのフィルムストリップ**: タイムラインにスクリーンショットを時系列で並べ、コンピューターが使われていた時間を示すアクティビティの曲線を表示する。ホバーでプレビューし、クリック、ドラッグ、矢印キーで移動できる\n- **Red Teaming の対象**: 未テストの対象のスコープを編集でき（編集後は再レビュー）、組織の Domains の一覧からホストを選べる。対象の表に Status、Verification、Severity、Repository の絞り込みが加わり、テストに一度限りのサインインコードが必要な場合は警告を表示する\n- **Code Scans の triaged**: v3 API と Devin のコードスキャン管理ツールで、`open`、`dismissed`、`resolved` に加えて `triaged` を状態として扱う\n- **Enterprise の設定**: カスタムロールの編集画面で無効な機能の権限を確認・削除できる。IP アクセスリストの更新を `update_ip_access_list` として監査ログに記録し、Session visibility の Enforce for all organizations で全組織のセッションの公開範囲を固定できる\n- **Slack と Microsoft Teams**: `!astra` で GPT-6.3 Astra、`!swe` と `!swe2` で SWE-2.1 Medium を選ぶ。Devin が Slack の DM を送るとき、相手のステータスを受け取り不在かどうかを判断できる",
+      "publishedAt": "2026-12-16"
+    },
+    {
+      "title": "release/2026-12-17: Threadbear、Connectors の一覧を1つにまとめ、Send と Stop のボタンを大きく",
+      "url": "https://threadbear.mikecann.app/changelog",
+      "source": "Threadbear Changelog",
+      "tag": "threadbear",
+      "summary": "Threadbear の 2026-12-17 のリリースで、Settings の Connectors にアカウントがサービスのロゴ付きで1つの一覧にまとまり、追加できるサービスを下の Show から表示できるようになった。Send と Stop のボタンも大きくなった。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>0</strong> 件</span><span>不具合修正 <strong>8</strong> 件</span></p>\n\n- Settings の Connectors で、アカウントがサービスのロゴ付きで1か所にまとまり、まだ追加できるサービスは一番下の Show から一覧できる\n- Send と Stop のボタンが大きく押しやすくなり、隣の操作ボタンの位置は変わらない\n\n## 変更\n\n- **Connectors の一覧**: Settings → Connectors で、接続済みのアカウントをサービスのロゴとともに1つの一覧に並べる\n- **Send と Stop**: ボタンを大きくし、周りの操作ボタンの配置はそのまま残した",
+      "publishedAt": "2026-12-17"
+    }
+  ]
+}
