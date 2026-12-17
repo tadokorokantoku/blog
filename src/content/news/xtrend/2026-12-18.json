@@ -1,0 +1,41 @@
+{
+  "category": "xtrend",
+  "collectedAt": "2026-12-18T07:12+09:00",
+  "items": [
+    {
+      "title": "Node.js 26.15.1がセキュリティリリース、JSON.parse()のクリティカルな脆弱性CVE-2026-143945に対処",
+      "url": "https://x.com/nodejs/status/2133636197192810696",
+      "source": "X, @nodejs",
+      "summary": "26.xの利用者は26.15.1以降へのアップグレードが必要。24.xと22.xは影響を受けないとしている。",
+      "publishedAt": "2026-12-17T18:51:00Z"
+    },
+    {
+      "title": "Claudeの「クイックライト」で、パソコンのほぼすべてのアプリで話すだけで入力できるように",
+      "url": "https://x.com/claudeai/status/2133624240683589660",
+      "source": "X, @claudeai",
+      "summary": "ショートカットキーを押しながら話すか、Claudeに返信の下書きを作ってもらえる。",
+      "publishedAt": "2026-12-17T18:03:00Z"
+    },
+    {
+      "title": "デスクトップ版Claude Codeが、作業中でもメッセージに返信できるように",
+      "url": "https://x.com/ClaudeDevs/status/2133656801111679125",
+      "source": "X, @ClaudeDevs",
+      "summary": "進捗を尋ねたり追加の依頼を送ったりすると、Claudeは作業を中断せずに素早く返信する。順次展開中で、アプリの更新が必要。",
+      "publishedAt": "2026-12-17T20:13:00Z"
+    },
+    {
+      "title": "Anthropicのエンジニアが、AIエージェントの構築方法を解説する全20本の記事をひっそり公開したとする投稿",
+      "url": "https://x.com/mr_mofun/status/2133530353814192356",
+      "source": "X, @mr_mofun",
+      "summary": "すべて無料で読めるとされている。投稿者による紹介で、元の記事は未確認。",
+      "publishedAt": "2026-12-17T11:50:00Z"
+    },
+    {
+      "title": "Cloudflareが自社の業務システムとAIエージェントをつなぐオープンソース基盤「Cloudflare OS」の実装事例を公開したとされる",
+      "url": "https://x.com/HajimariNoKenja/status/2133677933067899235",
+      "source": "X, @HajimariNoKenja",
+      "summary": "業務を安全に自動化するための基盤の事例とされている。投稿者は公式アカウントではなく、一次情報は未確認。",
+      "publishedAt": "2026-12-17T21:37:00Z"
+    }
+  ]
+}
