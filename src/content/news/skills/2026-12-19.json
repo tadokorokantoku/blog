@@ -1,0 +1,15 @@
+{
+  "category": "skills",
+  "collectedAt": "2026-12-19T08:32",
+  "items": [
+    {
+      "title": "wizard が、読み取れない .env の値を Enter で空に上書きせず、警告して入力を求め直すように修正",
+      "url": "https://github.com/mattpocock/skills/commit/349eb107553f051004ac8fb48323ba4e0e804193",
+      "source": "GitHub Commits",
+      "tag": "mattpocock-skills",
+      "summary": "mattpocock/skills の wizard skill で、保存済みの `.env` の値を解読できない場合に、プロンプトで Enter を押すと空の値で上書きしていた不具合が修正された。今後は警告を出して値の入力を求め直す。skill の追加や削除は無い。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>0</strong> 件</span><span>不具合修正 <strong>1</strong> 件</span></p>\n\n- `wizard` が生成するスクリプトで、`\"pa\\$\\$word\"` のように解読できない `.env` の値があるとき、Enter で空の値を書き込まなくなった\n- 代わりに警告を出し、値をもう一度入力するよう求める（issue #1500）\n\n## 不具合修正\n\n- `skills/engineering/wizard/template.sh` の `_existing` は、キーが保存されていない場合は 1、保存されているが解読できない場合は 2 を返すようになった。`ask` と `ask_secret` は 2 のときに空の入力を受け付けず、`couldn't read the saved <KEY> in <ENV_FILE>, so enter it again` と警告して入力を繰り返す\n\n## コミット\n\n- [349eb10](https://github.com/mattpocock/skills/commit/349eb107553f051004ac8fb48323ba4e0e804193) wizard: re-prompt on an undecodable .env value instead of wiping it (#1504)（12/18）",
+      "publishedAt": "2026-12-18"
+    }
+  ]
+}

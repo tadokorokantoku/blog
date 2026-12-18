@@ -1,0 +1,139 @@
+{
+  "category": "coding-agent",
+  "collectedAt": "2026-12-19T08:32",
+  "items": [
+    {
+      "title": "Claude Code v2.1.353 をリリース、MCP サーバーの skill が一般提供に、全画面表示に画像サムネイルを追加、不具合修正90件",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353",
+      "source": "GitHub Releases",
+      "tag": "claude-code",
+      "summary": "Claude Code v2.1.353 で、MCP サーバーが提供する skill が一般提供になり、`claude -p` の JSON 出力に前のターンの回答を入れる `earlier_results` や、Ghostty と kitty の全画面表示での画像サムネイルが加わった。`ANTHROPIC_AUTH_TOKEN` 使用時の `x-api-key` の扱いなど2件の破壊的変更と、90件の不具合修正が含まれる。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>2</strong> 件</span><span>新機能 <strong>15</strong> 件</span><span>不具合修正 <strong>90</strong> 件</span></p>\n\n- MCP サーバーが提供する skill が一般提供になった\n- `claude -p --output-format json` に、バックグラウンドの作業で別のターンが始まった場合の前のターンの回答を入れる `earlier_results` が加わった\n- Ghostty と kitty の全画面表示で、トランスクリプトに画像のサムネイルが出るようになった（サードパーティのプロバイダーを除く）\n\n<div class=\"note\"><strong>更新時の注意</strong> <code>ANTHROPIC_AUTH_TOKEN</code> と独自の <code>ANTHROPIC_BASE_URL</code> を使うリクエストでは、<code>x-api-key</code> は <code>ANTHROPIC_API_KEY</code>、<code>apiKeyHelper</code>、独自ヘッダーのいずれかでしか設定されなくなった。プロキシが 401 を返す場合はどれかを設定する。2027年1月6日以降、ネイティブインストールはリリースチャンネルが 2.1.353 より前の版に戻っても現在の版にとどまる。</div>\n\n## 破壊的変更\n\n- `ANTHROPIC_AUTH_TOKEN` と独自の `ANTHROPIC_BASE_URL` を使う場合、`x-api-key` は `ANTHROPIC_API_KEY`、`apiKeyHelper`、独自ヘッダーでのみ設定される。プロキシが 401 を返す場合はいずれかを設定する必要がある\n- セルフホストランナーで、ワークスペースを信頼していない状態の git の読み取りは、split index があると失敗し（`git update-index --no-split-index` で解消）、サブモジュールの検索を拒否するようになった\n\n## 新機能\n\n- **MCP サーバーの skill**: 一般提供になった\n- **`earlier_results`**: `claude -p --output-format json` の出力に、バックグラウンドの作業で次のターンが始まった場合の、それより前のターンの回答が入る\n- **`ctrl+x d`**: ブロックされたサイトやコマンドを拒否し、次の確認に進む\n- **全画面表示の改良**: Ghostty と kitty で画像のサムネイルを表示し、クリックで拡大できる（`CLAUDE_CODE_IMAGE_THUMBNAILS=0` で無効化）。リンクにカーソルを合わせるとアドレスのツールチップが出て、Ghostty、kitty、foot ではボタンとリンクの上でカーソルが手の形になる。いずれもサードパーティのプロバイダーでは使えない\n- **Claude Opus 4.1 の提供終了の警告**: Bedrock では2027年1月8日に提供を終了し、Vertex では2026年9月14日に終了済みであることを警告する。`/model` で切り替える\n- **`claude doctor` の追加項目**: 組織のポリシーで Claude in Chrome が無効になっている場合にポリシーのキーを示す節と、macOS と Linux で Windows 形式のサンドボックスのパスや、管理設定の `sandbox.enabled: false` を警告する項目が加わった\n- **Mods**: `$.mcp.call` に `{ asApp: true }` を指定すると、モデルからは見えない app 専用の MCP ツールを呼べる\n- **セルフホストランナー**: `claude self-hosted-agent-proxy` で Claude Tag の設定をセルフホスト環境で使える（パブリックベータ、Linux）。`--hide-token-from-sandbox` は Bash サンドボックス内のコマンドにセッショントークンの代わりの値を渡す（Windows を除く）\n- **VS Code**: `/plugin install <plugin>@<marketplace>` と `/plugin install <plugin> --marketplace <source>` でプラグインのインストール画面を開く\n- **Claude Code on the web**: クラウド環境のセットアップスクリプトで、コマンドの前に `with-network-secrets` を付けると環境のネットワーク用シークレットを使える\n- **Code Review**: 管理画面のコスト CSV に、プルリクエストごとのレビュー回数とコストを1行ずつ出す「Pull request」の選択肢が加わった\n\n## 主な挙動の変更\n\n- **auto mode**: 設定のブロックルール（`permissions.deny`、`autoMode.soft_deny`、`autoMode.hard_deny`）をすべてのプロバイダーで Claude に示し、ルールに当たる回数を減らす。初めて auto mode に切り替えたときの長い案内は削除された\n- **MCP のサインイン**: Claude が示したリンクからブラウザでサインインした後、Claude Code が確認を求める（既定は No）\n- **フォルダーの信頼ダイアログ**: 起動時の表示を、信頼する対象のフォルダーまたはリポジトリ、警告1つ、ドキュメントへのリンクに絞った\n- **`mcp_tool` フック**: サーバーとの接続やセッションが失われた場合、保護している操作をブロックすることがある。`\"onFailure\": \"continue\"` で続行できる\n- **ユーザー設定の優先**: `disableAllHooks`、`disableSkillShellExecution`、`\"skipWebFetchPreflight\": false` は、プロジェクトの `.claude/settings.json` より優先される（`settings.local.json` には優先しない）\n- **表示**: 全画面表示で `/model` などのダイアログを開くとトランスクリプトが暗くなり（`CLAUDE_CODE_DIM_BEHIND_DIALOGS=0` で無効化）、不可視文字は `U+` のコードで表示される（`CLAUDE_CODE_SHOW_HIDDEN_CHARACTERS=0` で無効化）。macOS の「視差効果を減らす」が有効な場合はほとんどのアニメーションを止める\n- **`claude plugin disable --all`**: 既定で有効な組み込みプラグインは無効にしなくなった\n- **Claude Code on the web**: DSA または元の Diffie-Hellman にしか対応しないサーバーへの接続は非推奨になり、2027年1月4日以降に終了する\n- **Code Review**: コンパイラーや型チェッカーで検出できる誤りは探さなくなり、実行時に表れるバグに絞って指摘する\n\n## 注目の不具合修正\n\n- 管理設定の `sandbox` に `false` などの不正な値があると、macOS でサンドボックスが有効になりすべてのサイトがブロックされた問題（2.1.352 での退行）\n- Bash ツールで `-prune` と `-delete` を両方使う `find` コマンドが、除外したフォルダー内のファイルを削除していた問題（macOS と Linux）。このようなコマンドは拒否されるようになった\n- チェックポイントの無い会話に `/resume` した後、`/rewind` が前の会話だけが編集したファイルを上書きまたは削除していた問題\n- `claude purge` が、名前の似た別プロジェクトと共有しているメモリなどのファイルを削除していた問題\n- Opus 5 で auto mode の安全チェックが失敗し、一部の操作が拒否されていた問題\n- 一部の HTTP MCP サーバーで、別のリクエストの認証情報が拒否された後に MCP ツールの呼び出しが2回実行されることがあった問題",
+      "publishedAt": "2026-12-19"
+    },
+    {
+      "title": "Claude Code の自動モード、2027年2月16日からサーバー側の安全性チェックが必須に、Claude Code 2.1.345 以降への更新が必要",
+      "url": "https://claude.com/ja/changelog/auto-mode-changes-february-16",
+      "source": "Claude Changelog",
+      "tag": "claude-code",
+      "summary": "Anthropic は、2027年2月16日以降、Claude Code の自動モードでサーバー側の安全性チェックを必須にし、クライアント側のチェックを機能させなくすると告知した。引き続き使うには Claude Code 2.1.345 以降などへの更新と、LLM ゲートウェイの設定確認が必要になる。",
+      "detail": "- 2027年2月16日以降、自動モードではサーバー側の安全性チェックが必須になり、クライアント側のチェックは機能しなくなる\n- Claude Code 2.1.345 以降、Claude Desktop 19.9903.1 以降への更新が必要になる\n- 対応しない場合、自動モードが使えなくなるほか、スクリプト、CI ジョブ、ランナーが明確なエラーを出さずに失敗するおそれがある\n\n<div class=\"note\"><strong>更新時の注意</strong> 2月16日からは <code>CLAUDE_CODE_AUTO_MODE_SERVER=0</code> などサーバー側チェックを無効にする設定は Claude Code 2.1.345 以降で適用されなくなる。セルフホスト型ランナーでは、アクションがブロックされないようにこの設定を削除する必要がある。</div>\n\n## 環境ごとの対応\n\n- **Claude 製品**: Claude Code 2.1.345 以降、Claude Desktop 19.9903.1 以降に更新する\n- **ゲートウェイ**: LLM ゲートウェイやプロキシを使っている場合は、リクエストとレスポンスが変更されずにそのまま渡され、Claude モデルにルーティングされることを確認する\n- **スクリプトと CI**: `claude -p` を実行するすべての環境で Claude Code を更新する。Agent SDK は TypeScript で 0.3.345 以降、Python で 0.2.192 以降、GitHub Actions は `@v1` または v1.0.298 以降を使う\n- **セルフホスト型ランナー**: Claude Code 2.1.345 以降に更新し、`CLAUDE_CODE_AUTO_MODE_SERVER=0` を削除する",
+      "publishedAt": "2026-12-18"
+    },
+    {
+      "title": "Claude Code 向けのセルフホスト型 Agent Proxy をベータ公開、認証情報を渡さずに社内 API やツールを利用可能に",
+      "url": "https://claude.com/ja/changelog/proxy-for-self-hosted-claude-code",
+      "source": "Claude Changelog",
+      "tag": "claude-code",
+      "summary": "Anthropic は、セルフホスト型ランナー上の Claude Code セッションと社内サービスの間に置く Linux プログラム、セルフホスト型 Agent Proxy をベータ公開した。セッションにサービスの認証情報を渡さずに、社内の API やツールを使えるようにする。",
+      "detail": "- セルフホスト型ランナー上の Claude Code セッションと、セッションが呼び出すサービスの間で動く Linux プログラム\n- Anthropic のサーバーに照会して各リクエストを確認し、許可されたリクエストにだけ認証情報を付加する\n- Team プランと Enterprise プランの対象組織向けのベータで、Claude Tag の設定が必要\n\n## 動作の仕組み\n\nAgent Proxy は利用者のネットワーク内で動き、セッションからのリクエストごとに Anthropic のサーバーへ可否を問い合わせる。許可されたリクエストにはプロキシが認証情報を付けるため、セッション自体はサービスの認証情報を持たない。Claude Code v2.1.353 のリリースノートでは、`claude self-hosted-agent-proxy` コマンドによるパブリックベータ（Linux）として記載されている。\n\n## 送信されるデータとネットワーク\n\nプロキシはネットワーク内で動くが、一部のセッションデータは引き続き Anthropic に送られる。Cookie や API キーを含む可能性のあるリクエストの詳細もこれに含まれる。また、ランナーの接続先をプロキシに限定するネットワークルールが無い場合、セッションは他のホストに直接接続できる。",
+      "image": "https://assets.claude.com/5d45123cce94666e695c275efa838fb0af65d429.png?rect=0%2C72%2C3840%2C2016&w=2400&h=1260&fit=crop",
+      "publishedAt": "2026-12-18"
+    },
+    {
+      "title": "Claude Fable 5.2 と Claude Mythos 5.2 でエラーが増加、約19分間 Claude Code などに影響",
+      "url": "https://status.claude.com/incidents/2bh29nlrjdcv",
+      "source": "Claude Status",
+      "tag": "claude-code",
+      "summary": "12月18日 15:08〜15:27（UTC）に、Claude Fable 5.2 と Claude Mythos 5.2 へのリクエストでエラーが増加した。claude.ai、Claude API、Claude Code、Claude Cowork が影響を受け、修正の適用後に解消した。",
+      "detail": "- 影響範囲: Claude Fable 5.2 と Claude Mythos 5.2 へのリクエスト。claude.ai、Claude API（api.anthropic.com）、Claude Code、Claude Cowork が対象\n- 影響時間: 15:08〜15:27（UTC）の約19分間（日本時間 12月19日 0:08〜0:27）\n- 原因: 公表されていない\n\n## 時系列（UTC）\n\n- **15:27** エラーの増加を把握し、調査中と告知\n- **15:32** 修正を適用し、回復を監視中と告知\n- **15:59** 解消を告知。影響は 15:08 から 15:27 までと発表した",
+      "publishedAt": "2026-12-19"
+    },
+    {
+      "title": "OpenAI、全二重のビデオに対応した音声モデル GPT-Live-1.2 を発表、API と Codex の音声にも提供",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2/",
+      "source": "OpenAI News",
+      "tag": "codex",
+      "summary": "OpenAI は、話す、聞く、見るを同時に行える全二重のビデオに対応した音声モデル GPT-Live-1.2 を発表した。ChatGPT の有料プランの既定の音声モデルになり、Codex の音声機能にも使われる。開発者は OpenAI API の `v1/live/sessions` から利用できる。",
+      "detail": "- 全二重の音声アーキテクチャをライブ映像に広げ、カメラ映像や共有したスマートフォンの画面を処理しながら会話する\n- ChatGPT の Plus、Pro、Business、Enterprise で既定の音声モデルになり、Codex の音声と dot との通話にも使われる\n- OpenAI API でも全二重のビデオを含めて利用でき、API の音声は10種類が加わり計40種類になった\n\n## ChatGPT での提供\n\nGPT-Live-1.2 は ChatGPT の Plus、Pro、Business、Enterprise で既定の音声モデルになり、iOS と Android でライブ映像と画面共有に対応する。Free と Go では、GPT-Live-1.1 より知能を高めた GPT-Live-1.2 Quip が既定になる。ChatGPT の音声は英語（英国、インド、オーストラリア、アイルランド）、エジプト方言のアラビア語、標準中国語、スペイン語（スペイン）、トルコ語の15種類が加わり、11言語で計41種類になった。\n\nモデルは会話中に音声と映像のフレームを処理し続けながら、いつ話すか、より複雑な推論をフロンティアモデルに任せるかを判断する。OpenAI は、5つの映像ベンチマークのうち4つで評価した他のどのモデルとも同等以上、5つの音声ベンチマークのうち4つで他のどのモデルよりも高いスコアだったとしている。\n\n## API での使い方\n\nAPI の変更履歴によると、`session.model` に `gpt-live-1.2` を指定し、WebRTC のオファーに映像を含めると、通話を始め直さずにカメラ映像を共有できる。新しい音声は `session.audio.output.voice` で指定する。ほかに次の設定が加わった。\n\n- **`session.delegation.responses.include_input_audio`**: Responses への委任で、直近の発話の音声をトランスクリプトと一緒に送る\n- **`session.speech_eagerness`**: 開始時に `\"low\"` で相手が話し終えるまで待つ時間を長くし、`\"high\"` で早めに応答させる。省略すると既定の `\"medium\"` になる",
+      "image": "https://images.ctfassets.net/kftzwdyauwt9/6ovMGFKAgBbIuf1Mm3ScD0/1df26d1f3c8dad304b3451ec3dee6e3f/chatgpt-voice-cup-social.png?w=1600&h=900&fit=fill",
+      "publishedAt": "2026-12-18"
+    },
+    {
+      "title": "Codex の GitHub でのプルリクエストレビュー、ChatGPT Automations、API の Webhook に障害、約50分で解消",
+      "url": "https://status.openai.com/incidents/01MA5BNV2RZZF6BR4WXDGV5ECD",
+      "source": "OpenAI Status",
+      "tag": "codex",
+      "summary": "12月19日 4:57〜5:47（日本時間）に、Codex の GitHub でのプルリクエストレビュー、イベントで起動する ChatGPT Automations、API の Webhook などで障害が起きた。OpenAI は緩和策を適用して解消を発表した。",
+      "detail": "- 影響範囲: Codex の GitHub でのプルリクエストレビュー（Codex on Web）、イベントで起動する ChatGPT Automations、Responses、Batch、エージェントセッションの API Webhook、Dots、モバイルのサブスクリプション更新、Compliance API\n- 影響時間: 日本時間 12月19日 4:57〜5:47 の約50分（UTC では 12月18日 19:57〜20:47）\n- 原因: 公表されていない\n\n## 時系列（日本時間 12月19日）\n\n- **4:57** Codex のプルリクエストレビュー、ChatGPT Automations、API の Webhook に影響する問題を調査中と告知。Dots への受信メールや一部の通知も遅れる可能性があるとした\n- **5:09** 調査を継続。Dots への通話が接続できない場合があること、モバイルでのプラン変更や解約の反映が遅れること、Enterprise の Compliance API で最近の操作の反映が遅れることを追記した\n- **5:29** 緩和策を適用し、回復を確認。遅れたイベントを処理しながら監視していると告知した\n- **5:47** 解消を告知",
+      "publishedAt": "2026-12-19"
+    },
+    {
+      "title": "Google、高速で低コストの新モデル Gemini Helium を発表、Gemini API や Antigravity で一般提供",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+      "source": "Google Blog",
+      "tag": "gemini",
+      "summary": "Google は、大量の処理や並列のサブエージェント向けに速度と効率を高めた新モデル Gemini Helium を発表した。Gemini Hydrogen と同等の知能スコアを40%以上少ない出力トークンで達成するとし、Gemini API、Google AI Studio、Google Antigravity、Gemini アプリなどで提供を始めた。",
+      "detail": "- Gemini Hydrogen の後継で、既定の思考設定で Hydrogen の最高の知能スコアに並び、出力トークンは40%以上少ない\n- 価格は入力100万トークンあたり $1.50、出力 $7.50、コンテキストウィンドウは100万トークン\n- Gemini API（`gemini-helium`）、Google AI Studio、Google Antigravity、Gemini for business、Gemini アプリ、Google 検索の AI モードで提供を始めた\n\n## コーディングとサブエージェントでの性能\n\nGoogle の社内のライブコーディングテストでは、medium の思考設定で推定コストが20〜30%下がり、xhigh ではコーディングのターンを最大2倍の速さで完了した。開発者が編集を取り消したり差し戻したりする割合は40%減り、同じファイルの読み直しは54%減った。Hydrogen と比べ、依頼されていない操作は半分以下、事実でない主張はほぼ半分になったとしている。\n\n- **Code Arena: WebDev**: 1,755（Hydrogen は 1,699）で、上位10モデルの中で最も速い\n- **SWE-sweep**: xhigh で mini-SWE ハーネスでは 9.1%（Hydrogen は 5.3%）、並列サブエージェントを使う Antigravity CLI のハーネスでは 18.9%（同 13.5%）\n- **TrustyWebBench v1.8**: 安全なコードを最初から生成できるかを測る社内評価で 7.5%（Hydrogen は 1.5%）\n- **AutomationBench v1.5**（Zapier）: 52.0%\n- **Artificial Analysis Intelligence Index v5.1**: xhigh で 55（Hydrogen は 50）\n\nGemini Neon のような大きなモデルが計画と調整を担い、Helium が調査、ファイルの検索、実装を並列のサブエージェントとして実行する使い方を想定している。\n\n## Gemini API での仕様\n\nGemini API の変更履歴によると、`gemini-helium` は Google AI Studio と Gemini API の無料枠と有料枠の両方で、Interactions API と `generateContent` から使える。コンテキストウィンドウは100万トークン（リクエストごとの既定は64K）で、思考レベルは `minimal`、`low`、`medium`、`high`（既定）、`xhigh` の5段階。動画は既定で `\"auto\"` の処理モードになり、短い動画は静的な処理、長い動画はエージェント型の処理に振り分けられる。PDF は既定で `page_image` だけを取り出し、テキストも含める場合は `content_layers` に `[\"page_image\", \"page_text\"]` を指定する。\n\n## Antigravity と GitHub Copilot\n\nAntigravity の変更履歴によると、Antigravity CLI では Gemini for business のアカウントを含むすべてのプランで使え、思考レベルは Low、Medium、High（既定）、Extra の4段階になる。GitHub Copilot でも同日に一般提供が始まった。",
+      "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-helium__blog-cover.width-1300.png",
+      "publishedAt": "2026-12-19"
+    },
+    {
+      "title": "Antigravity CLI（agy）1.6.1 をリリース、Agent Plugins 1.1.0 のフックに対応し、read_file が Office 文書や動画を読めるように",
+      "url": "https://antigravity.google/changelog",
+      "source": "Antigravity Changelog",
+      "tag": "gemini",
+      "summary": "Antigravity CLI 1.6.1 で、Agent Plugins 1.1.0 のプラグインと可搬性のある `hooks.json` を読み込めるようになり、テキスト無しで画像などだけを送るプロンプトにも対応した。`read_file` は Office や OpenDocument の文書、表計算、動画などを既定で読めるようになり、セキュリティの強化と28件の修正が含まれる。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>1</strong> 件</span><span>新機能 <strong>3</strong> 件</span><span>不具合修正 <strong>28</strong> 件</span></p>\n\n- Agent Plugins 1.1.0 のプラグインと `hooks.json` を読み込み、ローカルのセッションで SessionStart、PreToolUse、PostToolUse、Stop、UserPromptSubmit のフックを実行する\n- `read_file` が Linux、macOS、Windows で Office と OpenDocument の文書や表計算、画像、PDF、音声、動画を既定で読めるようになった\n- 対話中の会話で、テキストの無い画像だけのプロンプトなどを送信、表示できるようになった\n\n## 破壊的変更\n\n- `read_file` が返すテキストに、既定で行番号の接頭辞 `<line>:` を付けなくなった。設定を上書きしないサブエージェントや、`--output-format stream-json` の出力も対象になる\n\n## 新機能\n\n- **Agent Plugins 1.1.0**: これまで未対応の版として拒否していたプラグインと `hooks.json` を読み込む。フックはローカルのセッションで動き、`--remote-agent` では動かない。仕様形式の `hooks.json` のエントリーは `/hooks` に表示されない\n- **メディアだけのプロンプト**: 画像などテキストの無いプロンプトを送信、表示できる。キューの行や `/rewind` では「(attached media)」と表示する\n- **Shift+Backspace**: Windows Terminal など Kitty キーボードプロトコルを使う端末で、プロンプトエディターでの後方削除と MCP の認証コードの入力に使える\n\n## 主な改善\n\n- **`read_file` のマルチモーダル対応**: ページ範囲、シートとセル範囲、時間範囲、フレームレート、解像度などを種類ごとに指定できる（`DocumentOptions`、`SpreadsheetOptions`、`VideoOptions`、`AudioOptions`、`ImageOptions`）。Claude、Gemini Enterprise、Vertex AI の従量課金など切り出しに対応しない経路では、ファイル全体をそのまま渡す\n- **ターミナル連携**: OSC 9;4 の進捗バーは tmux 内でも既定で有効になった（`AGY_CLI_OSC94=on` / `off` で上書き可能）。OSC 7501 の状態通知は、すべての状態で会話のタイトルを title フィールドに入れる\n- **プランの管理**: 個人アカウントでは `/upgrade` コマンド、`/usage` の PLAN の節、`/model` のプラン制限のあるモデルへの案内などから CLI 内でアップグレードできる\n- **セキュリティ**: 環境変数でプログラムや設定を切り替えるコマンド（Mercurial、Perforce、Python、Bazel など）は、前方一致の許可ルールではなくコマンド全体の承認を求める。プラグインや MCP の設定ファイルを許可されたルートの外へのシンボリックリンクから読まないようにし、OAuth のサインイン URL の検証も強めた\n- **その他**: Agent View を起動直後から使えるようにし、サブエージェントの表示や起動、会話一覧の速度を改善した。組み込みの run-workflow skill に、トークン数などで `run_workflow` のスクリプトを制限する `with_budget`、`tokens_used`、`BudgetExceeded` の説明を加えた\n\n## 注目の不具合修正\n\n- macOS で agy、`agy acp`、Antigravity のデスクトップアプリが同時に OAuth トークンを更新すると、他のセッションがサインアウトされていた問題\n- 既存の `settings.json` の読み込みが I/O や権限のエラーで失敗したとき、既定値で上書きしていた問題\n- `--add-dir` が相対パスと `~` で始まるパスを黙って無視していた問題\n- 印刷モード（`-p`）で、キャンセルやストリームのエラーの後にバックグラウンドのタスクが残り、親のシェルのパイプを開いたままにしていた問題",
+      "publishedAt": "2026-12-18"
+    },
+    {
+      "title": "GitHub Copilot CLI v1.0.129 をリリース、フォルダーへのアクセスをリポジトリ単位で保存可能に、MCP サンドボックス有効時は Computer Use を既定で無効化",
+      "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.129",
+      "source": "GitHub Releases",
+      "tag": "copilot",
+      "summary": "Copilot CLI v1.0.129 で、`/add-dir <dir> --save` によるフォルダーへのアクセスの保存と、信頼したワークスペースの `.copilot/skills/` と `.copilot/mcp-config.json` の読み込みに対応した。MCP のサンドボックスを有効にすると組み込みの Computer Use が既定で無効になるなど、権限とサンドボックスまわりの変更が多い。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>3</strong> 件</span><span>新機能 <strong>6</strong> 件</span><span>不具合修正 <strong>20</strong> 件</span></p>\n\n- `/add-dir <dir> --save` などで、同じリポジトリの今後のセッションにフォルダーへのアクセスを保存できる。保存したフォルダーは `/list-dirs` で確認し、`/remove-dir` で取り消す\n- 信頼したワークスペースで、`.copilot/skills/` のプロジェクトの skill と `.copilot/mcp-config.json` の MCP サーバーを読み込む\n- MCP のサンドボックスが有効な場合、組み込みの Computer Use を既定で無効にし、サンドボックス外で動かす `sandbox.computerUseBypass` を加えた\n\n<div class=\"note\"><strong>更新時の注意</strong> 非対話の実行では、<code>settings.json</code> の JSON が壊れていると黙って無視せずエラーで終了するようになった。MCP のサンドボックスを有効にしている環境で Computer Use を使う場合は <code>sandbox.computerUseBypass</code> の設定が必要になる。</div>\n\n## 破壊的変更\n\n- MCP のサンドボックスが有効な場合、組み込みの Computer Use は既定で無効になる。サンドボックス外での実行は `sandbox.computerUseBypass` で有効にする（管理設定と `/sandbox` ダイアログに対応）\n- 非対話の実行で `settings.json` の JSON が壊れていると、無視せずにエラーで終了する。対話の実行では対処方法を含むエラーと、不正な設定への警告を表示する\n- Copilot CLI に組み込まれた Node.js の信頼ストアから、eMudhra emSign Root CA - G1 のルート証明書を外した\n\n## 新機能\n\n- **フォルダーへのアクセスの保存**: `/add-dir <dir> --save` または対象となる権限の確認から保存し、`/list-dirs` と `/remove-dir` で管理する\n- **プロジェクトの skill と MCP**: 信頼したワークスペースで `.copilot/skills/` と `.copilot/mcp-config.json` を読み込む\n- **`sandbox.computerUseBypass`**: Computer Use をサンドボックス外で動かす設定\n- **`auth.redirectPath`**: リモート MCP サーバーの OAuth で、独自のコールバックパスを指定できる\n- **Assisted Permissions**: 企業の権限ルールに当たらない MCP や独自ツールの呼び出しをレビューできる。共有の CLI セッションでは、企業のポリシーの既定が ask の場合でも、対象のリクエストを確認無しで承認できる\n- **Copilot Fusion のフィードバック**: ティアを切り替えたときにフィードバックを求め、低評価の後に文章でのフィードバックを加えられる\n\n## 主な改善\n\n- Copilot Fusion は、選んだモデルがアカウントで使えない場合や、システムプロンプトとツール定義がモデルのコンテキストに収まらない場合に、失敗せず別のモデルに切り替える。タイムラインを折りたたんでいる間も進捗とツールの動作を表示する\n- サンドボックスがホストをブロックした場合、NuGet などのツールのプロキシ 403 だけを出さず、ブロックしたホスト名を示す\n- Linux と macOS で、サンドボックス内のプロセスがホストの SSH エージェントにアクセスできないようにし、独自の設定が無い場合は専用の一時ディレクトリを与える\n- PowerShell の引用や解析があいまいなコマンドは、読み取り専用として自動承認せず権限のレビューに回す\n\n## 注目の不具合修正\n\n- Figma の MCP で OAuth のサインインができなかった問題\n- アカウントを切り替えた後も、サンドボックスの設定と `--no-sandbox` の警告が前のアカウントのポリシーを反映していた問題\n- MCP の設定がアイドル状態の名前付きパイプやデバイスファイルを指していると、CLI が固まるかメモリ不足になっていた問題\n- DeepSeek などの Anthropic 互換の BYOK プロバイダーで思考を有効にすると、バックグラウンドのシェルコマンドの終了で始まるターンが `400` エラーで失敗していた問題",
+      "publishedAt": "2026-12-19"
+    },
+    {
+      "title": "GitHub Copilot で Gemini Helium が一般提供に、VS Code や Copilot CLI など各環境で選択可能に",
+      "url": "https://github.blog/changelog/2026-12-18-gemini-helium-in-github-copilot/",
+      "source": "GitHub Changelog",
+      "tag": "copilot",
+      "summary": "Google の Gemini Helium が GitHub Copilot で一般提供になった。ツール呼び出しを重ねて作業を進めるエージェント型のコーディング向けとされ、使用量ベースの課金で提供される。",
+      "detail": "- 想定する用途は、一連のツール呼び出しで作業を進めるエージェント型のコーディング\n- 使用量ベースの課金で、プロバイダーの定価で請求される。プレミアムリクエストを使う年額契約では利用できない\n- 段階的に展開される\n\n## 対象プランと利用できる場所\n\nCopilot Pro、Copilot Pro+、Copilot Max、Copilot Business、Copilot Enterprise の使用量ベース課金のプランで使える。モデルピッカーで選べるのは、Visual Studio Code、Visual Studio、Copilot CLI、Copilot cloud agent、GitHub Copilot アプリ、github.com、iOS と Android の GitHub Mobile、JetBrains IDE、Xcode、Eclipse、Copilot SDK。\n\n## 管理者の設定\n\nCopilot Business と Copilot Enterprise では、管理者が Copilot のポリシー設定でアクセスを管理する。新しいモデルを既定で有効にする設定のもとでは、管理者が全体の既定を切っているか、このモデルを明示的に無効にしていない限り、自動で有効になる。",
+      "image": "https://blog.github.com/media/changelog/gemini-helium-in-github-copilot/social.png",
+      "publishedAt": "2026-12-19"
+    },
+    {
+      "title": "GitHub Copilot で Kimi K3 と MAI-Code-1.1-Flash の提供を終了",
+      "url": "https://github.blog/changelog/2026-12-18-github-copilot-models-deprecated-on-december-18-2026/",
+      "source": "GitHub Changelog",
+      "tag": "copilot",
+      "summary": "GitHub は12月18日、Copilot Chat、インライン編集、ask と agent のモード、コード補完を含むすべての Copilot の機能で、Kimi K3 と MAI-Code-1.1-Flash の提供を終了した。代わりに Kimi K3.1 Pro と MAI Code 2 Flash を勧めている。",
+      "detail": "- 対象: Kimi K3（代替は Kimi K3.1 Pro）、MAI-Code-1.1-Flash（代替は MAI Code 2 Flash）\n- 提供終了は11月13日と11月17日に告知されており、Kimi K3 の日付は後に12月18日に変更されていた\n- Copilot Business と Copilot Enterprise では、管理者が代替モデルをモデルのポリシーで有効にする必要がある場合がある\n\n## 必要な対応\n\n利用者はワークフローや連携の設定を、サポートされているモデルに切り替える必要がある。管理者は Copilot の設定で代替モデルのポリシーが有効になっているかを確認でき、有効にすると VS Code と github.com の Copilot Chat のモデル選択に表示される。提供を終了したモデルを削除する操作は必要ない。",
+      "image": "https://blog.github.com/changelog-social/deprecations.jpg",
+      "publishedAt": "2026-12-19"
+    },
+    {
+      "title": "GitHub Mobile の Copilot に独立したポリシーが一般提供、github.com とは別に無効化可能に",
+      "url": "https://github.blog/changelog/2026-12-18-standalone-policy-for-copilot-in-github-mobile-ga/",
+      "source": "GitHub Changelog",
+      "tag": "copilot",
+      "summary": "企業の設定で、GitHub Mobile で Copilot を使えるかどうかを github.com とは別に制御できるポリシーが一般提供になった。これまでは Copilot in the cloud のポリシーが両方をまとめて管理していた。",
+      "detail": "- モバイルの設定は Copilot in the cloud のポリシーの下位ポリシーとして置かれる\n- github.com では Copilot を使えるようにしたまま、モバイルアプリだけで無効にできる\n- 無効にしない限り、親のポリシーの値を引き継ぐ\n\nCopilot Business または Copilot Enterprise を管理している場合は、企業の AI controls でモバイルの設定を確認する。",
+      "image": "https://blog.github.com/media/changelog/standalone-policy-for-copilot-in-github-mobile-ga/header.jpg",
+      "publishedAt": "2026-12-18"
+    },
+    {
+      "title": "Copilot の使用状況メトリクスで VS Code のエージェントの編集が二重に数えられていた問題を修正、アプリのバージョンも取得可能に",
+      "url": "https://github.blog/changelog/2026-12-17-corrected-vs-code-agent-counts-in-copilot-usage-metrics/",
+      "source": "GitHub Changelog",
+      "tag": "copilot",
+      "summary": "GitHub は、Copilot の使用状況メトリクスで VS Code のエージェントによる編集が二重に数えられていた不具合を修正した。2026年12月11日分のレポートから正しく集計される。あわせて、ユーザーごとのレポートで Copilot アプリの最新バージョンを取得できるようになった。",
+      "detail": "- VS Code のエージェントの編集が `agent_edit` と `chat_panel_agent_mode` の両方で数えられ、一部はプロンプトとしても数えられていた\n- 2026年12月11日分のレポートから、編集は `agent_edit` で1回だけ数える\n- 請求には影響しない。2026年9月中旬から12月10日までの過去のレポートは修正されない\n\n## 二重計上の原因と数値の変化\n\n2026年9月中旬に VS Code が agent mode を Copilot SDK に移した後、エージェントの編集が SDK と従来の編集テレメトリーの両方から報告され、両方が集計されていた。今後は JetBrains IDE や Visual Studio と同じく、SDK からの報告だけを数える。\n\nこの修正で、`chat_panel_agent_mode` の `loc_added_sum`、`loc_deleted_sum`、`user_initiated_interaction_count` は減り、`agent_edit` の行数はほぼ変わらない。全体の合計は3つとも減る。過去の日の数値が期間から外れるまでは、28日間のレポートや週と月の合計に、修正前と修正後の数値が混在する。\n\n## アプリのバージョンの取得\n\n別の更新で、ユーザーごとの使用状況レポートに `totals_by_copilot_app.last_known_app_version` が加わった。その日に確認された最新の Copilot アプリのバージョンを、`app_version` と UTC の `sampled_at` で返す。企業と組織の1日のレポートと、28日間のレポートの日ごとの記録が対象で、集計レポートには含まれない。その日にバージョンが確認されなかったユーザーでは null または省略になり、過去の分は補完されない。",
+      "image": "https://blog.github.com/changelog-social/improvements.jpg",
+      "publishedAt": "2026-12-18"
+    },
+    {
+      "title": "OpenCode v2.6.4 をリリース、Desktop にセッションのサイドバーが復活、Web が Safari と Firefox に対応",
+      "url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.4",
+      "source": "GitHub Releases",
+      "tag": "opencode",
+      "summary": "OpenCode v2.6.4 で、Desktop にセッションのサイドバーが戻り、上部のタブとサイドバーを選べるようになった。OpenCode Web は Safari と iOS 17.4 以降、Firefox 112 以降、Chrome と Edge 114 以降に対応し、実験的な GUI プラグイン SDK も大きく拡張された。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>1</strong> 件</span><span>新機能 <strong>10</strong> 件</span><span>不具合修正 <strong>54</strong> 件</span></p>\n\n- Desktop にセッションのサイドバーが戻り、Settings → Preferences → Navigation で上部の Tabs と Sidebar を選べる\n- OpenCode Web が Safari と iOS 17.4 以降、Firefox 112 以降、Chrome と Edge 114 以降で動くようになった\n- 実験的な Desktop の GUI プラグイン SDK に、ビルド不要の TypeScript と JSX、新しいスロットとメニュー、`ui.canvas` や `ui.chart` などの UI ノードが加わった\n\n<div class=\"note\"><strong>更新時の注意</strong> Archive は Hide に置き換わり、自動アーカイブと Settings の行操作の選択画面は削除された。保存済みの Archive の行操作は Hide に移行される。</div>\n\n## 破壊的変更\n\n- タブとサイドバーのメニューなどの Archive を、期間（1時間、4時間、1日、1週間、返信まで、無期限）を選べる Hide に置き換えた。自動アーカイブと Settings の行操作の選択画面は削除され、リネームのダイアログの Regenerate title は Auto になった\n\n## 新機能\n\n- **セッションのサイドバー**: List options のメニューから、手動の並び（プロジェクトでのグループ化が可能）と、新しい順の並び（Unread、Running、Recent の状態でのグループ化が可能）を切り替える。全ウィンドウで共有するセクションも作れる\n- **OpenCode Web のブラウザ対応**: 非同期の WebAssembly を使い、Safari、Firefox、Chrome、Edge の上記の版に対応した。非対応のブラウザへの案内は62のロケールに翻訳された\n- **統合されたモデルピッカー**: Favorites、Recent、モデルカタログをまとめたピッカーが既定になった。実験的な Model favorites の切り替えは削除され、保存したお気に入りと順番は残る\n- **GUI プラグイン SDK**: ビルド不要の `.js`、`.jsx`、`.ts`、`.tsx` のエントリーポイント、`composer.toolbar` や `titlebar.end` などのスロット、`ui.canvas`、`ui.chart`、`ui.shader` など9つの UI ノード、プラグイン間のレジストリ、64 MiB に制限されたストレージなどが加わった\n- **Automations の Edit**: 名前、スケジュール、プロンプト、終了日を編集できる\n- **Settings → Browser → Open links in**: クリックしたリンクを開く場所を選ぶ設定が戻った\n- **セッションの JSON の書き出し**: Context ペインから `session.export` で書き出せる\n- **GitHub Copilot の画像モデル**: 画像生成と、対応するモデルでは画像の編集に使える\n- **文字起こしのエンドポイント**: 実験的な `POST /api/experimental/generate/transcription` が、音声に対応したチャットモデルなどに対応した\n\n## 主な改善\n\n- ツールの長い出力を、先頭と末尾を残して中央から切り詰めるのが既定になった\n- パイプで実行するシェルコマンドに、`TERM=dumb`、`NO_COLOR=1`、`GIT_TERMINAL_PROMPT=0` などの非対話向けの環境変数を既定で設定する\n- HTTP サーバーの keep-alive のタイムアウトを5秒から60秒に延ばし、`/api/event` のストリームの gzip 圧縮や、JSON のカタログ応答の `ETag` と `304 Not Modified` に対応した\n- Desktop の起動、タブの切り替え、ストリーミング、ローカルストレージ、検索などの処理を高速化した\n\n## 注目の不具合修正\n\n- OpenCode Web を再読み込みすると、開いているセッションの未送信の下書きが失われるか上書きされていた問題\n- リバースプロキシや SSO のセッションが切れると、OpenCode Web が Connect to a server の画面から進めなくなっていた問題\n- `Escape` で実行を中断したとき、キューに入れたメッセージがコンポーザーに戻されていた問題\n- 一部の構文ハイライト（`imba` と `marko`）で処理が止まる問題",
+      "publishedAt": "2026-12-18"
+    }
+  ]
+}

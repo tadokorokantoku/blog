@@ -1,0 +1,43 @@
+{
+  "category": "ade",
+  "collectedAt": "2026-12-19T08:32",
+  "items": [
+    {
+      "title": "v1.4.314: Orca、大きなプロジェクトで新しいワークスペースを最大22倍速く作成、バックグラウンドでのコンテキスト圧縮とスマートフォンアプリの新しい Home を追加",
+      "url": "https://github.com/stablyai/orca/releases/tag/v1.4.314",
+      "source": "GitHub Releases",
+      "tag": "orca",
+      "summary": "Orca v1.4.314 で、大きなプロジェクトの新しいワークスペースが最大22倍速く用意され、ディスク使用量も約95%減った。エージェントの作業中にコンテキストの要約を用意するバックグラウンド圧縮と、スマートフォンアプリの新しい Home も加わった。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>7</strong> 件</span><span>不具合修正 <strong>234</strong> 件</span></p>\n\n- 大きなプロジェクトの新しいワークスペースが最大22倍速く用意され、Mac と Linux の Btrfs または XFS ではディスク使用量が約95%減る\n- Settings > Chat の Background compaction を有効にすると、Codex、Claude、Pi、OpenCode 2.3.1 以降の作業中にコンテキストの要約を用意する\n- スマートフォンアプリに新しい Home と作り直した Activity が加わり、使用量の上限に達したときにチャットから Claude や Codex のアカウントを切り替えられる\n\n<div class=\"note\"><strong>更新時の注意</strong> スマートフォンアプリの新機能は、モバイルアプリの更新が必要で、無線では配信されない。Android は新しい APK を取得すれば使え、App Store と Google Play の更新は審査待ちのため届くまで1〜2日かかる場合がある。</div>\n\n## 新機能\n\n- **ワークスペースの高速化**: 大きなプロジェクトで新しいワークスペースが最大22倍速く用意され、Mac と Linux の Btrfs または XFS ではディスク使用量が約95%減る。ワークスペースの切り替えも速くなった\n- **バックグラウンドでの圧縮**: Settings > Chat の Background compaction で、Codex、Claude、Pi、OpenCode 2.3.1 以降の作業中にコンテキストの要約を用意し、長いチャットで要約を待たずに続けられる\n- **スマートフォンアプリの新しい Home**: ペアリングした全コンピューターのセッションとワークスペースを一覧し、Feed から検索し、よく使うタブをピン留めできる。Activity は作り直され、Unread のフィルターが加わった。使用量の上限に達したときは、チャットから Claude や Codex のアカウントを切り替えられ、Auto-continue のスイッチもある\n- **チャットの操作**: メッセージ欄が空の状態で Cmd/Ctrl+Enter を押すと、キューの最初のメッセージを送る。音声入力のボタンにショートカットが表示される\n- **Telegram と Feishu/Lark**: Feishu/Lark は最終回答を新しいメッセージとして送って通知が届くようにし、月間の API の割り当てを使い切ったときは待機する。使用量の上限の通知にはモデル名が入る\n- **Keep the screen on**: Keep computer awake の下に、エージェントの作業中に画面を点けたままにするスイッチが加わった\n- **サインインのリンク**: Settings > AI Provider Accounts の Copy sign-in link で、Codex、Claude、Google へのサインインを別のブラウザのプロファイルで完了できる。Antigravity のサインインでは、Google アカウントの確認を Orca 内で案内する",
+      "publishedAt": "2026-12-18"
+    },
+    {
+      "title": "Devin、組織のロールを複数割り当て可能に、MCP サーバーへの Devin の識別ヘッダー送信と GitLab のデプロイでの Automations 起動に対応",
+      "url": "https://docs.devin.ai/release-notes/overview",
+      "source": "Devin Release Notes",
+      "tag": "devin",
+      "summary": "Devin で、組織と企業の管理者がメンバーや IdP のグループに組織レベルのロールを複数割り当てられるようになった。HTTP と SSE の MCP サーバーに Devin のセッション ID などのヘッダーを送る設定と、GitLab のデプロイの Webhook で Automations を起動するトリガーも加わった。",
+      "detail": "- メンバーと IdP のグループに組織レベルのロールを複数割り当て、権限を組み合わせられる\n- HTTP と SSE の MCP サーバーへのリクエストに、`X-Devin-Session-Id`、`X-Devin-Bot-Id`、`X-Devin-Automation-Id` を付けられる\n- GitLab のデプロイの Webhook イベントで Automations を起動できる\n\n## 新機能\n\n- **複数のロール**: 組織と企業の管理者は、Members と Groups の設定から、個々のメンバーと IdP のグループに組織レベルのロールを複数割り当てられる\n- **Devin の識別ヘッダー**: HTTP と SSE の MCP サーバーのインストールで Send Devin identity headers を有効にすると、送信する MCP のリクエストに `X-Devin-Session-Id`、`X-Devin-Bot-Id`、`X-Devin-Automation-Id` が付き、ゲートウェイでの記録や帰属の確認に使える。既定では無効\n- **GitLab のデプロイのトリガー**: デプロイの状態、環境、環境の階層、git の ref で絞り込んで Automations を起動できる。Automations の画面、v3 API、Terraform プロバイダーで使える\n- **OAuth のリダイレクト URI の表示**: MCP の接続の設定中に OAuth プロバイダーが Devin のリダイレクト URI を拒否した場合、許可リストに加えるべき URI をエラーに表示し、コピーのボタンを付ける",
+      "publishedAt": "2026-12-17"
+    },
+    {
+      "title": "release/2026-12-18: Threadbear、デスクトップで .patch や .diff を開いて検索可能に、Slack の接続をエージェントが案内",
+      "url": "https://threadbear.mikecann.app/changelog",
+      "source": "Threadbear Changelog",
+      "tag": "threadbear",
+      "summary": "Threadbear の2026年12月18日のリリースで、デスクトップで `.patch` や `.diff` のファイルを開いてファイルごとの変更を確認し、検索できるようになった。Settings の Connectors では、エージェントが Slack アプリの作成を案内する機能が加わった。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>2</strong> 件</span><span>不具合修正 <strong>5</strong> 件</span></p>\n\n- デスクトップで `.patch` や `.diff` のファイルを開き、ファイルごとの変更を確認できる。Mac では折りたたんだファイルも ⌘F で検索できる\n- Settings › Connectors の Slack の横にある Set up with an agent から、エージェントが使う Slack アプリの作成をスレッドで案内する\n\n## 新機能\n\n- **パッチの表示と検索**: ファイル名をクリックすると折りたたまれ、Mac では ⌘F で折りたたんだファイルも検索できる\n- **エージェントによる Slack の設定**: エージェントが公開チャンネルを検索し下書きを保存するのに必要な Slack アプリを、スレッドの案内に沿って作成できる\n\n## 変更\n\n- **Done のカード**: デスクトップで、フォローアップの中のプルリクエスト、スレッド、Notion のリンクを、行にチェックを付けずに開ける。各プルリクエストは Still open の下に1回だけ表示される\n- **返信の画像**: デスクトップで返信に単独で入った画像に枠が付き、クリックで拡大、Escape で戻る\n- **iPhone の Inbox**: 検索欄は上部に残り、Settings、Projects、New thread は下部のバーにまとまり、検索中は隠れる",
+      "publishedAt": "2026-12-18"
+    },
+    {
+      "title": "v0.13.0: Capy、Captain が作業をクラウドのスレッドに分けて並列に進める /swarm と目標を設定する /goal を追加、デザインを刷新",
+      "url": "https://capy.ai/changelog/0.13.0",
+      "source": "Capy Changelog",
+      "tag": "capy",
+      "summary": "Capy 0.13.0 で、Captain が作業をクラウドのマシン上のクルーのスレッドに分けて段階的に進める `/swarm` と、指標や成果の目標を与えて進捗を報告させる `/goal` が加わった。デザインシステムの刷新、チャットと差分とターミナル共通の検索バー、貼り付けた API キーの保存なども含まれる。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>6</strong> 件</span><span>不具合修正 <strong>3</strong> 件</span></p>\n\n- `/swarm` で、Captain が作業をクラウドのマシン上のクルーのスレッドに分け、段階的に並列で進める\n- `/goal` で、Captain に指標の目標か成果の目標を与え、作業中の進捗を報告させる\n- チャット、差分、ターミナルで共通の Find バーを使え、コンポーザーに貼り付けた API キーなどを暗号化した変数として保存できる\n\n## 新機能\n\n- **Swarm**: 指標を改善し続ける作業、大量の入力の処理、コードベースの複数部分にまたがる構築などを、クルーのスレッドに分けて実行する。多くのスレッドが同時に終わった場合、Captain はまとめて1回だけ起動する。計測した例では15件の完了で1回の起動になり、Capy の組織全体で Captain のターンは38%減った\n- **Captain の目標**: Captain は費用をかける前に目標を提案し、承認カードに目標、予算、見積もり、クルーの規模、モデル、各段階で使う証拠を示す。承認するまで何も始まらない。目標はチャットの横のタブに表示され、現在の値、各部分の進捗、時系列のグラフ、使った予算を確認できる\n- **Find バー**: Mac では ⌘F、Windows と Linux では Ctrl+F で、開いているペインを検索し、チャットでは Match case を使える\n- **貼り付けたシークレットの保存**: Store for this thread でそのスレッドの、Store for this project でプロジェクトの暗号化された変数として保存する\n- **デスクトップアプリ**: macOS のメニューバーに、対応が必要なスレッドと未読のスレッドを一覧する。Reveal in Finder と Show in Explorer で、ペアリングしたコンピューターのローカルファイルを開ける\n- **その他**: `GET /api/v1/usage/balance` で組織、クレジットメーター、含まれる割り当てを返す。Automations の Webhook request トリガーで AI triage を Off にすると、フィルターだけで起動できる\n\n## Swarm による検証の結果\n\nCapy は、325のオープンソースのリポジトリを対象に3週間のセキュリティ監査を swarm で実行した。8,121台のクラウドマシンで104,397回のエージェントの実行を行い、1,179億トークンを使った（プロンプトキャッシュのヒット率は96.95%）。動作する概念実証付きの脆弱性を890件見つけ、メンテナーが判断した指摘の94.6%が実際のバグと確認された。\n\n## 主な改善\n\n- 本番ビルドの Web アプリが起動時に読み込む圧縮済み JavaScript は36.7%減った。ストリーミングの返信の描画は約2倍速くなった\n- 15,258本のブランチがあるリポジトリで、ブランチのメニューが最大22秒から約44 ms で開くようになった\n- Review の Settings はリポジトリの読み込みが p95 で 2,486 ms から 97 ms になった\n- ゼロデータ保持の5つのオープンウェイトモデルで Fast と Ultrafast のモードが使え、DeepSeek V4.1 Flash 1214 が加わった\n- Capy Drive は、一括削除の前の版を30日間（組織の履歴の保持期間がより長い場合はその期間）保持する",
+      "image": "https://capy.ai/changelog/0.13.0/opengraph-image-1l1wb8?ba5d0a772a78eb9a",
+      "publishedAt": "2026-12-18"
+    }
+  ]
+}

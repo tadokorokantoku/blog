@@ -1,0 +1,96 @@
+{
+  "category": "githubtrend",
+  "collectedAt": "2026-12-19T08:32",
+  "items": [
+    {
+      "title": "mattpocock/skills",
+      "url": "https://github.com/mattpocock/skills",
+      "source": "GitHub, Shell",
+      "summary": "Matt Pocock が日常の開発で使っているエージェント用スキル集（MIT ライセンス）。プロセス全体を管理する手法とは異なり、小さく改変しやすく組み合わせて使えるスキルとして作られており、モデルを問わず利用できる。Claude Code や Codex ではプラグインとして、skills.sh 経由では編集可能なファイルとしてプロジェクトに導入できる。",
+      "image": "https://opengraph.githubassets.com/1/mattpocock/skills",
+      "rank": 1,
+      "stars": 1242
+    },
+    {
+      "title": "Leonxlnx/cinetic",
+      "url": "https://github.com/Leonxlnx/cinetic",
+      "source": "GitHub, TypeScript",
+      "summary": "コーディングエージェントに指示してローンチ動画やモーションデザインを作るための skill（MIT ライセンス）。v3 の Cinetic Studio は、ブリーフをもとに台本作成、アートワークのアニメーション、音楽に合わせた編集、書き出しの確認までをエージェントに行わせ、完成した動画と編集用のコードを出力する。`npx skills add` のほか、Codex と Claude Code のプラグインとしても導入できる。",
+      "image": "https://opengraph.githubassets.com/1/Leonxlnx/cinetic",
+      "rank": 2,
+      "stars": 768
+    },
+    {
+      "title": "openai/plugins",
+      "url": "https://github.com/openai/plugins",
+      "source": "GitHub, JavaScript",
+      "summary": "OpenAI が公開する、Codex 向けプラグインの例を集めたリポジトリ。各プラグインは `plugins/<name>/` に `.codex-plugin/plugin.json` のマニフェストを置き、skill、MCP、エージェント、コマンド、フックなどを同梱できる。Figma、Notion、iOS / macOS アプリ開発、Web アプリ開発、Expo、Netlify、Remotion、Google Slides などのプラグインが含まれる。",
+      "image": "https://opengraph.githubassets.com/1/openai/plugins",
+      "rank": 3,
+      "stars": 1117
+    },
+    {
+      "title": "php/php-src",
+      "url": "https://github.com/php/php-src",
+      "source": "GitHub, C",
+      "summary": "Web 開発でよく使われる汎用スクリプト言語 PHP のインタプリタのソースコード（BSD-3-Clause）。README には Windows、Ubuntu、Fedora、macOS 向けのビルド手順と、テストの実行方法がまとめられている。",
+      "image": "https://opengraph.githubassets.com/1/php/php-src",
+      "rank": 4,
+      "stars": 41
+    },
+    {
+      "title": "google-gemini/gemini-skills",
+      "url": "https://github.com/google-gemini/gemini-skills",
+      "source": "GitHub, Python",
+      "summary": "Gemini API と SDK を使ったアプリ開発向けのエージェント用スキル集（Apache 2.0）。Interactions API や関数呼び出し、構造化出力、画像・音楽・音声の生成などを扱う `gemini-api-dev`、シェルから API を呼ぶ `gemini-api-cli`、埋め込みと File Search で RAG を組む `gemini-embeddings-rag` などを収録する。README によると、スキルを加えるとベストプラクティスに沿った正しい API コードを生成できる割合が Gemini 3 Flash で 87%、Gemini 3.1 Pro で 96% になった。",
+      "image": "https://opengraph.githubassets.com/1/google-gemini/gemini-skills",
+      "rank": 5,
+      "stars": 711
+    },
+    {
+      "title": "commaai/openpilot",
+      "url": "https://github.com/commaai/openpilot",
+      "source": "GitHub, Python",
+      "summary": "comma.ai が開発する、ロボティクス向けのオペレーティングシステム（MIT ライセンス）。現在は 325 車種以上の運転支援システムを置き換えて機能を拡張する用途で使われ、車載デバイスの comma four と車種ごとのハーネスを使って導入する。",
+      "image": "https://opengraph.githubassets.com/1/commaai/openpilot",
+      "rank": 6,
+      "stars": 715
+    },
+    {
+      "title": "shanraisshan/claude-code-best-practice",
+      "url": "https://github.com/shanraisshan/claude-code-best-practice",
+      "source": "GitHub, HTML",
+      "summary": "Claude Code の機能と使い方のベストプラクティスをまとめたリポジトリ（MIT ライセンス）。ワークフロー、フック、MCP サーバー、プラグイン、設定、メモリ、ステータスラインなどの機能ごとに公式ドキュメントへのリンクと実装例を並べ、Ultrareview、Auto Mode、Fast Mode、Advisor などの新しい機能も一覧にしている。",
+      "image": "https://opengraph.githubassets.com/1/shanraisshan/claude-code-best-practice",
+      "rank": 7,
+      "stars": 1179
+    },
+    {
+      "title": "obra/superpowers",
+      "url": "https://github.com/obra/superpowers",
+      "source": "GitHub, Shell",
+      "summary": "組み合わせ可能なスキル群と初期指示で構成された、コーディングエージェント向けのソフトウェア開発手法（MIT ライセンス）。エージェントがまず要件を聞き出して仕様をまとめ、承認後に TDD、YAGNI、DRY を重視した実装計画を立て、サブエージェントに各タスクを実行・レビューさせる流れを自動で進める。Claude Code、Codex、Cursor、Gemini CLI、GitHub Copilot CLI など多数のエージェントに対応する。",
+      "image": "https://opengraph.githubassets.com/1/obra/superpowers",
+      "rank": 8,
+      "stars": 715
+    },
+    {
+      "title": "unitycatalog/unitycatalog",
+      "url": "https://github.com/unitycatalog/unitycatalog",
+      "source": "GitHub, Java",
+      "summary": "データと AI 資産を一元管理するオープンソースのカタログ（Apache 2.0）。表形式データ、非構造化データ、エージェント、MCP などを1つのインターフェースで管理・監査でき、Delta Lake、Apache Iceberg、Parquet など複数の形式と計算エンジンに対応する。AI エージェント向けの文脈層 Unity Ontology を 1.0 で導入する予定としている。LF AI & Data Foundation のプロジェクト。",
+      "image": "https://opengraph.githubassets.com/1/unitycatalog/unitycatalog",
+      "rank": 9,
+      "stars": 112
+    },
+    {
+      "title": "fastrepl/anarlog",
+      "url": "https://github.com/fastrepl/anarlog",
+      "source": "GitHub, Rust",
+      "summary": "会議のメモを取るローカルファーストのオープンソース AI ノートアプリ（MIT ライセンス）。会議にボットを参加させず端末の音声を聞き取り、文字起こしを端末上で行え、メモはローカルの SQLite に保存する。Granola の代替を掲げ、macOS 版のほか、Windows と Linux 版をベータで提供する。",
+      "image": "https://opengraph.githubassets.com/1/fastrepl/anarlog",
+      "rank": 10,
+      "stars": 16
+    }
+  ]
+}
