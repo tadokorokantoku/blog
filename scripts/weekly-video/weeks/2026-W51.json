@@ -1,0 +1,179 @@
+{
+  "readings": {
+    "inok.dev": "イノック ドット デブ",
+    "Skydive": "スカイダイブ",
+    "Codex": "コーデックス",
+    "Copilot": "コパイロット",
+    "Agent Merge": "エージェント マージ",
+    "Artifacts": "アーティファクツ",
+    "Mac": "マック",
+    "deny": "ディナイ",
+    "MCP": "エムシーピー",
+    "Plus": "プラス",
+    "Pro": "プロ",
+    "Business": "ビジネス",
+    "ADE": "エーディーイー"
+  },
+  "teaser": [
+    "Claude Code の推奨が設定中心に",
+    "OpenAI が Mac を操作する Skydive を公開",
+    "Copilot のエージェントが PR まで面倒を見る"
+  ],
+  "scenes": [
+    {
+      "id": "scene_01_intro",
+      "type": "intro",
+      "badge": "WEEKLY AI DIGEST",
+      "title": "週刊 AI ニュースまとめ",
+      "subtitle": "{week} ({period})",
+      "narration": "{year}年第{weekNo}週のAIニュースダイジェストです。",
+      "subtitles": [
+        "{year}年 第{weekNo}週 AIニュースまとめ"
+      ]
+    },
+    {
+      "id": "scene_02_numbers",
+      "type": "stats",
+      "badge": "DATA OVERVIEW",
+      "title": "今週の数字まとめ",
+      "caption": "{periodLong}の収集データ概要",
+      "stats": [
+        {
+          "category": "coding-agent",
+          "label": "Coding Agent",
+          "unit": "件",
+          "desc": "エージェント新機能・運用"
+        },
+        {
+          "category": "ade",
+          "label": "ADE (開発環境)",
+          "unit": "件",
+          "desc": "開発連携ツール"
+        },
+        {
+          "category": "githubtrend",
+          "label": "GitHub トレンド",
+          "unit": "リポ",
+          "desc": "ランク入りリポジトリ数"
+        },
+        {
+          "category": "xtrend",
+          "label": "X トレンド",
+          "unit": "件",
+          "desc": "注目の技術トピック"
+        }
+      ],
+      "narration": "今週はCoding Agent{coding-agent}件、GitHubトレンドは{githubtrend}リポジトリでした。",
+      "subtitles": [
+        "Coding Agent {coding-agent}件、GitHubトレンド {githubtrend}リポジトリ"
+      ],
+      "note": "ℹ️ 件数は公開日がこの週に入る記事の数。GitHubトレンドは週内にランク入りしたリポジトリ数"
+    },
+    {
+      "id": "scene_03_topic_claude",
+      "type": "topic_deepdive",
+      "category": "Coding Agent",
+      "badge": "TOPIC 1",
+      "title": "Claude Code のベストプラクティスが設定中心に",
+      "cards": [
+        {
+          "step": "何が起きたか",
+          "heading": "推奨の手順を改訂",
+          "detail": "指示の書き方より、auto mode、deny ルール、サンドボックス、フックと CI による検証を中心に。"
+        },
+        {
+          "step": "なぜ大事か",
+          "heading": "長時間・並行で動かす前提に",
+          "detail": "同じ週の 2.1.347〜2.1.352 でも、危険な rm の拒否や MCP ツールの引数単位の deny / ask ルールが入った。"
+        },
+        {
+          "step": "次に何を見ておくか",
+          "heading": "破壊的変更への追従",
+          "detail": "CLAUDE_CONFIG_DIR を設定すると ~/.claude の指示を読まなくなるなど、破壊的変更が続いた。"
+        }
+      ],
+      "narration": "Anthropicは、Claude Codeのベストプラクティスを書き直しました。指示の書き方より、権限やサンドボックス、フックとCIによる検証の設定を中心に据えた内容です。同じ週の2.1.347から2.1.352でも、危険なrmの拒否や、MCPツールの細かいdenyルールが入り、長時間、並行で任せる前提が進んでいるのが大事な点です。設定フォルダまわりなど破壊的変更も続いたので、手元の設定への影響に注目です。",
+      "subtitles": [
+        "【何が起きたか】Claude Code のベストプラクティスを書き直し",
+        "指示の書き方より、権限・サンドボックス・検証の設定が中心に",
+        "【なぜ大事か】2.1.347〜2.1.352 でも安全側の設定が増え、長時間・並行で任せる前提へ",
+        "【次に注目】CLAUDE_CONFIG_DIR など破壊的変更の影響"
+      ]
+    },
+    {
+      "id": "scene_04_topic_openai",
+      "type": "topic_deepdive",
+      "category": "Coding Agent",
+      "badge": "TOPIC 2",
+      "title": "OpenAI が Mac を操作する Skydive を公開",
+      "cards": [
+        {
+          "step": "何が起きたか",
+          "heading": "声や文字で Mac を操作",
+          "detail": "ChatGPT の macOS アプリで公開。既存のコンピューター操作より反応が17〜26倍速いとしている。"
+        },
+        {
+          "step": "なぜ大事か",
+          "heading": "ChatGPT と Codex の枠が1つに",
+          "detail": "Chat と Work が統合され、Plus、Pro、Business で使用量の枠を共有。Skydive もその枠から消費する。"
+        },
+        {
+          "step": "次に何を見ておくか",
+          "heading": "対象地域と Windows への広がり",
+          "detail": "まず Pro と Business Premium に順次提供。欧州などの Pro と Windows は今後の予定。"
+        }
+      ],
+      "narration": "OpenAIは、声や文字でMacを操作するSkydiveを、ChatGPTのmacOSアプリで公開しました。反応は既存のコンピューター操作より17から26倍速いとしています。同じ週にChatGPTとCodexの使用量の枠が共有になり、チャットもコーディングもPC操作も1つの契約で回す形になったのが大事な点です。欧州やWindowsへの提供がいつ広がるかに注目です。",
+      "subtitles": [
+        "【何が起きたか】声や文字で Mac を操作する Skydive を公開",
+        "反応は既存のコンピューター操作より17〜26倍速い（OpenAI 発表）",
+        "【なぜ大事か】ChatGPT と Codex の使用量の枠が共有に",
+        "【次に注目】欧州や Windows への提供の広がり"
+      ]
+    },
+    {
+      "id": "scene_05_topic_copilot",
+      "type": "topic_deepdive",
+      "category": "Coding Agent",
+      "badge": "TOPIC 3",
+      "title": "Copilot のエージェントが PR まで面倒を見る",
+      "cards": [
+        {
+          "step": "何が起きたか",
+          "heading": "クラウドでコンピューター操作",
+          "detail": "Copilot のクラウドセッションがアプリの実行やテストを手元の環境なしで担う。"
+        },
+        {
+          "step": "なぜ大事か",
+          "heading": "PR のレビュー対応まで自動に",
+          "detail": "PR に Artifacts タブ（プレビュー）が付き、Agent Merge はレビュー指摘やアラートに自動で対応。"
+        },
+        {
+          "step": "次に何を見ておくか",
+          "heading": "code review の価格と広がり",
+          "detail": "Adaptive の自動レビューは12月31日まで30%引き。Xcode での一般提供や dotfiles 同期も。"
+        }
+      ],
+      "narration": "GitHubは、Copilotのクラウドセッションでコンピューター操作を使えるようにし、アプリの実行やテストを手元の環境なしで任せられるようにしました。プルリクエストには結果を添付するArtifactsタブが付き、Agent Mergeはレビュー指摘に自動で対応します。書くところからマージ前の手直しまで、エージェントに通しで任せる形になってきたのが大事な点です。12月31日まで30%引きのcode reviewが、どこまで使われるかに注目です。",
+      "subtitles": [
+        "【何が起きたか】Copilot のクラウドセッションがコンピューター操作に対応",
+        "PR に Artifacts タブ、Agent Merge はレビュー指摘に自動対応",
+        "【なぜ大事か】書くところからマージ前の手直しまで、エージェントに通しで",
+        "【次に注目】12月31日まで30%引きの code review の広がり"
+      ]
+    },
+    {
+      "id": "scene_06_outro",
+      "type": "outro",
+      "badge": "WEEKLY DIGEST",
+      "title": "今週のまとめ",
+      "subtitle": "各記事の詳細・リンクはブログで公開中",
+      "site": "inok.dev/news/weekly/{week}/",
+      "narration": "以上、今週の注目トピックでした。詳細はブログ inok.dev をご覧ください。",
+      "subtitles": [
+        "以上、今週の注目トピックでした",
+        "詳細はブログ inok.dev/news/weekly/ をチェック！"
+      ]
+    }
+  ]
+}
