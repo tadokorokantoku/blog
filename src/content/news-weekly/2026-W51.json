@@ -1,0 +1,47 @@
+{
+  "week": "2026-W51",
+  "highlights": [
+    "Claude Code は v2.1.347 から v2.1.352 まで出し、`/eval-builder`、MCP サーバーのイベント購読、`/code-review --stack` などが入った。`CLAUDE_CONFIG_DIR` やセルフホストランナーまわりの破壊的変更も続いた。",
+    "Anthropic は Claude Code のベストプラクティスを書き直し、指示の書き方より権限、サンドボックス、検証の設定を重視する内容に変えた。あわせて音声での会話（ベータ）、Rust SDK（パブリックベータ）、「Claude でサインイン」（ベータ）などを出した。",
+    "OpenAI は Mac を声や文字で操作する Skydive を ChatGPT で公開し、Chat と Work を統合して Plus、Pro、Business で ChatGPT と Codex の使用量の枠を共有にした。",
+    "GitHub は Copilot のクラウドセッションでのコンピューター操作、プルリクエストの Artifacts タブ（パブリックプレビュー）、レビュー指摘に自動対応する Agent Merge など、エージェントまわりの発表を重ねた。",
+    "GitHub トレンドは context-mode、hyperframes、Decepticon と1位が入れ替わり、週の後半は openai/plugins が2日続けて1位だった。"
+  ],
+  "topics": [
+    {
+      "title": "Claude Code 2.1.347〜2.1.352 と Anthropic の発表",
+      "body": "- 2.1.347: 過去の PR で `/code-review` を試せる `/eval-builder`（ベータ）、ホームフォルダやディスク全体への `rm` を拒否するチェック。`CLAUDE_CONFIG_DIR` を設定すると `~/.claude` の指示を読まなくなるなど破壊的変更5件\n- 2.1.348: `UserPromptSubmit` フックに添付ファイルを渡す。セルフホストランナーの破壊的変更4件と、2.1.347 のゲートウェイ経由の 403/400 の回帰を含む72件の修正\n- 2.1.349: MCP サーバーのイベント購読（ベータ）、組み込みプラグイン Claude Platform。同時に動かせるサブエージェントの既定の上限が20から64に\n- 2.1.352: 積み重ねたブランチをまとめてレビューする `/code-review --stack`、MCP ツールの引数単位の deny / ask ルール\n\nベストプラクティスの記事は、長時間・並行で動くセッションを前提に auto mode、deny ルール、サンドボックス、フックと CI による検証を中心に据えた。ほかに Web 版とデスクトップ版での音声会話のベータ、Claude Desktop の SSH セッションの一般提供、Rust SDK のパブリックベータ、OpenTelemetry トレーシングの一般提供、Enterprise Frontier Safeguards のベータがあった。",
+      "links": [
+        "https://github.com/anthropics/claude-code/releases/tag/v2.1.347",
+        "https://github.com/anthropics/claude-code/releases/tag/v2.1.348",
+        "https://github.com/anthropics/claude-code/releases/tag/v2.1.349",
+        "https://github.com/anthropics/claude-code/releases/tag/v2.1.352",
+        "https://claude.dev/blog/rethinking-claude-code-best-practices/",
+        "https://claude.com/ja/changelog/voice-conversations-in-claude-code",
+        "https://claude.com/ja/changelog/rust-sdk-for-claude-api",
+        "https://claude.com/resources/articles/offer-zero-data-retention-with-enterprise-frontier-safeguards"
+      ]
+    },
+    {
+      "title": "OpenAI の Skydive と ChatGPT・Codex の統合",
+      "body": "Skydive は ChatGPT の macOS アプリで、話しかけるか文字で頼むと Mac を操作する機能。OpenAI は既存のコンピューター操作より反応が17〜26倍速いとしていて、使用量は ChatGPT と Codex の上限から差し引かれる。同じ週に ChatGPT の Chat と Work が1つになり、Work のツールをすべての会話で使えるようになった。Plus、Pro、Business では ChatGPT と Codex が使用量の枠を共有し、Instant のテキストの返答は枠に数えない。Codex CLI 0.178.0 では、モデル未設定の新しいチャットの既定が GPT-6.3 Astra になり、`/goal` と `/persistent` が加わった。",
+      "links": [
+        "https://openai.com/index/meet-skydive",
+        "https://developers.openai.com/codex/whats-new/chat-and-work",
+        "https://github.com/openai/codex/releases/tag/rust-v0.178.0"
+      ]
+    },
+    {
+      "title": "GitHub Copilot のエージェント機能の拡充",
+      "body": "Copilot のクラウドセッションがコンピューター操作に対応し、アプリの実行やテストを手元の環境なしで任せられるようになった。プルリクエストには解析結果やデモを添付する Artifacts タブ（パブリックプレビュー）が付き、クラウドの Agent Merge はレビュー指摘やコードスキャンのアラートに自動で対応するようになった。Copilot code review の Adaptive と Max、セキュリティスキャン3種は一般提供になり、Adaptive の自動レビューは12月31日まで30%引き。週の後半には Xcode での一般提供、dotfiles からのスキルやカスタム指示の同期も出た。",
+      "links": [
+        "https://github.blog/changelog/2026-12-15-github-copilot-computer-use-available-on-linux-and-in-the-cloud-select-an-option/",
+        "https://github.blog/changelog/2026-12-15-pull-request-artifacts-public-preview/",
+        "https://github.blog/changelog/2026-12-15-agent-merge-in-the-cloud-adds-review-fixes-and-easier-rollout-at-scale/",
+        "https://github.blog/changelog/2026-12-15-copilot-code-review-max-adaptive-security-scans-and-holiday-discount/",
+        "https://github.blog/changelog/2026-12-16-github-copilot-in-xcode-now-in-stable-ga/",
+        "https://github.blog/changelog/2026-12-17-sync-your-copilot-customizations-to-the-cloud-with-dotfiles/"
+      ]
+    }
+  ]
+}
