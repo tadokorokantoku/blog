@@ -1,0 +1,46 @@
+{
+  "title": "content mapper：TS 以外のファイルを tsc に型チェックさせる",
+  "term": "content mapper（TypeScript 7.1）",
+  "summary": [
+    "TS 7.1 の content mapper は、.vue などを仮想の TS に写して型チェックさせる仕組み。",
+    "自作の mapper では、declare module が見逃した2つの間違いを tsc が両方見つけた。",
+    "mapper は別プロセスで JSON-RPC を話す。tsc では --runExternalCode が要る。"
+  ],
+  "publishedAt": "2026-12-18",
+  "source": {
+    "category": "skills",
+    "date": "2026-12-18",
+    "url": "https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/"
+  },
+  "verification": "tried",
+  "sources": [
+    {
+      "title": "Announcing TypeScript 7.1（TypeScript 公式ブログ）",
+      "url": "https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/"
+    },
+    {
+      "title": "Content Mappers: Introduction（TypeScript Handbook）",
+      "url": "https://www.typescriptlang.org/docs/handbook/content-mappers/introduction.html"
+    },
+    {
+      "title": "Content Mappers: Implementation（TypeScript Handbook）",
+      "url": "https://www.typescriptlang.org/docs/handbook/content-mappers/implementation.html"
+    },
+    {
+      "title": "Content mappers（microsoft/typescript-go PR #4712）",
+      "url": "https://github.com/microsoft/typescript-go/pull/4712"
+    },
+    {
+      "title": "content-mapper-sample（DanielRosenwasser、HTML 用のサンプル）",
+      "url": "https://github.com/DanielRosenwasser/content-mapper-sample"
+    },
+    {
+      "title": "remcohaszing/css-modules-content-mapper（GitHub、README）",
+      "url": "https://github.com/remcohaszing/css-modules-content-mapper"
+    },
+    {
+      "title": "Writing a Language Service Plugin（microsoft/TypeScript wiki）",
+      "url": "https://github.com/microsoft/TypeScript/wiki/Writing-a-Language-Service-Plugin"
+    }
+  ]
+}

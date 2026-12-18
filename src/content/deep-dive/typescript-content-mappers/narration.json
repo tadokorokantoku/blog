@@ -1,0 +1,703 @@
+{
+  "audio": "deep-dive/typescript-content-mappers/narration-51684d3c26.m4a",
+  "duration": 847.548,
+  "voice": {
+    "engine": "AivisSpeech Engine",
+    "speaker": "morioki",
+    "style": "ノーマル",
+    "styleId": 497929760,
+    "speedScale": 0.92
+  },
+  "segments": [
+    {
+      "text": "これはどういうものか",
+      "start": 0,
+      "end": 2.005
+    },
+    {
+      "text": "content mapper は、TypeScript 7.1 で入った新しいプラグインの仕組みだ。",
+      "start": 2.705,
+      "end": 9.435
+    },
+    {
+      "text": ".vue や .module.css のような TypeScript ではないファイルを、TypeScript が読める仮想のファイルに写す。",
+      "start": 9.685,
+      "end": 18.238
+    },
+    {
+      "text": "引用発表記事は「a new plugin point called content mappers」と紹介している。",
+      "start": 18.738,
+      "end": 24.887
+    },
+    {
+      "text": "content mapper は拡張子ごとに登録する。",
+      "start": 25.137,
+      "end": 29.011
+    },
+    {
+      "text": "ファイルの「仮想の表現」を作り、その中の領域を元のファイルの位置に結びつける。",
+      "start": 29.261,
+      "end": 36.012
+    },
+    {
+      "text": "だから TypeScript は、エラーの場所を元のファイルの上で正しく示せる。",
+      "start": 36.262,
+      "end": 42.214
+    },
+    {
+      "text": "埋め込まれたコードにエディタの機能も出せる。",
+      "start": 42.464,
+      "end": 46.373
+    },
+    {
+      "text": "引用実体は、TypeScript のコンパイラが起動する子プロセスだ。",
+      "start": 46.873,
+      "end": 51.92
+    },
+    {
+      "text": "標準入出力で JSON-RPC をやりとりする。",
+      "start": 52.17,
+      "end": 56.532
+    },
+    {
+      "text": "どの言語で書いてもよいが、起動の仕方を書いた package.json を持つ npm パッケージとして配る。",
+      "start": 56.782,
+      "end": 64.766
+    },
+    {
+      "text": "使う側は、tsconfig.json の最上位に contentMappers を書く。",
+      "start": 65.266,
+      "end": 70.986
+    },
+    {
+      "text": "compilerOptions の中ではない。",
+      "start": 71.236,
+      "end": 73.973
+    },
+    {
+      "text": "コマンドラインでは tsc --runExternalCode を付ける。",
+      "start": 74.223,
+      "end": 78.689
+    },
+    {
+      "text": "発表記事は、content mapper は実質的に任意の実行ファイルなので、このフラグで明示させると説明している。",
+      "start": 78.939,
+      "end": 87.758
+    },
+    {
+      "text": "引用発表記事が「試作済み、または実装済み」として挙げたのは Astro、CSS Modules、Ember、MDX、Svelte、Vue の6つだ。",
+      "start": 88.258,
+      "end": 99.306
+    },
+    {
+      "text": "一部はプレリリースとしてだけ公開されている、とも書いている。",
+      "start": 99.556,
+      "end": 104.418
+    },
+    {
+      "text": "7.1 にはほかに、ambient module での import attributes、API の拡充、--disableDynamicImportExtensionRewriting、実験的な WebAssembly 版、最適化も入った。",
+      "start": 104.918,
+      "end": 119.819
+    },
+    {
+      "text": "この記事は content mapper に絞る。",
+      "start": 120.069,
+      "end": 123.059
+    },
+    {
+      "text": "これが解決する問題",
+      "start": 123.559,
+      "end": 125.888
+    },
+    {
+      "text": "引用発表記事によると、Vue などの単一ファイルコンポーネントのために Volar というプロジェクトが生まれ、エディタにエラーや補完を出してきた。",
+      "start": 126.588,
+      "end": 136.42
+    },
+    {
+      "text": "ただ TypeScript 側に API が足りなかった。",
+      "start": 136.67,
+      "end": 140.939
+    },
+    {
+      "text": "そうした形式向けのコマンドラインの型チェッカーは TypeScript のまったく別の API とつながるので、Volar をうまく使えなかった。",
+      "start": 141.189,
+      "end": 151.004
+    },
+    {
+      "text": "Volar は TypeScript を部品として埋め込むか、ぎこちない回避策でつなぐしかなかった。",
+      "start": 151.254,
+      "end": 158.296
+    },
+    {
+      "text": "発表記事は、7.1 で Volar の中心のモデルが「first-class citizen」になったと書いている。",
+      "start": 158.546,
+      "end": 165.996
+    },
+    {
+      "text": "では、content mapper が無いと手元で何が起きるか。",
+      "start": 166.496,
+      "end": 171.099
+    },
+    {
+      "text": "小さな実験で確かめた。",
+      "start": 171.349,
+      "end": 173.9
+    },
+    {
+      "text": "実験の準備",
+      "start": 174.4,
+      "end": 176.196
+    },
+    {
+      "text": "実測使い捨てのフォルダに typescript@7.1.2 を入れた。",
+      "start": 176.896,
+      "end": 181.734
+    },
+    {
+      "text": "Node.js は v24.11.1 だ。",
+      "start": 181.984,
+      "end": 186.404
+    },
+    {
+      "text": "Markdown 風の .tsmd ファイルから ```ts のブロックだけを抜き出す mapper「md-mapper」を、Node.js で39行書いた。",
+      "start": 186.654,
+      "end": 197.204
+    },
+    {
+      "text": "最後に export {}; を足して .ts として返す。",
+      "start": 197.454,
+      "end": 202.177
+    },
+    {
+      "text": "調べるファイルには、わざと間違いを2つ入れた。",
+      "start": 202.677,
+      "end": 206.772
+    },
+    {
+      "text": "guide.tsmd の14行目では number の配列に文字列 \"3\" を混ぜた。",
+      "start": 207.022,
+      "end": 213.439
+    },
+    {
+      "text": "index.ts の2行目では number を string の変数に入れた。",
+      "start": 213.689,
+      "end": 218.759
+    },
+    {
+      "text": "mapper なし: import できない、宣言でごまかすと2つとも見逃す",
+      "start": 219.259,
+      "end": 225.234
+    },
+    {
+      "text": "実測tsconfig から contentMappers を外すと、.tsmd を import できなかった。",
+      "start": 225.934,
+      "end": 232.606
+    },
+    {
+      "text": "実測そこで、よくある回避策の declare module を足した。",
+      "start": 233.106,
+      "end": 237.7
+    },
+    {
+      "text": "今度はエラー0件で通った。",
+      "start": 237.95,
+      "end": 240.535
+    },
+    {
+      "text": "guide.tsmd の \"3\" も、index.ts の string への代入も、どちらも見逃した。",
+      "start": 240.785,
+      "end": 248.607
+    },
+    {
+      "text": "sum を any と宣言したので、型の情報が消えたからだ。",
+      "start": 248.857,
+      "end": 253.671
+    },
+    {
+      "text": "mapper あり: 2つとも、元の位置で見つかる",
+      "start": 254.171,
+      "end": 258.363
+    },
+    {
+      "text": "実測contentMappers に md-mapper を書き、--runExternalCode を付けて走らせた。",
+      "start": 259.063,
+      "end": 265.538
+    },
+    {
+      "text": "2つの間違いを両方見つけた。",
+      "start": 265.788,
+      "end": 268.699
+    },
+    {
+      "text": "guide.tsmd のエラーは元のファイルの14行34列で出て、元の行を引用して \"3\" の下に波線を引いた。",
+      "start": 268.949,
+      "end": 278.302
+    },
+    {
+      "text": "index.ts 側も、sum の戻り値が number だと分かっている。",
+      "start": 278.552,
+      "end": 283.518
+    },
+    {
+      "text": "実測公式に挙がった mapper も1つ動かした。",
+      "start": 284.018,
+      "end": 287.426
+    },
+    {
+      "text": "css-modules-content-mapper 0.6.0 だ。",
+      "start": 287.676,
+      "end": 291.817
+    },
+    {
+      "text": "CSS のクラス名を primray とつづり間違えると、tsc がエラーにして候補まで出した。",
+      "start": 292.067,
+      "end": 299.203
+    },
+    {
+      "text": "詳細な仕組み",
+      "start": 299.703,
+      "end": 301.395
+    },
+    {
+      "text": "パッケージ側の宣言",
+      "start": 302.095,
+      "end": 304.181
+    },
+    {
+      "text": "引用mapper のパッケージは、package.json の最上位に typescript.contentMapper を持つ。",
+      "start": 304.881,
+      "end": 311.779
+    },
+    {
+      "text": "exec に起動コマンドを、extensions に既定の拡張子を書く。",
+      "start": 312.029,
+      "end": 317.505
+    },
+    {
+      "text": "挙動に効くコンパイラオプションは compilerOptions に名前で並べる。",
+      "start": 317.755,
+      "end": 322.872
+    },
+    {
+      "text": "プロジェクトごとの外部の設定を読む mapper は dynamicConfig: true を宣言する。",
+      "start": 323.122,
+      "end": 329.469
+    },
+    {
+      "text": "実測md-mapper の宣言はこれだけだ。",
+      "start": 329.969,
+      "end": 333.042
+    },
+    {
+      "text": "実測npm で公式の mapper の宣言も見た。",
+      "start": 333.542,
+      "end": 337.347
+    },
+    {
+      "text": "css-modules-content-mapper は .module.css を既定にし、dynamicConfig は false だった。",
+      "start": 337.597,
+      "end": 345.636
+    },
+    {
+      "text": "@sveltejs/ts-content-mapper は .svelte を既定にし、dynamicConfig は true だった。",
+      "start": 345.886,
+      "end": 353.197
+    },
+    {
+      "text": "4つのリクエスト",
+      "start": 353.697,
+      "end": 355.621
+    },
+    {
+      "text": "引用やりとりは JSON-RPC over STDIO だ。",
+      "start": 356.321,
+      "end": 360.509
+    },
+    {
+      "text": "リクエストを送るのは TypeScript だけで、mapper は返事だけを返す。",
+      "start": 360.759,
+      "end": 366.409
+    },
+    {
+      "text": "mapper が扱うのは initialize、openProject、transform、closeProject の4つだ。",
+      "start": 366.659,
+      "end": 374.559
+    },
+    {
+      "text": "実測環境変数 TS_CONTENT_MAPPER_DEBUG=1 を付けると、やりとりが見えた。",
+      "start": 375.059,
+      "end": 379.676
+    },
+    {
+      "text": "下は全11行からの抜粋で、openProject と transform の長い send の行を省いた。",
+      "start": 379.926,
+      "end": 387.509
+    },
+    {
+      "text": "順番は initialize、openProject、transform、型チェックの結果、closeProject だった。",
+      "start": 387.759,
+      "end": 395.803
+    },
+    {
+      "text": "実測openProject で届いたコンパイラオプションの module は、文字列ではなく数値の 199 だった。",
+      "start": 396.303,
+      "end": 404.02
+    },
+    {
+      "text": "引用ドキュメントも、届くのは解決済みのオプションで、module や jsx は数値の enum になると書いている。",
+      "start": 404.27,
+      "end": 412.786
+    },
+    {
+      "text": "span mapping で位置を結ぶ",
+      "start": 413.286,
+      "end": 415.767
+    },
+    {
+      "text": "引用transform の返事の mappings は、[仮想の開始, 仮想の長さ, 元の開始, 元の長さ, 種類, 機能] の並びだ。",
+      "start": 416.467,
+      "end": 426.75
+    },
+    {
+      "text": "種類は3つある。",
+      "start": 427,
+      "end": 428.796
+    },
+    {
+      "text": "verbatim は中身も長さも同じで、中の位置が1対1で対応する。",
+      "start": 429.046,
+      "end": 435.577
+    },
+    {
+      "text": "atom は長さも中身も違ってよく、まるごと対応する。",
+      "start": 435.827,
+      "end": 440.63
+    },
+    {
+      "text": "alias は atom と同じ形で、両方が同じものの名前だという印だ。",
+      "start": 440.88,
+      "end": 447.354
+    },
+    {
+      "text": "実測md-mapper の返事は [0,86,31,86,0] と [86,40,148,40,0] だった。",
+      "start": 447.854,
+      "end": 451.856
+    },
+    {
+      "text": "仮想ファイルの0文字目からの86文字が、元のファイルの31文字目からの86文字と同じ、という意味だ。",
+      "start": 452.106,
+      "end": 461.774
+    },
+    {
+      "text": "元の guide.tsmd は192文字、仮想ファイルは137文字だった。",
+      "start": 462.024,
+      "end": 468.719
+    },
+    {
+      "text": "エラーの \"3\" は元の181文字目、仮想の119文字目にある。",
+      "start": 468.969,
+      "end": 475.908
+    },
+    {
+      "text": "どちらも2つ目のブロックの先頭から33文字進んだ位置だ。",
+      "start": 476.158,
+      "end": 481.597
+    },
+    {
+      "text": "実測css-modules-content-mapper の mappings は種類が 2（alias）で、機能のビットは 72 だった。",
+      "start": 482.097,
+      "end": 489.327
+    },
+    {
+      "text": "72 は Definition の 8 と References の 64 の和だ。",
+      "start": 489.577,
+      "end": 495.03
+    },
+    {
+      "text": "この mapper は、クラス名の対応を「定義へ移動」と「参照の検索」にだけ使わせている。",
+      "start": 495.28,
+      "end": 502.208
+    },
+    {
+      "text": "引用ドキュメントによると、機能のビットを省くと全部の機能が有効になる。",
+      "start": 502.458,
+      "end": 508.514
+    },
+    {
+      "text": "診断はこのビットで絞らない。",
+      "start": 508.764,
+      "end": 511.512
+    },
+    {
+      "text": "名前の変更などのテキスト編集が元のファイルに書き戻されるのは、verbatim の対応を通るときだけだ。",
+      "start": 511.762,
+      "end": 520.116
+    },
+    {
+      "text": "合成したコードのエラー",
+      "start": 520.616,
+      "end": 522.794
+    },
+    {
+      "text": "引用mapping の隙間は、mapper が合成したコードとして扱われる。",
+      "start": 523.494,
+      "end": 528.585
+    },
+    {
+      "text": "実測試しに md-mapper の仮想ファイルの先頭に、元に無い import { helper } from \"md-runtime\"; を足した。",
+      "start": 528.835,
+      "end": 536.03
+    },
+    {
+      "text": "エラーは mapper の名前と版を添え、仮想コードの1行を見せる形で出た。",
+      "start": 536.28,
+      "end": 542.308
+    },
+    {
+      "text": "実測使っていない helper への未使用の警告は出なかった。",
+      "start": 542.808,
+      "end": 546.927
+    },
+    {
+      "text": "引用ドキュメントも、合成した領域では未使用の診断を抑えると書いている。",
+      "start": 547.177,
+      "end": 552.896
+    },
+    {
+      "text": "出力されるもの",
+      "start": 553.396,
+      "end": 555.366
+    },
+    {
+      "text": "実測declaration: true で出力させると、guide.tsmd の JavaScript は出なかった。",
+      "start": 556.066,
+      "end": 563.133
+    },
+    {
+      "text": "型宣言は guide.d.tsmd.ts という名前で出た。",
+      "start": 563.383,
+      "end": 569.289
+    },
+    {
+      "text": "引用ドキュメントは、仮想ファイルは JavaScript に出力しないと書いている。",
+      "start": 569.539,
+      "end": 575.004
+    },
+    {
+      "text": "宣言ファイルは --declaration のときに出る。",
+      "start": 575.254,
+      "end": 578.791
+    },
+    {
+      "text": "似た仕組みとの違い",
+      "start": 579.291,
+      "end": 581.354
+    },
+    {
+      "text": "TS ではないファイルを TypeScript に見せるやり方は、ほかにもある。",
+      "start": 582.054,
+      "end": 587.6
+    },
+    {
+      "text": "違いは、コマンドラインの tsc の型チェックに入るかどうかだ。",
+      "start": 587.85,
+      "end": 593.024
+    },
+    {
+      "text": "引用言語サービスプラグインについて、TypeScript の wiki は「for changing the editing experience only」と書く。",
+      "start": 593.524,
+      "end": 601.81
+    },
+    {
+      "text": "tsc では読み込まれない。",
+      "start": 602.06,
+      "end": 604.611
+    },
+    {
+      "text": "content mapper は tsc にも入る点が違う。",
+      "start": 604.861,
+      "end": 608.851
+    },
+    {
+      "text": "引用Volar との違いもドキュメントにある。",
+      "start": 609.351,
+      "end": 612.402
+    },
+    {
+      "text": "どの言語機能にどの対応を使うかを、content mapper は transform のときに静的に決める。",
+      "start": 612.652,
+      "end": 619.928
+    },
+    {
+      "text": "Volar はそうではない。",
+      "start": 620.178,
+      "end": 622.09
+    },
+    {
+      "text": "引用content mapper は独自の言語サーバーの置き換えを狙っていない。",
+      "start": 622.59,
+      "end": 627.404
+    },
+    {
+      "text": "ドキュメントによると、目標は script ブロックのような、ふつうの TS や JS を埋め込んだ範囲での編集体験だ。",
+      "start": 627.654,
+      "end": 636.576
+    },
+    {
+      "text": "複雑な変換をする生態系は、自分の言語サーバーを並べて使い続けるかもしれない、と書いている。",
+      "start": 636.826,
+      "end": 644.95
+    },
+    {
+      "text": "注意点と今後の展望",
+      "start": 645.45,
+      "end": 648.093
+    },
+    {
+      "text": "注意点",
+      "start": 648.793,
+      "end": 650.079
+    },
+    {
+      "text": "実測contentMappers を書いて --runExternalCode を付けないと、tsc 7.1.2 は TS18068 のエラーで止まった。",
+      "start": 650.779,
+      "end": 660.92
+    },
+    {
+      "text": "終了コードは 2 だ。",
+      "start": 661.17,
+      "end": 663.082
+    },
+    {
+      "text": "引用Introduction のドキュメントは、付けないと content mapper を無視すると書いている。",
+      "start": 663.332,
+      "end": 669.398
+    },
+    {
+      "text": "手元の結果は無視ではなく、エラーだった。",
+      "start": 669.648,
+      "end": 673.394
+    },
+    {
+      "text": "未確認ずれの理由は確かめていない。",
+      "start": 673.644,
+      "end": 676.229
+    },
+    {
+      "text": "実測mapper が落ち続けると、tsc はそれを使わなくなる。",
+      "start": 676.729,
+      "end": 681.382
+    },
+    {
+      "text": "transform で終了するように md-mapper を改造し、.tsmd を8つ置いた。",
+      "start": 681.632,
+      "end": 688.478
+    },
+    {
+      "text": "個別の失敗 TS18069 が出たのは5ファイルで、TS18070「5回失敗したのでもう使わない」も1件出た。",
+      "start": 688.728,
+      "end": 699.556
+    },
+    {
+      "text": "出力では先頭の行だ。",
+      "start": 699.806,
+      "end": 702.369
+    },
+    {
+      "text": "さらに3回走らせると、TS18069 が出るファイルの組み合わせは毎回違ったが、数は毎回5だった。",
+      "start": 702.619,
+      "end": 712.089
+    },
+    {
+      "text": "引用ドキュメントは、失敗したファイルは空の TypeScript ファイルとして扱い、1つのプロジェクトで5回失敗すると変換をやめて最後の診断を出すと書いている。",
+      "start": 712.339,
+      "end": 724.479
+    },
+    {
+      "text": "未確認このとき index.ts の sum についてのエラーは出なかった。",
+      "start": 724.979,
+      "end": 729.596
+    },
+    {
+      "text": "理由は確かめていない。",
+      "start": 729.846,
+      "end": 731.991
+    },
+    {
+      "text": "引用相対 import では .vue のような拡張子を書く必要がある。",
+      "start": 732.491,
+      "end": 737.422
+    },
+    {
+      "text": "\"include\": [\"src/**/*.ts\"] のように .ts に絞ると、.vue は自動では入らない。",
+      "start": 737.672,
+      "end": 742.927
+    },
+    {
+      "text": "引用VS Code は TypeScript のファイルを開くまで TypeScript 拡張を起動しない。",
+      "start": 743.427,
+      "end": 750.101
+    },
+    {
+      "text": "だから .vue だけを開くと動かない。",
+      "start": 750.351,
+      "end": 753.772
+    },
+    {
+      "text": "ドキュメントは、mapper の作者が TypeScript 拡張を起動する付き添いの拡張を作るよう勧めている。",
+      "start": 754.022,
+      "end": 762.064
+    },
+    {
+      "text": "引用発表記事は、挙げた mapper の一部はプレリリースとしてだけ公開されていると書いている。",
+      "start": 762.564,
+      "end": 769.434
+    },
+    {
+      "text": "実測2026-12-18 時点の npm で、@vue/content-mapper の latest は 4.0.0-alpha.0 だった。",
+      "start": 769.684,
+      "end": 779.711
+    },
+    {
+      "text": "css-modules-content-mapper は 0.6.0、@sveltejs/ts-content-mapper は 0.2.1、@mdx-js/content-mapper は 0.1.0 だった。",
+      "start": 779.961,
+      "end": 791.776
+    },
+    {
+      "text": "未確認VS Code でのホバーや定義へ移動、--watch と --build、dynamicConfig、Vue・Svelte・Astro・MDX・Ember の mapper は動かしていない。",
+      "start": 792.276,
+      "end": 803.302
+    },
+    {
+      "text": "今後の展望",
+      "start": 803.802,
+      "end": 805.447
+    },
+    {
+      "text": "引用Implementation のドキュメントは、プロトコルは正式公開の後は後方互換の形でだけ変えると書いている。",
+      "start": 806.147,
+      "end": 814.723
+    },
+    {
+      "text": "新しい機能は、initialize での capabilities の交渉で足すことがあるという。",
+      "start": 814.973,
+      "end": 821.146
+    },
+    {
+      "text": "引用同じ 7.1 で --disableDynamicImportExtensionRewriting も入った。",
+      "start": 821.646,
+      "end": 827.749
+    },
+    {
+      "text": "outputExtensions と include を組み合わせた content mapper で、動的 import の拡張子の書き換えがうまくいかない問題への逃げ道だ。",
+      "start": 827.999,
+      "end": 838.634
+    },
+    {
+      "text": "実測2026-12-18 時点で、npm の next タグは 7.2.0-dev.20261217.1 だった。",
+      "start": 839.134,
+      "end": 847.548
+    }
+  ]
+}

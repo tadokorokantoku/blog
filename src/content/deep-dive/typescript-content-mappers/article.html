@@ -1,0 +1,382 @@
+<style>
+.dd-article { color: var(--fg); line-height: 1.75; max-width: 100%; overflow-wrap: anywhere; }
+.dd-article * { box-sizing: border-box; }
+.dd-article h2 { margin: 2.2rem 0 0.9rem; padding-bottom: 0.4rem; border-bottom: 2px solid var(--border); font-size: 1.35rem; line-height: 1.35; }
+.dd-article h3 { margin: 1.5rem 0 0.6rem; font-size: 1.1rem; }
+.dd-article p { margin: 0 0 1rem; }
+.dd-article ul, .dd-article ol { margin: 0 0 1.1rem; padding-left: 1.4rem; }
+.dd-article li { margin-bottom: 0.4rem; }
+.dd-article code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.88em; background: var(--code-bg); padding: 0.1em 0.35em; border-radius: 4px; border: 1px solid var(--border); }
+.dd-article pre { margin: 0.8rem 0 1.2rem; padding: 0.9rem 1rem; background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; overflow-x: auto; max-width: 100%; line-height: 1.5; font-size: 0.8rem; }
+.dd-article pre code { background: transparent; border: none; padding: 0; font-size: inherit; white-space: pre; }
+.dd-article details { margin: 0.4rem 0 1.2rem; }
+.dd-article summary { cursor: pointer; color: var(--muted); font-size: 0.9rem; }
+.dd-article a { color: var(--accent); text-underline-offset: 2px; }
+.dd-article figure { margin: 1.4rem 0 1.6rem; padding: 1rem; background: var(--code-bg); border: 1px solid var(--border); border-radius: 10px; max-width: 100%; }
+.dd-article figcaption { margin-top: 0.8rem; font-size: 0.86rem; line-height: 1.55; color: var(--muted); }
+.dd-article .dd-tag { display: inline-block; font-size: 0.74rem; font-weight: 700; padding: 0 0.4rem; border-radius: 4px; margin-right: 0.3rem; vertical-align: 0.08em; }
+.dd-article .dd-tag-obs { color: var(--dd-ok); border: 1px solid color-mix(in srgb, var(--dd-ok) 50%, transparent); background: color-mix(in srgb, var(--dd-ok) 12%, transparent); }
+.dd-article .dd-tag-doc { color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.dd-article .dd-tag-un { color: var(--dd-warn); border: 1px solid color-mix(in srgb, var(--dd-warn) 50%, transparent); background: color-mix(in srgb, var(--dd-warn) 12%, transparent); }
+.dd-article .dd-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.8rem; }
+.dd-article .dd-box { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 0.6rem 0.75rem; font-size: 0.86rem; line-height: 1.5; min-width: 0; }
+.dd-article .dd-box b { display: block; margin-bottom: 0.2rem; }
+
+/* 図1: 全体の流れ */
+.dd-article .dd-flow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.5rem; align-items: stretch; }
+.dd-article .dd-flow .dd-box { position: relative; }
+.dd-article .dd-flow-mapper { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--bg)); }
+.dd-article .dd-flow-err { border-color: var(--dd-ng); }
+.dd-article .dd-flow-err b { color: var(--dd-ng); }
+.dd-article .dd-flow-step { display: block; font-size: 0.72rem; color: var(--muted); margin-bottom: 0.2rem; }
+@media (max-width: 640px) {
+  .dd-article .dd-flow { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* 図2: 比較 A2 と B1 */
+.dd-article .dd-vs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+.dd-article .dd-vs-card { background: var(--bg); border: 2px solid var(--border); border-radius: 10px; padding: 0.75rem; min-width: 0; font-size: 0.86rem; }
+.dd-article .dd-vs-card h4 { margin: 0 0 0.5rem; font-size: 0.95rem; }
+.dd-article .dd-vs-ng { border-color: var(--dd-ng); }
+.dd-article .dd-vs-ok { border-color: var(--dd-ok); }
+.dd-article .dd-vs-exit { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.8rem; color: var(--muted); }
+.dd-article .dd-vs-list { list-style: none; padding: 0; margin: 0.5rem 0 0; }
+.dd-article .dd-vs-list li { padding: 0.35rem 0.5rem; border-radius: 6px; margin-bottom: 0.35rem; }
+.dd-article .dd-miss { background: color-mix(in srgb, var(--dd-ng) 12%, transparent); border-left: 4px solid var(--dd-ng); }
+.dd-article .dd-hit { background: color-mix(in srgb, var(--dd-ok) 12%, transparent); border-left: 4px solid var(--dd-ok); }
+@media (max-width: 640px) {
+  .dd-article .dd-vs { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* 図3: JSON-RPC のステップ（動く図） */
+.dd-article .dd-rpc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr) minmax(0, 1fr); gap: 0.5rem; align-items: start; }
+.dd-article .dd-rpc-actor { text-align: center; font-weight: 700; font-size: 0.86rem; padding: 0.5rem; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); }
+.dd-article .dd-rpc-actor-m { border-color: var(--accent); }
+.dd-article .dd-rpc-steps { display: flex; flex-direction: column; gap: 0.45rem; }
+.dd-article .dd-rpc-step { border: 1px solid var(--border); border-radius: 8px; padding: 0.45rem 0.6rem; background: var(--bg); font-size: 0.8rem; line-height: 1.45; animation: dd-rpc-pulse 8s infinite; }
+.dd-article .dd-rpc-step b { display: block; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.dd-article .dd-rpc-step span { display: block; color: var(--muted); }
+.dd-article .dd-rpc-s1 { animation-delay: 0s; }
+.dd-article .dd-rpc-s2 { animation-delay: 2s; }
+.dd-article .dd-rpc-s3 { animation-delay: 4s; }
+.dd-article .dd-rpc-s4 { animation-delay: 6s; }
+@keyframes dd-rpc-pulse {
+  0% { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 18%, var(--bg)); }
+  22% { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 18%, var(--bg)); }
+  25% { border-color: var(--border); background: var(--bg); }
+  100% { border-color: var(--border); background: var(--bg); }
+}
+@media (max-width: 640px) {
+  .dd-article .dd-rpc { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* 図4: span mapping */
+.dd-article .dd-span svg { width: 100%; height: auto; display: block; }
+.dd-article .dd-span-label { fill: var(--fg); font-size: 15px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.dd-article .dd-span-sub { fill: var(--muted); font-size: 13px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.dd-article .dd-span-file { fill: var(--bg); stroke: var(--border); stroke-width: 1.5; }
+.dd-article .dd-span-block { fill: color-mix(in srgb, var(--accent) 30%, transparent); stroke: var(--accent); stroke-width: 1.5; }
+.dd-article .dd-span-synth { fill: color-mix(in srgb, var(--dd-warn) 25%, transparent); stroke: var(--dd-warn); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.dd-article .dd-span-link { fill: color-mix(in srgb, var(--accent) 12%, transparent); stroke: none; }
+.dd-article .dd-span-err { fill: var(--dd-ng); }
+.dd-article .dd-span-errline { stroke: var(--dd-ng); stroke-width: 2; stroke-dasharray: 3 3; }
+
+/* 図5: 比較表 */
+.dd-article .dd-table-wrap { overflow-x: auto; max-width: 100%; }
+.dd-article table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 0.82rem; line-height: 1.5; }
+.dd-article th, .dd-article td { border: 1px solid var(--border); padding: 0.45rem 0.55rem; vertical-align: top; text-align: left; }
+.dd-article th { background: var(--bg); }
+.dd-article .dd-row-cm td { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.dd-article .dd-yes { color: var(--dd-ok); font-weight: 700; }
+.dd-article .dd-no { color: var(--dd-ng); font-weight: 700; }
+
+/* 図6: 失敗の数え上げ（動く図） */
+.dd-article .dd-fail { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.4rem; }
+.dd-article .dd-fail-cell { border: 1px solid var(--border); border-radius: 8px; padding: 0.5rem 0.3rem; text-align: center; font-size: 0.78rem; background: var(--bg); animation: dd-fail-on 0.6s 1 both; }
+.dd-article .dd-fail-cell b { display: block; font-size: 1rem; }
+.dd-article .dd-fail-stop { border-width: 2px; }
+.dd-article .dd-fail-c1 { animation-delay: 0s; }
+.dd-article .dd-fail-c2 { animation-delay: 1s; }
+.dd-article .dd-fail-c3 { animation-delay: 2s; }
+.dd-article .dd-fail-c4 { animation-delay: 3s; }
+.dd-article .dd-fail-c5 { animation-delay: 4s; }
+.dd-article .dd-fail-c6 { animation-delay: 5s; }
+@keyframes dd-fail-on {
+  0% { opacity: 0.25; border-color: var(--border); background: var(--bg); }
+  100% { opacity: 1; border-color: var(--dd-ng); background: color-mix(in srgb, var(--dd-ng) 14%, var(--bg)); }
+}
+@media (max-width: 640px) {
+  .dd-article .dd-fail { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dd-article .dd-rpc-step { animation: none; border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--bg)); }
+  .dd-article .dd-fail-cell { animation: none; opacity: 1; border-color: var(--dd-ng); background: color-mix(in srgb, var(--dd-ng) 14%, var(--bg)); }
+}
+</style>
+<h2>これはどういうものか</h2>
+<p>content mapper は、TypeScript 7.1 で入った新しいプラグインの仕組みだ。<code>.vue</code> や <code>.module.css</code> のような TypeScript ではないファイルを、TypeScript が読める仮想のファイルに写す。</p>
+<p><span class="dd-tag dd-tag-doc">引用</span>発表記事は「a new plugin point called content mappers」と紹介している。content mapper は拡張子ごとに登録する。ファイルの「仮想の表現」を作り、その中の領域を元のファイルの位置に結びつける。だから TypeScript は、エラーの場所を元のファイルの上で正しく示せる。埋め込まれたコードにエディタの機能も出せる。</p>
+<p><span class="dd-tag dd-tag-doc">引用</span>実体は、TypeScript のコンパイラが起動する子プロセスだ。標準入出力で JSON-RPC をやりとりする。どの言語で書いてもよいが、起動の仕方を書いた package.json を持つ npm パッケージとして配る。</p>
+<p>使う側は、tsconfig.json の最上位に <code>contentMappers</code> を書く。<code>compilerOptions</code> の中ではない。コマンドラインでは <code>tsc --runExternalCode</code> を付ける。発表記事は、content mapper は実質的に任意の実行ファイルなので、このフラグで明示させると説明している。</p>
+<p><span class="dd-tag dd-tag-doc">引用</span>発表記事が「試作済み、または実装済み」として挙げたのは Astro、CSS Modules、Ember、MDX、Svelte、Vue の6つだ。一部はプレリリースとしてだけ公開されている、とも書いている。</p>
+<p>7.1 にはほかに、ambient module での import attributes、API の拡充、<code>--disableDynamicImportExtensionRewriting</code>、実験的な WebAssembly 版、最適化も入った。この記事は content mapper に絞る。</p>
+<figure>
+  <div class="dd-flow" role="img" aria-label="guide.tsmd から md-mapper を通って仮想の TypeScript になり、型チェックのエラーが元の 14 行 34 列に戻る流れ">
+    <div class="dd-box"><span class="dd-flow-step">1. 元のファイル</span><b>guide.tsmd</b>Markdown の中に ```ts のブロックが2つ</div>
+    <div class="dd-box dd-flow-mapper"><span class="dd-flow-step">2. 別プロセス</span><b>md-mapper</b>ブロックだけを抜き出してつなぐ</div>
+    <div class="dd-box"><span class="dd-flow-step">3. 仮想ファイル</span><b>.ts 137 文字</b>と、元との対応表 mappings</div>
+    <div class="dd-box"><span class="dd-flow-step">4. tsc</span><b>型チェック</b>ふつうの .ts と同じに扱う</div>
+    <div class="dd-box dd-flow-err"><span class="dd-flow-step">5. 結果</span><b>guide.tsmd:14:34</b>エラーを元の位置に戻して出す</div>
+  </div>
+  <figcaption>この記事で作った最小の mapper「md-mapper」での流れ。1 から 5 の順に読む。2 の mapper は tsc とは別のプロセスで、5 のエラーの位置は仮想ファイルではなく元の guide.tsmd の行と列になる。</figcaption>
+</figure>
+
+<h2>これが解決する問題</h2>
+<p><span class="dd-tag dd-tag-doc">引用</span>発表記事によると、Vue などの単一ファイルコンポーネントのために Volar というプロジェクトが生まれ、エディタにエラーや補完を出してきた。ただ TypeScript 側に API が足りなかった。そうした形式向けのコマンドラインの型チェッカーは TypeScript のまったく別の API とつながるので、Volar をうまく使えなかった。Volar は TypeScript を部品として埋め込むか、ぎこちない回避策でつなぐしかなかった。発表記事は、7.1 で Volar の中心のモデルが「first-class citizen」になったと書いている。</p>
+<p>では、content mapper が無いと手元で何が起きるか。小さな実験で確かめた。</p>
+<h3>実験の準備</h3>
+<p><span class="dd-tag dd-tag-obs">実測</span>使い捨てのフォルダに <code>typescript@7.1.2</code> を入れた。Node.js は v24.11.1 だ。Markdown 風の <code>.tsmd</code> ファイルから ```ts のブロックだけを抜き出す mapper「md-mapper」を、Node.js で39行書いた。最後に <code>export {};</code> を足して <code>.ts</code> として返す。</p>
+<p>調べるファイルには、わざと間違いを2つ入れた。guide.tsmd の14行目では number の配列に文字列 <code>"3"</code> を混ぜた。index.ts の2行目では number を string の変数に入れた。</p>
+<pre><code>import { sum } from "./guide.tsmd";
+const n: string = sum([1, 2]);</code></pre>
+<h3>mapper なし: import できない、宣言でごまかすと2つとも見逃す</h3>
+<p><span class="dd-tag dd-tag-obs">実測</span>tsconfig から <code>contentMappers</code> を外すと、.tsmd を import できなかった。</p>
+<pre><code>$ npx tsc
+src/index.ts(1,21): error TS2307: Cannot find module './guide.tsmd' or its corresponding type declarations.
+(exit 2)</code></pre>
+<p><span class="dd-tag dd-tag-obs">実測</span>そこで、よくある回避策の <code>declare module</code> を足した。今度はエラー0件で通った。guide.tsmd の <code>"3"</code> も、index.ts の string への代入も、どちらも見逃した。sum を any と宣言したので、型の情報が消えたからだ。</p>
+<pre><code>$ cat src/shims.d.ts
+declare module "*.tsmd" {
+  export const sum: any;
+}
+$ npx tsc
+(exit 0)</code></pre>
+<h3>mapper あり: 2つとも、元の位置で見つかる</h3>
+<p><span class="dd-tag dd-tag-obs">実測</span><code>contentMappers</code> に md-mapper を書き、<code>--runExternalCode</code> を付けて走らせた。2つの間違いを両方見つけた。guide.tsmd のエラーは元のファイルの14行34列で出て、元の行を引用して <code>"3"</code> の下に波線を引いた。index.ts 側も、sum の戻り値が number だと分かっている。</p>
+<pre><code>$ npx tsc --runExternalCode --pretty
+src/guide.tsmd:14:34 - error TS2322: Type 'string' is not assignable to type 'number'.
+
+14 const total: number = sum([1, 2, "3"]);
+                                    ~~~
+
+src/index.ts:2:7 - error TS2322: Type 'number' is not assignable to type 'string'.
+
+2 const n: string = sum([1, 2]);
+        ~</code></pre>
+<details><summary>ログ全文</summary><pre><code>$ npx tsc --runExternalCode --pretty
+src/guide.tsmd:14:34 - error TS2322: Type 'string' is not assignable to type 'number'.
+
+14 const total: number = sum([1, 2, "3"]);
+                                    ~~~
+
+src/index.ts:2:7 - error TS2322: Type 'number' is not assignable to type 'string'.
+
+2 const n: string = sum([1, 2]);
+        ~
+
+
+Found 2 errors in 2 files.
+
+Errors  Files
+     1  src/guide.tsmd:14
+     1  src/index.ts:2
+
+(exit 2)</code></pre></details>
+<figure>
+  <div class="dd-vs">
+    <div class="dd-vs-card dd-vs-ng">
+      <h4>declare module で型を宣言</h4>
+      <div class="dd-vs-exit">npx tsc → exit 0、エラー 0 件</div>
+      <ul class="dd-vs-list">
+        <li class="dd-miss">guide.tsmd 14 行目の <code>"3"</code>: 見逃し</li>
+        <li class="dd-miss">index.ts 2 行目の string への代入: 見逃し</li>
+      </ul>
+    </div>
+    <div class="dd-vs-card dd-vs-ok">
+      <h4>content mapper（md-mapper）</h4>
+      <div class="dd-vs-exit">npx tsc --runExternalCode → exit 2、エラー 2 件</div>
+      <ul class="dd-vs-list">
+        <li class="dd-hit">guide.tsmd:14:34 TS2322: 検出</li>
+        <li class="dd-hit">index.ts:2:7 TS2322: 検出</li>
+      </ul>
+    </div>
+  </div>
+  <figcaption>同じ2つの間違いに対する結果。declare module の回避策は終了コード 0 で通り、赤の2件を見逃した。content mapper は2件とも見つけ、guide.tsmd のエラーは元のファイルの行と列で出た。</figcaption>
+</figure>
+<p><span class="dd-tag dd-tag-obs">実測</span>公式に挙がった mapper も1つ動かした。css-modules-content-mapper 0.6.0 だ。CSS のクラス名を <code>primray</code> とつづり間違えると、tsc がエラーにして候補まで出した。</p>
+<pre><code>$ npx tsc --runExternalCode --pretty false
+src/app.ts(3,29): error TS2551: Property 'primray' does not exist on type '{ readonly primary: string; readonly danger: string; }'. Did you mean 'primary'?
+(exit 2)</code></pre>
+<details><summary>ログ全文</summary><pre><code>$ cat src/button.module.css
+.primary {
+  color: teal;
+}
+.danger {
+  color: crimson;
+}
+$ cat src/app.ts
+import styles from "./button.module.css";
+const ok: string = styles.primary;
+const typo: string = styles.primray;
+$ npx tsc --runExternalCode --pretty false
+src/app.ts(3,29): error TS2551: Property 'primray' does not exist on type '{ readonly primary: string; readonly danger: string; }'. Did you mean 'primary'?
+(exit 2)</code></pre></details>
+
+<h2>詳細な仕組み</h2>
+<h3>パッケージ側の宣言</h3>
+<p><span class="dd-tag dd-tag-doc">引用</span>mapper のパッケージは、package.json の最上位に <code>typescript.contentMapper</code> を持つ。<code>exec</code> に起動コマンドを、<code>extensions</code> に既定の拡張子を書く。挙動に効くコンパイラオプションは <code>compilerOptions</code> に名前で並べる。プロジェクトごとの外部の設定を読む mapper は <code>dynamicConfig: true</code> を宣言する。</p>
+<p><span class="dd-tag dd-tag-obs">実測</span>md-mapper の宣言はこれだけだ。</p>
+<pre><code>{
+  "name": "md-mapper",
+  "version": "0.0.1",
+  "typescript": {
+    "contentMapper": {
+      "exec": ["node", "server.js"],
+      "extensions": [".tsmd"]
+    }
+  }
+}</code></pre>
+<p><span class="dd-tag dd-tag-obs">実測</span>npm で公式の mapper の宣言も見た。css-modules-content-mapper は <code>.module.css</code> を既定にし、<code>dynamicConfig</code> は false だった。@sveltejs/ts-content-mapper は <code>.svelte</code> を既定にし、<code>dynamicConfig</code> は true だった。</p>
+<h3>4つのリクエスト</h3>
+<p><span class="dd-tag dd-tag-doc">引用</span>やりとりは JSON-RPC over STDIO だ。リクエストを送るのは TypeScript だけで、mapper は返事だけを返す。mapper が扱うのは initialize、openProject、transform、closeProject の4つだ。</p>
+<p><span class="dd-tag dd-tag-obs">実測</span>環境変数 <code>TS_CONTENT_MAPPER_DEBUG=1</code> を付けると、やりとりが見えた。下は全11行からの抜粋で、openProject と transform の長い send の行を省いた。順番は initialize、openProject、transform、型チェックの結果、closeProject だった。</p>
+<pre><code>[content mapper: md-mapper] send: {"jsonrpc":"2.0","id":"api1","method":"initialize","params":{"positionEncodings":["utf-8","utf-16"]}}
+[content mapper: md-mapper] receive: {"jsonrpc":"2.0","id":"api1","result":{"positionEncoding":"utf-16","diagnosticSource":"md"}}
+[content mapper: md-mapper] receive: {"jsonrpc":"2.0","id":"api2","result":{}}
+[content mapper: md-mapper] receive: {"jsonrpc":"2.0","id":"api3","result":{"text":"export function sum(xs: number[]): number {\n  return xs.reduce((a, b) =&gt; a + b, 0);\n}\nconst total: number = sum([1, 2, \"3\"]);\nexport {};\n","extension":".ts","mappings":[[0,86,31,86,0],[86,40,148,40,0]]}}
+src/guide.tsmd(14,34): error TS2322: Type 'string' is not assignable to type 'number'.
+src/index.ts(2,7): error TS2322: Type 'number' is not assignable to type 'string'.
+[content mapper: md-mapper] send: {"jsonrpc":"2.0","id":"api4","method":"closeProject","params":{"projectHandle":"md-mapper@0.0.1:0"}}
+[content mapper: md-mapper] receive: {"jsonrpc":"2.0","id":"api4","result":null}</code></pre>
+<figure>
+  <div class="dd-rpc">
+    <div class="dd-rpc-actor">tsc 7.1.2</div>
+    <div class="dd-rpc-steps">
+      <div class="dd-rpc-step dd-rpc-s1"><b>1. initialize</b>tsc が utf-8 と utf-16 を候補に出し、mapper は utf-16 を選ぶ。<span>返事に diagnosticSource "md"</span></div>
+      <div class="dd-rpc-step dd-rpc-s2"><b>2. openProject</b>tsc がプロジェクトの handle とコンパイラオプションを渡す。<span>handle は md-mapper@0.0.1:0</span></div>
+      <div class="dd-rpc-step dd-rpc-s3"><b>3. transform</b>tsc がファイル名と中身を渡し、mapper が仮想の text と mappings を返す。<span>extension ".ts"</span></div>
+      <div class="dd-rpc-step dd-rpc-s4"><b>4. closeProject</b>型チェックの後、tsc がプロジェクトを閉じる。<span>返事は null</span></div>
+    </div>
+    <div class="dd-rpc-actor dd-rpc-actor-m">md-mapper（子プロセス）</div>
+  </div>
+  <figcaption>TS_CONTENT_MAPPER_DEBUG のログにあった4つのリクエストを、上から順に1つずつ光らせる。時間には比例しない「ステップ」の図。どのステップも、送るのは tsc で、md-mapper は返事だけを返す。</figcaption>
+</figure>
+<p><span class="dd-tag dd-tag-obs">実測</span>openProject で届いたコンパイラオプションの <code>module</code> は、文字列ではなく数値の 199 だった。<span class="dd-tag dd-tag-doc">引用</span>ドキュメントも、届くのは解決済みのオプションで、module や jsx は数値の enum になると書いている。</p>
+<h3>span mapping で位置を結ぶ</h3>
+<p><span class="dd-tag dd-tag-doc">引用</span>transform の返事の <code>mappings</code> は、[仮想の開始, 仮想の長さ, 元の開始, 元の長さ, 種類, 機能] の並びだ。種類は3つある。verbatim は中身も長さも同じで、中の位置が1対1で対応する。atom は長さも中身も違ってよく、まるごと対応する。alias は atom と同じ形で、両方が同じものの名前だという印だ。</p>
+<p><span class="dd-tag dd-tag-obs">実測</span>md-mapper の返事は <code>[0,86,31,86,0]</code> と <code>[86,40,148,40,0]</code> だった。仮想ファイルの0文字目からの86文字が、元のファイルの31文字目からの86文字と同じ、という意味だ。元の guide.tsmd は192文字、仮想ファイルは137文字だった。エラーの <code>"3"</code> は元の181文字目、仮想の119文字目にある。どちらも2つ目のブロックの先頭から33文字進んだ位置だ。</p>
+<figure class="dd-span">
+  <svg viewBox="0 0 640 250" role="img" aria-label="元ファイル 192 文字と仮想ファイル 137 文字の対応">
+    <text class="dd-span-label" x="32" y="24">元の guide.tsmd（192 文字）</text>
+    <rect class="dd-span-file" x="32" y="34" width="576" height="34" rx="4"/>
+    <rect class="dd-span-block" x="125" y="34" width="258" height="34"/>
+    <rect class="dd-span-block" x="476" y="34" width="120" height="34"/>
+    <rect class="dd-span-err" x="575" y="34" width="9" height="34"/>
+    <text class="dd-span-sub" x="125" y="88">31〜117</text>
+    <text class="dd-span-sub" x="476" y="88">148〜188</text>
+    <polygon class="dd-span-link" points="125,68 383,68 290,166 32,166"/>
+    <polygon class="dd-span-link" points="476,68 596,68 410,166 290,166"/>
+    <line class="dd-span-errline" x1="579" y1="68" x2="393" y2="166"/>
+    <rect class="dd-span-file" x="32" y="166" width="411" height="34" rx="4"/>
+    <rect class="dd-span-block" x="32" y="166" width="258" height="34"/>
+    <rect class="dd-span-block" x="290" y="166" width="120" height="34"/>
+    <rect class="dd-span-synth" x="410" y="166" width="33" height="34"/>
+    <rect class="dd-span-err" x="389" y="166" width="9" height="34"/>
+    <text class="dd-span-label" x="32" y="232">仮想の .ts（137 文字）</text>
+    <text class="dd-span-sub" x="452" y="190">export {}; は合成</text>
+  </svg>
+  <figcaption>横の長さは文字数に比例させた（1文字 = 3 単位）。青い2本が verbatim の対応で、上の元ファイルの ```ts ブロックの中身が、下の仮想ファイルにそのまま並ぶ。赤い印が <code>"3"</code> の位置で、元の 181 と仮想の 119。破線の枠は対応の無い合成部分。</figcaption>
+</figure>
+<p><span class="dd-tag dd-tag-obs">実測</span>css-modules-content-mapper の mappings は種類が 2（alias）で、機能のビットは 72 だった。72 は Definition の 8 と References の 64 の和だ。この mapper は、クラス名の対応を「定義へ移動」と「参照の検索」にだけ使わせている。<span class="dd-tag dd-tag-doc">引用</span>ドキュメントによると、機能のビットを省くと全部の機能が有効になる。診断はこのビットで絞らない。名前の変更などのテキスト編集が元のファイルに書き戻されるのは、verbatim の対応を通るときだけだ。</p>
+<h3>合成したコードのエラー</h3>
+<p><span class="dd-tag dd-tag-doc">引用</span>mapping の隙間は、mapper が合成したコードとして扱われる。<span class="dd-tag dd-tag-obs">実測</span>試しに md-mapper の仮想ファイルの先頭に、元に無い <code>import { helper } from "md-runtime";</code> を足した。エラーは mapper の名前と版を添え、仮想コードの1行を見せる形で出た。</p>
+<pre><code>src/guide.tsmd:1:24 - error TS2307: Cannot find module 'md-runtime' or its corresponding type declarations.
+  This location is in virtual code produced by the content mapper 'md-mapper@0.0.1' and has no corresponding location in the original file.
+
+1 import { helper } from "md-runtime";
+                         ~~~~~~~~~~~~</code></pre>
+<p><span class="dd-tag dd-tag-obs">実測</span>使っていない <code>helper</code> への未使用の警告は出なかった。<span class="dd-tag dd-tag-doc">引用</span>ドキュメントも、合成した領域では未使用の診断を抑えると書いている。</p>
+<h3>出力されるもの</h3>
+<p><span class="dd-tag dd-tag-obs">実測</span><code>declaration: true</code> で出力させると、guide.tsmd の JavaScript は出なかった。型宣言は <code>guide.d.tsmd.ts</code> という名前で出た。<span class="dd-tag dd-tag-doc">引用</span>ドキュメントは、仮想ファイルは JavaScript に出力しないと書いている。宣言ファイルは --declaration のときに出る。</p>
+<pre><code>$ find out -type f | sort
+out/guide.d.tsmd.ts
+out/index.d.ts
+out/index.js
+$ cat out/guide.d.tsmd.ts
+export declare function sum(xs: number[]): number;
+export {};</code></pre>
+
+<h2>似た仕組みとの違い</h2>
+<p>TS ではないファイルを TypeScript に見せるやり方は、ほかにもある。違いは、コマンドラインの tsc の型チェックに入るかどうかだ。</p>
+<figure>
+  <div class="dd-table-wrap">
+    <table>
+      <thead>
+        <tr><th>仕組み</th><th>tsc の型チェックに入るか</th><th>エディタ</th><th>元ファイルの位置でエラー</th><th>中で動くもの</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>declare module "*.tsmd"</code></td><td><span class="dd-no">入らない</span>。宣言した型だけを見る。実験では2つの間違いを見逃した</td><td>宣言した型だけ</td><td><span class="dd-no">出ない</span></td><td>なにも動かない</td></tr>
+        <tr><td>言語サービスプラグイン</td><td><span class="dd-no">入らない</span>。tsc は読み込まない</td><td>編集体験だけを変える</td><td>—</td><td>tsserver の中の JavaScript</td></tr>
+        <tr><td>Volar（7.0 まで）</td><td><span class="dd-no">うまく使えなかった</span>。CLI の型チェッカーは別の API とつながる</td><td>TypeScript を埋め込むか、回避策でつなぐ</td><td>エディタでは出していた</td><td>Volar 側</td></tr>
+        <tr class="dd-row-cm"><td>content mapper（7.1）</td><td><span class="dd-yes">入る</span>。<code>--runExternalCode</code> が要る</td><td>信頼済みのワークスペースで、許可が要る</td><td><span class="dd-yes">出る</span>。実験では 14 行 34 列</td><td>別プロセスの mapper。JSON-RPC over STDIO</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figcaption>4つのやり方の比較。網かけの最後の行が content mapper。declare module と content mapper の行は手元で動かした結果、言語サービスプラグインは TypeScript の wiki、Volar は発表記事の記述による。</figcaption>
+</figure>
+<p><span class="dd-tag dd-tag-doc">引用</span>言語サービスプラグインについて、TypeScript の wiki は「for changing the editing experience only」と書く。tsc では読み込まれない。content mapper は tsc にも入る点が違う。</p>
+<p><span class="dd-tag dd-tag-doc">引用</span>Volar との違いもドキュメントにある。どの言語機能にどの対応を使うかを、content mapper は transform のときに静的に決める。Volar はそうではない。</p>
+<p><span class="dd-tag dd-tag-doc">引用</span>content mapper は独自の言語サーバーの置き換えを狙っていない。ドキュメントによると、目標は script ブロックのような、ふつうの TS や JS を埋め込んだ範囲での編集体験だ。複雑な変換をする生態系は、自分の言語サーバーを並べて使い続けるかもしれない、と書いている。</p>
+
+<h2>注意点と今後の展望</h2>
+<h3>注意点</h3>
+<p><span class="dd-tag dd-tag-obs">実測</span><code>contentMappers</code> を書いて <code>--runExternalCode</code> を付けないと、tsc 7.1.2 は TS18068 のエラーで止まった。終了コードは 2 だ。<span class="dd-tag dd-tag-doc">引用</span>Introduction のドキュメントは、付けないと content mapper を無視すると書いている。手元の結果は無視ではなく、エラーだった。<span class="dd-tag dd-tag-un">未確認</span>ずれの理由は確かめていない。</p>
+<pre><code>$ npx tsc
+tsconfig.json(4,3): error TS18068: Content mappers require the '--runExternalCode' command line flag to be enabled.
+(exit 2)</code></pre>
+<p><span class="dd-tag dd-tag-obs">実測</span>mapper が落ち続けると、tsc はそれを使わなくなる。transform で終了するように md-mapper を改造し、.tsmd を8つ置いた。個別の失敗 TS18069 が出たのは5ファイルで、TS18070「5回失敗したのでもう使わない」も1件出た。出力では先頭の行だ。さらに3回走らせると、TS18069 が出るファイルの組み合わせは毎回違ったが、数は毎回5だった。<span class="dd-tag dd-tag-doc">引用</span>ドキュメントは、失敗したファイルは空の TypeScript ファイルとして扱い、1つのプロジェクトで5回失敗すると変換をやめて最後の診断を出すと書いている。</p>
+<figure>
+  <div class="dd-fail">
+    <div class="dd-fail-cell dd-fail-c1"><b>1</b>TS18069</div>
+    <div class="dd-fail-cell dd-fail-c2"><b>2</b>TS18069</div>
+    <div class="dd-fail-cell dd-fail-c3"><b>3</b>TS18069</div>
+    <div class="dd-fail-cell dd-fail-c4"><b>4</b>TS18069</div>
+    <div class="dd-fail-cell dd-fail-c5"><b>5</b>TS18069</div>
+    <div class="dd-fail-cell dd-fail-c6 dd-fail-stop"><b>停止</b>TS18070</div>
+  </div>
+  <figcaption>8ファイルを置いたときに出た診断の数を、1つずつ赤くしていく「ステップ」の図。1回だけ再生して、最後は全部赤のまま止まる。時間には比例しない。個別の失敗 TS18069 が5件たまったところで、TS18070 で mapper が使われなくなる。どのファイルが5件に入るかは実行ごとに違った。</figcaption>
+</figure>
+<p><span class="dd-tag dd-tag-un">未確認</span>このとき index.ts の <code>sum</code> についてのエラーは出なかった。理由は確かめていない。</p>
+<details><summary>ログ全文</summary><pre><code>$ npx tsc --runExternalCode --pretty false
+error TS18070: The content mapper 'md-mapper' failed 5 times and will not be used.
+src/g2.tsmd(1,1): error TS18069: The content mapper 'md-mapper' failed to transform this file.
+  The content mapper process failed while handling the transform request.
+src/g3.tsmd(1,1): error TS18069: The content mapper 'md-mapper' failed to transform this file.
+  The content mapper process failed while handling the transform request.
+src/g4.tsmd(1,1): error TS18069: The content mapper 'md-mapper' failed to transform this file.
+  The content mapper process failed while handling the transform request.
+src/g5.tsmd(1,1): error TS18069: The content mapper 'md-mapper' failed to transform this file.
+  The content mapper process failed while handling the transform request.
+src/guide.tsmd(1,1): error TS18069: The content mapper 'md-mapper' failed to transform this file.
+  The content mapper process failed while handling the transform request.
+(exit 2)</code></pre></details>
+<p><span class="dd-tag dd-tag-doc">引用</span>相対 import では <code>.vue</code> のような拡張子を書く必要がある。<code>"include": ["src/**/*.ts"]</code> のように .ts に絞ると、.vue は自動では入らない。</p>
+<p><span class="dd-tag dd-tag-doc">引用</span>VS Code は TypeScript のファイルを開くまで TypeScript 拡張を起動しない。だから .vue だけを開くと動かない。ドキュメントは、mapper の作者が TypeScript 拡張を起動する付き添いの拡張を作るよう勧めている。</p>
+<p><span class="dd-tag dd-tag-doc">引用</span>発表記事は、挙げた mapper の一部はプレリリースとしてだけ公開されていると書いている。<span class="dd-tag dd-tag-obs">実測</span>2026-12-18 時点の npm で、@vue/content-mapper の latest は 4.0.0-alpha.0 だった。css-modules-content-mapper は 0.6.0、@sveltejs/ts-content-mapper は 0.2.1、@mdx-js/content-mapper は 0.1.0 だった。</p>
+<p><span class="dd-tag dd-tag-un">未確認</span>VS Code でのホバーや定義へ移動、--watch と --build、dynamicConfig、Vue・Svelte・Astro・MDX・Ember の mapper は動かしていない。</p>
+<h3>今後の展望</h3>
+<p><span class="dd-tag dd-tag-doc">引用</span>Implementation のドキュメントは、プロトコルは正式公開の後は後方互換の形でだけ変えると書いている。新しい機能は、initialize での capabilities の交渉で足すことがあるという。</p>
+<p><span class="dd-tag dd-tag-doc">引用</span>同じ 7.1 で <code>--disableDynamicImportExtensionRewriting</code> も入った。outputExtensions と include を組み合わせた content mapper で、動的 import の拡張子の書き換えがうまくいかない問題への逃げ道だ。</p>
+<p><span class="dd-tag dd-tag-obs">実測</span>2026-12-18 時点で、npm の next タグは 7.2.0-dev.20261217.1 だった。</p>
+
+<h2>出典</h2>
+<ol>
+  <li><a href="https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/" target="_blank" rel="noopener noreferrer">Announcing TypeScript 7.1（TypeScript 公式ブログ）</a></li>
+  <li><a href="https://www.typescriptlang.org/docs/handbook/content-mappers/introduction.html" target="_blank" rel="noopener noreferrer">Content Mappers: Introduction（TypeScript Handbook）</a></li>
+  <li><a href="https://www.typescriptlang.org/docs/handbook/content-mappers/implementation.html" target="_blank" rel="noopener noreferrer">Content Mappers: Implementation（TypeScript Handbook）</a></li>
+  <li><a href="https://github.com/microsoft/typescript-go/pull/4712" target="_blank" rel="noopener noreferrer">Content mappers（microsoft/typescript-go PR #4712）</a></li>
+  <li><a href="https://github.com/DanielRosenwasser/content-mapper-sample" target="_blank" rel="noopener noreferrer">content-mapper-sample（DanielRosenwasser、HTML 用のサンプル）</a></li>
+  <li><a href="https://github.com/remcohaszing/css-modules-content-mapper" target="_blank" rel="noopener noreferrer">remcohaszing/css-modules-content-mapper（GitHub、README）</a></li>
+  <li><a href="https://github.com/microsoft/TypeScript/wiki/Writing-a-Language-Service-Plugin" target="_blank" rel="noopener noreferrer">Writing a Language Service Plugin（microsoft/TypeScript wiki）</a></li>
+</ol>
