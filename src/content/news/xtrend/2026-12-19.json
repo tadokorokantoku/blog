@@ -1,0 +1,30 @@
+{
+  "category": "xtrend",
+  "collectedAt": "2026-12-19T07:12",
+  "items": [
+    {
+      "title": "aidenybai氏がTypeScript向け形式検証ツール「TLA-ts」を紹介",
+      "url": "https://x.com/aidenybai/status/2133966772025901418",
+      "source": "X, @aidenybai",
+      "summary": "TypeScript向けの形式検証ツールで、これを使ってオープンソースのコードから1,000件以上のバグを見つけたと本人が投稿している。"
+    },
+    {
+      "title": "AnthropicがGitHubで新言語「Rattle」を公開したとされている",
+      "url": "https://x.com/LuminaBench/status/2133947048709722115",
+      "source": "X, @LuminaBench",
+      "summary": "AIがコードの大半を書く時代を見据えたRust風の言語で、機械語に至るまで正しさを証明できる設計とされている。編集からバイナリ生成まで100msという数字も出回っているが、Anthropic公式の発表は確認できていない。"
+    },
+    {
+      "title": "Claude Managed Agentsにセルフホスト型が登場",
+      "url": "https://x.com/ClaudeDevs/status/2134007389573517371",
+      "source": "X, @ClaudeDevs",
+      "summary": "自社クラウドやオンプレミスで自律型エージェントを動かせる。セッション履歴は自社インフラ内に残り、ツールは自社のサンドボックスで実行され、モデル呼び出しはClaude APIか自社のクラウドプロバイダーに送られる。"
+    },
+    {
+      "title": "CloudflareがArtifacts SDKを公開したとされている",
+      "url": "https://x.com/HajimariNoKenja/status/2134042641516171272",
+      "source": "X, @HajimariNoKenja",
+      "summary": "AIエージェントなどが生成・編集した成果物を管理・閲覧するためのインターフェースを、自作のWebアプリに組み込めるSDKとされている。一次情報は未確認。"
+    }
+  ]
+}
