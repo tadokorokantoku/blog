@@ -36,6 +36,20 @@
       "source": "X, @HajimariNoKenja",
       "summary": "業務を安全に自動化するための基盤の事例とされている。投稿者は公式アカウントではなく、一次情報は未確認。",
       "publishedAt": "2026-12-17T21:37:00Z"
+    },
+    {
+      "title": "TypeScript 7.1がリリース、インポート属性・ソースフェーズインポートに対応、25%高速化",
+      "url": "https://x.com/robpalmer2/status/2133688211851382991",
+      "source": "X, @robpalmer2",
+      "summary": "インポート属性、ソースフェーズインポート、es2026の型、Promise.allKeyedやIteratorの型などが加わった。ツール向けAPIやtsconfigのコンテンツマッパーも追加され、パフォーマンスは25%高速化とされている。TypeScript公式の告知を引用した投稿。",
+      "publishedAt": "2026-12-17T22:18:00Z"
+    },
+    {
+      "title": "Addy Osmani氏の記事「Testing for coding agents」、エージェントに自分の作業を確かめる手段を与えるのが最も効果的",
+      "url": "https://x.com/addyosmani/status/2133821323004760171",
+      "source": "X, @addyosmani",
+      "summary": "エージェントの性能を上げる最も効果的な方法は、自分の作業を確認できる手段を与えて自己修正させることだとしている。自動で回せる検証が多いほど、任せられる範囲が広がる。",
+      "publishedAt": "2026-12-18T07:07:00Z"
     }
   ]
 }
