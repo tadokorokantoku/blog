@@ -1,0 +1,33 @@
+{
+  "category": "ade",
+  "collectedAt": "2026-12-20T08:33",
+  "items": [
+    {
+      "title": "v1.4.315: Orca、ボットとグループチャットをまとめる Bot Folders と、一時停止した動画に書き込んでエージェントに送る Video notes を追加",
+      "url": "https://github.com/stablyai/orca/releases/tag/v1.4.315",
+      "source": "GitHub Releases",
+      "tag": "orca",
+      "summary": "Orca v1.4.315 で、サイドバーのボットとグループチャットをフォルダーに整理できる Bot Folders と、エディタのタブで一時停止した動画のコマに書き込んだメモをエージェントに送れる Video notes が加わった。キューに入ったメッセージを、エージェントの作業中でもまとめて送れるようになった。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>7</strong> 件</span><span>不具合修正 <strong>210</strong> 件</span></p>\n\n- **Bot Folders**: サイドバーのボットとグループチャットをフォルダーに整理でき、折りたたんだフォルダーには対応が必要な項目の数が出る\n- **Video notes**: エディタのタブで動画を開き、一時停止したコマに描き込みや文字でメモを付けて、ビューアーからエージェントに送れる\n- **キューの一括送信**: デスクトップとスマートフォンで、エージェントの作業中でもキューに入ったメッセージをまとめて送れる\n\n<div class=\"note\"><strong>更新時の注意</strong> スマートフォンでのボットの設定、ペアリング、Home のコンピューター一覧、チームメイトの通知はモバイルアプリの更新が必要で、OTA では配信されない。Android は最新の APK を取得すれば使え、App Store と Google Play の更新は審査のため1〜2日かかる場合がある。</div>\n\n## 新機能\n\n- **Bot Folders**: サイドバー上部の **+** から **New bot, group chat or folder** → **New folder** で作成する。フォルダーの **...** メニューの **Add bots or group chats**、またはボットを右クリックして **Move to folder** で追加し、並び順が **Manual** のときはドラッグでも移動できる。アイコンの変更、名前の変更、並べ替え、削除ができ、フォルダーを削除してもボットと会話は残る。フォルダーはそのコンピューターに保存される\n- **Video notes**: 送ったメモは自動で消える\n- **My Workspace**: 新しいプロファイルは、My Workspace という名前の Home ワークスペースから始まる\n- **キューの一括送信**: キューに入ったすべてのメッセージを、エージェントの作業中でも一度に送れる\n- **Feishu/Lark**: まとめて転送されたメッセージが本文と画像ごと届き、ボットへの返信には引用元のメッセージが含まれる。メンションは名前で表示され、メンションされたボットだけが反応する\n- **ワークスペースの整理**: Explorer で子が1つだけのフォルダーを1行にまとめ、ほかの issue にブロックされている GitHub の issue に Blocked のバッジを出す。新しいブラウザのタブは既定のプロファイルを使う\n- **スマートフォン**: 長いチャットのスクロールが滑らかになり、小さな画面でもコピーの確認、承認の依頼、ワーカー名が読みやすくなった",
+      "publishedAt": "2026-12-20"
+    },
+    {
+      "title": "v0.1.17: T3 Code、モデルに録音を直接聞かせる Voice notes と、画面共有時に機密情報を隠す Broadcast mode（ベータ）を追加",
+      "url": "https://github.com/pingdotgg/t3code/releases/tag/v0.1.17",
+      "source": "GitHub Releases",
+      "tag": "t3code",
+      "summary": "T3 Code v0.1.17 は240人による2562件の変更を含むリリースで、対応モデルに入力欄で録音した音声を直接聞かせる Voice notes と、画面共有中に機密情報を隠す Broadcast mode（ベータ）が加わった。ターミナルのコマンドが開いたページをスレッドの Browser で開く機能や、`/fork` によるスレッドの分岐にも対応した。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>7</strong> 件</span><span>不具合修正 <strong>2285</strong> 件</span></p>\n\n- **Voice notes**: 対応するモデルに、入力欄で録音した音声を直接聞かせられる\n- **Broadcast mode（ベータ）**: 画面を共有している間、機密情報を隠す\n- **Terminal browser links**: ターミナルのコマンドが開いたページを、リモートのマシンを含めてスレッドの Browser で開ける\n\n## 新機能\n\n- **GitHub アカウントの選択**: T3 Code とエージェントのコマンドで使う GitHub アカウントを、オーナーやリポジトリごとに選べる\n- **貼り付けた API キー**: 検出された複数の API キーをチップで確認し、送信前にまとめて保護できる\n- **No project のスレッドの移動**: No project のスレッドとそのファイルを、別のマシンで続けられる\n- **入力欄からの分岐**: `/fork` で、最後に完了したエージェントの返信からスレッドを始められる\n\nリリースノートによると、このほかに2285件の不具合修正と性能改善が含まれる。",
+      "publishedAt": "2026-12-19"
+    },
+    {
+      "title": "release/2026-12-19: Threadbear、1回の返信だけ Fast mode で送る Send fast once と、プルリクエストの画像表示を追加",
+      "url": "https://threadbear.mikecann.app/changelog",
+      "source": "Threadbear Changelog",
+      "tag": "threadbear",
+      "summary": "Threadbear の2026年12月19日のリリースで、新規または待機中のローカルのスレッドで、対応するモデルに1回だけ Fast mode で返信させる Send fast once が加わった。デスクトップでプルリクエストを開くと、説明とコメントに含まれる GitHub の画像が表示されるようになった。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>2</strong> 件</span><span>不具合修正 <strong>6</strong> 件</span></p>\n\n- 新規または待機中のローカルのスレッドで、Send を右クリックして Send fast once を選ぶと、対応するモデルで1回だけ Fast mode を使える。Claude は有料のクレジット、Codex は利用枠を多く消費する\n- デスクトップでプルリクエストを開くと、説明とコメントに含まれる GitHub の画像が表示される。ほかの場所にある画像は表示されない\n\n## 新機能\n\n- **Send fast once**: 1回の返信だけ Fast mode で送る\n- **プルリクエストの画像**: GitHub にある画像だけを表示する\n\n## 変更\n\n- **返信の間のメモ**: メモをクリックすると、誰がいつスレッドを休止させ、いつ戻る予定かなどの詳細が表示される。スマートフォンと Web でも開ける\n- **スケジュールの結果**: スケジュールされたメッセージに、スケジュールの名前とチェックで見つかった内容が表示され、クリックで全文を読める\n- **Chrome のウィンドウの選択**: Mac で返信や Highlights のリンクを右クリックして Open in Chrome を選ぶと、Chrome のウィンドウが複数あるときにプロファイルとタブのタイトルで選べる\n- **iPhone の音声入力と New ボタン**: 音声入力中はキーボードが隠れ、タイマーが波形の横に、Stop が画面幅いっぱいに表示される。New ボタンは Inbox の下部のバーの中央に移った",
+      "publishedAt": "2026-12-19"
+    }
+  ]
+}

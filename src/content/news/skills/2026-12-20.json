@@ -1,0 +1,15 @@
+{
+  "category": "skills",
+  "collectedAt": "2026-12-20T08:33",
+  "items": [
+    {
+      "title": "setup-matt-pocock-skills の GitLab 用テンプレートで、マージリクエストへのコメントを glab mr note create に変更",
+      "url": "https://github.com/mattpocock/skills/commit/6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "source": "GitHub Commits",
+      "tag": "mattpocock-skills",
+      "summary": "mattpocock/skills の setup-matt-pocock-skills skill で、GitLab 用の issue トラッカーのテンプレートが、マージリクエストへのコメントに `glab mr note create` を使うように直された。glab で `glab mr note` に `--message` を付ける使い方が非推奨になったための変更。skill の追加や削除は無い。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>0</strong> 件</span><span>不具合修正 <strong>1</strong> 件</span></p>\n\n- `skills/engineering/setup-matt-pocock-skills/issue-tracker-gitlab.md` で、マージリクエストへのコメントの手順を `glab mr note create` に変更した\n- glab が `glab mr note` 単体での `--message` を非推奨にしたことへの対応\n\n## 不具合修正\n\n- マージリクエストの説明を「`gh pr ...` の `pr` を `mr` に、`comment --body` を `note create --message` に置き換えた形」と改め、コメント、ラベル、クローズの手順でも `glab mr note create` を案内するようにした\n\n## コミット\n\n- [6634aff](https://github.com/mattpocock/skills/commit/6634aff3416b6cd9cc6ac825ab68349096ff35eb) GitLab template: glab mr note create (#1629)（12/19）",
+      "publishedAt": "2026-12-19"
+    }
+  ]
+}

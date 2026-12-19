@@ -1,0 +1,96 @@
+{
+  "category": "githubtrend",
+  "collectedAt": "2026-12-20T08:33",
+  "items": [
+    {
+      "title": "google/GNM",
+      "url": "https://github.com/google/GNM",
+      "source": "GitHub, Python",
+      "summary": "Google が公開した、3D のパラメトリックな人体モデルと認識技術のエコシステム「GNM」（Apache 2.0 ライセンス）。現在は、顔の形状や表情、頭の姿勢を細かく制御できる頭部の統計モデル GNM Head と、RGB 画像や単眼動画から GNM Head のメッシュを推定する GNM Prediction を含む。GNM Prediction は2026年12月17日に追加された。",
+      "image": "https://opengraph.githubassets.com/1/google/GNM",
+      "rank": 1,
+      "stars": 329
+    },
+    {
+      "title": "Leonxlnx/cinetic",
+      "url": "https://github.com/Leonxlnx/cinetic",
+      "source": "GitHub, TypeScript",
+      "summary": "コーディングエージェントに指示してローンチ動画やモーションデザインを作るための skill（MIT ライセンス）。v3 の Cinetic Studio は、ブリーフをもとに台本作成、アートワークのアニメーション、音楽に合わせた編集、書き出しの確認までをエージェントに行わせ、完成した動画と編集用のコードを出力する。`npx skills add` のほか、Codex と Claude Code のプラグインとしても導入できる。",
+      "image": "https://opengraph.githubassets.com/1/Leonxlnx/cinetic",
+      "rank": 2,
+      "stars": 1319
+    },
+    {
+      "title": "sickn33/agentic-awesome-skills",
+      "url": "https://github.com/sickn33/agentic-awesome-skills",
+      "source": "GitHub, Python",
+      "summary": "Claude Code、Codex、Cursor、Gemini CLI などのコーディングエージェント向けに、3,873 以上の skill を集めたライブラリ。各 skill は `SKILL.md` であり、プルリクエストのレビューからデータベース移行の計画まで、作業の手順をエージェントに与える。skill を検索・比較できる AAS Core を、Codex や ChatGPT のプラグイン、CLI、MCP で提供する。",
+      "image": "https://opengraph.githubassets.com/1/sickn33/agentic-awesome-skills",
+      "rank": 3,
+      "stars": 83
+    },
+    {
+      "title": "HiveForensics-AI/knolo-core",
+      "url": "https://github.com/HiveForensics-AI/knolo-core",
+      "source": "GitHub, JavaScript",
+      "summary": "AI エージェント同士で知識を共有するためのオープンなフレームワーク「Knolo」。知識をポータブルな Knowledge Image にまとめ、ダイジェストで固定して別のエージェントのマシンに MCP でローカルにマウントし、どの知識を使ったかをレシートで検証できる。ローカルファーストかつ決定的に動作し、ベクトルデータベースを必要としない。",
+      "image": "https://opengraph.githubassets.com/1/HiveForensics-AI/knolo-core",
+      "rank": 4,
+      "stars": 12
+    },
+    {
+      "title": "mattpocock/skills",
+      "url": "https://github.com/mattpocock/skills",
+      "source": "GitHub, Shell",
+      "summary": "Matt Pocock が日常の開発で使っているエージェント用スキル集（MIT ライセンス）。プロセス全体を管理する手法とは異なり、小さく改変しやすく組み合わせて使えるスキルとして作られており、モデルを問わず利用できる。Claude Code や Codex ではプラグインとして、skills.sh 経由では編集可能なファイルとしてプロジェクトに導入できる。",
+      "image": "https://opengraph.githubassets.com/1/mattpocock/skills",
+      "rank": 5,
+      "stars": 1170
+    },
+    {
+      "title": "commaai/openpilot",
+      "url": "https://github.com/commaai/openpilot",
+      "source": "GitHub, Python",
+      "summary": "comma.ai が開発する、ロボティクス向けのオペレーティングシステム（MIT ライセンス）。現在は 325 車種以上の運転支援システムを置き換えて機能を拡張する用途で使われ、車載デバイスの comma four と車種ごとのハーネスを使って導入する。",
+      "image": "https://opengraph.githubassets.com/1/commaai/openpilot",
+      "rank": 6,
+      "stars": 383
+    },
+    {
+      "title": "fastrepl/anarlog",
+      "url": "https://github.com/fastrepl/anarlog",
+      "source": "GitHub, Rust",
+      "summary": "会議のメモを取るローカルファーストのオープンソース AI ノートアプリ（MIT ライセンス）。会議にボットを参加させず、端末の音声を聞き取って端末上で文字起こしを行える。メモはローカルの SQLite に保存する。Granola の代替を掲げ、macOS 版のほか、Windows と Linux 版をベータで提供する。",
+      "image": "https://opengraph.githubassets.com/1/fastrepl/anarlog",
+      "rank": 7,
+      "stars": 598
+    },
+    {
+      "title": "NVIDIA/physicsnemo",
+      "url": "https://github.com/NVIDIA/physicsnemo",
+      "source": "GitHub, Python",
+      "summary": "NVIDIA による、物理シミュレーション向け機械学習（Physics ML、SciML）のオープンソース PyTorch フレームワーク。再利用できるライブラリ部品とエンドツーエンドの学習レシピを提供し、空力解析、気象予測、半導体パッケージング、構造力学などの例を収録する。`pip install \"nvidia-physicsnemo[cu13]\"` で導入できる。",
+      "image": "https://opengraph.githubassets.com/1/NVIDIA/physicsnemo",
+      "rank": 8,
+      "stars": 305
+    },
+    {
+      "title": "antirez/ds4",
+      "url": "https://github.com/antirez/ds4",
+      "source": "GitHub, C",
+      "summary": "antirez が開発する、一般向けのハードウェアで大規模言語モデルを動かすためのネイティブ推論エンジン「DwarfStar」。DeepSeek V4 Flash を主な対象に、GLM 5.2 / 5.3、Mistral 5、Qwen 系などの一部のモデルに絞って最適化し、Metal、CUDA、ROCm に対応する。専用の GGUF ファイルを使い、メモリが足りない環境では SSD ストリーミングで動かせる。",
+      "image": "https://opengraph.githubassets.com/1/antirez/ds4",
+      "rank": 9,
+      "stars": 95
+    },
+    {
+      "title": "0x4m4/hexstrike-ai",
+      "url": "https://github.com/0x4m4/hexstrike-ai",
+      "source": "GitHub, Python",
+      "summary": "AI エージェントから 150 以上のセキュリティツールを自律的に実行させる MCP サーバー「HexStrike AI MCP Agents」の v6.0。Claude や GPT、Copilot などのエージェントを MCP でつなぎ、ペネトレーションテスト、脆弱性の発見、バグバウンティ、CTF などの作業を自動化する。バグバウンティや CVE 情報収集など12以上の自律エージェントを備える。",
+      "image": "https://opengraph.githubassets.com/1/0x4m4/hexstrike-ai",
+      "rank": 10,
+      "stars": 334
+    }
+  ]
+}
