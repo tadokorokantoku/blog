@@ -1,6 +1,6 @@
 {
   "category": "xtrend",
-  "collectedAt": "2026-12-19T07:12",
+  "collectedAt": "2026-12-19T18:12",
   "items": [
     {
       "title": "aidenybai氏がTypeScript向け形式検証ツール「TLA-ts」を紹介",
@@ -25,6 +25,24 @@
       "url": "https://x.com/HajimariNoKenja/status/2134042641516171272",
       "source": "X, @HajimariNoKenja",
       "summary": "AIエージェントなどが生成・編集した成果物を管理・閲覧するためのインターフェースを、自作のWebアプリに組み込めるSDKとされている。一次情報は未確認。"
+    },
+    {
+      "title": "kenn氏「今のモデルなら並行タスク4〜5個でもworktreeは不要」",
+      "url": "https://x.com/kenn/status/2134091964991869315",
+      "source": "X, @kenn",
+      "summary": "今のモデルは同時に編集している別のAIに気づき、自分の変更のハンクだけをコミットする。互いに影響する部分では「一旦こちらは手を止めましょう」と言ってくる、という実感を投稿している。"
+    },
+    {
+      "title": "Claude Code公式「並行開発では、Claudeに自分の変更をレビューさせてから確認する」",
+      "url": "https://x.com/ClaudeDevs/status/2134051927558324657",
+      "source": "X, @ClaudeDevs",
+      "summary": "複数の機能を並行して作ると全部を自分でレビューするのは時間がかかる。Claudeに自分の変更をレビューさせ、見つけた問題を先に直してもらってから人が確認する使い方を勧めている。"
+    },
+    {
+      "title": "OrcaがGitHubでVS Codeを追い抜いたとされている",
+      "url": "https://x.com/JinjingLiang/status/2134114078742491151",
+      "source": "X, @JinjingLiang",
+      "summary": "エージェント向けの開発環境Orcaが、GitHubでVS Codeを追い抜いたとされている。どの指標で比べたかは投稿からは分からない。"
     }
   ]
 }
