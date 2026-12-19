@@ -1,0 +1,18 @@
+{
+  "category": "xtrend",
+  "collectedAt": "2026-12-20T07:12",
+  "items": [
+    {
+      "title": "GitHubの偽「修正方法」返信で、Codex・Claude Codeの利用者にマルウェアを仕込む攻撃",
+      "url": "https://x.com/BleepinComputer/status/2134309479617376616",
+      "source": "X, @BleepinComputer",
+      "summary": "OpenAI CodexやClaude Codeのバグ報告に、攻撃者が偽の修正手順を返信し、PowerShellに貼らせてマルウェアに感染させているとBleepingComputerが報じている。45のリポジトリで50件が確認されたとされている。「Claude Codeの全バージョンが侵害された」という煽る投稿も広がっているが、証拠や公式発表は確認できていない。"
+    },
+    {
+      "title": "Jarred Sumner氏の2027年のコーディング予測",
+      "url": "https://x.com/jarredsumner/status/2134227982709625047",
+      "source": "X, @jarredsumner",
+      "summary": "証明がユニットテストに取って代わり始める、1〜2人のチームがかつて1000人規模のエンジニアが要ったソフトウェアを出す、Rustのコンパイルが10倍速くなる、といった予測。使っているソフトウェアの多くが何度も書き直されるとも書いている。"
+    }
+  ]
+}
