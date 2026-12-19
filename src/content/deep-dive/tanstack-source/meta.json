@@ -1,0 +1,54 @@
+{
+  "title": "TanStack Source：CI に secret を入れない forge",
+  "term": "TanStack Source",
+  "summary": [
+    "エージェントと働くチーム向けの git forge。2026-12-17 に private beta が始まった。",
+    "CI には secret の値でなく置き換え用の文字列を渡す。pull_request_target も無い。",
+    "手元の src で TS のワークフローは走ったが、secret は本物の値で、egress の制限も効かなかった。"
+  ],
+  "publishedAt": "2026-12-19",
+  "source": {
+    "category": "coding-agent",
+    "date": "2026-12-17",
+    "url": "https://tanstack.com/blog/tanstack-source-private-beta"
+  },
+  "verification": "partial",
+  "sources": [
+    {
+      "title": "TanStack Source Is in Private Beta: Source Control Built for Agents（TanStack Blog）",
+      "url": "https://tanstack.com/blog/tanstack-source-private-beta"
+    },
+    {
+      "title": "npm supply chain compromise postmortem（TanStack Blog）",
+      "url": "https://tanstack.com/blog/npm-supply-chain-compromise-postmortem"
+    },
+    {
+      "title": "How Source works（TanStack Source Docs）",
+      "url": "https://source.tanstack.com/docs"
+    },
+    {
+      "title": "Start CI on TanStack Source（TanStack Source Docs）",
+      "url": "https://source.tanstack.com/docs/ci"
+    },
+    {
+      "title": "Wait for CI, merges and pushes with src（TanStack Source Docs）",
+      "url": "https://source.tanstack.com/docs/cli-watch"
+    },
+    {
+      "title": "TanStack Source CLI のインストールスクリプト",
+      "url": "https://source.tanstack.com/install"
+    },
+    {
+      "title": "Events that trigger workflows（GitHub Docs）",
+      "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows"
+    },
+    {
+      "title": "Securing CI/CD in an agentic world: Claude Code Github action case（Microsoft Security Blog）",
+      "url": "https://microsoft.com/en-us/security/blog/2026/06/05/securing-ci-cd-in-agentic-world-claude-code-github-action-case"
+    },
+    {
+      "title": "Prompt Injection in AI-Powered GitHub Actions（Cloud Security Alliance Labs）",
+      "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-ai-github-actions-security-20260503-csa-st/"
+    }
+  ]
+}

@@ -1,0 +1,375 @@
+<style>
+.dd-article { color: var(--fg); line-height: 1.75; max-width: 100%; overflow-wrap: anywhere; }
+.dd-article * { box-sizing: border-box; }
+.dd-article h2 { margin: 2.2rem 0 0.9rem; padding-bottom: 0.4rem; border-bottom: 2px solid var(--border); font-size: 1.35rem; line-height: 1.35; }
+.dd-article h3 { margin: 1.5rem 0 0.6rem; font-size: 1.1rem; }
+.dd-article p { margin: 0 0 1rem; }
+.dd-article ul, .dd-article ol { margin: 0 0 1.1rem; padding-left: 1.4rem; }
+.dd-article li { margin-bottom: 0.4rem; }
+.dd-article code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.88em; background: var(--code-bg); padding: 0.1em 0.35em; border-radius: 4px; border: 1px solid var(--border); }
+.dd-article pre { margin: 0.8rem 0 1.2rem; padding: 0.9rem 1rem; background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; overflow-x: auto; max-width: 100%; line-height: 1.5; font-size: 0.8rem; }
+.dd-article pre code { background: transparent; border: none; padding: 0; font-size: inherit; white-space: pre; }
+.dd-article details { margin: 0.4rem 0 1.2rem; }
+.dd-article summary { cursor: pointer; color: var(--muted); font-size: 0.9rem; }
+.dd-article a { color: var(--accent); text-underline-offset: 2px; }
+.dd-article figure { margin: 1.4rem 0 1.6rem; padding: 1rem; background: var(--code-bg); border: 1px solid var(--border); border-radius: 10px; max-width: 100%; }
+.dd-article figcaption { margin-top: 0.8rem; font-size: 0.86rem; line-height: 1.55; color: var(--muted); }
+.dd-article .dd-tag { display: inline-block; font-size: 0.74rem; font-weight: 700; padding: 0 0.4rem; border-radius: 4px; margin-right: 0.3rem; vertical-align: 0.08em; }
+.dd-article .dd-tag-obs { color: var(--dd-ok); border: 1px solid color-mix(in srgb, var(--dd-ok) 50%, transparent); background: color-mix(in srgb, var(--dd-ok) 12%, transparent); }
+.dd-article .dd-tag-doc { color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.dd-article .dd-tag-un { color: var(--dd-warn); border: 1px solid color-mix(in srgb, var(--dd-warn) 50%, transparent); background: color-mix(in srgb, var(--dd-warn) 12%, transparent); }
+.dd-article .dd-box { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 0.6rem 0.75rem; font-size: 0.86rem; line-height: 1.5; min-width: 0; }
+.dd-article .dd-box b { display: block; margin-bottom: 0.2rem; }
+.dd-article .dd-small { display: block; font-size: 0.74rem; color: var(--muted); margin-bottom: 0.15rem; }
+
+/* 図1: 攻撃の3段と Source での閉じ方 */
+.dd-article .dd-chain { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.5rem 0.75rem; }
+.dd-article .dd-chain-head { font-size: 0.8rem; font-weight: 700; color: var(--muted); }
+.dd-article .dd-chain-ng { border-left: 4px solid var(--dd-ng); }
+.dd-article .dd-chain-ok { border-left: 4px solid var(--dd-ok); }
+@media (max-width: 640px) {
+  .dd-article .dd-chain { grid-template-columns: minmax(0, 1fr); }
+  .dd-article .dd-chain-head { display: none; }
+  .dd-article .dd-chain-ok { margin-bottom: 0.6rem; }
+}
+
+/* 図2: プレースホルダーの流れ（動く図。ステップで進む） */
+.dd-article .dd-ph { display: grid; gap: 0.6rem; }
+.dd-article .dd-ph-row { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1.1fr); gap: 0.5rem; align-items: stretch; }
+.dd-article .dd-ph-job { border-color: var(--accent); }
+.dd-article .dd-ph-gate { text-align: center; }
+.dd-article .dd-ph-res-ok { border: 2px solid var(--dd-ok); }
+.dd-article .dd-ph-res-ok b { color: var(--dd-ok); }
+.dd-article .dd-ph-res-ng { border: 2px solid var(--dd-ng); }
+.dd-article .dd-ph-res-ng b { color: var(--dd-ng); }
+.dd-article .dd-ph-row .dd-box { animation: dd-ph-show 9s infinite both; }
+.dd-article .dd-ph-row .dd-ph-job { animation-delay: 0s; }
+.dd-article .dd-ph-row .dd-ph-gate { animation-name: dd-ph-gate; }
+.dd-article .dd-ph-row .dd-ph-res-ok, .dd-article .dd-ph-row .dd-ph-res-ng { animation-name: dd-ph-res; }
+@keyframes dd-ph-show { 0% { opacity: 1; } 100% { opacity: 1; } }
+@keyframes dd-ph-gate { 0%, 30% { opacity: 0.25; } 36%, 100% { opacity: 1; } }
+@keyframes dd-ph-res { 0%, 63% { opacity: 0.15; transform: translateX(-6px); } 70%, 100% { opacity: 1; transform: none; } }
+.dd-article .dd-ph-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; font-size: 0.74rem; color: var(--muted); text-align: center; }
+.dd-article .dd-ph-steps span { border-top: 3px solid var(--border); padding-top: 0.2rem; animation: dd-ph-step 9s infinite both; }
+.dd-article .dd-ph-steps span:nth-child(1) { animation-name: dd-ph-step1; }
+.dd-article .dd-ph-steps span:nth-child(2) { animation-name: dd-ph-step2; }
+.dd-article .dd-ph-steps span:nth-child(3) { animation-name: dd-ph-step3; }
+@keyframes dd-ph-step1 { 0%, 30% { border-color: var(--accent); color: var(--fg); } 33%, 100% { border-color: var(--border); color: var(--muted); } }
+@keyframes dd-ph-step2 { 0%, 33% { border-color: var(--border); color: var(--muted); } 36%, 63% { border-color: var(--accent); color: var(--fg); } 66%, 100% { border-color: var(--border); color: var(--muted); } }
+@keyframes dd-ph-step3 { 0%, 66% { border-color: var(--border); color: var(--muted); } 70%, 100% { border-color: var(--accent); color: var(--fg); } }
+@media (max-width: 640px) {
+  .dd-article .dd-ph-row { grid-template-columns: minmax(0, 1fr); gap: 0.3rem; padding-bottom: 0.6rem; border-bottom: 1px dashed var(--border); }
+  .dd-article .dd-ph-steps { display: none; }
+}
+
+/* 図3: trust level */
+.dd-article .dd-trust { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
+.dd-article .dd-trust .dd-box { border-top: 4px solid var(--border); }
+.dd-article .dd-trust-u { border-top-color: var(--dd-warn) !important; }
+.dd-article .dd-trust-t { border-top-color: var(--accent) !important; }
+.dd-article .dd-trust-p { border-top-color: var(--dd-ok) !important; }
+.dd-article .dd-trust ul { margin: 0.3rem 0 0; padding-left: 1.1rem; }
+@media (max-width: 640px) { .dd-article .dd-trust { grid-template-columns: minmax(0, 1fr); } }
+
+/* 図4: plan が捕まえる誤り / 捕まえない誤り */
+.dd-article .dd-vs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+.dd-article .dd-vs-ok { border: 2px solid var(--dd-ok); }
+.dd-article .dd-vs-ng { border: 2px solid var(--dd-ng); }
+.dd-article .dd-vs-ok b { color: var(--dd-ok); }
+.dd-article .dd-vs-ng b { color: var(--dd-ng); }
+.dd-article .dd-vs code { font-size: 0.8rem; }
+@media (max-width: 640px) { .dd-article .dd-vs { grid-template-columns: minmax(0, 1fr); } }
+
+/* 図5: 比較表 */
+.dd-article .dd-table-wrap { overflow-x: auto; max-width: 100%; }
+.dd-article table { border-collapse: collapse; width: 100%; font-size: 0.84rem; line-height: 1.5; }
+.dd-article th, .dd-article td { border: 1px solid var(--border); padding: 0.45rem 0.55rem; vertical-align: top; text-align: left; }
+.dd-article thead th { background: var(--bg); }
+.dd-article tbody th { background: var(--bg); font-weight: 600; white-space: nowrap; }
+@media (max-width: 640px) {
+  .dd-article table, .dd-article thead, .dd-article tbody, .dd-article tr, .dd-article th, .dd-article td { display: block; width: 100%; }
+  .dd-article thead { display: none; }
+  .dd-article tbody tr { margin-bottom: 0.7rem; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  .dd-article tbody th { white-space: normal; border: none; border-bottom: 1px solid var(--border); }
+  .dd-article tbody td { border: none; }
+  .dd-article tbody td::before { display: block; font-size: 0.72rem; color: var(--muted); }
+  .dd-article tbody td:nth-of-type(1)::before { content: "GitHub（ブログが想定する普通の設定）"; }
+  .dd-article tbody td:nth-of-type(2)::before { content: "TanStack Source"; }
+}
+
+/* 図6: CI 時間の棒グラフ（0〜240 秒の軸に比例） */
+.dd-article .dd-bars { display: grid; gap: 0.55rem; }
+.dd-article .dd-bar-row { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: 0.6rem; align-items: center; font-size: 0.82rem; }
+.dd-article .dd-bar-track { position: relative; height: 1.5rem; background: var(--bg); border: 1px solid var(--border); border-radius: 4px; }
+.dd-article .dd-bar { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; background: color-mix(in srgb, var(--accent) 70%, transparent); transform-origin: left center; animation: dd-bar-grow 1.6s ease-out both; }
+.dd-article .dd-bar-gh { background: color-mix(in srgb, var(--muted) 55%, transparent); }
+.dd-article .dd-bar-val { position: absolute; right: 0.35rem; top: 50%; transform: translateY(-50%); font-size: 0.74rem; color: var(--fg); }
+@keyframes dd-bar-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.dd-article .dd-axis { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: 0.6rem; font-size: 0.72rem; color: var(--muted); }
+.dd-article .dd-axis-scale { position: relative; height: 1.1rem; border-top: 1px solid var(--border); }
+.dd-article .dd-axis-scale span { position: absolute; top: 0.1rem; transform: translateX(-50%); white-space: nowrap; }
+.dd-article .dd-axis-scale span:first-child { transform: none; }
+.dd-article .dd-axis-scale span:last-child { transform: translateX(-100%); }
+@media (max-width: 640px) {
+  .dd-article .dd-bar-row, .dd-article .dd-axis { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; }
+  .dd-article .dd-axis > span:first-child { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dd-article .dd-ph-row .dd-box, .dd-article .dd-ph-steps span, .dd-article .dd-bar { animation: none; opacity: 1; transform: none; }
+  .dd-article .dd-ph-steps span { border-color: var(--accent); color: var(--fg); }
+}
+</style>
+<h2>これはどういうものか</h2>
+<p><span class="dd-tag dd-tag-doc">引用</span>TanStack Source は、TanStack が 2026-12-17 に private beta を始めた git forge だ。forge は、GitHub のようにリポジトリ・issue・PR・CI をまとめて持つサービスを指す。公式ブログは「a git forge for AI-assisted development」と呼び、CI とプラットフォームのセキュリティを後付けではなく設計に入れたと書いている。公開ドキュメントの言い方では、コーディングエージェントと働く人のための GitHub のような forge で、エージェントごとに短命のアクセスを渡し、エージェントのしたことを記録する。</p>
+<p><span class="dd-tag dd-tag-doc">引用</span>出発点は3つのルールだ。1つ目は、forge がエージェントの言葉を話すこと。どの機能も CLI・REST API・MCP から使える。2つ目は、信頼できないコードが走る場所に secret を置かないこと。CI ジョブの中にも、エージェントのプロンプトにも置かない。3つ目は、何を出すかは人が決めること。エージェントが作業し、承認は人だけがする。factory がマージするのは admin が auto-merge を有効にしたときだけで、既定は off だ。</p>
+<p><span class="dd-tag dd-tag-doc">引用</span>その上に HTTPS の git、issue、PR、レビュー、fork、リリース、CI、組織、GitHub との双方向同期が載る。CLI の名前は <code>src</code> で、<code>gh</code> と同じコマンドを持つ。ブログは「<code>gh pr create</code> を知っているエージェントは <code>src pr create</code> も知っている」と書く。</p>
+<p><span class="dd-tag dd-tag-un">未確認</span>筆者は waitlist の承認を受けていない。forge 側の機能は動かしておらず、この記事で動かしたのは、誰でもダウンロードできる <code>src</code> のローカル機能と公開ドキュメントの範囲だけだ。</p>
+
+<h2>これが解決する問題</h2>
+<p><span class="dd-tag dd-tag-doc">引用</span>ブログは、いまの forge でエージェントが困っていることを4つ挙げる。CI の完了や PR のマージを知るために API をループでポーリングすること。前のセッションで何を頼まれ何を決めたかが次に伝わらないこと。PR 上のエージェントが、リポジトリの secret とモデルのキーを持つジョブの中で走ること。issue 本文やコメントなど他人の文章がそのままプロンプトに入ること。最後の型は、Microsoft と Cloud Security Alliance の研究者も報告している。</p>
+<h3>きっかけになった事件</h3>
+<p><span class="dd-tag dd-tag-doc">引用</span>TanStack の postmortem によると、2026-05-11 の 19:20〜19:26 UTC に、攻撃者が 42 個の <code>@tanstack/*</code> パッケージへ 84 個の悪意ある版を npm に公開した。npm トークンは盗まれていない。ブログは、攻撃が GitHub Actions の許す3つをつないだものだと説明している。図1の左がその3段、右が Source での閉じ方だ。</p>
+<figure>
+  <div class="dd-chain">
+    <div class="dd-chain-head">2026-05-11 の攻撃（GitHub Actions）</div>
+    <div class="dd-chain-head">TanStack Source での閉じ方</div>
+    <div class="dd-box dd-chain-ng"><span class="dd-small">段1</span><b>pull_request_target</b>fork のコードがリポジトリの文脈で走った</div>
+    <div class="dd-box dd-chain-ok"><span class="dd-small">段1 →</span><b>そのトリガーが無い</b>fork の run は untrusted。書き込み権限のある人の承認まで待ち、読み取り専用トークン・既定で secret なしで走る</div>
+    <div class="dd-box dd-chain-ng"><span class="dd-small">段2</span><b>キャッシュ汚染</b>毒入りの pnpm store を保存し、リリースのワークフローが後で復元した</div>
+    <div class="dd-box dd-chain-ok"><span class="dd-small">段2 →</span><b>fork は自分の PR のキャッシュだけ</b>他の run が読むキャッシュを保存するのは protected の run だけ</div>
+    <div class="dd-box dd-chain-ng"><span class="dd-small">段3</span><b>OIDC トークンの抜き取り</b>ランナーのメモリからトークンを読み、npm へ直接公開した</div>
+    <div class="dd-box dd-chain-ok"><span class="dd-small">段3 →</span><b>untrusted には OIDC を渡さない</b>trusted か protected で求めたジョブだけ。有効 5 分、audience は1つ</div>
+  </div>
+  <figcaption>図1: 左の赤い線が攻撃の3段、右の緑の線が Source の設計で同じ段を閉じる方法。どちらもブログと postmortem の記述から。狭い画面では「段→閉じ方」の順に縦に並ぶ。</figcaption>
+</figure>
+<p><span class="dd-tag dd-tag-doc">引用</span>GitHub 自身のドキュメントも、<code>pull_request_target</code> で信頼できないコードを走らせると、キャッシュ汚染や意図しない書き込み権限・secret へのアクセスにつながりうると警告している。ブログは「GitHub のワークフローは手で固められるし、自分たちもそうした。だがリポジトリごとに毎回正しくやる必要があり、1ファイルの漏れで足りる」と書き、安全な道を既定にした forge を作った理由にしている。</p>
+<h3>実験の準備</h3>
+<p><span class="dd-tag dd-tag-obs">実測</span>install スクリプトは rc ファイルに PATH を足すので使わず、それが落とす3ファイルを同じ URL から使い捨てフォルダに取った。HOME も使い捨てに向け、Node v24.11.1 で動かした。取得は 2026-12-19 11:43 UTC だ。<code>src --version</code> は未対応と返り、版は分からなかった。サインインしていないので、forge につなぐ <code>src pr list</code> は次のように止まる。</p>
+<pre><code>To get started with TanStack Source CLI, please run:  src auth login
+Alternatively, populate the SRC_TOKEN environment variable with a TanStack Source API authentication token.</code></pre>
+<p><span class="dd-tag dd-tag-obs">実測</span>ヘルプによると、forge なしで動くのは <code>src ci</code> の plan・run・convert・sync・update だ。そこで、GitHub Actions からの移行と、手元での実行を試した。</p>
+<h3>pull_request_target を Source に移すと</h3>
+<p><span class="dd-tag dd-tag-obs">実測</span>事件と同じ形の GitHub ワークフローを作った。<code>pull_request_target</code> で起動し、fork の head をチェックアウトし、キャッシュを使い、secret を env に入れるものだ。これを <code>src ci convert</code> にかけた。</p>
+<pre><code>$ src ci convert
+.github/workflows/pr.yml -&gt; .source/workflows/pr.ts: 6 TODOs
+Converted 1 file with 6 TODOs in total.
+Finish each TODO(convert), then check each job with src ci run &lt;workflow&gt; &lt;job&gt;.</code></pre>
+<p>生成された <code>pr.ts</code> の要点はこうだ。</p>
+<pre><code>// TODO(convert): the pull_request_target event has no trigger here
+// TODO(convert): no trigger could be converted; manual() keeps the file valid
+export default defineWorkflow('pr', {
+  on: [manual()],
+    // TODO(convert): the checkout ref ${{ github.event.pull_request.head.sha }} has no counterpart; the job checks out the commit of the run
+    secrets: { NPM_TOKEN: { optional: true } },
+    egress: ['registry.npmjs.org'],</code></pre>
+<p><span class="dd-tag dd-tag-obs">実測</span><code>pull_request_target</code> に当たるトリガーは無く、手動実行の <code>manual()</code> に置き換わった。fork の head を指すチェックアウトも対応が無いとされ、ジョブは run のコミットをチェックアウトする。secret は optional になり、接続してよいホストを並べる <code>egress</code> が推測で入った。事件の段1にあたる書き方は、移した時点で書けなくなっている。</p>
+
+<h2>詳細な仕組み</h2>
+<h3>secret はプレースホルダーで渡す</h3>
+<p><span class="dd-tag dd-tag-doc">引用</span>Source の CI ジョブは secret の値を持たない。ジョブの環境変数に入るのはプレースホルダーで、CLI に同梱の skill 文書によると <code>tss_ph_</code> と英数字 40 文字の形だ。ブログによると run ごとに新しいランダムな文字列になる。forge はジョブの外向きの通信の途中で、これを本物の値に置き換える。</p>
+<figure>
+  <div class="dd-ph">
+    <div class="dd-ph-steps"><span>ステップ1: ジョブが送る</span><span>ステップ2: egress で確かめる</span><span>ステップ3: 結果</span></div>
+    <div class="dd-ph-row">
+      <div class="dd-box dd-ph-job"><b>結び付いたホストへ、決めたヘッダーで</b>cloud.nx.app へ Authorization: tss_ph_…</div>
+      <div class="dd-box dd-ph-gate"><b>egress</b>この secret のホストか、egress にあるか、この run は許されるか</div>
+      <div class="dd-box dd-ph-res-ok"><b>本物の値に置き換えて送る</b>返事に値があればプレースホルダーに伏せて戻す</div>
+    </div>
+    <div class="dd-ph-row">
+      <div class="dd-box dd-ph-job"><b>別のホストへ</b>他のホストに tss_ph_… を送る</div>
+      <div class="dd-box dd-ph-gate"><b>egress</b>結び付いたホストではない</div>
+      <div class="dd-box dd-ph-res-ng"><b>403 で拒否</b>値は外に出ない</div>
+    </div>
+    <div class="dd-ph-row">
+      <div class="dd-box dd-ph-job"><b>URL や別のヘッダーに入れて</b>結び付いたホストでも、決めたヘッダーの外</div>
+      <div class="dd-box dd-ph-gate"><b>egress</b>決めたヘッダーではない</div>
+      <div class="dd-box dd-ph-res-ng"><b>403 で拒否</b>値は外に出ない</div>
+    </div>
+  </div>
+  <figcaption>図2: プレースホルダーの3つの行き先。広い画面では上の帯がステップ1→2→3と進み、それに合わせて中央の egress の確認、右の結果が順に濃くなる。狭い画面では帯を出さず、各行の egress と結果が同じ順に濃くなる。時間に比例しないステップの図。緑は置き換えて送るとき、赤は 403。skill 文書の secrets.md とブログのシーケンス図から描いたもので、筆者は forge で動かしていない。</figcaption>
+</figure>
+<p><span class="dd-tag dd-tag-doc">引用</span>置き換えが起きるのは、secret に結び付けたホストへのリクエストで、そのホストが <code>egress</code> にもあり、secret の決まったヘッダーに入っているときだけだ。URL や別のヘッダーに入れたもの、別のホストへ送ったものは 403 になる。リクエスト本文の中のプレースホルダーは、admin が本文での置き換えを有効にしない限り、そのまま送られる。ホストの返事に値が含まれていれば、ヘッダーと本文で伏せて戻す。skill 文書はこれを「安全網」と呼び、信頼するホストにだけ結び付けるよう書いている。ジョブが届くのは <code>egress</code> のホストの 443 番だけで、受け取るのは宣言した secrets と vars だけ、既定はなしだ。</p>
+<p><span class="dd-tag dd-tag-un">未確認</span>この置き換えと 403 は forge 側の動きで、筆者は確かめていない。</p>
+<h3>trust level</h3>
+<p><span class="dd-tag dd-tag-doc">引用</span>forge は run ごとに trust level を付け、それで受け取れる secret と権限が決まる。ワークフローのファイルからは level を変えられない。PR の run は steps を PR から取るが、secrets・environment・permissions・egress・concurrency は base ブランチから取る。PR で権限を広げようとしても効かない仕組みだ。</p>
+<figure>
+  <div class="dd-trust">
+    <div class="dd-box dd-trust-u"><b>untrusted</b>書き込み権限の無い人の PR や push。fork など
+      <ul><li>人の承認まで待つ</li><li>読み取り専用トークン、既定で secret なし</li><li>OIDC トークンなし</li></ul></div>
+    <div class="dd-box dd-trust-t"><b>trusted</b>書き込み権限のある人の PR、PR 必須ルールの無いブランチへの push など
+      <ul><li>環境の設定しだいで secret を使える</li><li>求めたジョブは OIDC トークンを受け取れる</li></ul></div>
+    <div class="dd-box dd-trust-p"><b>protected</b>PR 必須ルールのあるブランチへの push や手動実行
+      <ul><li>本番の secret はここだけ</li><li>他の run が読むキャッシュを保存できる</li></ul></div>
+  </div>
+  <figcaption>図3: 3つの trust level と、それぞれが受け取れるもの。左ほど信頼が低い。ブログと skill 文書の ci.md・secrets.md から。手元の <code>src ci run</code> では trust が local と表示され、この3つのどれでもない。</figcaption>
+</figure>
+<h3>ワークフローは TypeScript で、手元でも走る</h3>
+<p><span class="dd-tag dd-tag-doc">引用</span>ワークフローは <code>.source/workflows/</code> に置く TypeScript で、YAML ではない。step は shell の <code>run</code>、TypeScript の関数を書く <code>do</code>、GitHub の <code>action()</code> のどれかだ。<code>src ci run</code> は forge と同じランナーのコードを使い、forge への書き込みは <code>--live</code> を付けない限り dry run になる。</p>
+<p><span class="dd-tag dd-tag-obs">実測</span>ブログの例そのままの release ワークフローを置いて走らせた。build が version を出し、publish がそれで git tag を打つものだ。</p>
+<pre><code>$ src ci run release publish --with-needs
+=== Job build, workflow release, trust local
+--- Version: passed (0.0 s)
+Outputs:
+  version=1.4.0
+=== Job publish, workflow release, trust local
+--- Tag: passed (0.0 s)
+Job publish passed.</code></pre>
+<details><summary>ログ全文</summary><pre><code>=== Job build, workflow release, trust local
+--- Version
+--- Version: passed (0.0 s)
+Outputs:
+  version=1.4.0
+Job build passed.
+=== Job publish, workflow release, trust local
+--- Tag
+--- Tag: passed (0.0 s)
+Job publish passed.</code></pre></details>
+<p><span class="dd-tag dd-tag-obs">実測</span>手元のリポジトリに <code>v1.4.0</code> のタグができた。次に、わざと書き間違えてどこで捕まるかを見た。</p>
+<figure>
+  <div class="dd-vs">
+    <div class="dd-box dd-vs-ok"><b>src ci plan が止めた</b><code>needs: ['buidl']</code><br>job "publish" needs "buidl", which is not a job declared before it<br>The plan has 1 problem.</div>
+    <div class="dd-box dd-vs-ng"><b>plan も run も通った</b><code>ctx.needs.build.outputs.verison</code><br>plan は問題なし、run は passed、exit=0<br>できたタグは <code>vundefined</code></div>
+  </div>
+  <figcaption>図4: 2種類の書き間違い。左の needs の job 名は plan で止まり、右の出力名は plan も run も素通りして、間違ったタグが残った。どちらも手元で走らせた結果。</figcaption>
+</figure>
+<pre><code>$ src ci run release2 publish --with-needs
+--- Tag: passed (0.0 s)
+Job publish passed.
+exit=0
+$ git tag
+vundefined</code></pre>
+<details><summary>ログ全文</summary><pre><code>$ src ci plan
+pr (.source/workflows/pr.ts)
+  on: manual
+  jobs:
+    test
+release (.source/workflows/release.ts)
+  on: push (branches: main)
+  jobs:
+    build
+    publish: needs build
+release2 (.source/workflows/release2.ts)
+  on: push (branches: main)
+  jobs:
+    build
+    publish: needs build
+secret (.source/workflows/secret.ts)
+  on: pull request (branches: main)
+  jobs:
+    test
+4 workflows, 6 jobs.
+$ src ci run release2 publish --with-needs
+=== Job build, workflow release2, trust local
+--- Version
+--- Version: passed (0.0 s)
+Outputs:
+  version=1.4.0
+Job build passed.
+=== Job publish, workflow release2, trust local
+--- Tag
+--- Tag: passed (0.0 s)
+Job publish passed.
+exit=0
+$ git tag
+vundefined</code></pre></details>
+<p><span class="dd-tag dd-tag-doc">引用</span>ブログは、出力名の間違いはエディタの型チェックで落ちると書く。右の誤りを捕まえるのはそこの役目だ。型を出すパッケージ <code>@tanstack-source/ci</code> は、skill 文書では pnpm で入れることになっている。</p>
+<p><span class="dd-tag dd-tag-obs">実測</span>だが 2026-12-19 時点で npm registry では 404 だった。<span class="dd-tag dd-tag-un">未確認</span>そのため tsc での型エラーは確かめていない。</p>
+<h3>手元の実行で secret はどう渡るか</h3>
+<p><span class="dd-tag dd-tag-obs">実測</span><code>NPM_TOKEN</code> だけを宣言し、<code>egress</code> に registry.npmjs.org だけを書いたジョブを、<code>.env</code> に2つの値を置いて走らせた。</p>
+<pre><code>$ cat .env
+NPM_TOKEN=npm_local_value_123
+OTHER_TOKEN=other_local_value_456
+$ src ci run secret test
+=== Job test, workflow secret, trust local
+--- Show env
+NPM_TOKEN=npm_local_value_123
+OTHER_TOKEN=&lt;none&gt;
+--- Reach a host not in egress
+example.com 200
+Job test passed.</code></pre>
+<details><summary>ログ全文</summary><pre><code>$ cat .env
+NPM_TOKEN=npm_local_value_123
+OTHER_TOKEN=other_local_value_456
+$ src ci run secret test
+=== Job test, workflow secret, trust local
+--- Show env
+NPM_TOKEN=npm_local_value_123
+OTHER_TOKEN=&lt;none&gt;
+--- Show env: passed (0.0 s)
+--- Reach a host not in egress
+example.com 200
+--- Reach a host not in egress: passed (0.1 s)
+Job test passed.
+exit=0</code></pre></details>
+<p><span class="dd-tag dd-tag-obs">実測</span><code>.env</code> から渡ったのは宣言した <code>NPM_TOKEN</code> だけで、中身はプレースホルダーではなく本物の値だった。<code>egress</code> に無い example.com にも 200 で届いた。手元の実行では、プレースホルダーへの置き換えも egress の制限も起きない。<span class="dd-tag dd-tag-doc">引用</span>ブログも、手元では値を自分で渡し、forge は secret を手元の実行に送らないと書いている。</p>
+<pre><code>$ OTHER_TOKEN=from_shell src ci run secret test
+NPM_TOKEN=npm_local_value_123
+OTHER_TOKEN=from_shell</code></pre>
+<details><summary>ログ全文</summary><pre><code>$ OTHER_TOKEN=from_shell src ci run secret test
+=== Job test, workflow secret, trust local
+--- Show env
+NPM_TOKEN=npm_local_value_123
+OTHER_TOKEN=from_shell
+--- Show env: passed (0.0 s)</code></pre></details>
+<p><span class="dd-tag dd-tag-obs">実測</span>一方、シェルの環境変数に置いた値は、宣言していなくてもそのまま見えた。「宣言した secret だけを読む」のは <code>.env</code> からの読み込みの話で、手元のシェル環境は遮断されなかった。</p>
+<h3>エージェント向けの道具</h3>
+<p><span class="dd-tag dd-tag-doc">引用</span><code>src watch checks 7 --exit-status</code> は forge のライブストリームを追い、PR 7 のチェックが終わると終了して、終了コードで合否を返す。ポーリングのループも webhook サーバーも要らない。ドキュメントによると変化を JSON 1行ずつ出し、始めた時点で終わっていればすぐ終了する。<span class="dd-tag dd-tag-obs">実測</span><code>src watch --help</code> も <code>--exit-status</code> や <code>--timeout</code> を出したが、サインインしていないので待ち受けは試していない。</p>
+<p><span class="dd-tag dd-tag-doc">引用</span>ほかに、Claude Code・Codex・Cursor・OpenCode の会話記録を PR に上げて Source が要約する引き継ぎがある。CI の失敗をテストを消さずに直す CI self-heal などの agent factory もあり、モデルのキーは forge に残る。書き込み権限の無い人の issue と PR は AI モデルが先に読み、spam は拒否し、prompt injection は maintainer のために保留して、エージェントには読ませない。</p>
+
+<h2>似た仕組みとの違い</h2>
+<p><span class="dd-tag dd-tag-doc">引用</span>ブログには GitHub との比較表がある。前提は「GitHub Actions でリポジトリの secret を持って走るエージェント」という普通の設定で、ブログ自身も GitHub は手で固められると認めている。下の表はその一部に、筆者が確かめたことを足したものだ。</p>
+<figure>
+  <div class="dd-table-wrap">
+    <table>
+      <thead><tr><th>項目</th><th>GitHub（ブログが想定する普通の設定）</th><th>TanStack Source</th></tr></thead>
+      <tbody>
+        <tr><th>CI 中の secret</th><td>ジョブの中にある</td><td>ジョブの中に入らない。プレースホルダーだけ</td></tr>
+        <tr><th>fork の PR で secret を使うトリガー</th><td><code>pull_request_target</code> がある。GitHub Docs が危険を警告</td><td>無い。convert では <code>manual()</code> に置き換わった（実測）</td></tr>
+        <tr><th>他人のコメントで起動</th><td>すぐ走る</td><td>承認を待ち、書き込み権限なしで走る</td></tr>
+        <tr><th>CI の完了待ち</th><td>API のポーリングか <code>gh run watch</code>。gh 2.65.0 のヘルプは間隔 3 秒が既定（実測）</td><td><code>src watch</code> のライブストリーム</td></tr>
+        <tr><th>CI を手元で走らせる</th><td>act などのサードパーティ製ツール</td><td><code>src ci run</code>。手元で動いた（実測）</td></tr>
+        <tr><th>ワークフローの書き方</th><td>YAML</td><td>TypeScript</td></tr>
+        <tr><th>公開範囲</th><td>リポジトリ全体で public か private</td><td>コード、clone、issue、PR、CI、エージェント、assets ごとに見せる相手を決める</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figcaption>図5: GitHub と TanStack Source の比較。「実測」と書いた欄以外はブログの比較表と本文、GitHub Docs から。狭い画面では項目ごとのカードになる。</figcaption>
+</figure>
+<p><span class="dd-tag dd-tag-doc">引用</span>速さについても、ブログは TanStack/form の install・build・unit test をキャッシュなしで 5〜6 回走らせた中央値を出している。定価では Source medium の run が $0.023、GitHub が $0.024 で、Source は秒単位、GitHub はジョブごとに分単位へ切り上げて課金する。</p>
+<figure>
+  <div class="dd-bars">
+    <div class="dd-bar-row"><span>GitHub standard runner, 2 vCPU</span><div class="dd-bar-track"><div class="dd-bar dd-bar-gh" style="width: 94.6%"></div><span class="dd-bar-val">3 min 47 s</span></div></div>
+    <div class="dd-bar-row"><span>Source medium, 2 vCPU</span><div class="dd-bar-track"><div class="dd-bar" style="width: 51.7%"></div><span class="dd-bar-val">2 min 4 s</span></div></div>
+    <div class="dd-bar-row"><span>Source large, 4 vCPU</span><div class="dd-bar-track"><div class="dd-bar" style="width: 48.8%"></div><span class="dd-bar-val">1 min 57 s</span></div></div>
+    <div class="dd-axis"><span></span><div class="dd-axis-scale"><span style="left: 0%">0 s</span><span style="left: 50%">120 s</span><span style="left: 100%">240 s</span></div></div>
+  </div>
+  <figcaption>図6: TanStack/form の CI にかかった時間。0〜240 秒の軸に比例した棒で、227 秒・124 秒・117 秒。表示時に棒が左から伸びる。数字はブログのもので、筆者は測っていない。</figcaption>
+</figure>
+
+<h2>注意点と今後の展望</h2>
+<h3>注意点</h3>
+<ul>
+  <li><span class="dd-tag dd-tag-doc">引用</span>private beta で、source.tanstack.com にサインインすると waitlist に入り、TanStack チームが少人数ずつ承認する。待つ間は公開リポジトリを見られる。</li>
+  <li><span class="dd-tag dd-tag-un">未確認</span>プレースホルダーの置き換え、egress の制限、trust level、<code>src watch</code> の待ち受け、agent factory、速さは、forge 側なので確かめていない。</li>
+  <li><span class="dd-tag dd-tag-obs">実測</span>手元の <code>src ci run</code> では secret は本物の値で、egress も制限されず、シェルの環境変数も見える。他人の PR のワークフローを手元で走らせるときは、forge と同じ守りは無い。</li>
+  <li><span class="dd-tag dd-tag-obs">実測</span>型のパッケージ <code>@tanstack-source/ci</code> は 2026-12-19 時点で npm に無かった。</li>
+  <li><span class="dd-tag dd-tag-doc">引用</span>GitHub Actions のワークフローは Source では走らず、<code>src ci convert</code> で TypeScript に変える。<span class="dd-tag dd-tag-obs">実測</span>対応の無いものは TODO が残り、今回の例では 6 個だった。</li>
+  <li><span class="dd-tag dd-tag-obs">実測</span>TanStack/source のリポジトリのページは公開だが、コードは書き込み権限のある人だけに見えると表示され、Source 自体のソースは読めない。</li>
+  <li><span class="dd-tag dd-tag-doc">引用</span>既定の <code>src agent setup</code> はエージェントを本人としてログインさせ、本人の全権限で動かす。権限を絞るなら <code>src agent start</code> か <code>src token create</code> を使う。前者は1リポジトリで自分のブランチにだけ push し、main にマージせず、承認もしない。</li>
+</ul>
+<h3>今後の展望</h3>
+<p><span class="dd-tag dd-tag-doc">引用</span>ブログは、承認された人に TanStack/source へ issue を開くよう求めている。バグ、欲しい機能、エージェントが forge とぶつかっている所だ。目標は「エージェントで作るチームのための業界一の forge」と書かれている。GitHub との双方向同期があり、リポジトリを1つだけ移して試せる。</p>
+
+<h2>出典</h2>
+<ol>
+  <li><a href="https://tanstack.com/blog/tanstack-source-private-beta" target="_blank" rel="noopener noreferrer">TanStack Source Is in Private Beta: Source Control Built for Agents（TanStack Blog）</a></li>
+  <li><a href="https://tanstack.com/blog/npm-supply-chain-compromise-postmortem" target="_blank" rel="noopener noreferrer">npm supply chain compromise postmortem（TanStack Blog）</a></li>
+  <li><a href="https://source.tanstack.com/docs" target="_blank" rel="noopener noreferrer">How Source works（TanStack Source Docs）</a></li>
+  <li><a href="https://source.tanstack.com/docs/ci" target="_blank" rel="noopener noreferrer">Start CI on TanStack Source（TanStack Source Docs）</a></li>
+  <li><a href="https://source.tanstack.com/docs/cli-watch" target="_blank" rel="noopener noreferrer">Wait for CI, merges and pushes with src（TanStack Source Docs）</a></li>
+  <li><a href="https://source.tanstack.com/install" target="_blank" rel="noopener noreferrer">TanStack Source CLI のインストールスクリプト</a></li>
+  <li><a href="https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows" target="_blank" rel="noopener noreferrer">Events that trigger workflows（GitHub Docs）</a></li>
+  <li><a href="https://microsoft.com/en-us/security/blog/2026/06/05/securing-ci-cd-in-agentic-world-claude-code-github-action-case" target="_blank" rel="noopener noreferrer">Securing CI/CD in an agentic world: Claude Code Github action case（Microsoft Security Blog）</a></li>
+  <li><a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-ai-github-actions-security-20260503-csa-st/" target="_blank" rel="noopener noreferrer">Prompt Injection in AI-Powered GitHub Actions（Cloud Security Alliance Labs）</a></li>
+</ol>

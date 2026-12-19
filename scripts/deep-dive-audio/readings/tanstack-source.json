@@ -1,0 +1,21 @@
+{
+  "tss ph と英数字 40 文字": "tss ph で始まる英数字 40 文字",
+  "--live": "live オプション",
+  "src watch checks 7 --exit-status": "src watch checks 7 に exit status を付けたコマンド",
+  "src watch --help も --exit-status や --timeout を出したが": "src watch のヘルプも exit status や timeout のオプションを出したが",
+  "@tanstack-source ci": "tanstack-source の ci",
+  "$0.023": "0.023 ドル",
+  "$0.024": "0.024 ドル",
+  "v1.4.0": "v 1.4.0",
+  ".source workflows": "ドット source の workflows フォルダ",
+  ".env": "ドット env",
+  "2026-12-19": "2026年12月19日",
+  "registry.npmjs.org": "npm の registry",
+  "TanStack/form": "TanStack の form",
+  "TanStack/source": "TanStack の source",
+  "2026-12-17": "2026年12月17日",
+  "2026-05-11": "2026年5月11日",
+  "@tanstack *": "tanstack スコープの",
+  "19:20〜19:26 UTC": "協定世界時の 19時20分から26分",
+  "11:43 UTC": "協定世界時の 11時43分"
+}
