@@ -1,0 +1,32 @@
+{
+  "category": "coding-agent",
+  "collectedAt": "2026-12-21T08:33",
+  "items": [
+    {
+      "title": "OpenCode v2.6.6 をリリース、実験的な GUI プラグインが Web 版とリモートのサーバーで動作、Media パネルは無限スクロールに",
+      "url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.6",
+      "source": "GitHub Releases",
+      "tag": "opencode",
+      "summary": "OpenCode v2.6.6 で、実験的な GUI プラグインが OpenCode Web と、Desktop から接続したリモートのサーバーでも動くようになった。サイドバーに折りたためる Pinned と Projects の見出しが加わり、Media パネルはページ送りから無限スクロールに変わった。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>5</strong> 件</span><span>不具合修正 <strong>13</strong> 件</span></p>\n\n- 実験的な GUI プラグインが OpenCode Web と、Desktop から接続したリモートの `opencode serve` で動作する。プラグインはサーバーごとに分離され、ホストのサーバーのプラグインは読み込まれたまま残る\n- サイドバーに折りたためる **Pinned** と **Projects** の見出しが加わり、グループ内の行がガイド線付きで字下げされる\n- **Media** パネルが24件ずつの **Newer** / **Older** のページ送りから無限スクロールに変わり、48件ずつ読み込む\n\n## 新機能\n\n- **GUI プラグインの対応範囲**: プラグインの検出、シークレット、更新、再接続時の再同期をサーバーごとに扱う。**Settings → Extensions → Plugins** は選択中のサーバーのプラグインだけを表示する\n- **プラグイン API**: `GET /api/plugin/gui` に任意の `include=files` と条件付きの `revision` クエリパラメーターが加わり、レスポンスに `files` と `filesError` が入る。`@opencode/client` のバインディングも更新された。リモートや Web のクライアントはプラグインのバンドルを1回で取得し、変更が無ければ再ダウンロードしない。取得には拡張子、シンボリックリンク、サイズの検査がかかり、上限は512ファイル、1ファイル 2 MiB、合計 16 MiB\n- **サイドバーの見出し**: 行の内側の山形アイコンを外し、見出しの高さをセッションの行に合わせた。**Recent** の並び順では、**List options** が最初の自動の見出しに移った。**Show on row** は **Show** に改名された\n- **Media パネル**: 読み込んだページは上に戻ってもキャッシュから表示する\n- **SVG の描画**: Desktop の画像キャッシュで、SVG の `<text>` を検証済みの既定のフォントで描画する\n\n## 性能の改善\n\n- プロジェクトとアクティブなセッション一覧の読み込みを UI スレッド外に移し、組み込みプラグインを起動時に立ち上げないようにして、Desktop の起動を高速化した\n- スクロール、サイドペインのサイズ変更、タイムラインなどの描画を高速化した。macOS では Metal のパイプラインを事前にコンパイルする\n- 最小化時の GPU リソースの解放や、非表示のウィンドウでのポーリングの停止などで、待機中とバックグラウンドの CPU と GPU の使用量を減らした\n- サイドバーの移動、タブの切り替え、入力欄、ストリーミング中セッションの処理負荷を下げた\n\n## 主な不具合修正\n\n- OpenCode Web で、Windows と Linux の文字のにじみと太字のつぶれを修正した\n- Linux で、Chromium / Electron ブラウザの Cookie を取り込む際に KDE Wallet に対応し、暗号鍵が無い場合や不正な場合はエラーを表示するようになった\n- セッションに戻ったときに、タイムラインが古い位置に戻ってしまう問題を修正した",
+      "publishedAt": "2026-12-20"
+    },
+    {
+      "title": "Claude の iOS アプリで Sign in with Apple の一部が失敗する障害、解消の告知はまだ無し",
+      "url": "https://status.claude.com/incidents/km1ylh66ddcx",
+      "source": "Claude Status",
+      "tag": "claude-code",
+      "summary": "12月19日 17:55（UTC）から、Claude の iOS アプリで Sign in with Apple によるサインインの一部が失敗している。Anthropic は12月20日 04:11（UTC）時点でも調査中としており、再試行すると成功する場合が多いと案内している。",
+      "detail": "- 影響範囲: Claude の iOS アプリでの Sign in with Apple。対象のコンポーネントは claude.ai で、Web ブラウザの claude.ai での Sign in with Apple は影響を受けていない\n- 影響時間: 12月19日 17:55（UTC）の調査開始から、12月20日 04:11（UTC）の最新の更新時点まで継続している\n- 原因: 公表されていない\n\n## 時系列（UTC）\n\n- **12月19日 17:55** iOS アプリの Sign in with Apple で一部のサインインが失敗する問題を調査中と告知\n- **12月19日 19:56** 調査を継続。一部のサインインが引き続き失敗しており、再試行すると成功する場合が多いと告知\n- **12月20日 04:11** 引き続き調査中と告知。状況が変われば更新するとした"
+    },
+    {
+      "title": "OpenAI の API で Realtime や Live などのエラーと遅延が増加、約2時間40分で解消",
+      "url": "https://status.openai.com/incidents/01MA8FJX2WRMQ34T4AB3ATABZZ",
+      "source": "OpenAI Status",
+      "tag": "codex",
+      "summary": "12月20日 01:03〜03:45（UTC）に、OpenAI の API で Live のセッション作成、Realtime の通話作成、Moderations API の一部のリクエストでエラーが増え、Embeddings と Chat Completions の一部で遅延が起きた。OpenAI は緩和策を適用し、解消を発表した。原因は公表されていない。",
+      "detail": "- 影響範囲: API の Chat Completions、Moderations、Realtime、Live の4コンポーネント。Live のセッション作成、Realtime の通話作成、Moderations API の一部のリクエストでエラーが増え、Embeddings と Chat Completions の一部のリクエストで応答が遅れた\n- 影響時間: 12月20日 01:03〜03:45（UTC）の約2時間40分（日本時間 10:03〜12:45）。障害の種別は Partial outage\n- 原因: 公表されていない\n\n## 時系列（UTC）\n\n- **01:03** Live のセッション作成、Realtime の通話作成、一部の Moderations API のリクエストでエラーが増えていること、Embeddings と Chat Completions の一部が遅れていることを調査中と告知\n- **01:18** 緩和策を実施し、影響を受けた API のエラー率と遅延が改善したと告知。改善が続くかを監視中とした\n- **03:45** 解消を告知。影響を受けたサービスはすべて通常どおり動作しているとした",
+      "publishedAt": "2026-12-20"
+    }
+  ]
+}
