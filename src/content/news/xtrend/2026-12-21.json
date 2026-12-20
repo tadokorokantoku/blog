@@ -1,0 +1,24 @@
+{
+  "category": "xtrend",
+  "collectedAt": "2026-12-21T07:14",
+  "items": [
+    {
+      "title": "Rattleのリポジトリに「No Thanks」PR、GitHub史上最多のリアクションとされている",
+      "url": "https://x.com/dummerspast39/status/2134654183387136052",
+      "source": "X, @dummerspast39",
+      "summary": "AnthropicのRattleのリポジトリに、コードを全部消す「No Thanks」というPRが出て、8,000件超のリアクションを集めGitHub史上最多になったとされている。理由は、研究者のオープンな成果を無断で土台にしたためという投稿だが、事実関係は確認できていない。"
+    },
+    {
+      "title": "mizchi氏が作図ツール「excalictl」を公開",
+      "url": "https://x.com/mizchi/status/2134587800779645398",
+      "source": "X, @mizchi",
+      "summary": "excalidrawの中間フォーマットを人間とAIの共通の中間フォーマットにして、AIにはそれを直接操作させる作図ツール。GitHubで公開されている。"
+    },
+    {
+      "title": "DeepSeek-V4.1-Flash-1214が当時のMythos Previewと同等以上とする評価",
+      "url": "https://x.com/y_matsuwitter/status/2134634871230484906",
+      "source": "X, @y_matsuwitter",
+      "summary": "4月に発表され、サイバーセキュリティ上のリスクで一般公開が見送られたClaude Mythos Previewから8か月で、DeepSeek-V4.1-Flash-1214が、コーディングや一般的なホワイトカラー業務で当時のMythos Preview以上の能力とされている。投稿者個人の評価で、検証結果は未確認。"
+    }
+  ]
+}
