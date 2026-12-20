@@ -1,6 +1,6 @@
 {
   "category": "xtrend",
-  "collectedAt": "2026-12-20T07:12",
+  "collectedAt": "2026-12-20T18:12",
   "items": [
     {
       "title": "GitHubの偽「修正方法」返信で、Codex・Claude Codeの利用者にマルウェアを仕込む攻撃",
@@ -13,6 +13,24 @@
       "url": "https://x.com/jarredsumner/status/2134227982709625047",
       "source": "X, @jarredsumner",
       "summary": "証明がユニットテストに取って代わり始める、1〜2人のチームがかつて1000人規模のエンジニアが要ったソフトウェアを出す、Rustのコンパイルが10倍速くなる、といった予測。使っているソフトウェアの多くが何度も書き直されるとも書いている。"
+    },
+    {
+      "title": "sebmck氏「Reactをフォークせず、高速化するパッチをAIと書いてみた」",
+      "url": "https://x.com/sebmck/status/2134510729021870467",
+      "source": "X, @sebmck",
+      "summary": "Reactはコンポーネントツリーを2つ保持し、中断されると最初からやり直す。そのどちらもしないようにするパッチを、AIと一緒にコーディングしたと投稿している。"
+    },
+    {
+      "title": "Addy Osmani氏のTips「Claudeが失敗したテストを直してから完了報告するようにする」",
+      "url": "https://x.com/addyosmani/status/2134453729986560380",
+      "source": "X, @addyosmani",
+      "summary": "Claudeが実行したテストに失敗があれば、完了を報告する前に直させる方法。Claudeが終わろうとしたときに自動で動くStopフックの小さなスクリプト1つで実現でき、エラーをコピペする手間がなくなるとしている。"
+    },
+    {
+      "title": "NVIDIA、コンピューター操作エージェントのオープンな研究を公開したとされている",
+      "url": "https://x.com/NVIDIAAI/status/2134419454968971293",
+      "source": "X, @NVIDIAAI",
+      "summary": "NVIDIA-Labsが、より安全なAIエージェントづくりに向けたオープンなコンピューター操作の研究を公開したとされている。Apache 2.0とする投稿もあるが、公式の詳細は未確認。"
     }
   ]
 }
