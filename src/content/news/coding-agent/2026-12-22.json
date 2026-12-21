@@ -1,0 +1,94 @@
+{
+  "category": "coding-agent",
+  "collectedAt": "2026-12-22T08:36",
+  "items": [
+    {
+      "title": "Anthropic、Claude Opus 5.6 と Claude Sonnet 5.6 を公開、料金は据え置きで API には破壊的変更",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "source": "Anthropic News",
+      "tag": "claude-code",
+      "summary": "Anthropic は12月21日、Claude Opus 5.6 と Claude Sonnet 5.6 を公開した。トークン単価は 5.5 と同じで、Claude アプリ、Claude Code、Claude Platform、AWS、Google Cloud、Microsoft Foundry で使える。API では思考が常に有効になり、構造化出力がスキーマとの一致を保証しなくなるなどの破壊的変更がある。",
+      "detail": "- **Opus 5.6**: Opus 5.5 と同じ料金で性能が向上し、視覚と空間の認識が特に強化された。FrontierCode 2.0 は 57.6%、Terminal-Bench 4.1 は 73.0%\n- **Sonnet 5.6**: Sonnet 5.5 と同じ料金で、claude.ai の Free プランの既定のモデルになった\n- **API の破壊的変更**: 両モデルとも思考を無効にできず、構造化出力はスキーマとの一致を保証しない。思考の要約はストリーミングされない\n\n<div class=\"note\"><strong>更新時の注意</strong> Sonnet 5.6 で <code>thinking.type</code> に <code>between_tools</code> を指定すると 400 エラーになる。構造化出力でスキーマに合わせられない応答は停止理由 <code>schema_enforcement_failed</code> で終わり、Amazon Bedrock では当面 400 エラーが返る。Opus 5.6 は既定でデータ保持が必要で、ZDR の対象外の組織はデータ保持を有効にするまでエラーになる。</div>\n\n## 料金と提供先\n\n- Claude Platform のモデル ID は `claude-opus-5-6` と `claude-sonnet-5-6`\n- Opus 5.6 は入力100万トークンあたり4ドル、出力20ドル。Sonnet 5.6 は入力2ドル、出力10ドル\n- Claude アプリではすべての有料プランで両モデルを使え、Free プランでは Sonnet 5.6 が既定になる。Enterprise プランでは初期状態でオフで、オーナーが組織設定で有効にする\n- Opus 5.6 の fast mode は Google Cloud で提供され、Claude Platform にも近く対応する。速度は最大2.5倍で、料金は入力100万トークンあたり8ドル、出力40ドル\n- 対象の有料プランでは、12月21日から1月3日の太平洋時間午後4時まで利用上限が最大2倍になる\n\n## ベンチマーク\n\n| ベンチマーク | Opus 5.6 | Opus 5.5 | Sonnet 5.6 | Sonnet 5.5 |\n| --- | --- | --- | --- | --- |\n| FrontierCode 2.0 Main | 57.6% | 47.3% | 52.1% | 42.2% |\n| Terminal-Bench 4.1 | 73.0% | 69.2% | 67.9% | 68.8% |\n| Terminal-Bench-Science 0.1 | 79.3% | 58.7% | 74.9% | 59.9% |\n| AutomationBench 1.5 | 63.0% | 27.0% | 50.0% | 35.0% |\n| BenchCAD 2.1（ツールあり） | 91.4% | 65.3% | 82.0% | 60.9% |\n\n- FrontierCode 2.0 では、Medium の effort で Opus 5.6 が Opus 5.5 より低い1回あたりのコストで 56%（Opus 5.5 は 31%）を記録した\n- Sonnet 5.6 は Medium で 47%（Sonnet 5.5 は 15%）だが、1回あたりのコストは 0.59ドルで Sonnet 5.5 の 0.37ドルより高い。Low では 0.48ドルで 42% を記録した\n- Sonnet 5.6 は作業をより丁寧に行うために多くのツールをコンテキストに読み込み、Claude Code の既定の設定ではコストが約10%増える。コストを抑える場合は effort を Low にするよう案内している\n\n## 検証の例\n\n- ブラウザのタブの中で Linux のデスクトップ OS を動かす仮想コンピューターを10分で作らせる課題で、Opus 5.5 は完了せず、Opus 5.6 は5回中3回で動作するものを作った。制限を12時間にすると両モデルとも成功し、起動時間は Opus 5.6 が35秒、Opus 5.5 が2分だった\n- マウスとキーボードでジグソーパズルを解く課題で、Opus 5.6 は5回すべてを13〜17分で完了し、Opus 5.5 は1回も完了しなかった\n- Sonnet 5.6 は外部のテスターによる540ページの社内文書の監査で、仕込んだ誤りの94%を見つけた（Sonnet 5.5 は65%）。アプリをデザインと照合する検証では、デザインの不具合を Sonnet 5.5 より34%多く修正した\n\n## 安全対策\n\n生物学、サイバーセキュリティ、AI 研究の一部（LLM の事前学習）、暗号の分野で、悪用を防ぐ安全対策を導入した。多くの場合、該当するリクエストは以前のモデルに振り向けられる。Anthropic は、現時点の安全対策は保守的で、有益な作業を妨げる場合があるとしている。",
+      "image": "https://assets.claude.com/a39e96880e09f416deea71dc0fb832b6be3aab3a.jpg",
+      "publishedAt": "2026-12-21"
+    },
+    {
+      "title": "Claude Code v2.1.354 をリリース、Opus 5.6 と Sonnet 5.6 が既定のモデルに",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.354",
+      "source": "GitHub Releases",
+      "tag": "claude-code",
+      "summary": "Claude Code v2.1.354 で Claude Opus 5.6 と Claude Sonnet 5.6 が加わり、多くのプランとプロバイダーで既定のモデルになった。コネクタへのローカルファイルの送信と、Shift+Up/Down での effort の変更にも対応した。Opus 5.6 と Sonnet 5.6 では effort が medium から始まり、5.5 で保存した設定は引き継がれない。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>5</strong> 件</span><span>新機能 <strong>14</strong> 件</span><span>不具合修正 <strong>99</strong> 件</span></p>\n\n- **Opus 5.6 と Sonnet 5.6**: `claude-opus-5-6` と `claude-sonnet-5-6` が加わり、多くのプランとプロバイダーで既定のモデルになった。アカウントに保存した Opus 5.5 と Sonnet 5.5 の選択は 5.6 に移る\n- **コネクタとのファイルのやり取り**: 対応するコネクタにローカルのファイルを送れるようになり、コネクタが提供するファイルは `~/.claude/projects` の `connector-downloads` に保存できる\n- **Shift+Up/Down で effort を変更**: Apple Terminal では Ctrl+X のあとに = か - を押す\n\n<div class=\"note\"><strong>更新時の注意</strong> Opus 5.6 と Sonnet 5.6 では effort が medium から始まり、Opus 5.5 や Sonnet 5.5 で保存した effort と auto-compact の設定は引き継がれない。<code>/effort</code> と <code>/autocompact</code> で設定し直す。5.5 に戻すには <code>/model claude-opus-5-5</code> を使う。</div>\n\n## 破壊的変更\n\n- `CLAUDE_CODE_EXTRA_BODY` で thinking を `disabled` または `between_tools` にしていると、Sonnet 5.6 はエラーを返す。設定を外すか、`between_tools` を受け付ける Sonnet 5.5 に固定する\n- Opus 5.6 と Sonnet 5.6 では effort が medium から始まり、5.5 で保存した effort と auto-compact の範囲は引き継がれない\n- 2.1.353 で加えた、`SubagentStop` フックで構造化出力をブロックしたり `last_assistant_message` で読んだりする機能を取り消した。代わりに `StructuredOutput` に対する `PreToolUse` フックを使う\n- npm からインストールするプラグインには npm 7 以降が必要になった。`npm` のラッパーは `NODE_OPTIONS` を渡し、同じフォルダーに置く必要がある\n- `forceLoginOrgUUID` と `forceRemoteSettingsRefresh` を併用している場合、別の組織でログインしたセッションの一部が起動しなくなった。`claude auth logout` のあと `claude auth login` を実行する\n\n## 新機能\n\n- **コネクタへのファイル送信**: ターミナル、VS Code、デスクトップアプリで使え、`-p` では使えない。コネクタごとに最初のファイルを送る前に確認する。Team と Enterprise ではオーナーが File transfers を有効にする\n- **コネクタからのファイル保存**: コネクタが提供するファイルを `connector-downloads` に保存する\n- **effort のショートカット**: Shift+Up/Down で effort を変更する。クラウドでは最新のモデルだけが対象\n- **`sandbox.filesystem.ask`**: サンドボックスのコマンドが、確認で許可するまで開けないパスを指定する\n- **別の画面で開いている会話の通知**: デスクトップアプリや別のターミナルで開いたままの会話をターミナルで再開すると、互いの作業が見えない旨を通知する\n- **auto memory の上限の警告**: `MEMORY.md` が読み込みの上限（200行または 25KB）を超えると、起動時に警告し `/status` にも表示する\n- **フルスクリーンでの横スクロール**: 幅の広い表とコードブロックをマウスで横にスクロールできる。`CLAUDE_CODE_HORIZONTAL_SCROLL=0` で折り返しに戻せる\n- **画像のサムネイル**: iTerm2 3.7.9 以降のフルスクリーンの会話に画像のサムネイルを表示する（tmux とサードパーティのプロバイダーでは表示しない）\n- **Opus 5.6 の fast mode**: Google Cloud の Agent Platform（Vertex）と Claude Models on Google Cloud で使える\n- **VS Code**: 別のウィンドウにフォーカスがあるときに Claude が操作を求めると、システム通知を出せる（`claudeCode.systemNotifications`）。`DISABLE_PROMPT_CACHING` などでプロンプトキャッシュがオフになっていると警告を出す\n- **Code Review**: 管理画面でリポジトリごとに月の利用額の上限を設定できる\n\n## モデルとプロバイダーの変更\n\n- Enterprise プランでは Opus 5.6 と Sonnet 5.6 は初期状態でオフで、管理者が有効にする。既定のモデルは当面 Opus 5.5 のまま\n- 既定の Opus は、組織が ZDR の対象と確認されていない限りデータ保持が必要なモデルになる。Opus 5.5 を使い続けるには `ANTHROPIC_DEFAULT_OPUS_MODEL` を設定する\n- Google Cloud の Agent Platform と多くの Bedrock のリージョンでは Opus と Sonnet が 5.6 に変わり、割り当てが無いとリクエストが失敗するか止まる。`ANTHROPIC_DEFAULT_OPUS_MODEL` と `ANTHROPIC_DEFAULT_SONNET_MODEL` を設定する\n- Amazon Bedrock の EU、日本、オーストラリアでは、5.6 のプロファイルが用意されるまで以前のモデルのまま。`ANTHROPIC_BEDROCK_REGION_PREFIX=global` で全モデルをグローバルのプロファイルに移せる\n- Bedrock の Mantle エンドポイント（`bedrock-mantle`）では、Opus 5.6 と Sonnet 5.6 はまだ使えない\n- Microsoft Foundry の既定のモデルは Sonnet 5.6 になった\n- Claude apps gateway は 5.5 のモデルのままで、5.6 は管理者が `models` に加えるまで拒否される\n\n## 主な改善\n\n- `/goal` の上限が4,000文字から8,000文字に増え、目標を達成すると早めに止まる\n- ツールの呼び出しを拒否したあと、サブエージェントが別の方法を探しにくくなった\n- 利用上限のあとに再開したサブエージェントには、ファイルが変わった可能性が伝えられる\n- `/doctor prompt-audit` が保存済みのメモリも調べ、文章の質を下げる書き方のルールを見つける\n\n## 主な不具合修正\n\n- `claude -p --json-schema` と、スキーマを持つワークフローのエージェントが、コンテンツフィルターで返答が止まったのに成功を返していた（2.1.353 での退行）\n- `/code-review --base <branch>` が、自分の変更ではなく指定したブランチを確認することが多かった（2.1.349 での退行）\n- バックグラウンドのセッションを削除すると、その中で始めた別の停止中のセッションの未コミットの変更ごとワークツリーが消えていた\n- 独自のワークツリーを持つバックグラウンドのサブエージェントが、利用上限のあとに再開されるとメインのチェックアウトを編集する場合があった\n- Windows で、約30,000文字を超える Bash や約32,000文字を超える PowerShell のコマンドが拒否されるか起動しなかった",
+      "publishedAt": "2026-12-21"
+    },
+    {
+      "title": "Claude の iOS アプリで Sign in with Apple が失敗した障害が解消、影響は約3日間",
+      "url": "https://status.claude.com/incidents/km1ylh66ddcx",
+      "source": "Claude Status",
+      "tag": "claude-code",
+      "summary": "Claude の iOS アプリで Sign in with Apple によるサインインの一部が失敗していた障害について、Anthropic は12月21日 16:37（UTC）に解消を告知した。影響は12月18日 15:17（UTC）から12月21日 15:50（UTC）まで続いた。",
+      "detail": "- 影響範囲: Claude の iOS アプリでの Sign in with Apple。対象のコンポーネントは claude.ai で、Web ブラウザの claude.ai での Sign in with Apple は影響を受けていない\n- 影響時間: 12月18日 15:17（UTC）から12月21日 15:50（UTC）まで\n- 原因: 公表されていない\n\n## 時系列（UTC）\n\n- **12月19日 17:55** iOS アプリの Sign in with Apple で一部のサインインが失敗する問題を調査中と告知\n- **12月19日 19:56** 調査を継続。再試行すると成功する場合が多いと案内\n- **12月20日 04:11** 引き続き調査中と告知\n- **12月21日 16:26** Sign in with Apple が正常に戻り、監視を続けていると告知\n- **12月21日 16:37** 解消を告知。影響は12月18日 15:17 から12月21日 15:50 までだったとした",
+      "publishedAt": "2026-12-21"
+    },
+    {
+      "title": "OpenAI、企業と研究機関に最先端の能力を提供する Voyager を発表、最初のモデルは GPT-Ada",
+      "url": "https://openai.com/index/voyager",
+      "source": "OpenAI News",
+      "tag": "codex",
+      "summary": "OpenAI は、開発中の AI の能力を企業や研究機関に提供し、共同で新しい能力を開発するプログラム「OpenAI Voyager」を発表した。最初に提供するモデルは GPT-Ada で、チップ設計、GPU カーネルの最適化、ソフトウェア開発などでの成果を示した。",
+      "detail": "- **Voyager**: 企業や研究機関に開発中の AI の能力を提供し、パートナーごとに新しい能力を共同で開発するプログラム。参加には問い合わせが必要\n- **GPT-Ada**: Voyager で最初に提供するモデル。OpenAI 社内では、1人のエンジニアが2日で JavaScript エンジンを作り、そのエンジンが社内で使われているという\n- **安全性**: GPT-6.3 Astra と同じく、Preparedness Framework でサイバーセキュリティが Critical、生物・化学と AI の自己改善が High の基準に該当する\n\n## 示された成果\n\n- **チップ設計**: 仕様書をもとに、アウトオブオーダー実行の RISC-V の CPU コアを一から設計させた\n- **カーネルの最適化**: Codex に GPU へのアクセスと短い指示を与え、Moonshot AI の Kimi K3.1-Pro の推論コードを NVIDIA GB300 NVL72 と AMD Instinct MI355X で高速化させた。モデルは複数のエージェントを調整して並行に実験し、GPU カーネルとその割り当てを書き換えた。SemiAnalysis が検証したベンチマークでは、同じトラフィックに必要なハードウェア費用を1億ドルから最小2,800万ドルに減らせるとしている\n- このほか、アニメーションとゲーム開発、ロボティクス、物理エンジニアリング、予測の分野の例を挙げた\n\n## パートナーの評価\n\nAMD、Shopify、Higgsfield、Epic Games、Diode Computers のコメントを掲載した。Shopify のエンジニアは、以前のモデルで数日かかった作業を2時間で進めたと述べている。",
+      "image": "https://cdn.openai.com/mdx-assets/9d62293a-2c41-4545-882c-e572feccec50/1fc7a522-16a3-106a-7d46-4c62bd198b36.332806e3.png",
+      "publishedAt": "2026-12-21"
+    },
+    {
+      "title": "OpenAI、脆弱性の調査とバイナリ解析向けの GPT-6.2 Cyber を Daybreak で提供",
+      "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
+      "source": "OpenAI News",
+      "tag": "codex",
+      "summary": "OpenAI は、エクスプロイトの発見、関連するバグの修正、自身の修正の検証を行うサイバーセキュリティ向けのモデル GPT-6.2 Cyber を発表した。Daybreak Red の一部の顧客に Amazon Bedrock 経由も含めて提供し、承認された組織は Responses API で使える。",
+      "detail": "- **GPT-6.2 Cyber**: エクスプロイトの発見、バグの修正、自身の修正の検証を行う、OpenAI が最も強力とするサイバーセキュリティ向けのモデル\n- **提供先**: Daybreak Red の一部の顧客に、Amazon Bedrock 経由も含めて提供する。Daybreak Red のすべての顧客には、拒否を減らした GPT-6.3 Astra も提供する\n- **API**: 承認された組織は Responses API（`v1/responses`）の `gpt-6.2-cyber` で、コードとバイナリの脆弱性の調査と修正の検証を行える\n\n## 性能\n\n- Chrome のレンダラーで既知の脆弱性から任意コード実行を達成できるかを測る ExploitBench Plus で、GPT-6.2 Cyber は 82.7% を記録した。Gemini Titanium は 63.5%、Mythos 5.2 は 36.5% だった。GPT-6.2 Cyber の出力トークン数は Gemini のモデルの5分の1以下だった\n- コンパイル済みのソフトウェアやファームウェアの脆弱性を見つけ、バイナリを直接修正し、実機や自作のエミュレーターで修正を検証できるとしている\n\n## 社内での検証\n\n- Greg Brockman 氏が、広く使われている OS とハードウェアのセキュリティデバイスで悪用可能な脆弱性の連鎖を見つけた。ルーターのファームウェアはモデルが直接修正した\n- ゲスト用の Wi-Fi に接続した攻撃者が、企業向けの無線アクセスポイントで root 権限を得られる脆弱性を複数見つけた\n\n## Daybreak Blue\n\nDaybreak Blue では、拒否を減らした GPT-6 Astra と GPT-6.1 Sol を試せる個人と企業の範囲を広げる。すでに GPT-6 Cyber を使っている場合は、切り替える前に新しいモデルへのアクセスを確認するよう案内している。",
+      "image": "https://images.ctfassets.net/kftzwdyauwt9/5C62B5WttiYAEpHKVDuw3C/f6a54e387803ef737a81d1465a9a0cbd/gpt-6-2-cyber-open-graph.png?w=1600&h=900&fit=fill",
+      "publishedAt": "2026-12-21"
+    },
+    {
+      "title": "Google Antigravity の Android と iOS のアプリが公開、スマホからエージェントの承認やレビューが可能に",
+      "url": "https://antigravity.google/blog/antigravity-mobile",
+      "source": "Google Antigravity Blog",
+      "tag": "gemini",
+      "summary": "Google は、エージェントを管理する Google Antigravity のネイティブアプリを Android と iOS 向けに公開した。Google が管理するリモート環境のエージェントと、ペアリングした PC の Antigravity を1つのアプリで扱い、進み具合の確認、質問への回答、操作の承認をスマートフォンから行える。",
+      "detail": "- **リモートとローカルを1つのアプリで**: ホーム画面上部のスイッチャーで、All devices、Remote Agents、ペアリングした Remote Control のマシンを切り替える\n- **通知と承認**: プッシュ通知はエージェントが止まったときか完了したときだけ届き、質問への回答や重要な操作の承認を片手で行える\n- **コードのレビュー**: GitHub のリポジトリをリモートエージェントにつなぎ、差分、ファイルの編集、テスト結果を確認し、ターミナルのコマンドを承認または拒否できる\n\n## リモートエージェントとリモートコントロール\n\n- **Remote Agents**: PC が無くても、Google が管理する隔離された環境でタスクを始められる。アプリやブラウザのライブプレビューをアプリ内で確認でき、PC を閉じても作業が続く。対象の個人向けプランでは「Google Cloud: Antigravity Apps」プラグインでデプロイ、管理、スケーリングができ、Gmail、Google Docs、Sheets、Slides などとも連携できる\n- **Remote Control**: 重いビルドはワークステーションで動かしたまま、スマートフォンから操作する。macOS、Windows、Linux の Antigravity デスクトップアプリまたは Antigravity CLI と、暗号化した接続でペアリングする\n\n## ダッシュボード\n\nアプリを開くと、ピン留めしたスレッドを上に置いたダッシュボードが表示され、入力待ち、実行中、バックグラウンドで完了したものがステータスで区別される。Needs you で絞り込むと入力待ちの実行だけを表示する。実行ごとに手順単位の進み具合を追い、途中で追加の指示を送れる。\n\n## 開発者向けの機能\n\n進み具合は生のログではなくチェックリストで表示される。計画やドキュメントは全画面で開いて一部をハイライトし、インラインでコメントできる。Review Changes ではシンタックスハイライト付きの差分を確認し、push 前のチェックを承認できる。折りたたみ端末を開いた状態や iPad では、チャットの横に計画、ファイル、差分を並べる左右分割の画面になる。\n\n## 対象\n\n個人の Google アカウント（`@gmail.com`）か、対象の Google Workspace アカウントでサインインできる。Gemini Enterprise のアカウントは対象外。Antigravity の提供地域のうち、EEA、英国、スイスを除く地域で使える。",
+      "image": "https://antigravity.google/og/blog/antigravity-mobile.jpg?v=50ece920d7",
+      "publishedAt": "2026-12-21"
+    },
+    {
+      "title": "GitHub Copilot で Claude Opus 5.6 と Claude Sonnet 5.6 が一般提供に、Opus 5.6 は既定でオフ",
+      "url": "https://github.blog/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/",
+      "source": "GitHub Changelog",
+      "tag": "copilot",
+      "summary": "GitHub Copilot で Claude Opus 5.6 と Claude Sonnet 5.6 が一般提供になった。VS Code、Copilot CLI、Copilot cloud agent、JetBrains IDE などのモデル選択で指定でき、利用量に応じた課金でプロバイダーの定価が適用される。Opus 5.6 は既定でデータ保持が必要で、ZDR の対象外の組織では初期状態でオフになる。",
+      "detail": "- **対象プラン**: Opus 5.6 は Copilot Pro+、Max、Business、Enterprise。Sonnet 5.6 は Pro、Pro+、Max、Business、Enterprise\n- **使える場所**: Visual Studio Code、Visual Studio、Copilot CLI、Copilot cloud agent、GitHub Copilot アプリ、github.com、GitHub Mobile、JetBrains IDE、Xcode、Eclipse のモデル選択。提供は段階的に進む\n- **データ保持**: Opus 5.6 は Anthropic の安全分類器を動かすため、既定でデータ保持が必要\n\n<div class=\"note\"><strong>更新時の注意</strong> ZDR の対象外の組織では Opus 5.6 は初期状態でオフになる。管理者がデータ保持の通知を確認し、Copilot の設定で Claude Opus 5.6 のポリシーを有効にする必要がある。</div>\n\n## 性能\n\n- 初期のテストで、Opus 5.6 は Opus 5.5 より少ないステップで、ターミナルおよび複数ステップのコーディングタスクをより多く解いた。VS Code では、Opus 5.5 と同等の結果を大幅に少ないトークンで出した\n- Sonnet 5.6 は Sonnet 5.5 より大幅に多くのタスクを解き、いくつかのタスクでは Opus 5.5 を少ないステップで上回った\n\n## アクセスの管理\n\n- ZDR に登録した対象の企業では、Opus 5.6 は通常の既定のモデル有効化のポリシーに従う\n- ZDR を使わずに Opus 5.6 を使うと、Anthropic はプロンプトと出力を含むデータを有害な利用を検出する安全分類器のために保持する。このデータは Anthropic のモデルの学習には使われない\n- ZDR は GitHub のアカウントチームに申し込む。承認後も、Copilot Business か Copilot Enterprise の管理者が Claude Opus 5.6 のポリシーを有効にする必要がある\n- Sonnet 5.6 は通常の既定のモデル有効化ポリシーに従い、管理者が無効にしない限り自動で有効になる",
+      "image": "https://blog.github.com/media/changelog/claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/header.png",
+      "publishedAt": "2026-12-21"
+    },
+    {
+      "title": "GitHub Copilot で OpenAI の GPT-Ada がプライベートプレビューに",
+      "url": "https://github.blog/changelog/2026-12-21-gpt-ada-is-now-in-private-preview-for-github-copilot/",
+      "source": "GitHub Changelog",
+      "tag": "copilot",
+      "summary": "OpenAI の GPT-Ada が、一部の顧客向けのプライベートプレビューとして GitHub Copilot で使えるようになった。対象は選ばれた Copilot Business と Enterprise の顧客で、参加を希望する組織は GitHub のアカウントチームに連絡する。",
+      "detail": "- **GPT-Ada**: 複雑で長時間かかるコーディング作業向けのモデル。行き詰まったときに前提を見直して別の方法を探り、複数のエージェントを調整して大規模なコードベースの不具合の原因を追い、修正案を比較する\n- **対象**: 一部の Copilot Business と Enterprise の顧客から始める。容量と安全対策の状況に応じて、用途をもとに申請を審査し、対象を広げる\n- **使える場所**: アクセスが許可されると、Visual Studio Code、Visual Studio、Copilot CLI、Copilot cloud agent、GitHub Copilot アプリ、github.com、GitHub Mobile、JetBrains IDE、Xcode、Eclipse のモデル選択で指定できる\n\n## アクセスの管理\n\nプライベートプレビューに参加している組織の管理者は、Copilot 設定のモデルポリシーで利用者のアクセスを管理する。",
+      "image": "https://blog.github.com/media/changelog/gpt-ada-is-now-in-private-preview-for-github-copilot/social.png",
+      "publishedAt": "2026-12-21"
+    },
+    {
+      "title": "GitHub、社員が日常的に使う Copilot の skill の例と、skill の作り方を紹介",
+      "url": "https://github.blog/ai-and-ml/github-copilot/these-are-the-copilot-skills-github-employees-use-every-day/",
+      "source": "GitHub Blog",
+      "tag": "copilot",
+      "summary": "GitHub はブログで、社員が業務で使っている Copilot の skill の例と、最初の skill を作る手順を紹介した。skill は SKILL.md を含むフォルダーで、Copilot にいつどのように作業するかを伝え、チームで共有してプルリクエストでレビューできる。",
+      "detail": "- **skill の作り方**: GitHub Copilot アプリで `.github/skills/sort-docs/SKILL.md` を作らせ、`/skills reload` で読み込み直して試す手順を示した\n- **社員の例**: 契約の要約と原文の照合、動画の字幕の配置、返信の確認と催促の下書き、稼働率の目標とガイドラインの比較\n- **共有の方法**: 個人用は `~/.copilot/skills/<name>/SKILL.md`、チームではリポジトリの `skills/<name>/SKILL.md` で共有する\n\n## 紹介された skill\n\n- **Eyeball**: GitHub Legal の Dan Velton 氏のプラグインに含まれる skill。AI の要約の根拠となる箇所をハイライトしたスクリーンショットを、Word 文書の分析の横に並べる。プラグインは公開されている\n- **embed-captions**: SRT の字幕を短く区切って動画に焼き込み、Instagram Reels や TikTok の操作ボタンにかからない位置に置く。発話や場面の切り替えに合わせ、描画した動画のタイミングも確認する\n- **Cat Herder**: 会話、メール、GitHub のスレッドから返信を探し、見つからなければ催促の下書きを作る\n- **slo-review**: サービスの SLO を社内のガイドラインと比べ、違いを一覧にする\n\n## 共有とプレビュー\n\n- skill はプルリクエストで `.github/skills/<name>/SKILL.md` として共有し、README から参照する\n- 指示は権限を与えたり制限したりしないため、skill にできることはツールの権限設定で制限するよう案内している\n- GitHub CLI 2.90.0 以降では `gh skill preview github/awesome-copilot documentation-writer` で公開されている skill の指示を確認できる。インストールは行わない",
+      "image": "https://blog.github.com/media/blog/these-are-the-copilot-skills-github-employees-use-every-day/header.png",
+      "publishedAt": "2026-12-21"
+    }
+  ]
+}

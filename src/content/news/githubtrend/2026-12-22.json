@@ -1,0 +1,96 @@
+{
+  "category": "githubtrend",
+  "collectedAt": "2026-12-22T08:36",
+  "items": [
+    {
+      "title": "Leonxlnx/cinetic",
+      "url": "https://github.com/Leonxlnx/cinetic",
+      "source": "GitHub, TypeScript",
+      "summary": "コーディングエージェントに指示してローンチ動画やモーションデザインを作るための skill（MIT ライセンス）。v3 の Cinetic Studio は、ブリーフをもとに台本作成、アートワークのアニメーション、音楽に合わせた編集、書き出しの確認までをエージェントに行わせ、完成した動画と編集用のコードを出力する。`npx skills add` のほか、Codex と Claude Code のプラグインとしても導入できる。",
+      "image": "https://opengraph.githubassets.com/1/Leonxlnx/cinetic",
+      "rank": 1,
+      "stars": 1919
+    },
+    {
+      "title": "google/GNM",
+      "url": "https://github.com/google/GNM",
+      "source": "GitHub, Python",
+      "summary": "Google が公開した、3D のパラメトリックな人体モデルと認識技術のエコシステム「GNM」（Apache 2.0 ライセンス）。現在は、顔の形状や表情、頭の姿勢を細かく制御できる頭部の統計モデル GNM Head と、RGB 画像や単眼動画から GNM Head のメッシュを推定する GNM Prediction を含む。GNM Prediction は2026年12月17日に追加された。",
+      "image": "https://opengraph.githubassets.com/1/google/GNM",
+      "rank": 2,
+      "stars": 1826
+    },
+    {
+      "title": "openhackai/OpenHack",
+      "url": "https://github.com/openhackai/OpenHack",
+      "source": "GitHub, TypeScript",
+      "summary": "ローカルで動く AI のセキュリティスキャナー「OpenHack」（AGPL-3.0 ライセンス）。ソースコードのレビューでは脆弱性の候補ごとに検証と証拠の判定を行い、確定した指摘に PoC を付ける。稼働中の Web アプリへのペネトレーションテストは Docker のサンドボックスで行い、別のエージェントが各指摘を再現する。",
+      "image": "https://opengraph.githubassets.com/1/openhackai/OpenHack",
+      "rank": 3,
+      "stars": 1189
+    },
+    {
+      "title": "debpalash/VoiceStudio",
+      "url": "https://github.com/debpalash/VoiceStudio",
+      "source": "GitHub, Python",
+      "summary": "ElevenLabs の代替を掲げる、端末上で完全にローカルに動くオープンソースの音声 AI スタジオ「VoiceStudio」（AGPL-3.0 ライセンス）。音声クローン、声のデザイン、動画の吹き替え、音声入力、文字起こし、オーディオブックの作成を646言語で扱う。",
+      "image": "https://opengraph.githubassets.com/1/debpalash/VoiceStudio",
+      "rank": 4,
+      "stars": 1738
+    },
+    {
+      "title": "fastrepl/anarlog",
+      "url": "https://github.com/fastrepl/anarlog",
+      "source": "GitHub, Rust",
+      "summary": "会議のメモを取るローカルファーストのオープンソース AI ノートアプリ（MIT ライセンス）。会議にボットを参加させず、端末の音声をローカルで文字起こしできる。メモはローカルの SQLite に保存する。Granola の代替を掲げ、macOS 版のほか、Windows と Linux 版をベータで提供する。",
+      "image": "https://opengraph.githubassets.com/1/fastrepl/anarlog",
+      "rank": 5,
+      "stars": 791
+    },
+    {
+      "title": "HKUDS/Vibe-Trading",
+      "url": "https://github.com/HKUDS/Vibe-Trading",
+      "source": "GitHub, Python",
+      "summary": "個人向けのトレーディングエージェント「Vibe-Trading」（MIT ライセンス）。エージェントにリサーチ、バックテスト、ペーパートレード、ポートフォリオ管理の機能を持たせる。12月19日の v0.1.21 で研究・取引エンジンを作り直し、12月20日と21日に Web UI を刷新した。",
+      "image": "https://opengraph.githubassets.com/1/HKUDS/Vibe-Trading",
+      "rank": 6,
+      "stars": 302
+    },
+    {
+      "title": "NVIDIA/garak",
+      "url": "https://github.com/NVIDIA/garak",
+      "source": "GitHub, Python",
+      "summary": "NVIDIA の LLM 脆弱性スキャナー「garak」（Apache 2.0 ライセンス）。ハルシネーション、データ漏えい、プロンプトインジェクション、ジェイルブレイクなどを調べる190以上のプローブを持ち、単体のモデルからガードレールやツールを備えたアプリケーションまでを検査できる。",
+      "image": "https://opengraph.githubassets.com/1/NVIDIA/garak",
+      "rank": 7,
+      "stars": 647
+    },
+    {
+      "title": "scenario-labs/skills",
+      "url": "https://github.com/scenario-labs/skills",
+      "source": "GitHub, Python",
+      "summary": "Claude Code、Cursor、Codex などのコーディングエージェントに、Scenario の MCP サーバー経由で画像、動画、音声、3D アセットを作らせるための Agent Skills 集（MIT ライセンス）。Blender、Maya、ZBrush、Unreal Engine、Unity などローカルの制作ソフトを操作する skill 群も含む。",
+      "image": "https://opengraph.githubassets.com/1/scenario-labs/skills",
+      "rank": 8,
+      "stars": 102
+    },
+    {
+      "title": "affaan-m/ECC",
+      "url": "https://github.com/affaan-m/ECC",
+      "source": "GitHub, JavaScript",
+      "summary": "コーディングエージェントのハーネスに、計画、テスト、レビュー、記憶などの開発プロセスを組み込む「ECC」（MIT ライセンス）。72のエージェントと329の skill を含み、Claude Code で最もよく動くとしている。Codex と Qoder にはネイティブのプラグイン、Cursor、OpenCode、Gemini などには機能を限定したアダプターを用意する。",
+      "image": "https://opengraph.githubassets.com/1/affaan-m/ECC",
+      "rank": 9,
+      "stars": 605
+    },
+    {
+      "title": "1jehuang/jcode",
+      "url": "https://github.com/1jehuang/jcode",
+      "source": "GitHub, Rust",
+      "summary": "Rust で書かれたコーディングエージェントのハーネス「jcode」。共有のバックグラウンドプロセス1つで複数のエージェントを並行して動かす。README によると、2026年12月20日の計測でヘッドレスのセッション10個の合計メモリは 62.02 MiB で、追加のセッション1つあたりの中央値は 0.67 MiB だった。",
+      "image": "https://opengraph.githubassets.com/1/1jehuang/jcode",
+      "rank": 10,
+      "stars": 454
+    }
+  ]
+}

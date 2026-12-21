@@ -1,0 +1,25 @@
+{
+  "category": "ade",
+  "collectedAt": "2026-12-22T08:36",
+  "items": [
+    {
+      "title": "v1.4.317: Orca、Items のカードからボットに返信でき、Checks が Bitbucket、Azure DevOps、Gitea のプルリクエストに対応",
+      "url": "https://github.com/stablyai/orca/releases/tag/v1.4.317",
+      "source": "GitHub Releases",
+      "tag": "orca",
+      "summary": "Orca v1.4.317 で、Items パネルの Needs you の項目にカーソルを合わせると、カードの中でボットに返信できるようになった。Checks タブは Orca で作った Bitbucket、Azure DevOps、Gitea のプルリクエストを表示する。停止した WSL のディストリビューションは、プロジェクトを開くか Refresh を押すまで起動しない。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>7</strong> 件</span><span>不具合修正 <strong>305</strong> 件</span></p>\n\n- **Items からの返信**: Needs you の項目にカーソルを合わせるとカードの中でボットに返信でき、Cmd+F / Ctrl+F で Items パネルを検索できる\n- **Checks の対応範囲**: Orca で作った Bitbucket、Azure DevOps、Gitea のプルリクエストを Checks タブに表示する\n- **WSL のスリープ維持**: 停止した WSL のディストリビューションは、バックグラウンドの Git、Tasks、GitHub、GitLab の確認では起動しない\n\n<div class=\"note\"><strong>更新時の注意</strong> スマートフォンの Home に加わる Activity タブは、モバイルアプリの更新が必要で OTA では配信されない。パソコンの Orca を更新するだけでは使えない。Android の APK はすぐに入手でき、App Store と Google Play の更新は審査のため1〜2日かかる場合がある。</div>\n\n## 新機能\n\n- **ボットと Items**: Needs you 以外の項目はカーソルを合わせると説明をプレビューする。ボットのツールは Connectors のページで名前を変えられ、Backspace で「Replying to」のタグを外せる\n- **GitHub とソース管理**: push が拒否されるとサーバーが返した理由を表示し、中断中の cherry-pick や revert は進行中として示す。リモートが1つだけなら、名前が origin でなくても新しいブランチをそこに公開する\n- **WSL**: プロジェクトを開くか、Refresh か Retry を押したときにディストリビューションを起動する\n- **チャットの履歴のレール**: チャットの右端の印を、ホイールや矢印キーで以前のプロンプトまでスクロールし、同じプレビューで検索して目的のメッセージに移動できる。選んだカードにカーソルを合わせると、送ってからの経過時間を表示する\n- **Threads とワークスペース**: 実験的な Threads view の **New thread** は、チャットをメインのタブ列で開く。開いたファイルはエージェントのチャットの横に並び、チャット内のフォルダーのリンクは Files パネルで開く\n- **エージェントのサインインと利用量**: サインアウトした Codex のアカウントは **Settings → AI Provider Accounts** に **Sign in again** を表示し、サインインし直すとチャットにすぐ反映される。Mistral Vibe の利用量のメーターをステータスバーとアカウントに表示し、Claude のチャットは Fable の利用上限を別に表示する\n- **スマートフォン**: レビューのメモは差分が変わると古いものとして示され、レビュー担当のシートに Retry が加わった。これらは OTA で届く。Home の Activity タブ（未読数付き）と、More からの Usage への移動はモバイルアプリの更新で加わる",
+      "publishedAt": "2026-12-21"
+    },
+    {
+      "title": "release/2026-12-21: Threadbear、ほかのタブをまとめて閉じる操作と、複数のスレッドを同じ時刻に起こす機能を追加",
+      "url": "https://threadbear.mikecann.app/changelog",
+      "source": "Threadbear Changelog",
+      "tag": "threadbear",
+      "summary": "Threadbear の2026年12月21日のリリースで、デスクトップでタブを右クリックして Close Other Tabs を選ぶと、ほかのタブをまとめて閉じられるようになった。Hibernate のカレンダーで選んだ時刻は、その時刻まで他のスレッドの Hibernate メニューにも表示され、複数のスレッドを同じ時刻に起こせる。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>2</strong> 件</span><span>不具合修正 <strong>3</strong> 件</span></p>\n\n- デスクトップでタブを右クリックして Close Other Tabs を選ぶと、ほかのタブを閉じる。Close All Tabs はグループを空にする\n- デスクトップで Hibernate のカレンダーで選んだ時刻が、その時刻まで他のスレッドの Hibernate メニューにも残り、複数のスレッドを同じ時刻に起こせる\n- エージェントが別のスレッドを移してメッセージを送ると、メッセージに送り元のスレッドの名前が入る\n\n## 新機能\n\n- **タブをまとめて閉じる**: Close Other Tabs と Close All Tabs は、どちらもピン留めしたパネルとメインのスレッドを開いたまま残す\n- **複数のスレッドを同じ時刻に起こす**: Hibernate のメニューから、すでに選んだ時刻を他のスレッドにも使える\n\n## 変更\n\n- **スマートフォンのメモ**: iPhone と Android で、展開可能なメモが画面幅をより広く使うようになった。タップすると下に時刻を表示する",
+      "image": "https://threadbear.mikecann.app/img/og.jpg",
+      "publishedAt": "2026-12-21"
+    }
+  ]
+}
