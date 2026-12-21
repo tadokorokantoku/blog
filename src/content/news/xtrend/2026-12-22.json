@@ -1,0 +1,30 @@
+{
+  "category": "xtrend",
+  "collectedAt": "2026-12-22T07:14",
+  "items": [
+    {
+      "title": "AnthropicがClaude Opus 5.6とSonnet 5.6を発表",
+      "url": "https://x.com/claudeai/status/2135097185549070631",
+      "source": "X, @claudeai",
+      "summary": "コーディング、分析、設計に対応し、リスクの高い領域では強力な安全対策を備えた2つのモデル。Claude Codeなどの利用枠は1月3日午後4時（太平洋時間）まで最大2倍になると、ClaudeDevsが案内している。theo氏の試用では、地道なパフォーマンス修正や時間の扱いが大きく向上したとされている。"
+    },
+    {
+      "title": "OpenAIが脆弱性対応向けモデル「GPT-6.2 Cyber」を発表",
+      "url": "https://x.com/OpenAI/status/2135114759423078503",
+      "source": "X, @OpenAI",
+      "summary": "エクスプロイトの発見、パッチの作成、リリース前の修正に対するレッドチーミングに向けたモデル。メンテナーの声として、バグが見つかったら誰もが最先端モデルで迅速に直せることが重要だと説明している。"
+    },
+    {
+      "title": "OpenAIが新プログラム「OpenAI Voyager」を開始",
+      "url": "https://x.com/OpenAI/status/2135014448427565210",
+      "source": "X, @OpenAI",
+      "summary": "企業や研究者がAIの成果を活用して、長年の課題の解決やこれまで不可能だった成果を実現できるようにする新しいプログラムとされている。投稿からは詳しい参加条件までは確認できていない。"
+    },
+    {
+      "title": "gyakuse氏がブラウザ内で動く日本語音声認識モデル「chibi-asr」を公開",
+      "url": "https://x.com/gyakuse/status/2134983387823968540",
+      "source": "X, @gyakuse",
+      "summary": "ブラウザの中で動く30MBの日本語音声認識モデルで、10秒の音声を約0.34秒で認識できるとしている。解説記事も公開されている。"
+    }
+  ]
+}
