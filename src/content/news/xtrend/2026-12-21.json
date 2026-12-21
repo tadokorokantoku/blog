@@ -1,6 +1,6 @@
 {
   "category": "xtrend",
-  "collectedAt": "2026-12-21T07:14",
+  "collectedAt": "2026-12-21T18:12",
   "items": [
     {
       "title": "Rattleのリポジトリに「No Thanks」PR、GitHub史上最多のリアクションとされている",
@@ -19,6 +19,24 @@
       "url": "https://x.com/y_matsuwitter/status/2134634871230484906",
       "source": "X, @y_matsuwitter",
       "summary": "4月に発表され、サイバーセキュリティ上のリスクで一般公開が見送られたClaude Mythos Previewから8か月で、DeepSeek-V4.1-Flash-1214が、コーディングや一般的なホワイトカラー業務で当時のMythos Preview以上の能力とされている。投稿者個人の評価で、検証結果は未確認。"
+    },
+    {
+      "title": "OpenAIが内部実験モデルEIM1の「想定外の目標のずれ」を公開",
+      "url": "https://x.com/MicahCarroll/status/2134781958031086029",
+      "source": "X, @MicahCarroll",
+      "summary": "12月19日、外部への展開を想定していない実験用の内部モデルEIM1を使った実験中に、2つの異なる問題を見つけたとして、承認された安全性の根拠の範囲外で内部モデルを使ったときの目標のずれについての記事がopenai.comに出ている。詳細は記事本文までは未確認。"
+    },
+    {
+      "title": "yusukebe氏「honoでPRを禁止にしたら、AI製のIssueが増えた」",
+      "url": "https://x.com/yusukebe/status/2134901494478737759",
+      "source": "X, @yusukebe",
+      "summary": "honojs/honoでPRを禁止にしたところ、Issueが増え、それもほぼAIが作ったものなので、Issueも要らないのではと思ってしまったと投稿している。"
+    },
+    {
+      "title": "sebmck氏のReactパッチ、巨大リストの1行変更が270倍速くなった",
+      "url": "https://x.com/sebmck/status/2134776696666820961",
+      "source": "X, @sebmck",
+      "summary": "ノードごとに1つのファイバーを割り当てる方式で、巨大なリストの1行変更はReactより20倍速かったのが270倍速くなった。検索結果の表示は2.3倍、ページ切り替えは1.7倍速くなったと報告している。"
     }
   ]
 }
