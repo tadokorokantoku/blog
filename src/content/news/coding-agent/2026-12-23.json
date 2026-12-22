@@ -1,0 +1,62 @@
+{
+  "category": "coding-agent",
+  "collectedAt": "2026-12-23T08:35",
+  "items": [
+    {
+      "title": "Claude Code v2.1.355 と v2.1.356 をリリース、いずれも不具合修正と信頼性の向上",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.356",
+      "source": "GitHub Releases",
+      "tag": "claude-code",
+      "summary": "Anthropic は12月22日、Claude Code の v2.1.355 と v2.1.356 を続けて公開した。CHANGELOG とリリースノートの記載は、どちらも「Bug fixes and reliability improvements」の1行だけで、個別の変更点は示されていない。",
+      "publishedAt": "2026-12-22"
+    },
+    {
+      "title": "Claude のプロジェクトから別のプロジェクトにメッセージを送れるように、Pro、Max、Ultra プランでベータ提供",
+      "url": "https://claude.com/ja/changelog/projects-can-message-each-other",
+      "source": "Claude Changelog",
+      "tag": "claude-code",
+      "summary": "Claude アプリで、あるプロジェクトから他のプロジェクトにメッセージを送信できるようになった。Pro、Max、Ultra プランでベータ版として提供され、対象の製品には Claude と Claude Code が挙げられている。",
+      "detail": "- 複数のプロジェクトを運用している場合に、1つのプロジェクトから他のプロジェクトへメッセージを送信できる\n- プロジェクトが初めて別のプロジェクトに送信するときは許可を求められ、「1 回のみ許可」か「常に許可」を選ぶ\n- Claude アプリの Pro、Max、Ultra プランでベータ版として提供する\n\n## 設定と提供範囲\n\n- メッセージの送信は、送信元のプロジェクトの設定でオフにできる\n- 対象のアカウントタイプは個人で、ベータ期間中に仕様が変わる可能性がある",
+      "image": "https://assets.claude.com/86fb673695c23945967b834400b74648269f5996.png?rect=0%2C72%2C3840%2C2016&w=2400&h=1260&fit=crop",
+      "publishedAt": "2026-12-22"
+    },
+    {
+      "title": "Anthropic、OSS Scanner の初期結果を公開、2か月で8万5077件を報告し GitHub Security Advisories での受け取りに対応",
+      "url": "https://www.anthropic.com/research/oss-scanner-dec-2026",
+      "source": "Anthropic Research",
+      "tag": "claude-code",
+      "summary": "Anthropic の Frontier Red Team は、オープンソースの脆弱性を見つけて修正案を送る OSS Scanner の初期結果を公開した。10月の公開以降に594のプロジェクトが登録し、メンテナーは報告された問題のうち2万1337件を修正した。GitHub Security Advisories での受け取りや、重大度の下限の設定などの新機能も加わった。",
+      "detail": "- **利用状況**: 594のプロジェクトが登録し、12月15日時点で8万5077件を報告した。報告された問題の25%、および重大度が高・重大と評価した1万2253件のうち36%（4378件）が修正された\n- **修正案**: 報告の84%に Claude が検証した修正案が付き、変更なしでマージされた修正案が14日以内に差し戻された割合は0.2%で、メンテナーが書いた修正の2.3%を下回った\n- **新機能**: GitHub Security Advisories での受け取り、依存関係のリスクの通知、報告と修正案のガイドライン、重大度の下限、検出が無かった場合の通知を追加した\n\n## 修正率と修正までの日数\n\n- 4月から10月上旬までは、外部の調査会社が手作業で検証した1338件の脆弱性を報告し、少なくとも496件（約37%）が修正された\n- 10月15日に OSS Scanner が最初の報告を送ってから2週間で、それまでの6か月の手作業の報告と同じ数の高・重大の脆弱性が修正された\n- 修正までの日数の中央値は全体で6.6日、高・重大では4.7日で、報告の量が増えても横ばいを保っている\n\n## 検出の精度\n\n- 同じコードに対する検出数は、公開時の版の369件から11月版で584件、12月版で734件に増えた。同じ版でも実行ごとに約11%の差がある\n- 外部の専門家による12月上旬の確認では、高・重大の100件のうち99件が CVD の基準を満たした。中は49件中46件（94%）、低は51件中39件（76%）が基準を満たした\n- 重大度の評価は、確認済みの186件のうち78%で専門家と一致し、異なった40件のうち38件は1段階の違いだった\n- OpenBSD の `fork` の競合状態は、複数の研究者が悪用できないと見ていたが、Claude Mythos Preview は48時間の作業で、標準の構成で root 権限を得るエクスプロイトを作成した。成功率は5回に1回だった\n\n## 修正案の品質\n\n- Claude が書いた修正案の85%は新しい問題を生まずに解決し、メンテナーが書いた修正では62%だった\n- メンテナーの修正は Claude の修正案より新しい問題を生む割合が約4倍（22%と5%）、修正が不完全な割合が2倍（22%と10%）だった\n- マージされた修正案のうち、そのまま使われたのは17%、軽い修正を加えたものが49%、作り直しや独自の修正が34%だった\n\n## 費用\n\n- 2か月間に827回の報告を送り、1回あたりの平均は103件、API の利用料は推定8200ドルだった\n- API の利用料は合計で推定870万ドルで、Defender Advantage Fund で賄った。1件あたり79ドル、高・重大に限ると550ドルになる\n\n## 新しい機能の使い方\n\n- GitHub Security Advisories での受け取り、重大度の下限、報告と修正案のガイドラインは、公開リポジトリへのプルリクエストでプロジェクトの `project.yaml` を更新して有効にする\n- 報告の量を抑えるため、送った問題の多くが対応されるまでスキャンを一時停止する場合があり、停止の前に通知する",
+      "image": "https://assets.claude.com/c5b018f5421023150e06f4540c948dd349da0e8f.jpg",
+      "publishedAt": "2026-12-22"
+    },
+    {
+      "title": "Antigravity CLI（agy）1.6.2 をリリース、リモートのセッションでの巻き戻しと、ツール呼び出しの並列実行に対応",
+      "url": "https://antigravity.google/changelog",
+      "source": "Antigravity Changelog",
+      "tag": "gemini",
+      "summary": "Google は12月22日、Antigravity CLI 1.6.2 を公開した。`--remote-agent` のセッションで会話を巻き戻せるようになり、同じターンで並列実行できるツール呼び出しを最大16件まとめて実行する。保存した allow ルールが同じ対象の ask ルールより優先されなくなる変更もある。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>1</strong> 件</span><span>新機能 <strong>3</strong> 件</span><span>不具合修正 <strong>67</strong> 件</span></p>\n\n- **リモートでの巻き戻し**: `--remote-agent` のセッションで `/rewind`（`/undo`）と Esc の2回押しで会話を以前のメッセージまで戻せる\n- **ツールの並列実行**: 同じターンで続く、並列に実行しても安全なツール呼び出しを、1件ずつではなく最大16件まとめて実行する\n- **プラグインのフックの確認**: `/plugin` でインストールや有効化の前に、プラグインのフックと実行するコマンドを確認する手順が加わった\n\n<div class=\"note\"><strong>更新時の注意</strong> 保存した allow ルールは、同じ対象の ask ルールより優先されなくなった。その会話で操作を承認しない限り、ask が常に優先される。<code>strict</code> のツール権限モードでは、allow ルールを保存したブラウザのダウンロードでも確認を求める。</div>\n\n## 破壊的変更\n\n- **権限ルールの優先順位**: 保存した allow ルールが同じ対象の ask ルールを上書きしなくなった\n\n## 新機能\n\n- **リモートのセッションの巻き戻し**: 巻き戻しに失敗した場合は、入力中のプロンプトを復元する\n- **プラグインのレビュー**: レビュー待ちのプラグインには **needs review** のバッジが付き、レビューするまで無効のままになる\n- **サブエージェントのモデル選択**: 個人の Google アカウントで Gemini のモデルを使っている場合、サブエージェントを組み込みのモデルの段階に加えて、モデルピッカーで有効にした任意の Gemini モデルで動かせる\n\n## 主な改善\n\n- 個人の Google アカウントで Gemini のモデルを使う場合、1回のリクエストに含められるエンコード済みのメディアが24 MiB から64 MiB に増えた\n- skill を使う会話のコンテキスト圧縮で、読んだ skill を一覧にして読み直すよう促し、長いセッションで指示を忘れにくくした\n- Gemini API キーを使う場合の既定のモデルを、推奨の最上位の Gemini モデルに変えた\n- 初回設定のテレメトリーの選択はアカウントの既存の設定に従い、設定を読み込むまでチェックが入らなくなった（以前は常にチェックが入っていた）\n- ローカルの HTML の `<agent-embed>` ウィジェットは、同じ名前の `.md` ファイルがあればそれを表示し、無ければリンクを表示する。対応する Markdown ファイルの無い HTML のレポートはインラインのテキストに変換されなくなった\n- Auto モードは、コマンドの安全性の確認が一時的なレート制限やサーバーエラーで失敗したとき、すぐに承認を求めずに再試行する\n- `/plugin install` は `agy plugin install` と同じく、`@<marketplace>` を省いたプラグイン名と github.com の URL を受け付ける\n- MCP の OAuth で、サーバーが返すメタデータの URL と転送先を検証し、応答の無いサーバーでサインインが止まらないよう20秒のタイムアウトを設けた\n\n## 注目の不具合修正\n\n- 設定を変更すると、複数行のコマンドのルールなど有効な allow と deny のルールが `settings.json` から消えることがあった\n- モデルが置換後のテキストを省いたとき、ファイルの編集で一致したテキストが削除されていた。現在は編集を拒否してエージェントに修正させる\n- ファイル全体を上書きするとき改行コードが CRLF から LF に変わり、すべての行が変更として表示されていた\n- print モード（`-p`）のスラッシュコマンドが `--print-timeout` を無視して常に20秒で止まっていた",
+      "publishedAt": "2026-12-22"
+    },
+    {
+      "title": "GitHub、社内の分析エージェント Qubot に、リクエストの合間に学習する2つの自動化を追加",
+      "url": "https://github.blog/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/",
+      "source": "GitHub Blog",
+      "tag": "copilot",
+      "summary": "GitHub は、Copilot で動く社内の分析エージェント Qubot に、利用者のリクエストとは別に動く2つの学習の仕組みを加えたと紹介した。毎晩、社員が書いたクエリから検索できるライブラリを作り、毎週、セッションのログから繰り返す失敗を見つけてプルリクエストで修正を提案する。",
+      "detail": "- **毎晩の自動化**: 社員が日々書いているクエリの履歴から再利用できるものを選び、Qubot が意図で検索できるライブラリにする\n- **毎週の自動化**: Qubot の過去のセッションのログを分析し、繰り返す失敗の修正をプルリクエストで1件ずつ提案する\n- 難しい質問に対する正答率は、クエリのライブラリを有効にすると約20ポイント上がり、応答時間はほとんど変わらなかった\n\n## クエリの履歴からの学習\n\n- 2つのクエリエンジンから、一定期間さかのぼってクエリの履歴を集める\n- 人の手による成功したアドホックなクエリのうち、結合、集計、CTE、ウィンドウ関数などを含むものを選び、Airflow などのオーケストレーションツールが生成したクエリは除く\n- 日付や上限、リテラル、コメント、書式だけが違うクエリは1つのフィンガープリントにまとめ、代表を1つだけ残す\n- 複数の人が複数の日に実行しているか、新しさ、分析の内容の豊富さ、コストで順位を付け、利用者やスキーマごとに上限を設けて偏りを防ぐ\n- エージェントが、各クエリが答える業務上の問いを説明文にまとめ、SQL や KQL の文字列ではなく意図で検索できるようにする。説明文はエンジン、フィンガープリント、プロンプトの版、モデルごとに保存し、同じクエリを毎晩説明し直さずに済むようにする\n\n## 繰り返す失敗からの学習\n\n- Qubot への質問は、Qubot の GitHub リポジトリで Copilot Cloud Agent のセッションを起動し、推論、ツール呼び出し、失敗したクエリ、再試行、利用者の訂正がログに残る\n- リポジトリ単位の Copilot の自動化が毎週セッションを分析し、skill、エージェントの指示、データカタログの改善点を探す\n- 例として、データカタログが古いテーブルのパスを載せていたため Qubot が失敗と再試行を繰り返していた問題を見つけ、カタログの修正をプルリクエストで出した\n- KQL の手引きがデータベース間で列の型が同じだと想定していた問題も見つけ、最初のクエリで型の違いを考慮するよう手引きを更新した\n\n## 学習の成果物の条件\n\n- 将来の振る舞いを改善する、似たタスクに使える、Qubot がまだ知らない情報を加える、の3つを満たすものだけを残す\n- 条件を満たさない成果物はトークンを浪費し、有用な知識と競合し、エージェントを誤った方向に導く場合があるとしている",
+      "image": "https://blog.github.com/media/blog/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/header.png",
+      "publishedAt": "2026-12-22"
+    },
+    {
+      "title": "OpenCode v2.6.7 をリリース、Persistent が Responses API の対応モデルに広がり、セッションを Markdown で書き出し可能に",
+      "url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.7",
+      "source": "GitHub Releases",
+      "tag": "opencode",
+      "summary": "OpenCode v2.6.7 で、結果が検証されるまでタスクを継続する `Persistent` が Responses API の対応モデルで使えるようになった。Desktop と OpenCode Web ではセッションを Markdown や JSON で書き出せ、ローカルの HTML ファイルを `Files` の中でプレビューできる。実験的な `env_secrets` などの機能は削除された。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>1</strong> 件</span><span>新機能 <strong>23</strong> 件</span><span>不具合修正 <strong>34</strong> 件</span></p>\n\n- **Persistent の対象拡大**: 結果が検証されるまでタスクを継続する `Persistent` を、対応する Responses API のモデルで使える\n- **セッションの書き出し**: Desktop と OpenCode Web で、会話の全文を `Export` メニューやコマンドパレットから Markdown か JSON で書き出せる\n- **HTML のインラインプレビュー**: `Files` パネルの中でローカルの `.html` と `.htm` を開ける。Desktop では CSS、JS、アセット、リンクが動き、OpenCode Web では静的なプレビューになる\n\n<div class=\"note\"><strong>更新時の注意</strong> 実験的な機能の <code>env_secrets</code>（<code>Settings → Secrets</code> と <code>/secret</code> を含む）、<code>idle_compaction</code>、<code>wait</code> が削除された。<code>env_secrets</code> で保存した値は更新時に削除される。</div>\n\n## 破壊的変更\n\n- オプトインの実験的機能 `env_secrets`、`idle_compaction`、`wait` を削除した\n\n## 新機能\n\n### Core\n\n- Azure OpenAI と Google Vertex AI を、既存の認証のまま `decision()` と `decisions` で使える\n- `/connect` と Desktop の OpenID Connect のサインイン状態の表示が、`experimental.identity_status` から正式な機能になった\n- 組み込みの LiteLLM のモデル情報を `models.dev` で補い（上書きした設定は残す）、名前を付けたゲートウェイごとに別のサインインとカタログを使えるオプトインの `experimental.litellm_gateways` を加えた\n- Code Mode の `tools.shell` の出力の上限を1 MiB に上げ、行数の上限をなくした\n- Anthropic Messages と Bedrock Converse の Claude の `thinking.display` に `\"titles\"` と `\"updates\"` を加えた\n\n### TUI\n\n- `terminal.copy`（`Settings → Terminal → Copy behavior`）に、中クリックで貼り付ける `primary` と `both` を加えた。Linux の既定は `both`\n\n### Desktop と OpenCode Web\n\n- `Settings → Appearance → Screen reader` で `Auto`（既定）、`On`、`Off` を選べ、思考中や停止の合図とネイティブのブラウズモードを使える\n- 権限の確認で、MCP の引数の要約、成果物のタイトル、送り先、公開範囲、自動化の範囲を表示し、`Script` セクションを展開できる\n- モデルにカーソルを合わせると `Provider`、`Context`、機能をまとめたカードを表示する\n- オプトインの `Settings → Experimental → Unified search` で、`All`、`Sessions`、`Commands`、`All projects`、`Archived` を横断して検索できる\n- サインイン済みの MCP サーバーを `MCPs` と `Settings → Extensions → MCPs` の `⋯ → Sign out` からサインアウトできる\n- 実験的な `Media` タブで音声と動画をインラインで再生できる（Linux の音声は再生と停止のみ）\n- サイドバーのラベルとメニューを63のロケールすべてで翻訳した\n\n## 速度と軽量化\n\n- テーマ、フォント、macOS の GPU キャッシュの事前読み込みや、組み込みプラグインの遅延読み込みと事前コンパイルで、起動、保存、更新後の再起動を速くした\n- OpenCode Web は主要なスクリプトを先に読み込み、メニュー、パネル、ダイアログ、`Settings` などを遅延読み込みして起動を速くした\n- スクリプトの圧縮、WOFF2 の `CommitMono` フォントなどで、Desktop と OpenCode Web のバンドルを小さくした\n\n## 注目の不具合修正\n\n- `opencode run` が、待機中のプロンプトで止まる問題を直した（2秒の猶予を設けた）\n- MCP の OAuth で、更新時にセッションが壊れないようにした。401 の後に拒否された資格情報を無効にし、`invalid_scope` は `scope` 無しで再試行する\n- Anthropic Messages のストリームが、再試行できる `schema_enforcement_failed` のエラーで失敗として終わるようにした",
+      "publishedAt": "2026-12-22"
+    }
+  ]
+}

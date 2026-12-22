@@ -1,0 +1,43 @@
+{
+  "category": "ade",
+  "collectedAt": "2026-12-23T08:35",
+  "items": [
+    {
+      "title": "v1.4.319: Orca、Claude Code などエージェントの CLI の自動更新を既定で有効に、実験的な Threads を追加",
+      "url": "https://github.com/stablyai/orca/releases/tag/v1.4.319",
+      "source": "GitHub Releases",
+      "tag": "orca",
+      "summary": "Orca v1.4.319 で、エージェントの CLI の自動更新が既定で有効になり、macOS と Linux のネイティブインストールでは Claude が待機中のときに Claude Code の更新を適用する。実験的な Threads では、左のサイドバーから短い会話を始め、すべてのワークスペースのエージェントの会話を1つの一覧で見られる。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>1</strong> 件</span><span>新機能 <strong>5</strong> 件</span><span>不具合修正 <strong>8</strong> 件</span></p>\n\n- **エージェントの CLI の自動更新**: macOS と Linux のネイティブインストールでは、Claude が待機中のときに Claude Code の更新を適用する。ほかのエージェントは更新を知らせる\n- **Threads（実験的）**: 左のサイドバーから短い会話を始め、すべてのワークスペースのエージェントの会話を1つの一覧で見られる。Settings で **Threads** を検索して有効にする\n- **DeepSeek Harness の権限**: **Full access** に設定して保存した DSH のチャットが開いて実行を続けられるようになった\n\n<div class=\"note\"><strong>更新時の注意</strong> 保存した Claude のアカウントは、独自のキーやトークンを持たないカスタムの API アドレスを使わなくなった。使い続けるには、そのアカウントの設定で追加し直す。Windows ARM64 はこのリリースでも 1.4.317 のままになる。</div>\n\n## 破壊的変更\n\n- **Claude のカスタム API アドレス**: 独自のキーやトークンを持たないカスタムの API アドレスは、保存した Claude のアカウントで使われなくなった\n\n## 新機能\n\n- **自動更新の切り替え**: 保存した選択とチームのポリシーは引き続き適用され、小さなカードから更新の通知だけに戻せる\n- **ボットの画像のプレビュー**: 生成したボットの画像はピッカーに表示されたままになり、保存する前に **Use**、**Discard**、**Try again** を選べる。生成中にピッカーを閉じ、完了の通知が出てから戻れる\n- **Items の検索のキーボード操作**: Items パネルの検索で上下の矢印キーを押すと状態のグループをまたいで一致した項目を移動し、Enter で開く\n- **Telegram のグループのメディア**: Telegram のボットは、グループのチャットやフォーラムのトピックで共有された写真やファイルの代わりの表示を残し、`orca telegram read --download` で必要なときにダウンロードできる\n\n## 注目の不具合修正\n\n- 以前の DSH のチャットは保存したサンドボックスを使い続け、1回だけ通知で仕組みを説明する。サンドボックス無しで作業するには新しいチャットを始める\n- WSL での Claude のアカウントの設定と、設定の再読み込みが滞らないようになった\n- ポップアウトしたウィンドウで最後のワークスペースを削除すると、そのウィンドウが正しく閉じるようになった",
+      "publishedAt": "2026-12-22"
+    },
+    {
+      "title": "v1.4.318: Orca、スマートフォンのチャットの表示を作り直し、利用上限のリセット時にボットが待機中のメッセージを送信",
+      "url": "https://github.com/stablyai/orca/releases/tag/v1.4.318",
+      "source": "GitHub Releases",
+      "tag": "orca",
+      "summary": "Orca v1.4.318 で、スマートフォンのチャットが1つの文字サイズ体系と少ない枠線で表示され、各ターンの最後に変更したファイルの一覧のカードが付くようになった。ボットは利用上限がリセットされるとすぐに待機中のメッセージを送る。タスクのフォルダーでは Source Control の上部でリポジトリを選べる。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>5</strong> 件</span><span>不具合修正 <strong>165</strong> 件</span></p>\n\n- **スマートフォンのチャット**: 返信は1つの文字サイズ体系と Orca のコード用フォントで表示し、各ターンの最後に変更したファイルの一覧のカードを付ける。OTA で配信され、スマートフォン側での追加インストールは不要\n- **ボットの待機中のメッセージ**: 利用上限がリセットされると、ボットが待機中のメッセージをすぐに送る\n- **Source Control のリポジトリ選択**: タスクのフォルダーで Source Control の上部からリポジトリを選ぶと、そのブランチ、ファイル、コミットの入力欄が出る。選択は記憶される\n\n<div class=\"note\"><strong>更新時の注意</strong> Sessions と Workspaces の1行表示は、モバイルアプリの更新が必要で OTA では届かない。パソコンの Orca を更新するだけでは使えない。Android の APK はすぐに入手でき、App Store と Google Play の更新は Apple と Google の審査を待つ。Windows ARM64 はこのリリースでも 1.4.317 のままになる。</div>\n\n## 新機能\n\n- **スマートフォンのチャット**: **Worked for** をタップすると各手順を短い1文で表示し、編集を開くと差分が出る。項目のコメントに添付した写真はピルで表示する\n- **ボットとコネクター**: Telegram のボットは許可した人やグループを探して `orca telegram` で投稿でき、Feishu/Lark のボットは `orca lark` でグループの検索、履歴の読み込み、投稿、ファイルの添付、リアクション、メッセージの編集と削除ができる\n- **スマートフォンの一覧**: Sessions と Workspaces は、各セッションやワークスペースを1行で表示し、下に短い要約、右に時刻を出す\n- **Source Control と検索**: Find in Files の正規表現が先読み・後読みと後方参照に対応した\n- **チャットとエージェント**: メッセージの入力欄のすぐ上でテキストが背景に溶け込むように表示する。Windows では **Settings → Experimental → Shared Codex servers** を有効にすると、1つの Codex のサーバーを複数のチャットで共有できる。Codex はファイルの追加と削除にも編集のカードを表示する\n\n## チャットの履歴のレール\n\n- ホイールや矢印キーで以前のプロンプトまでスクロールし、検索して目的のメッセージに移動できる操作を動画で紹介している\n\n## 注目の不具合修正\n\n- 新しい OpenCode のセッションで、選んだモデルが保たれるようになった\n- Windows の PowerShell で Shift+Enter が使えるようになり、`claude --continue` の起動が速くなった\n- GitHub で、同じ名前のチェックが取り消されても、失敗や保留中のチェックが横に表示されたままになった",
+      "publishedAt": "2026-12-22"
+    },
+    {
+      "title": "Devin Review が GitLab と Azure DevOps との互換性を改善、Code Scans でブランチを指定したスキャンに対応",
+      "url": "https://docs.devin.ai/release-notes/overview",
+      "source": "Devin Release Notes",
+      "tag": "devin",
+      "summary": "Devin の12月21日のリリースノートで、Devin Review と issue のツールが GitLab と Azure DevOps との互換性を高め、Azure DevOps のプルリクエストのラベルや作業項目に対応した。Security では、Code Scan の検出結果の活動履歴を返すベータの v3 API と、API でブランチを指定したスキャンが加わった。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>3</strong> 件</span><span>不具合修正 <strong>0</strong> 件</span></p>\n\n- **GitLab と Azure DevOps**: Devin Review と issue のツールが、Azure DevOps のプルリクエストのラベルと、既存の接続を使った作業項目に対応した\n- **検出結果の活動履歴の API**: Code Scan の検出結果の活動履歴を時系列で、組織または企業の単位で返すベータの v3 API を追加した\n- **ブランチを指定したスキャン**: 単一リポジトリの Code Scans が、作成時に API でブランチを指定できるようになった\n\n## Devin Review\n\n- Devin をレビュー担当として再依頼すると、新しい Devin Review を始めるようになった\n\n## Security\n\n- 活動履歴の API は、最新の最大1000件のイベントと、参照しているボードの状態、タグ、利用者を返す\n- ブランチの指定は Normal、Deep、Threat Model のスキャンに使え、最初のスキャンとその後の再実行で既定のブランチの代わりに指定したブランチをチェックアウトする",
+      "publishedAt": "2026-12-21"
+    },
+    {
+      "title": "release/2026-12-22: Threadbear、提案された続きの作業を別のスレッドで始められ、モデルやマシンをまたいでメモを共有",
+      "url": "https://threadbear.mikecann.app/changelog",
+      "source": "Threadbear Changelog",
+      "tag": "threadbear",
+      "summary": "Threadbear の2026年12月22日のリリースで、Done カードの提案から続きの作業を新しいスレッドで始められるようになった。スレッドはモデルを変えても以前のスレッドのメモを使え、設定で別のマシンとルールやメモを共有できる。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>5</strong> 件</span><span>不具合修正 <strong>5</strong> 件</span></p>\n\n- **続きの作業を別のスレッドで**: Done カードで提案の横の ⋯ を開き、Start it in a new thread を選ぶと新しいスレッドで始まる。元のスレッドは新しいスレッドへのリンク付きで開いたまま残る\n- **メモの共有**: スレッドはモデルを変えても以前のスレッドのメモを使える。Settings > Runners で Get this Mac’s memory を有効にすると、別のマシンとルールやメモを共有できる\n- **利用上限に達したスレッド**: 琥珀色のメモを開くと、引き継いだモデルと利用枠のリセット時刻を確認できる\n\n## 新機能\n\n- **ログインの変更者の表示**: Login changed や Model changed を開くと変更の時刻を表示し、同じマシンの別のスレッドが変更を求めた場合はそのスレッドを示す\n- **再起動の前のターミナルの確認**: 実行中のコマンドや入力途中のコマンドがあると、Restart to Update が影響するターミナルを一覧にする。1つを選ぶと再起動を取りやめ、そのシェルに移る\n\n## 変更\n\n- プルリクエストの Activity では、人のコメントを全文で表示する。ボットの要約はクリックで展開でき、Show bots in full ですべて表示できる\n- Done カードの各提案の下に、それを行う理由を短く表示する\n- 利用上限で自動的に切り替えられず止まったスレッドは、琥珀色のメモに再試行できる時刻を表示する。デスクトップでは Move to… で別のモデルに移せる\n\n## 不具合修正\n\n- ランナーがチェックを実行するマシンを待っているとき、Updates がそのマシンと試行を続ける時間を表示するようになった。以前は最新の状態だと表示していた",
+      "image": "https://threadbear.mikecann.app/img/og.jpg",
+      "publishedAt": "2026-12-22"
+    }
+  ]
+}

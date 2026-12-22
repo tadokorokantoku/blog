@@ -1,0 +1,96 @@
+{
+  "category": "githubtrend",
+  "collectedAt": "2026-12-23T08:35",
+  "items": [
+    {
+      "title": "NVIDIA/NOCA",
+      "url": "https://github.com/NVIDIA/NOCA",
+      "source": "GitHub, Python",
+      "summary": "NVIDIA が公開した、コンピューター操作エージェントとその CLI（NVIDIA Open Computer Agent）。隔離したターゲットマシン上でデスクトップアプリ、ブラウザ、ターミナルにまたがるタスクを実行し、ツールの承認、記録した操作、結果を検証できる研究用の実験ツールキットで、サンドボックスには NVIDIA OpenShell を使う。",
+      "image": "https://opengraph.githubassets.com/1/NVIDIA/NOCA",
+      "rank": 1,
+      "stars": 2494
+    },
+    {
+      "title": "google/GNM",
+      "url": "https://github.com/google/GNM",
+      "source": "GitHub, Python",
+      "summary": "Google による、人体のパラメトリック3Dモデルと認識技術のオープンなエコシステム（Apache 2.0）。高精細な頭部モデル GNM Head、単眼画像から推定する GNM Head Prediction に加え、12月21日に全身・頭部・手を統合した GNM Body のプレビューを公開した。",
+      "image": "https://opengraph.githubassets.com/1/google/GNM",
+      "rank": 2,
+      "stars": 2300
+    },
+    {
+      "title": "deepseek-ai/3FS",
+      "url": "https://github.com/deepseek-ai/3FS",
+      "source": "GitHub, C++",
+      "summary": "DeepSeek が開発した、AI の学習と推論向けの高性能分散ファイルシステム Fire-Flyer File System。最新の SSD と RDMA ネットワークを使い、CRAQ による強い一貫性と FUSE や USRBIO などの I/O インターフェースを備える。vnext ブランチではイレイジャーコーディングと専用の KVCache クライアントが加わった。",
+      "image": "https://opengraph.githubassets.com/1/deepseek-ai/3FS",
+      "rank": 3,
+      "stars": 568
+    },
+    {
+      "title": "kalil0321/reverse-api-engineer",
+      "url": "https://github.com/kalil0321/reverse-api-engineer",
+      "source": "GitHub, Python",
+      "summary": "Web サイトの通信を解析し、型付きの API クライアントを生成するツール。ユーザーまたは AI エージェントがブラウザでサイトを操作し、記録した HAR ファイルをモデルが読み込んで Python、TypeScript、Go など10言語のクライアントを作成する。Claude Code、Codex、Cursor、OpenCode で使える。",
+      "image": "https://opengraph.githubassets.com/1/kalil0321/reverse-api-engineer",
+      "rank": 4,
+      "stars": 457
+    },
+    {
+      "title": "google/skills",
+      "url": "https://github.com/google/skills",
+      "source": "GitHub, Python",
+      "summary": "Google Cloud をはじめとする Google の製品と技術向けの Agent Skills を集めたリポジトリ。`npx skills add google/skills` で導入でき、Google Cloud の認証やオンボーディング、AI エージェントの構築とデプロイ、AlloyDB によるハイブリッド検索などの skill が含まれる。",
+      "image": "https://opengraph.githubassets.com/1/google/skills",
+      "rank": 5,
+      "stars": 109
+    },
+    {
+      "title": "HKUDS/Vibe-Trading",
+      "url": "https://github.com/HKUDS/Vibe-Trading",
+      "source": "GitHub, Python",
+      "summary": "HKUDS による、個人向けのトレーディングエージェント。1つのコマンドでバックテストなどの取引機能をエージェントに追加できる。12月22日の更新では、チャット上でバックテストの各段階が表示されるようになり、結果の各セクションへ移動できる目次が加わった。",
+      "image": "https://opengraph.githubassets.com/1/HKUDS/Vibe-Trading",
+      "rank": 6,
+      "stars": 829
+    },
+    {
+      "title": "NVIDIA/garak",
+      "url": "https://github.com/NVIDIA/garak",
+      "source": "GitHub, Python",
+      "summary": "NVIDIA が開発する LLM の脆弱性スキャナー。ハルシネーション、データ漏えい、プロンプトインジェクション、ジェイルブレイクなどを調べる190以上のプローブを持ち、素のモデルからガードレールやツールを備えたアプリケーションまでを検査できる。",
+      "image": "https://opengraph.githubassets.com/1/NVIDIA/garak",
+      "rank": 7,
+      "stars": 1024
+    },
+    {
+      "title": "google-research/harness2",
+      "url": "https://github.com/google-research/harness2",
+      "source": "GitHub, Python",
+      "summary": "Google Research による、エージェントのハーネス（プロンプト、ツール、メモリーなど）を再帰的に最適化するフレームワーク Harness²。モデルの重みを固定したまま、タスクごとの改善と改善手法そのものの更新の2段階で再帰させ、WorkBuddy-Bench で最大11.5ポイントの向上を報告している。OpenCode と Codex を実行環境に使える。",
+      "image": "https://opengraph.githubassets.com/1/google-research/harness2",
+      "rank": 8,
+      "stars": 516
+    },
+    {
+      "title": "alibaba/open-code-review",
+      "url": "https://github.com/alibaba/open-code-review",
+      "source": "GitHub, Go",
+      "summary": "Alibaba の社内で2年間、数万人の開発者に使われてきた AI コードレビューの CLI を公開したもの。決定論的なパイプラインと LLM エージェントを組み合わせ、Git の差分から行単位のレビューコメントを生成する。NPE やスレッド安全性、XSS、SQL インジェクションなどのルールを内蔵し、OpenAI と Anthropic 互換の API に対応する。",
+      "image": "https://opengraph.githubassets.com/1/alibaba/open-code-review",
+      "rank": 9,
+      "stars": 55
+    },
+    {
+      "title": "openhackai/OpenHack",
+      "url": "https://github.com/openhackai/OpenHack",
+      "source": "GitHub, TypeScript",
+      "summary": "ローカルで動く AI セキュリティスキャナー。ソースコードをレビューして脆弱性の候補を検証し、実行可能な概念実証を付けて報告するほか、許可を得た Web アプリに対して Docker のサンドボックスからペネトレーションテストを行う。結果やスキャン履歴はローカルのワークスペースに保存される。",
+      "image": "https://opengraph.githubassets.com/1/openhackai/OpenHack",
+      "rank": 10,
+      "stars": 1088
+    }
+  ]
+}
