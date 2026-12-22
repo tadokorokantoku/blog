@@ -1,0 +1,24 @@
+{
+  "category": "xtrend",
+  "collectedAt": "2026-12-23T07:14",
+  "items": [
+    {
+      "title": "Oxc React CompilerがReactに移管、正式なReact Compilerとして出す予定",
+      "url": "https://x.com/reactjs/status/2135489899654517127",
+      "source": "X, @reactjs",
+      "summary": "ReactのアカウントがOxc React Compilerの移管を発表した。Reactの正式なReact Compilerとしてリリースする予定としている。"
+    },
+    {
+      "title": "Claudeのアーティファクトでカメラとマイクが使えるように",
+      "url": "https://x.com/ClaudeDevs/status/2135482569533657371",
+      "source": "X, @ClaudeDevs",
+      "summary": "動きや声、音楽に反応するアプリなどを作れる。各アーティファクトは使用前にアクセス許可を求める。全プランでウェブ版とデスクトップ版が対象で、Enterpriseプランはオプトインが必要。"
+    },
+    {
+      "title": "Anthropicが暗号研究のメモをまとめたGitHubリポジトリを公開したとされている",
+      "url": "https://x.com/AggrNews/status/2135463644720750608",
+      "source": "X, @AggrNews",
+      "summary": "暗号研究のメモや検討中のアイデアをまとめたリポジトリで、最近のコア開発者の提案に基づくビットコインの暗号技術アップグレードの議論が載っているとされている。ニュース速報アカウントの伝聞で、一次情報は未確認。"
+    }
+  ]
+}
