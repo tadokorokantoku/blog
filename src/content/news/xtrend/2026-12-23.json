@@ -1,6 +1,6 @@
 {
   "category": "xtrend",
-  "collectedAt": "2026-12-23T07:14",
+  "collectedAt": "2026-12-23T18:12",
   "items": [
     {
       "title": "Oxc React CompilerがReactに移管、正式なReact Compilerとして出す予定",
@@ -19,6 +19,18 @@
       "url": "https://x.com/AggrNews/status/2135463644720750608",
       "source": "X, @AggrNews",
       "summary": "暗号研究のメモや検討中のアイデアをまとめたリポジトリで、最近のコア開発者の提案に基づくビットコインの暗号技術アップグレードの議論が載っているとされている。ニュース速報アカウントの伝聞で、一次情報は未確認。"
+    },
+    {
+      "title": "yusuga_氏、開発メンバー全員のMacをself-hosted runnerにして数週間運用",
+      "url": "https://x.com/yusuga_/status/2135509959379238978",
+      "source": "X, @yusuga_",
+      "summary": "開発メンバー全員のMacをGitHub Actionsのself-hosted runnerにして数週間たち、うまくいっていると報告している。やり方はZennの記事にまとめている。"
+    },
+    {
+      "title": "AIスロップを入力中に検出して下線を引くフォント「Slop Sans」",
+      "url": "https://x.com/michael_chomsky/status/2135554079753711864",
+      "source": "X, @michael_chomsky",
+      "summary": "90億パラメータのモデルをOpenTypeの位置指定テーブルに凝縮した697KBのフォントで、予測結果を文字幅にエンコードするとしている。JavaScriptを1行も使わずに動くとされているが、実際の精度などは未確認。"
     }
   ]
 }
