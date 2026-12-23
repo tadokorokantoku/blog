@@ -1,0 +1,30 @@
+{
+  "category": "xtrend",
+  "collectedAt": "2026-12-24T07:14",
+  "items": [
+    {
+      "title": "Prisma ORM 8がリリース",
+      "url": "https://x.com/prisma/status/2135775086682792209",
+      "source": "X, @prisma",
+      "summary": "14か月かけてTypeScript向けのORMを一から作り直したとして、Prisma ORM 8のリリースを発表した。具体的な変更点は投稿の続きや公式の記事で確認が必要。"
+    },
+    {
+      "title": "Boris Cherny氏が「今のClaude Codeの使い方」を公開",
+      "url": "https://x.com/bcherny/status/2135821781680509089",
+      "source": "X, @bcherny",
+      "summary": "Claude Codeを作った本人が、前回の紹介から機能もモデルも大きく変わったとして、1年前とは違う今の使い方を紹介している。"
+    },
+    {
+      "title": "Claude Codeのプロジェクト同士でメッセージをやり取りできるように",
+      "url": "https://x.com/ClaudeDevs/status/2135828462955081861",
+      "source": "X, @ClaudeDevs",
+      "summary": "各プロジェクトは独自のコンテキストを持つ。別のプロジェクトの情報が必要なときは、Claudeがそのプロジェクトにメッセージを送り、返事を自分のチャットに持ってきてくれる。"
+    },
+    {
+      "title": "Void Zero、JS開発ツールをコーディングエージェントで強化するプロンプト44個",
+      "url": "https://x.com/voidzerodev/status/2135723066466472221",
+      "source": "X, @voidzerodev",
+      "summary": "コーディングエージェントでJSの開発ツールを強化するためのプロンプト44個をまとめた。選んで試しても、全部をエージェントに渡してもよく、どのプロンプトも自分のリポジトリで導入前後の効果を測れるとしている。"
+    }
+  ]
+}
