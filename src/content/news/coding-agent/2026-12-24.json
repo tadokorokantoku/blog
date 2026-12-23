@@ -1,0 +1,32 @@
+{
+  "category": "coding-agent",
+  "collectedAt": "2026-12-24T08:35",
+  "items": [
+    {
+      "title": "Claude Code v2.1.357 をリリース、不具合修正と信頼性の向上",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.357",
+      "source": "GitHub Releases",
+      "tag": "claude-code",
+      "summary": "Anthropic は12月23日、Claude Code の v2.1.357 を公開した。CHANGELOG とリリースノートの記載は「Bug fixes and reliability improvements」の1行だけで、個別の変更点は示されていない。",
+      "publishedAt": "2026-12-23"
+    },
+    {
+      "title": "Codex CLI 0.180.0 をリリース、codex exec と codex review で推論の強さを --effort で指定可能に",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0",
+      "source": "GitHub Releases",
+      "tag": "codex",
+      "summary": "OpenAI は12月23日、Codex CLI 0.180.0 を公開した。`codex exec` と `codex review` で推論の強さを `--effort` で指定できるようになり、ローカルの `codex exec` ではサービスティア、承認のレビュアー、Web 検索、メモリーの読み込みもコマンドから制御できる。条件を満たす `workspace-write` のセッションでは、承認の自動レビューが既定になった。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>6</strong> 件</span><span>不具合修正 <strong>6</strong> 件</span></p>\n\n- **`--effort` の追加**: `codex exec` と `codex review` で推論の強さを指定できる。ローカルの実行では `--verbosity` と `--reasoning-summary` も使える\n- **`codex exec` のオプション**: サービスティア、承認のレビュアー、Web 検索、メモリーの読み込みを、ローカルの `codex exec` のコマンドから直接制御できる\n- **承認の自動レビューが既定に**: 条件を満たす `workspace-write` のセッションでは、承認の自動レビューが既定になる。明示したレビュアーの選択と管理ポリシーは引き続き優先される\n\n## 新機能\n\n- **長時間の MCP タスク**: Codex は長時間かかる MCP のタスクを完了まで追跡し、TUI と `codex exec` に進捗をリアルタイムで表示する\n- **ターン実行中の操作**: ターンの実行中でも、新しいセッションの開始、名前または ID によるスレッドの再開、設定の表示ができる\n- **分割表示のファイルリンク**: 分割表示のどちらのチャットからでもファイルのリンクを開ける。ローカルのドキュメントやメディアはデスクトップのアプリで開き、ソースの場所はサイドバーに残る\n\n## 注目の不具合修正\n\n- 会話の履歴が一部しか読み込まれていないとき、`/export` がメッセージを通知なく省いていた問題を修正した\n- 切断した Cloud のスレッドを開き直したとき、送信済みのメッセージを再送せず、中断された入力を確認用に残すようになった\n- コンテキストの自動圧縮では、ターンの開始前にこれから送るプロンプトのテキストも考慮するようになり、コンテキストの超過を抑える\n- Windows の外部エディターで Enter と Backspace が正しく動かない問題と、Linux のサンドボックスで、シンボリックリンクやバインドマウントをまたいだ権限適用に関する問題を修正した",
+      "publishedAt": "2026-12-23"
+    },
+    {
+      "title": "Antigravity CLI（agy）1.6.3 をリリース、リモートのセッションで /diff に対応し会話のタイトル付けを改善",
+      "url": "https://antigravity.google/changelog",
+      "source": "Antigravity Changelog",
+      "tag": "gemini",
+      "summary": "Google は12月23日、Antigravity CLI 1.6.3 を公開した。`--remote-agent` のセッションで `/diff` とリモートの VCS の状態が使えるようになり、会話の自動タイトルやエラーメッセージ、Agent View のダイジェストを改善した。権限、TUI、MCP、プラグイン、Git の worktree、Windows 関連の不具合22件も修正した。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>1</strong> 件</span><span>不具合修正 <strong>22</strong> 件</span></p>\n\n- **リモートのセッションの `/diff`**: `--remote-agent` のセッションで `/diff` を使うと、リモートの Git リポジトリの All Changes とターンごとの差分を、停止中の環境を起動せずに表示する（Commit Tree は表示しない）\n- **会話の自動タイトル**: ローカルの対話セッションのタイトルが、メッセージの言語による短い文の形（センテンスケース）で生成されるようになった。あいさつだけの最初のメッセージには付けない\n- **エラーメッセージ**: モデルが使えない場合、TLS の証明書の確認に失敗した場合、タイムアウトの場合に、汎用のエラーではなく個別のメッセージを表示する\n\n## 新機能\n\n- **リモートの VCS の状態**: `--remote-agent` のセッションでは、独自のステータスラインのスクリプトが、ローカルのディレクトリではなくリモートのワークスペースの `vcs` フィールド（Git リポジトリの場合）を受け取る\n\n## 主な改善\n\n- 自動タイトルの生成では、容量エラーやタイムアウトが発生したとき、利用可能な別のモデルに切り替える\n- アカウントやライセンスで使えないモデルのエラーは再試行せずに止まる。print モードではタイムアウトを再試行可能、TLS の証明書のエラーと使えないモデルのエラーを再試行不可として示す\n- Agent View のダイジェストでは、そのターンの最新のエラーメッセージが Error の行に表示される\n\n## 注目の不具合修正\n\n- 起動時の競合で、`--dangerously-skip-permissions` が読み込み済みの管理者制御を上書きしたり、後からの管理ポリシーの更新が `--sandbox` を解除したりする問題を修正した。`--remote-agent` のセッションでは、リモートの権限のプリセットがどちらのフラグよりも優先される\n- 利用枠やクレジットの上限からの復帰メニューで、選択肢の読み込み後に選択位置がずれ、Enter で意図せず **Use AI credits** が有効になる場合があった問題を修正した\n- 追跡されていない入れ子の Git リポジトリがあると、サブエージェント、`/swarm` のワーカー、`run_workflow` のエージェント用の Git の worktree 作成が失敗する問題を修正した\n- プラグインの `plugin.json` や `mcp_config.json` にコメントや末尾のカンマがあると、メタデータや MCP サーバーが表示されない問題を修正した\n- Windows で、ウイルス対策ソフトや同時書き込みで一時的にロックされた `config.json` やローカルの状態ファイルの読み込みを再試行するようにした",
+      "publishedAt": "2026-12-23"
+    }
+  ]
+}

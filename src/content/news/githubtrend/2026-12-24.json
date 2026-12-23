@@ -1,0 +1,96 @@
+{
+  "category": "githubtrend",
+  "collectedAt": "2026-12-24T08:35",
+  "items": [
+    {
+      "title": "mlflow/mlflow",
+      "url": "https://github.com/mlflow/mlflow",
+      "source": "GitHub, Python",
+      "summary": "エージェント、LLM、機械学習モデル向けのオープンソースの AI エンジニアリング基盤。本番の AI アプリケーションのデバッグ、評価、監視、最適化に加え、コスト管理やモデルとデータへのアクセス管理も扱う。トレーシング、評価、プロンプト管理、AI Gateway を Docker や Kubernetes でまとめてセルフホストできる。",
+      "image": "https://opengraph.githubassets.com/1/mlflow/mlflow",
+      "rank": 1,
+      "stars": 14
+    },
+    {
+      "title": "pydantic/pydantic",
+      "url": "https://github.com/pydantic/pydantic",
+      "source": "GitHub, Python",
+      "summary": "Python の型ヒントを使ってデータを検証するライブラリ。データの構造を通常の Python で定義し、Pydantic で検証する。V2 は V1 から作り直した版で、新機能と性能向上に加えて一部に破壊的変更がある。",
+      "image": "https://opengraph.githubassets.com/1/pydantic/pydantic",
+      "rank": 2,
+      "stars": 32
+    },
+    {
+      "title": "apache/kafka",
+      "url": "https://github.com/apache/kafka",
+      "source": "GitHub, Java",
+      "summary": "分散型のイベントストリーミング基盤 Apache Kafka。Java 17 と 25 でビルドとテストを行い、クライアントと Streams のモジュールは Java 11 以上、その他は Java 17 以上で動く。対応する Scala は 2.13 のみ。",
+      "image": "https://opengraph.githubassets.com/1/apache/kafka",
+      "rank": 3,
+      "stars": 11
+    },
+    {
+      "title": "solidjs/solid",
+      "url": "https://github.com/solidjs/solid",
+      "source": "GitHub, TypeScript",
+      "summary": "ユーザーインターフェースを作る宣言的な JavaScript ライブラリ。仮想 DOM を使わず、テンプレートを実際の DOM ノードにコンパイルし、きめ細かなリアクティビティで状態に依存する部分だけを更新する。",
+      "image": "https://opengraph.githubassets.com/1/solidjs/solid",
+      "rank": 4,
+      "stars": 1
+    },
+    {
+      "title": "sveltejs/svelte",
+      "url": "https://github.com/sveltejs/svelte",
+      "source": "GitHub, JavaScript",
+      "summary": "Web アプリケーションを作るためのコンパイラー。宣言的に書いたコンポーネントを、DOM を必要な箇所だけ更新する効率的な JavaScript に変換する。MIT ライセンスで、ボランティアによって開発されている。",
+      "image": "https://opengraph.githubassets.com/1/sveltejs/svelte",
+      "rank": 5,
+      "stars": 18
+    },
+    {
+      "title": "golang/go",
+      "url": "https://github.com/golang/go",
+      "source": "GitHub, Go",
+      "summary": "プログラミング言語 Go の公式リポジトリ（GitHub 上はミラーで、正規のリポジトリは go.googlesource.com にある）。シンプルで信頼性が高く効率的なソフトウェアを作るためのオープンソースの言語で、BSD 形式のライセンスで配布される。",
+      "image": "https://opengraph.githubassets.com/1/golang/go",
+      "rank": 6,
+      "stars": 45
+    },
+    {
+      "title": "dmlc/xgboost",
+      "url": "https://github.com/dmlc/xgboost",
+      "source": "GitHub, C++",
+      "summary": "勾配ブースティングの分散ライブラリ XGBoost。並列の決定木ブースティング（GBDT、GBM）を実装し、Python、R、Java、Scala、C などから使える。同じコードが Kubernetes、Hadoop、Spark、Dask などの分散環境で動き、数十億件を超えるデータにも対応する。",
+      "image": "https://opengraph.githubassets.com/1/dmlc/xgboost",
+      "rank": 7,
+      "stars": 5
+    },
+    {
+      "title": "vllm-project/vllm",
+      "url": "https://github.com/vllm-project/vllm",
+      "source": "GitHub, Python",
+      "summary": "LLM の推論と配信のための高速なライブラリ。UC Berkeley の Sky Computing Lab で開発が始まり、2000人を超えるコントリビューターが参加している。PagedAttention による KV キャッシュのメモリー管理、連続バッチ処理、chunked prefill、プレフィックスキャッシュで高いスループットを出す。",
+      "image": "https://opengraph.githubassets.com/1/vllm-project/vllm",
+      "rank": 8,
+      "stars": 55
+    },
+    {
+      "title": "n8n-io/n8n",
+      "url": "https://github.com/n8n-io/n8n",
+      "source": "GitHub, TypeScript",
+      "summary": "AI エージェントとワークフローを作って動かすフェアコードの自動化基盤。ビジュアルなキャンバスと JavaScript や Python のコードを組み合わせ、セルフホストかクラウドで動かせる。1500を超える連携と9000を超えるワークフローのテンプレートがある。",
+      "image": "https://opengraph.githubassets.com/1/n8n-io/n8n",
+      "rank": 9,
+      "stars": 137
+    },
+    {
+      "title": "electron/electron",
+      "url": "https://github.com/electron/electron",
+      "source": "GitHub, C++",
+      "summary": "JavaScript、HTML、CSS でクロスプラットフォームのデスクトップアプリケーションを作るフレームワーク Electron。Node.js と Chromium を土台にしており、ビルド済みのバイナリーは npm で開発依存として入れる。",
+      "image": "https://opengraph.githubassets.com/1/electron/electron",
+      "rank": 10,
+      "stars": 43
+    }
+  ]
+}

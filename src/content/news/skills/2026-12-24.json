@@ -1,0 +1,15 @@
+{
+  "category": "skills",
+  "collectedAt": "2026-12-24T08:35",
+  "items": [
+    {
+      "title": "domain-modeling に、1つの文脈で2つの意味を持つ一般的な名詞を修飾する指示を追加",
+      "url": "https://github.com/mattpocock/skills/compare/6634aff3416b6cd9cc6ac825ab68349096ff35eb...688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+      "source": "GitHub Commits",
+      "tag": "mattpocock-skills",
+      "summary": "mattpocock/skills の domain-modeling の SKILL.md に「Qualify generic nouns」の節が加わった。action や event のような一般的な名詞が1つの文脈で2つの意味になる場合は、所有する概念で修飾して Message Action のように呼ぶ。ほかに6つの skill の解説ページに aihero.dev へのリンクを足した。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>1</strong> 件</span><span>不具合修正 <strong>0</strong> 件</span></p>\n\n- domain-modeling の SKILL.md に、一般的な名詞を所有する概念で修飾する指示（「Qualify generic nouns」）を追加した\n- retro、tdd、to-spec、to-tickets、grill-me、writing-for-agents の解説ページ（`docs/`）に、aihero.dev の用語解説へのリンクを加えた\n\n## 新機能\n\n- **domain-modeling**: action、event、status、type のような一般的な名詞が1つの文脈で2つの意味になる場合は、それを所有する概念で修飾する（**Action** ではなく **Message Action**）。文脈をまたぐ場合は、文脈そのものが意味を限定するので修飾しない\n\n## コミット\n\n- [9ea1c1c](https://github.com/mattpocock/skills/commit/9ea1c1c10c8cb59cb34d2f9f3c9f20199c144280) domain-modeling: qualify generic nouns (#1642)（12/23）\n- [688f28b](https://github.com/mattpocock/skills/commit/688f28b1fffc493a91d0d92f4a41ec1a8a853194) docs: add internal aihero.dev links to 6 skill docs (#1643)（12/23）",
+      "publishedAt": "2026-12-23"
+    }
+  ]
+}
