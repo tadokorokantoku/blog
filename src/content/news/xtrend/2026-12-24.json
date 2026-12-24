@@ -1,6 +1,6 @@
 {
   "category": "xtrend",
-  "collectedAt": "2026-12-24T07:14",
+  "collectedAt": "2026-12-24T18:10",
   "items": [
     {
       "title": "Prisma ORM 8がリリース",
@@ -25,6 +25,30 @@
       "url": "https://x.com/voidzerodev/status/2135723066466472221",
       "source": "X, @voidzerodev",
       "summary": "コーディングエージェントでJSの開発ツールを強化するためのプロンプト44個をまとめた。選んで試しても、全部をエージェントに渡してもよく、どのプロンプトも自分のリポジトリで導入前後の効果を測れるとしている。"
+    },
+    {
+      "title": "AIにUIパーツをゼロから作らせず、定番OSSを使わせるリスト",
+      "url": "https://x.com/awe0_io/status/2135953856253284813",
+      "source": "X, @awe0_io",
+      "summary": "通知のsonner、検索パネルのcmdk、認証コードのinput-otp、並び替えのdnd-kit、表のTanStack Tableなど、定番のOSS 10個を挙げ、AIにコンポーネントを手作業でゼロから作らせるのはやめようと呼びかけている。"
+    },
+    {
+      "title": "ChatGPTとCodexのサウンド生成が改善",
+      "url": "https://x.com/OpenAIDevs/status/2135893530501685493",
+      "source": "X, @OpenAIDevs",
+      "summary": "高音質のステレオで、効果音・環境音・インストゥルメンタル音楽・音声を生成して重ねられるようになったと発表。ゲームや動画、世界観づくりでの利用を想定している。"
+    },
+    {
+      "title": "Sakana AI、書き言葉の読みに強い日本語TTSの重みとベンチマークを公開",
+      "url": "https://x.com/SakanaAILabs/status/2135876859233714330",
+      "source": "X, @SakanaAILabs",
+      "summary": "日本語音声合成モデルの重みと、読みの正確さを測るベンチマーク「SpeechFreq-Yomi」を公開。合成音声13.9万時間のデータセットで学習し、未出現語の正答率が50%から92%に上がったとしている。"
+    },
+    {
+      "title": "Tencent Hunyuan、Hy4.1 flashを発表",
+      "url": "https://x.com/TencentHunyuan/status/2135963306020180200",
+      "source": "X, @TencentHunyuan",
+      "summary": "Hy4 flashから大幅に進化したとして発表。スライドや文書、スプレッドシートの操作に加え、1つのプロンプトからのフロントエンド生成（SVG、2Dアニメーションなど）が向上したとされている。"
     }
   ]
 }
