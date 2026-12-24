@@ -1,0 +1,25 @@
+{
+  "category": "ade",
+  "collectedAt": "2026-12-25T08:33",
+  "items": [
+    {
+      "title": "v1.4.322: Orca、ウィンドウ間でのドラッグと閉じたチャットの再表示に対応、Muse Code でのチャットも可能に",
+      "url": "https://github.com/stablyai/orca/releases/tag/v1.4.322",
+      "source": "GitHub Releases",
+      "tag": "orca",
+      "summary": "Orca v1.4.322 で、ボット、ワークスペース、プロジェクト、タブを別の Orca のウィンドウにドラッグで移せるようになった。閉じたチャットは ⌘⇧T（Windows と Linux では Ctrl+Shift+T）で再び開ける。チャットやボットで Muse Code を選べるようになり、GitHub のプルリクエストの承認やレビューも Orca から行える。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>9</strong> 件</span><span>不具合修正 <strong>12</strong> 件</span></p>\n\n- **ウィンドウ間のドラッグ**: ボット、ワークスペース、プロジェクト、タブを対応する別の Orca のウィンドウに移せる。Orca からほかのアプリにファイルをドラッグすることもできる\n- **閉じたチャットを開き直す**: Mac では **⌘⇧T**、Windows と Linux では **Ctrl+Shift+T** で、会話、ピン留め、タブの色を元に戻す\n- **Muse Code に対応**: チャットやボットで Muse Code を選ぶと、返信、ツールの呼び出し、使用量が Orca に表示される\n\n## 新機能\n\n- **プロンプトの候補**: Settings でプロンプトの候補を有効にすると、チャット中に次に送るメッセージの候補が表示される\n- **デスクトップのペット**: ペットが Orca のウィンドウの外に出て、デスクトップ上に浮かぶ\n- **送信のショートカット**: チャットの送信キーを Enter、Shift+Enter、⌘/Ctrl+Enter から選べる。改行は Alt+Enter\n- **GitHub のプルリクエストのレビュー**: マージボタンの横の **Approve** で承認でき、**Review** からコメントや修正の依頼を送れる\n- **スマートフォンでの回答**: ボットからの質問にチャットで直接答えられ、回答した数が表示される。このチャットのカードは、コンピューター側の Orca を更新すると OTA で配信される\n- **Windows のインストール先**: セットアップ時に Orca のインストール先のフォルダを選べる",
+      "publishedAt": "2026-12-25"
+    },
+    {
+      "title": "release/2026-12-24: Threadbear、プルリクエストのコードへのコメントに返信でき、返事を待つスレッドへのジャンプに対応",
+      "url": "https://threadbear.mikecann.app/changelog",
+      "source": "Threadbear Changelog",
+      "tag": "threadbear",
+      "summary": "Threadbear の12月24日のリリースで、プルリクエストのパネルにコード行に付いたコメントが表示され、そこから返信や解決済みの設定ができるようになった。返事を待っている次のスレッドに ⌥⇧⌘↓ で移動でき、スレッド一覧のセクションを非表示にできる。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>5</strong> 件</span><span>不具合修正 <strong>5</strong> 件</span></p>\n\n- **コードへのコメントへの返信**: プルリクエストのパネルに、コードに付いたコメントが対象の行と一緒に表示される。そこから返信したり、解決済みにしたりできる\n- **返事を待つスレッドへの移動**: ⌥⇧⌘↓ で、Starred や Inbox の中で自分の回答を待っている次のスレッドに移る。Go メニューからも使える\n- **SVG を画像として渡す**: SVG をドロップ、貼り付け、選択すると画像も一緒に渡され、エージェントがファイルの編集だけでなくデザインを見られる\n\n## 新機能\n\n- **スレッド一覧のセクションを非表示にする**: セクションの見出しか一覧の下の余白を右クリックし、表示しない項目のチェックを外す。非表示にしたセクションのスレッドも検索では見つかる\n- **プルリクエストのコメントの絞り込み**: 新しいフィルターのアイコンで、人のコメント、新しいコメント、コードに付いた未解決のコメントのみを表示できる。並べ替えはその横のアイコンに移った\n\n## 主な変更\n\n- 返信に含まれるプルリクエストが、iPhone と Web でも番号とタイトル付きで表示され、open、draft、merged、closed の状態が色で示される",
+      "image": "https://threadbear.mikecann.app/img/og.jpg",
+      "publishedAt": "2026-12-24"
+    }
+  ]
+}

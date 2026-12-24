@@ -1,0 +1,96 @@
+{
+  "category": "githubtrend",
+  "collectedAt": "2026-12-25T08:33",
+  "items": [
+    {
+      "title": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "source": "GitHub, Python",
+      "summary": "複数のプラットフォームとフレームワークで UI/UX を設計・構築するための知見を AI エージェントに与える skill。v2.0 では、プロジェクトの要件を解析してレイアウトのパターン、スタイル、配色などを含むデザインシステムを生成する Design System Generator が中心の機能になった。",
+      "image": "https://opengraph.githubassets.com/1/nextlevelbuilder/ui-ux-pro-max-skill",
+      "rank": 1,
+      "stars": 1267
+    },
+    {
+      "title": "google-gemini/demolab",
+      "url": "https://github.com/google-gemini/demolab",
+      "source": "GitHub, JavaScript",
+      "summary": "Gemini チームが Gemini モデルのデモ制作に使った skill、プロンプト、スクリプトを集めたリポジトリ。並列のサブエージェントで調査して出典付きのレポートを作る `deep-research`、Web のデザインと構築向けの `gemini-frontend-design`、Nano Banana 3 を使うパララックスサイト向けの skill などを含む。",
+      "image": "https://opengraph.githubassets.com/1/google-gemini/demolab",
+      "rank": 2,
+      "stars": 550
+    },
+    {
+      "title": "google/skills",
+      "url": "https://github.com/google/skills",
+      "source": "GitHub, Python",
+      "summary": "Google Cloud をはじめとする Google の製品と技術向けの Agent Skills を集めたリポジトリ。`npx skills add google/skills` で導入でき、Google Cloud の認証やオンボーディング、AI エージェントの構築とデプロイ、AlloyDB によるハイブリッド検索などの skill が含まれる。",
+      "image": "https://opengraph.githubassets.com/1/google/skills",
+      "rank": 3,
+      "stars": 265
+    },
+    {
+      "title": "NVIDIA/NOCA",
+      "url": "https://github.com/NVIDIA/NOCA",
+      "source": "GitHub, Python",
+      "summary": "NVIDIA が公開した、コンピューター操作エージェントとその CLI（NVIDIA Open Computer Agent）。隔離されたターゲットマシン上でデスクトップアプリ、ブラウザ、ターミナルにまたがるタスクを実行し、ツールの承認ができるほか、記録した操作と結果を検証できる研究用の実験ツールキットで、サンドボックスには NVIDIA OpenShell を使う。",
+      "image": "https://opengraph.githubassets.com/1/NVIDIA/NOCA",
+      "rank": 4,
+      "stars": 1654
+    },
+    {
+      "title": "earendil-works/pi",
+      "url": "https://github.com/earendil-works/pi",
+      "source": "GitHub, TypeScript",
+      "summary": "最小構成で拡張できるエージェントハーネス Pi のリポジトリ。LLM の統一 API、エージェントループ、TUI、コーディングエージェントの CLI を含み、拡張、skill、プロンプトテンプレート、テーマで機能を追加する。標準ではサブエージェントやプランモードを備えておらず、対話、print/JSON モード、RPC、TypeScript SDK で利用できる。",
+      "image": "https://opengraph.githubassets.com/1/earendil-works/pi",
+      "rank": 5,
+      "stars": 424
+    },
+    {
+      "title": "stablyai/orca",
+      "url": "https://github.com/stablyai/orca",
+      "source": "GitHub, TypeScript",
+      "summary": "Claude Code、Codex、Grok、Agy など自身のサブスクリプションのエージェントをボットとして複数動かせるエージェント開発環境。Slack、Linear、GitHub からボットに作業を依頼するとテスト済みのプルリクエストが返り、タスクをワーカーに分割するオーケストレーション、リモートサーバーや SSH 先での実行、モバイルアプリにも対応する。",
+      "image": "https://opengraph.githubassets.com/1/stablyai/orca",
+      "rank": 6,
+      "stars": 3015
+    },
+    {
+      "title": "kalil0321/reverse-api-engineer",
+      "url": "https://github.com/kalil0321/reverse-api-engineer",
+      "source": "GitHub, Python",
+      "summary": "Web サイトの通信を解析し、型付きの API クライアントを生成するツール。ユーザーまたは AI エージェントがブラウザでサイトを操作し、記録した HAR ファイルをモデルが読み込んで Python、TypeScript、Go など10言語のクライアントを作成する。Claude Code、Codex、Cursor、OpenCode で使える。",
+      "image": "https://opengraph.githubassets.com/1/kalil0321/reverse-api-engineer",
+      "rank": 7,
+      "stars": 1391
+    },
+    {
+      "title": "f/prompts.chat",
+      "url": "https://github.com/f/prompts.chat",
+      "source": "GitHub, MDX",
+      "summary": "旧称 Awesome ChatGPT Prompts のオープンソースプロンプト集。当初は ChatGPT 向けとして始まり、Claude、Gemini、Llama、Mistral などのモデルでも使えるプロンプトをコミュニティで共有・収集する。組織向けにセルフホストすることもできる。",
+      "image": "https://opengraph.githubassets.com/1/f/prompts.chat",
+      "rank": 8,
+      "stars": 146
+    },
+    {
+      "title": "hacksider/Deep-Live-Cam",
+      "url": "https://github.com/hacksider/Deep-Live-Cam",
+      "source": "GitHub, Python",
+      "summary": "1枚の画像からリアルタイムの顔差し替えと動画のディープフェイクを行うツール。顔とカメラを選んで実行するだけで動作し、ヌードや戦争映像など不適切な素材の処理を防ぐチェックを内蔵する。実在の人物の顔を使う場合は本人の同意を得て、ディープフェイクであることを明示するよう求めている。",
+      "image": "https://opengraph.githubassets.com/1/hacksider/Deep-Live-Cam",
+      "rank": 9,
+      "stars": 447
+    },
+    {
+      "title": "alibaba/open-code-review",
+      "url": "https://github.com/alibaba/open-code-review",
+      "source": "GitHub, Go",
+      "summary": "Alibaba の社内で2年間、数万人の開発者に使われてきた AI コードレビューの CLI を公開したもの。決定論的なパイプラインと LLM エージェントを組み合わせ、Git の差分から行単位のレビューコメントを生成する。NPE やスレッド安全性、XSS、SQL インジェクションなどのルールを内蔵し、OpenAI と Anthropic 互換の API に対応する。",
+      "image": "https://opengraph.githubassets.com/1/alibaba/open-code-review",
+      "rank": 10,
+      "stars": 440
+    }
+  ]
+}
