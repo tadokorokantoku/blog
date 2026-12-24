@@ -1,0 +1,24 @@
+{
+  "category": "xtrend",
+  "collectedAt": "2026-12-25T07:20",
+  "items": [
+    {
+      "title": "Rust 1.101.0がリリース、関数ごとの最適化指定が安定化",
+      "url": "https://x.com/rustaceans_rs/status/2136102218935799968",
+      "source": "X, @rustaceans_rs",
+      "summary": "#[optimize]が安定化し、関数ごとに速度・サイズ・最適化の抑制を指定できるようになった。-Cembed-metadataも安定化し、.rlibのサイズやCargoのビルドディレクトリを軽くできる可能性があるとされている。Phoronixなども同じリリースを報じている。"
+    },
+    {
+      "title": "Mistral、Vibe向けのハーネスを改良。コーディングエージェント指標が上昇",
+      "url": "https://x.com/MistralAI/status/2136113685974421903",
+      "source": "X, @MistralAI",
+      "summary": "Mistral 5のリリースから1週間後、Vibe向けにより良いハーネスを出したと発表。Artificial Analysis Coding Agent IndexでNanoが31から42、Flashが43から47になったとしている。"
+    },
+    {
+      "title": "honojs/middlewareをVite+へ移行、Lintが28.7秒から1.9秒に",
+      "url": "https://x.com/yusukebe/status/2136089035626180962",
+      "source": "X, @yusukebe",
+      "summary": "ESLint、Prettier、Turborepo、tsdownを使っていたhonojs/middlewareをVite+に移行中。Lintは15倍速くなり、CIのチェックジョブも2〜3倍速くなったと報告している。"
+    }
+  ]
+}
