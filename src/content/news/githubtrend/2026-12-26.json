@@ -1,0 +1,96 @@
+{
+  "category": "githubtrend",
+  "collectedAt": "2026-12-26T08:32",
+  "items": [
+    {
+      "title": "Thysrael/Horizon",
+      "url": "https://github.com/Thysrael/Horizon",
+      "source": "GitHub, Python",
+      "summary": "RSS、Hacker News、Reddit、Telegram、X、GitHub などの情報源から記事を集め、AI で選別・重複排除して日次のブリーフィングを英語と中国語で生成するツール。v2.0.0 で、内容の種類ごとに採点基準と出力の構成を定める Processing Profiles が加わった。結果は Markdown で出力し、GitHub Pages への公開やメール、WeChat、Webhook への配信に対応する。",
+      "image": "https://opengraph.githubassets.com/1/Thysrael/Horizon",
+      "rank": 1,
+      "stars": 1026
+    },
+    {
+      "title": "ccch1mneyyy/dsh-Go",
+      "url": "https://github.com/ccch1mneyyy/dsh-Go",
+      "source": "GitHub, Dart",
+      "summary": "DeepSeek Harness（DSH）などのコーディングエージェントを使うためのコミュニティ製クライアント。Android、iOS、HarmonyOS、Windows、macOS、Linux で動き、スマートフォン上で DSH をローカル実行するほか、SSH 経由で PC を遠隔操作できる。同じ画面から Claude Code、Codex、Antigravity、Gemini CLI、OpenCode などにも切り替えられる。",
+      "image": "https://opengraph.githubassets.com/1/ccch1mneyyy/dsh-Go",
+      "rank": 2,
+      "stars": 2386
+    },
+    {
+      "title": "google-gemini/demolab",
+      "url": "https://github.com/google-gemini/demolab",
+      "source": "GitHub, JavaScript",
+      "summary": "Gemini チームが Gemini モデルのデモ制作に使った skill、プロンプト、スクリプトを集めたリポジトリ。並列のサブエージェントで調査して出典付きのレポートを作る `deep-research`、Web のデザインと構築向けの `gemini-frontend-design`、Nano Banana 3 を使うパララックスサイト向けの skill などを含む。",
+      "image": "https://opengraph.githubassets.com/1/google-gemini/demolab",
+      "rank": 3,
+      "stars": 882
+    },
+    {
+      "title": "alibaba/open-code-review",
+      "url": "https://github.com/alibaba/open-code-review",
+      "source": "GitHub, Go",
+      "summary": "Alibaba の社内で2年間、数万人の開発者に使われてきた AI コードレビューの CLI を公開したもの。決定論的なパイプラインと LLM エージェントを組み合わせ、Git の差分から行単位のレビューコメントを生成する。NPE やスレッド安全性、XSS、SQL インジェクションなどのルールを内蔵し、OpenAI と Anthropic 互換の API に対応する。",
+      "image": "https://opengraph.githubassets.com/1/alibaba/open-code-review",
+      "rank": 4,
+      "stars": 455
+    },
+    {
+      "title": "mlflow/mlflow",
+      "url": "https://github.com/mlflow/mlflow",
+      "source": "GitHub, Python",
+      "summary": "エージェント、LLM、機械学習モデル向けのオープンソースの AI エンジニアリング基盤。本番の AI アプリケーションのデバッグ、評価、監視、最適化に加え、コスト管理やモデルとデータへのアクセス管理も扱う。トレーシング、評価、プロンプト管理、AI Gateway を Docker や Kubernetes でまとめてセルフホストできる。",
+      "image": "https://opengraph.githubassets.com/1/mlflow/mlflow",
+      "rank": 5,
+      "stars": 95
+    },
+    {
+      "title": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "source": "GitHub, Python",
+      "summary": "複数のプラットフォームとフレームワークで UI/UX を設計・構築するための知見を AI エージェントに提供する skill。v2.0 では、プロジェクトの要件を解析してレイアウトのパターン、スタイル、配色などを含むデザインシステムを生成する Design System Generator が中心の機能になった。",
+      "image": "https://opengraph.githubassets.com/1/nextlevelbuilder/ui-ux-pro-max-skill",
+      "rank": 6,
+      "stars": 1963
+    },
+    {
+      "title": "kalil0321/reverse-api-engineer",
+      "url": "https://github.com/kalil0321/reverse-api-engineer",
+      "source": "GitHub, Python",
+      "summary": "Web サイトの通信を解析し、型付きの API クライアントを生成するツール。ユーザーまたは AI エージェントがブラウザでサイトを操作し、記録した HAR ファイルをモデルが読み込んで Python、TypeScript、Go など10言語のクライアントを作成する。Claude Code、Codex、Cursor、OpenCode で使える。",
+      "image": "https://opengraph.githubassets.com/1/kalil0321/reverse-api-engineer",
+      "rank": 7,
+      "stars": 1522
+    },
+    {
+      "title": "Gamer92000/echo-dot-assist",
+      "url": "https://github.com/Gamer92000/echo-dot-assist",
+      "source": "GitHub, C",
+      "summary": "Echo Dot 第3世代などの古い Amazon Echo を、Amazon と通信しない Home Assistant の音声サテライトに変えるプロジェクト。Amazon のマイク処理とウェイクワードエンジンは残し、Alexa の代わりに ESPHome デバイスとして認識される小さな C のデーモン `hassmic` を動かす。インストールではブートローダーのアンロックとシステムパーティションの書き換えを行い、端末が文鎮化するおそれがあると README で警告している。",
+      "image": "https://opengraph.githubassets.com/1/Gamer92000/echo-dot-assist",
+      "rank": 8,
+      "stars": 293
+    },
+    {
+      "title": "ccch1mneyyy/dsh-TUI",
+      "url": "https://github.com/ccch1mneyyy/dsh-TUI",
+      "source": "GitHub, TypeScript",
+      "summary": "DeepSeek Harness（DSH）向けのターミナル UI プラグイン。`npm install -g` で導入し、`/kernel` で DSH、Claude、Codex を切り替えて使えるほか、ACP 経由で agy や OpenCode などのエージェントにも対応する。分割した差分表示、サイドパネル、Agent Teams、プラグインの管理機能を備える。",
+      "image": "https://opengraph.githubassets.com/1/ccch1mneyyy/dsh-TUI",
+      "rank": 9,
+      "stars": 55
+    },
+    {
+      "title": "pydantic/monty",
+      "url": "https://github.com/pydantic/monty",
+      "source": "GitHub, Rust",
+      "summary": "AI が書いた Python コードを実行するための、Rust 製のセキュアな Python サンドボックス。コンテナ型のサンドボックスを使わずに済むよう設計され、プールから新しいサンドボックスを1ms 未満で用意できるとしている。サンドボックス内にはファイルシステム、環境変数、ネットワークが無く、ホストには渡された関数とマウントを通してのみアクセスする。Python、JavaScript/TypeScript、Rust から使える。",
+      "image": "https://opengraph.githubassets.com/1/pydantic/monty",
+      "rank": 10,
+      "stars": 281
+    }
+  ]
+}

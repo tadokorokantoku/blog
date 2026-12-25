@@ -1,0 +1,35 @@
+{
+  "category": "ade",
+  "collectedAt": "2026-12-26T08:32",
+  "items": [
+    {
+      "title": "v1.4.323: Orca、ボットのピン留めと対応待ちのバッジに対応、Claude のサブエージェントの中身を表示",
+      "url": "https://github.com/stablyai/orca/releases/tag/v1.4.323",
+      "source": "GitHub Releases",
+      "tag": "orca",
+      "summary": "Orca v1.4.323 で、ボット、グループチャット、フォルダをピン留めして並べ替えられるようになり、保留中のリクエストの数がオレンジのバッジで表示されるようになった。Claude Chat ではサブエージェントの指示、手順、回答を開いて確認でき、ultramode では進捗も追える。GitHub のリポジトリの URL からの clone にも対応した。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>14</strong> 件</span><span>不具合修正 <strong>2</strong> 件</span></p>\n\n- **ボットのピン留め**: メインウィンドウでボット、グループチャット、フォルダのメニューから **Pin** を選び、ドラッグで並べ替えられる\n- **対応待ちのバッジ**: Bots で保留中のリクエストの数がオレンジのバッジで表示される。フォルダの数字を押すと、フォルダを開かずにリクエストを確認できる\n- **Claude のサブエージェントの表示**: Claude Chat でサブエージェントを開くと、指示、手順、回答が見られる。ultramode では各サブエージェントの進捗を追える\n\n## 新機能\n\n### ボットと Activity\n\n- フォルダの中に直接ボットを作れる\n- Unreads で新しい通知が先頭に表示される。読んでいる通知は表示されたまま残り、対応が要るものでなければ件数が減る\n\n### Claude とチャット\n\n- チャットで長い回答を書いているとき、質問を展開して読み直せる。入力中の位置は保たれる\n- 検索すると、次の一致箇所を含む折りたたまれたメッセージが展開される\n\n### GitHub とワークスペース\n\n- 大きなプルリクエストのレビューで、ファイル一覧の行数が表示され、一覧のどのファイルにもコメントを付けられる\n- GitHub のリポジトリのページの URL を貼り付けて clone できる\n- Git のワークスペースを削除する前に、Git の status に出ない場合がある追跡中のファイルの変更を確認する\n- WSL で、プロジェクトのフォルダの外にある worktree が、移動したあとも WSL のホストに表示される\n\n### モバイルとエミュレーター\n\n- 既定のターミナルのツールバーに **Enter** が加わった。コンピューター側の Orca を更新すると OTA で配信される\n- スマートフォンの Home でボット、グループチャット、フォルダを長押しすると、その端末にピン留めできる。モバイルアプリの更新が必要\n- エミュレーターのペインにファイルをドロップできる。iOS Simulator では **Keyboard** でソフトウェアキーボードの表示を切り替えられる\n\n## 性能の改善\n\n- Codex のチャットで、大きなスクリーンショットをバックグラウンドで読み込み、スクロールが止まらないようにした\n- リモートのターミナルで、ワークスペースを切り替えたときに遅い Git の処理を待たずにターミナルを開けるようにした",
+      "publishedAt": "2026-12-26"
+    },
+    {
+      "title": "release/2026-12-25: Threadbear、質問のカードに数字キーで回答でき、⌘W でパネルだけを閉じるように変更",
+      "url": "https://threadbear.mikecann.app/changelog",
+      "source": "Threadbear Changelog",
+      "tag": "threadbear",
+      "summary": "Threadbear の12月25日のリリースで、質問のカードの回答を数字キーで選べるようになった。サイドパネルやターミナルで ⌘W を押すと、ウィンドウ全体ではなくそのパネルだけが閉じる。別のコンピューターのスレッドからの返信に含まれる画像が表示されない不具合なども修正された。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>1</strong> 件</span><span>不具合修正 <strong>6</strong> 件</span></p>\n\n- **数字キーで回答**: メッセージ欄が空のとき、質問のカードで数字キーを押すとその回答を選べる。0 はそれ以外の回答で、Return で送信する\n- **⌘W の動作の変更**: サイドパネルやターミナルでは、⌘W でそのパネルだけを閉じてメッセージ欄に戻る。これまではウィンドウ全体が閉じていた\n- **プランの待機表示**: スマートフォンと Web でも、回答するまでプランに「Waiting for you」と表示される\n\n## 主な修正\n\n- 別のコンピューターのスレッドから届いた返信の画像がアプリに表示され、クリックで拡大できる。これまではファイル名だけが表示されていた\n- iPhone と Web で、スレッドを上にスクロールしている間に新しいメッセージが届いても位置が変わらない。下に戻ると再び追従する",
+      "image": "https://threadbear.mikecann.app/img/og.jpg",
+      "publishedAt": "2026-12-25"
+    },
+    {
+      "title": "0.13.4: Capy、スレッドの引き継ぎをアプリで受け入れ可能に、Mac で capy.ai のリンクをアプリで開く",
+      "url": "https://capy.ai/changelog/0.13.4",
+      "source": "Capy Changelog",
+      "tag": "capy",
+      "summary": "Capy 0.13.4 で、スレッドや Captain の引き継ぎをアプリ内で受け入れられるようになった。Mac では capy.ai のスレッドのリンクが、アプリを閉じていてもアプリで開く。波かっこのリストを多く含むコマンドでメモリ不足になりアプリが終了する不具合なども修正された。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>3</strong> 件</span><span>不具合修正 <strong>5</strong> 件</span></p>\n\n- **引き継ぎの受け入れ**: スレッドや Captain の引き継ぎを受けたとき、アプリ内で受け入れられる\n- **Mac で capy.ai のリンクを開く**: capy.ai のスレッドのリンクが、アプリを閉じていてもアプリで開く\n- **閉じたタブを開き直す**: タブのメニューに Reopen closed tab が加わった\n\n## 主な修正\n\n- 波かっこのリストを多く含むコマンドで、アプリがメモリ不足で終了しなくなった\n- Intel の Mac で、1回の操作でアプリを終了できるようになった\n- Windows で Relaunch Capy を選ぶと、準備済みの更新をインストールしてアプリを開き直す。インストーラーを再び実行すると、無くなったショートカットが復元される\n- 幅の狭いタブが誤って閉じなくなった\n- ターミナルを閉じた直後にサイズを変えてもアプリがクラッシュしなくなった",
+      "image": "https://capy.ai/changelog/0.13.4/opengraph-image-1l1wb8?ba5d0a772a78eb9a",
+      "publishedAt": "2026-12-26"
+    }
+  ]
+}
