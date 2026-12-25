@@ -1,6 +1,6 @@
 {
   "category": "xtrend",
-  "collectedAt": "2026-12-25T07:20",
+  "collectedAt": "2026-12-25T18:15",
   "items": [
     {
       "title": "Rust 1.101.0がリリース、関数ごとの最適化指定が安定化",
@@ -19,6 +19,18 @@
       "url": "https://x.com/yusukebe/status/2136089035626180962",
       "source": "X, @yusukebe",
       "summary": "ESLint、Prettier、Turborepo、tsdownを使っていたhonojs/middlewareをVite+に移行中。Lintは15倍速くなり、CIのチェックジョブも2〜3倍速くなったと報告している。"
+    },
+    {
+      "title": "CyberAgentの「ポーリング廃止でイベント駆動へ」記事が、バックエンド設計の学びとして話題",
+      "url": "https://x.com/engineer_ryoma/status/2136310431236936156",
+      "source": "X, @engineer_ryoma",
+      "summary": "ブラウザからのポーリングをやめてイベント駆動に移行し、DBコストを30%削減したCyberAgent Developers Blogの記事を紹介。WebSocket/SSE/Firestoreの選定、Pub/Subによる疎結合、Cloud Tasksでのスロットリング、特定クライアントに絞ったカナリア的リリースが学びになるとしている。"
+    },
+    {
+      "title": "MuseのVMコンテナにCodex CLIが入っているとして話題",
+      "url": "https://x.com/Link_2011A/status/2136306752471580894",
+      "source": "X, @Link_2011A",
+      "summary": "Museのコンテナ内にCodexが入っていることに驚く投稿が広まった。別の投稿では、MuseとCodexを連携させる方法として仮想PCに導入する手順も紹介されているが、公式の発表は確認できていない。"
     }
   ]
 }
