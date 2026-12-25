@@ -1,0 +1,45 @@
+{
+  "week": "2026-W52",
+  "highlights": [
+    "Anthropic は Claude Opus 5.6 と Claude Sonnet 5.6 を公開した。料金は 5.5 と同じで、Claude Code は v2.1.354 で既定のモデルを切り替え、GitHub Copilot でも同じ日に一般提供になった。",
+    "OpenAI は企業や研究機関に開発中の能力を提供する Voyager（最初のモデルは GPT-Ada）と、脆弱性対応向けの GPT-6.2 Cyber を発表した。Codex CLI 0.180.0 では `codex exec` と `codex review` に `--effort` が付いた。",
+    "Claude ではプロジェクトから別のプロジェクトにメッセージを送れるようになり（ベータ）、アーティファクトでカメラとマイクも使えるようになった。Anthropic は OSS Scanner の初期結果として、2か月で8万5077件を報告したと公開した。",
+    "Google は Antigravity の Android と iOS のアプリを出し、スマートフォンからエージェントの承認やレビューができるようになった。Antigravity CLI も 1.6.2〜1.6.4 でリモートのセッションまわりを強化した。",
+    "GitHub トレンドは google/GNM、Leonxlnx/cinetic、NVIDIA/NOCA、mlflow/mlflow、nextlevelbuilder/ui-ux-pro-max-skill と毎日1位が入れ替わり、エージェント向けの skill が上位に目立った。"
+  ],
+  "topics": [
+    {
+      "title": "Claude Opus 5.6 / Sonnet 5.6 と Claude Code",
+      "body": "Anthropic は12月21日に Opus 5.6 と Sonnet 5.6 を公開した。トークン単価は 5.5 と同じで、API では思考が常に有効になり、構造化出力がスキーマとの一致を保証しなくなるなどの破壊的変更がある。Claude Code などの利用枠は1月3日まで最大2倍。\n\n- v2.1.354: Opus 5.6 と Sonnet 5.6 が多くのプランとプロバイダーで既定に。effort は medium から始まり、5.5 で保存した設定は引き継がれない。コネクタへのローカルファイルの送信、Shift+Up/Down での effort の変更にも対応\n- v2.1.355〜v2.1.357: いずれも不具合修正と信頼性の向上のみ\n- v2.1.358: Windows の auto モードで、削除対象が明示されていない Git Bash の `rm` をチェックしたうえで扱う\n\nGitHub Copilot でも同じ日に両モデルが一般提供になったが、Opus 5.6 は既定でデータ保持が必要で、ZDR の対象外の組織では初期状態でオフになる。",
+      "links": [
+        "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+        "https://x.com/claudeai/status/2135097185549070631",
+        "https://github.com/anthropics/claude-code/releases/tag/v2.1.354",
+        "https://github.com/anthropics/claude-code/releases/tag/v2.1.356",
+        "https://github.com/anthropics/claude-code/releases/tag/v2.1.358",
+        "https://github.blog/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/"
+      ]
+    },
+    {
+      "title": "OpenAI の Voyager と GPT-6.2 Cyber",
+      "body": "OpenAI Voyager は、開発中の AI の能力を企業や研究機関に提供し、共同で新しい能力を開発するプログラム。最初のモデルの GPT-Ada は、チップ設計や GPU カーネルの最適化、ソフトウェア開発での成果を示した。GitHub Copilot でも選ばれた Business と Enterprise の顧客向けにプライベートプレビューになった。GPT-6.2 Cyber はエクスプロイトの発見、関連するバグの修正、自身の修正の検証を行うモデルで、Daybreak Red の一部の顧客に Amazon Bedrock 経由も含めて提供する。Codex CLI 0.180.0 では、条件を満たす `workspace-write` のセッションで承認の自動レビューが既定になった。",
+      "links": [
+        "https://openai.com/index/voyager",
+        "https://openai.com/index/introducing-gpt-6-2-cyber",
+        "https://github.blog/changelog/2026-12-21-gpt-ada-is-now-in-private-preview-for-github-copilot/",
+        "https://github.com/openai/codex/releases/tag/rust-v0.180.0"
+      ]
+    },
+    {
+      "title": "エージェントを手元から離れて扱う機能",
+      "body": "Google Antigravity のモバイルアプリは、Google が管理するリモート環境のエージェントとペアリングした PC の Antigravity を1つのアプリで扱い、進み具合の確認、質問への回答、操作の承認をスマートフォンから行える。Antigravity CLI は 1.6.2 で `--remote-agent` のセッションの巻き戻しとツール呼び出しの並列実行（最大16件）、1.6.3 で `/diff` に対応した。ADE では、Orca が v1.4.316〜v1.4.322 で実験的な Threads、エージェントの CLI の自動更新の既定化、ウィンドウ間のドラッグなどを入れ、Threadbear はプルリクエストのパネルからの返信やエージェントによる返信の下書きに対応した。",
+      "links": [
+        "https://antigravity.google/blog/antigravity-mobile",
+        "https://antigravity.google/changelog",
+        "https://github.com/stablyai/orca/releases/tag/v1.4.319",
+        "https://github.com/stablyai/orca/releases/tag/v1.4.322",
+        "https://threadbear.mikecann.app/changelog"
+      ]
+    }
+  ]
+}
