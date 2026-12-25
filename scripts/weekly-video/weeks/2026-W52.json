@@ -1,0 +1,183 @@
+{
+  "readings": {
+    "inok.dev": "イノック ドット デブ",
+    "GPT-6.2 Cyber": "ジーピーティー ろくてんに サイバー",
+    "GPT-Ada": "ジーピーティー エイダ",
+    "Opus": "オーパス",
+    "Sonnet": "ソネット",
+    "Voyager": "ボイジャー",
+    "Antigravity": "アンチグラビティ",
+    "Copilot": "コパイロット",
+    "Codex": "コーデックス",
+    "Daybreak": "デイブレイク",
+    "Bedrock": "ベッドロック",
+    "effort": "エフォート",
+    "API": "エーピーアイ",
+    "CLI": "シーエルアイ",
+    "Android": "アンドロイド",
+    "iOS": "アイオーエス",
+    "PC": "ピーシー"
+  },
+  "teaser": [
+    "Claude Opus 5.6 / Sonnet 5.6 が既定に",
+    "OpenAI の Voyager と GPT-6.2 Cyber",
+    "Antigravity がスマホからエージェントを操作"
+  ],
+  "scenes": [
+    {
+      "id": "scene_01_intro",
+      "type": "intro",
+      "badge": "WEEKLY AI DIGEST",
+      "title": "週刊 AI ニュースまとめ",
+      "subtitle": "{week} ({period})",
+      "narration": "{year}年第{weekNo}週のAIニュースダイジェストです。",
+      "subtitles": [
+        "{year}年 第{weekNo}週 AIニュースまとめ"
+      ]
+    },
+    {
+      "id": "scene_02_numbers",
+      "type": "stats",
+      "badge": "DATA OVERVIEW",
+      "title": "今週の数字まとめ",
+      "caption": "{periodLong}の収集データ概要",
+      "stats": [
+        {
+          "category": "coding-agent",
+          "label": "Coding Agent",
+          "unit": "件",
+          "desc": "エージェント新機能・運用"
+        },
+        {
+          "category": "ade",
+          "label": "ADE (開発環境)",
+          "unit": "件",
+          "desc": "開発連携ツール"
+        },
+        {
+          "category": "githubtrend",
+          "label": "GitHub トレンド",
+          "unit": "リポ",
+          "desc": "ランク入りリポジトリ数"
+        },
+        {
+          "category": "xtrend",
+          "label": "X トレンド",
+          "unit": "件",
+          "desc": "注目の技術トピック"
+        }
+      ],
+      "narration": "今週はCoding Agent{coding-agent}件、GitHubトレンドは{githubtrend}リポジトリでした。",
+      "subtitles": [
+        "Coding Agent {coding-agent}件、GitHubトレンド {githubtrend}リポジトリ"
+      ],
+      "note": "ℹ️ 件数は公開日がこの週に入る記事の数。GitHubトレンドは週内にランク入りしたリポジトリ数"
+    },
+    {
+      "id": "scene_03_topic_claude",
+      "type": "topic_deepdive",
+      "category": "Coding Agent",
+      "badge": "TOPIC 1",
+      "title": "Claude Opus 5.6 / Sonnet 5.6 と Claude Code",
+      "cards": [
+        {
+          "step": "何が起きたか",
+          "heading": "5.6 を料金据え置きで公開",
+          "detail": "12月21日公開。Claude Code v2.1.354 で既定のモデルに、Copilot でも同じ日に一般提供。"
+        },
+        {
+          "step": "なぜ大事か",
+          "heading": "API に破壊的変更",
+          "detail": "思考が常に有効になり、構造化出力がスキーマとの一致を保証しなくなった。"
+        },
+        {
+          "step": "次に何を見ておくか",
+          "heading": "effort と利用枠の変化",
+          "detail": "effort は medium から始まり 5.5 の設定は引き継がれない。利用枠は1月3日まで最大2倍。"
+        }
+      ],
+      "narration": "Anthropicは12月21日、Claude Opus 5.6とSonnet 5.6を、料金据え置きで公開しました。Claude Codeでは2.1.354で既定のモデルになり、GitHub Copilotでも同じ日に使えるようになりました。APIでは思考が常に有効になり、構造化出力がスキーマとの一致を保証しなくなるなど、乗り換えに手直しが要るのが大事な点です。effortがmediumから始まる点と、1月3日まで最大2倍の利用枠に注目です。",
+      "subtitles": [
+        "【何が起きたか】Claude Opus 5.6 / Sonnet 5.6 を料金据え置きで公開",
+        "Claude Code v2.1.354 で既定に、GitHub Copilot でも同日に一般提供",
+        "【なぜ大事か】思考が常に有効、構造化出力の保証なしなど API に破壊的変更",
+        "【次に注目】effort は medium から、利用枠は1月3日まで最大2倍"
+      ]
+    },
+    {
+      "id": "scene_04_topic_openai",
+      "type": "topic_deepdive",
+      "category": "Coding Agent",
+      "badge": "TOPIC 2",
+      "title": "OpenAI の Voyager と GPT-6.2 Cyber",
+      "cards": [
+        {
+          "step": "何が起きたか",
+          "heading": "開発中の能力を企業に提供",
+          "detail": "Voyager の最初のモデル GPT-Ada は、チップ設計や GPU カーネルの最適化で成果を示した。"
+        },
+        {
+          "step": "なぜ大事か",
+          "heading": "用途を絞ったモデルを限定提供",
+          "detail": "GPT-6.2 Cyber は脆弱性の発見から修正、修正の検証まで。Daybreak Red の一部顧客に提供。"
+        },
+        {
+          "step": "次に何を見ておくか",
+          "heading": "Copilot と Codex への広がり",
+          "detail": "GPT-Ada は Copilot でプライベートプレビュー。Codex CLI 0.180.0 は exec と review に --effort。"
+        }
+      ],
+      "narration": "OpenAIは、開発中のAIの能力を企業や研究機関に提供するVoyagerを発表しました。最初のモデルのGPT-Adaは、チップ設計やGPUカーネルの最適化で成果を示しています。脆弱性の発見から修正、その検証までを行うGPT-6.2 Cyberも含め、用途を絞った強いモデルを選んだ相手に先に渡す形が広がっているのが大事な点です。GPT-AdaがプライベートプレビューになったGitHub Copilotで、どこまで使えるかに注目です。",
+      "subtitles": [
+        "【何が起きたか】開発中の能力を企業に提供する Voyager を発表",
+        "最初のモデル GPT-Ada はチップ設計や GPU カーネル最適化で成果",
+        "【なぜ大事か】GPT-6.2 Cyber も含め、用途を絞ったモデルを限定提供",
+        "【次に注目】GPT-Ada は GitHub Copilot でプライベートプレビュー"
+      ]
+    },
+    {
+      "id": "scene_05_topic_antigravity",
+      "type": "topic_deepdive",
+      "category": "ADE",
+      "badge": "TOPIC 3",
+      "title": "Antigravity がスマホからエージェントを操作",
+      "cards": [
+        {
+          "step": "何が起きたか",
+          "heading": "Android と iOS のアプリを公開",
+          "detail": "リモート環境と PC のエージェントを1つのアプリで扱い、承認や質問への回答ができる。"
+        },
+        {
+          "step": "なぜ大事か",
+          "heading": "席を離れても止まらない",
+          "detail": "Antigravity CLI 1.6.2〜1.6.4 でもリモートのセッションの巻き戻しや /diff に対応。"
+        },
+        {
+          "step": "次に何を見ておくか",
+          "heading": "ADE 側の追いかけ",
+          "detail": "Orca は実験的な Threads、Threadbear は PR パネルからの返信に対応。"
+        }
+      ],
+      "narration": "Googleは、エージェントを管理するAntigravityのAndroidとiOSのアプリを公開しました。リモート環境とPCのエージェントを1つのアプリで扱い、進み具合の確認や操作の承認をスマートフォンから行えます。CLIの1.6.2から1.6.4でもリモートのセッションまわりが強化され、席を離れてもエージェントを止めずに回せるようになってきたのが大事な点です。OrcaやThreadbearなど、ほかの開発環境がどう追いかけるかに注目です。",
+      "subtitles": [
+        "【何が起きたか】Antigravity の Android / iOS アプリを公開",
+        "リモートと PC のエージェントを1つのアプリで確認・承認",
+        "【なぜ大事か】CLI 1.6.2〜1.6.4 も強化、席を離れてもエージェントが止まらない",
+        "【次に注目】Orca や Threadbear など ADE 側の追いかけ"
+      ]
+    },
+    {
+      "id": "scene_06_outro",
+      "type": "outro",
+      "badge": "WEEKLY DIGEST",
+      "title": "今週のまとめ",
+      "subtitle": "各記事の詳細・リンクはブログで公開中",
+      "site": "inok.dev/news/weekly/{week}/",
+      "narration": "以上、今週の注目トピックでした。詳細はブログ inok.dev をご覧ください。",
+      "subtitles": [
+        "以上、今週の注目トピックでした",
+        "詳細はブログ inok.dev/news/weekly/ をチェック！"
+      ]
+    }
+  ]
+}
