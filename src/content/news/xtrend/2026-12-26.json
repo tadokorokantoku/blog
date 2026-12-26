@@ -1,12 +1,33 @@
 {
   "category": "xtrend",
-  "collectedAt": "2026-12-26T07:20",
+  "collectedAt": "2026-12-26T18:15",
   "items": [
     {
       "title": "craftzdog氏、新しい技術を素早く使いこなす方法をブログに公開",
       "url": "https://x.com/craftzdog/status/2136583262986281032",
       "source": "X, @craftzdog",
       "summary": "理解は半端でもいいとして、作りたいものを先に決め、分からないことはその都度AIエージェントに聞き、ノートに残すやり方を紹介している。知らない技術に出くわしたときの本人のやり方だという。"
+    },
+    {
+      "title": "Theo氏がAIエージェント専用OS「t3os」を公開",
+      "url": "https://x.com/theo/status/2136532744041607632",
+      "source": "X, @theo",
+      "summary": "「エージェント専用のOSがあれば、エージェントは『ただ動く』ようになるのか」というカオスな実験として公開。余ったPCをエージェント向けのマシンにする使い方が広まり、短時間で大きな反響を集めている。",
+      "publishedAt": "2026-12-25T18:41:15.000Z"
+    },
+    {
+      "title": "Addy Osmani氏「Claude Codeにより大きな仕事を任せる方法」12のコツ",
+      "url": "https://x.com/addyosmani/status/2136723307953262903",
+      "source": "X, @addyosmani",
+      "summary": "Claudeがアプリを起動してテストし、自分の出力を検証できるようにすることが土台だとして、より大きなタスクを任せつつ手綱を握るための12のコツをまとめた記事。デスクトップアプリとクラウドでの使い方を前提にしている。",
+      "publishedAt": "2026-12-26T07:18:29.000Z"
+    },
+    {
+      "title": "OpenAIのCodex、クリスマス利用枠のリセットを2回実施へ",
+      "url": "https://x.com/thsottiaux/status/2136595292728484104",
+      "source": "X, @thsottiaux",
+      "summary": "Codex責任者のTibo氏が、1回目のリセットはほぼ反映済みで、2回目は翌日の太平洋時間午後4時までに完了予定と投稿した。",
+      "publishedAt": "2026-12-25T22:49:48.000Z"
     }
   ]
 }
