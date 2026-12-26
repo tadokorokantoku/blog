@@ -1,0 +1,20 @@
+{
+  "category": "xtrend",
+  "collectedAt": "2026-12-27T07:20",
+  "items": [
+    {
+      "title": "Cloudflare Workers上で直接gRPC APIを構築できるように",
+      "url": "https://x.com/HajimariNoKenja/status/2136940275377594431",
+      "source": "X, @HajimariNoKenja",
+      "summary": "Cloudflareの変更履歴「Build and run gRPC APIs directly on Cloudflare Workers」を紹介する投稿。これまでCloudflare Containers上にgRPCサーバーを置く必要があったが、Workers上で直接処理できるようになったとされている。",
+      "publishedAt": "2026-12-26T21:40:38.000Z"
+    },
+    {
+      "title": "Thariq氏、AIの「スロップ」を避けるためのプロンプトを紹介",
+      "url": "https://x.com/trq212/status/2136923689232855137",
+      "source": "X, @trq212",
+      "summary": "実装中に、プロンプトに書かれていなかった好みやデザインの判断に出会うたびにリストへ追記させ、最後に検討した他の選択肢と一緒に出力させるプロンプトを紹介している。",
+      "publishedAt": "2026-12-26T20:34:44.000Z"
+    }
+  ]
+}
