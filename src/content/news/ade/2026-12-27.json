@@ -1,0 +1,35 @@
+{
+  "category": "ade",
+  "collectedAt": "2026-12-27T08:34",
+  "items": [
+    {
+      "title": "v0.1.18: T3 Code、GitHub Copilot を組み込みで実行可能に、1年の利用をまとめる T3 Code Wrapped 2026 を追加",
+      "url": "https://github.com/pingdotgg/t3code/releases/tag/v0.1.18",
+      "source": "GitHub Releases",
+      "tag": "t3code",
+      "summary": "T3 Code v0.1.18 で、T3 Code からサインインして GitHub Copilot をネイティブに実行できるようになった。接続したコンピューター全体の1年間の利用状況をまとめる T3 Code Wrapped 2026 や、入力欄でマスクした値を渡す `/secret` も加わった。リリースには262人のコントリビューターによる2398件の変更が含まれる。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>7</strong> 件</span><span>不具合修正 <strong>2130</strong> 件</span></p>\n\n- **GitHub Copilot の組み込み**: T3 Code からサインインし、Copilot をネイティブに実行できる。fork、rewind、プランの上限、利用履歴に対応する\n- **T3 Code Wrapped 2026**: 接続したコンピューター全体の1年間の利用状況を、合計利用量、よく使ったモデル、共有用カードで表示する\n- **入力欄のシークレット**: `/secret` または添付メニューから、キーをチャットに貼り付けずにマスクした値や 1Password の参照を渡せる\n\n## 新機能\n\n- **トレイで動作を続ける（ベータ）**: Windows と Linux で、デスクトップのウィンドウを閉じてもローカルのエージェントやリモートのセッションが止まらない\n- **チャットのファイルリンクのダイアログ**: ファイルのリンクをダイアログで開き、その場で編集できる。diff、ターミナル、ブラウザのパネルは隠れない\n- **ファイルをクリップボードにコピー**: デスクトップでローカルやリモートのファイルを右クリックし、Finder、Explorer、Slack に直接貼り付けられる\n- **必要なときだけ起動する MCP サーバー**: エージェントは T3 Code の MCP コマンドサーバーを最初に使うときに起動する。開いているセッションの待機中のメモリ使用量が減る\n\nリリースノートによると、このほかに2130件の不具合修正と性能改善が含まれる。",
+      "publishedAt": "2026-12-26"
+    },
+    {
+      "title": "release/2026-12-26: Threadbear、別のコンピューターのスレッドの権限を切り替え可能に、Web と Android の検索がメッセージ本文に対応",
+      "url": "https://threadbear.mikecann.app/changelog",
+      "source": "Threadbear Changelog",
+      "tag": "threadbear",
+      "summary": "Threadbear の12月26日のリリースで、別のコンピューターで動くスレッドの権限を、メッセージ欄の下から Full access、Auto、Ask before edits に切り替えられるようになった。Web と Android の検索は、iPhone と同じくメッセージ中の語でスレッドを探せる。# で複数の語を入力するとリストが閉じる不具合なども修正された。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>1</strong> 件</span><span>不具合修正 <strong>2</strong> 件</span></p>\n\n- **別のコンピューターの権限の切り替え**: メッセージ欄の下の権限の表示を押すと、別のコンピューターのスレッドの権限を Full access、Auto、Ask before edits に切り替えられる。そのコンピューターがオンラインである必要があり、エージェントは変更できない\n- **メッセージの本文の検索**: Web と Android の検索で、iPhone と同じくスレッド内のどのメッセージに含まれる語でも検索できるようになった。これまでは名前と最後の返信程度しか対象にしていなかった\n\n## 主な修正\n\n- `#` に続けてスレッドタイトルの複数の語を入力し、リンクできる。これまでは最初の空白でリストが閉じていた\n- エージェントが比較用に作成したページの一部が Mac アプリで黒く表示されていた不具合が修正され、ボタンも動作する",
+      "image": "https://threadbear.mikecann.app/img/og.jpg",
+      "publishedAt": "2026-12-26"
+    },
+    {
+      "title": "0.14.0: Capy、クラウドのスレッドを自社のマシンで動かす Docks と、Word・PowerPoint・Excel のプレビューを追加",
+      "url": "https://capy.ai/changelog/0.14.0",
+      "source": "Capy Changelog",
+      "tag": "capy",
+      "summary": "Capy 0.14.0 で、有料プランの組織が Capy のクラウドのスレッドを自社のインフラで動かせる Docks が加わり、Word、PowerPoint、Excel のファイルをプレビューできるようになった。長いスレッドの圧縮と回復の改善、Claude Opus 5.6 と Sonnet 5.6 などの新しいモデルへの対応も含む。スレッドは自動では settle されなくなり、必要な場合は設定で有効にする。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>3</strong> 件</span><span>新機能 <strong>24</strong> 件</span><span>不具合修正 <strong>17</strong> 件</span></p>\n\n- **Docks**: 有料プランの組織は、Capy のクラウドのスレッドを自社のインフラで動かせる。エージェントは Capy 側で動き、コマンドの実行とリポジトリの checkout は自社のインフラのサンドボックスで行われる\n- **Office ファイルのプレビュー**: Word（.docx）、PowerPoint（.pptx）、Excel（.xlsx）を、グラフや書式を保ったまま Drive やスレッドの横で開ける\n- **スレッドの自動 settle を廃止**: スレッドは自動では settle されなくなった。settle させるには設定で有効にする\n\n<div class=\"note\"><strong>更新時の注意</strong> スレッドの自動 settle は行われなくなった。これまでどおり settle させるには、設定の Threads で <code>Settle when pull requests are done</code> か <code>Settle idle threads</code> を有効にする。スケジュールした automation は設定時刻の数分後に始まるようになったため、時刻どおりに始めるには <code>Exact time</code> を有効にする。</div>\n\n## 破壊的変更\n\n- スレッドが自動で settle されなくなった。設定の Threads で **Settle when pull requests are done** か **Settle idle threads** を有効にすると settle される。**Unsettle** で settle したスレッドを戻せる\n- スケジュールした automation は、毎時ちょうどの集中を避けるため、設定時刻の数分後（マシンが使用中の場合はさらに後）に始まる。分単位で始める必要がある場合は **Exact time** を有効にする\n- Pull requests のページの組み込みのタブが Open と All の2つになった。以前の Ready to merge と Merged のタブは、State のフィルターで Ready か Merged を選び、独自のタブとして保存する\n\n## 新機能\n\n### Docks\n\n各 dock は Capy に向けて外向きに接続するため、ネットワークで受信用のポートを開ける必要は無い。Docker にはそのまま対応し、ほかのプロバイダーは独自の `--dispatch` スクリプトで接続できる。管理者は組織の設定の Docks で dock を追加し、プールへのまとめ、使えるスレッドやプロジェクトの選択、既定の設定、**Keep new work off Capy's cloud** の有効化を行える。メンバーはスレッドを始めるときに Machine メニューから dock を選ぶ。Captain の crew と automation も dock で動かせる。\n\n### Word、PowerPoint、Excel のプレビュー\n\nWord の文書はグラフやテキストボックスを含むページとして、PowerPoint はスピーカーノート付きのスライドとして、Excel は書式、グラフ、保存されたタブを保ったまま開く。Drive やスレッドの横で Mac は ⌘F、Windows と Linux は Ctrl+F を押すと、ページ、スライド、シートをまたいで検索できる。共有リンクでも開ける。\n\n### Captains\n\n- Captain が1回の承認で複数の目標を提案できる。共通の予算、crew の規模、モデルの一覧を設定し、まとめて開始する\n- Captain が支出、マシン、モデルの上限に達すると、カードにどの上限かが表示され、その設定を開ける。Limits では上限を1つまたはすべて外せる\n- Captain のメッセージのリンクから、crew のスレッドの公開プレビューをチャットの横で開ける\n- Slack で、チャンネルから `@Capy captain=<name>` で自身の非公開の Captain を呼び出せる\n\n### モデル\n\n- Claude Opus 5.6 と Sonnet 5.6 に対応した。Claude のサブスクリプション、Anthropic のキー、Capy のクレジットで使え、コンテキストウィンドウは 1M トークン\n- Gemini Helium と GLM-5.4（いずれも 1M トークン）、Tencent Hy4.1 Flash、Kimi K3.2 Flash、StepFun Step 5、Reflection Beam が加わった\n- Flex モードで、DeepSeek V4.1 Flash（1017 と 1214）、GLM-5.3、GLM-5.3-Flash を Capy のクレジットで半額以下で使える\n- 自身の Fireworks のキーで Fast、Flex、Ultrafast を、Baseten のキーで Fast を使える\n\n### そのほか\n\n- New tab の先頭に対応が必要な項目が表示され、その後に目標、進行中の作業、プルリクエストが並ぶ。検索もそれらを対象にする\n- Machine メニュー1つで、新しいスレッドを動かす場所とサイズを選ぶ\n- スレッドや Captain の引き継ぎを受けたとき、受け入れるまで何も変わらない。断ることや、自身が送った引き継ぎを取り消すこともできる\n- CSV と TSV のプレビューで、列の値で行を絞り込める\n- ヘブライ語、ペルシャ語、アラビア語のメッセージが右から左に表示される\n- カスタムの MCP サーバーのヘッダーを1つだけ変更・削除でき、保存前にテストできる\n\n## 長いスレッドの改善\n\n- Claude のサブスクリプションでは、Opus 5.6 のスレッドが圧縮のたびに以前の要約を最大64,000文字引き継ぐ\n- Claude のサブスクリプションのスレッドが 32 MB のリクエスト上限に達しても、止まらずに容量を空けて続行する\n- AGENTS.md などのコンテキストファイルがスレッドの途中で変わると、ファイル全体ではなく差分を送る。Capy の評価では、更新に使うトークンが96%減った\n- スクリプトで編集するとき、16 MiB までのテキストファイル全体を読み込む\n- Claude のサブスクリプションで、Opus 5.6 と Sonnet 5.6 の1回の応答の上限が 32,000 から 128,000 トークンに増えた\n\n## 主な修正\n\n- 接続済みの Claude、ChatGPT、Copilot、SuperGrok のアカウントが、1回のリクエストが拒否されただけでサインアウトされなくなった\n- 組織の Anthropic のキーが支出上限やクレジットの残高不足になると、次の接続にスレッドを移す。接続が無ければ一時停止して確認する\n- クラウドのマシンは、最後のバックグラウンドのコマンドが終わってから約2分でスリープする。これまではそのコマンドの制限時間まで起動したままになっていた\n- 完了したスレッドが Working のまま残らなくなった",
+      "image": "https://capy.ai/changelog/0.14.0/opengraph-image-1l1wb8?ba5d0a772a78eb9a",
+      "publishedAt": "2026-12-25"
+    }
+  ]
+}

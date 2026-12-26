@@ -1,0 +1,96 @@
+{
+  "category": "githubtrend",
+  "collectedAt": "2026-12-27T08:34",
+  "items": [
+    {
+      "title": "Thysrael/Horizon",
+      "url": "https://github.com/Thysrael/Horizon",
+      "source": "GitHub, Python",
+      "summary": "RSS、Hacker News、Reddit、Telegram、X、GitHub などの情報源から記事を集め、AI で選別・重複排除して日次のブリーフィングを英語と中国語で生成するツール。v2.0.0 で、内容の種類ごとに採点基準と出力の構成を定める Processing Profiles が加わった。結果は Markdown で出力し、GitHub Pages への公開やメール、WeChat、Webhook への配信に対応する。",
+      "image": "https://opengraph.githubassets.com/1/Thysrael/Horizon",
+      "rank": 1,
+      "stars": 1295
+    },
+    {
+      "title": "0x0funky/agent-sprite-forge",
+      "url": "https://github.com/0x0funky/agent-sprite-forge",
+      "source": "GitHub, Python",
+      "summary": "依頼の内容から 2D ゲームのキャラクター、動作、マップを生成するエージェント向けの skill 集。承認した1枚の静止画から動作ごとに image-to-video の動画を作り、Python のツールで切り抜き、ループ処理、タイミング調整を行ってスプライトとして書き出す。v1.0 では、ブラウザでプレイできる HD-2D のボス戦、横スクロール、見下ろし型マップのゲームを1つの HTML ファイルとして作れるようになった。Claude Code、Codex、Grok、Antigravity に対応する。",
+      "image": "https://opengraph.githubassets.com/1/0x0funky/agent-sprite-forge",
+      "rank": 2,
+      "stars": 519
+    },
+    {
+      "title": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "source": "GitHub, Python",
+      "summary": "複数のプラットフォームとフレームワークで UI/UX を設計・構築するための知見を AI エージェントに提供する skill。v2.0 では、プロジェクトの要件を解析してレイアウトのパターン、スタイル、配色などを含むデザインシステムを生成する Design System Generator が中心の機能になった。",
+      "image": "https://opengraph.githubassets.com/1/nextlevelbuilder/ui-ux-pro-max-skill",
+      "rank": 3,
+      "stars": 1280
+    },
+    {
+      "title": "google/or-tools",
+      "url": "https://github.com/google/or-tools",
+      "source": "GitHub, C++",
+      "summary": "Google が開発する組み合わせ最適化のためのオープンソースのソフトウェア群。制約プログラミングのソルバー CP-SAT、線形計画法のソルバー Glop と PDLP、商用・オープンソースの混合整数計画ソルバーのラッパーのほか、巡回セールスマン問題や配送計画問題、最短経路や最大流などのグラフアルゴリズムを含む。C++ で書かれ、Python、C#、Java から使える。",
+      "image": "https://opengraph.githubassets.com/1/google/or-tools",
+      "rank": 4,
+      "stars": 247
+    },
+    {
+      "title": "kalil0321/reverse-api-engineer",
+      "url": "https://github.com/kalil0321/reverse-api-engineer",
+      "source": "GitHub, Python",
+      "summary": "Web サイトの通信を解析し、型付きの API クライアントを生成するツール。ユーザーまたは AI エージェントがブラウザでサイトを操作し、記録した HAR ファイルをモデルが読み込んで Python、TypeScript、Go など10言語のクライアントを作成する。Claude Code、Codex、Cursor、OpenCode で使える。",
+      "image": "https://opengraph.githubassets.com/1/kalil0321/reverse-api-engineer",
+      "rank": 5,
+      "stars": 1377
+    },
+    {
+      "title": "anthropics/claude-code-action",
+      "url": "https://github.com/anthropics/claude-code-action",
+      "source": "GitHub, TypeScript",
+      "summary": "GitHub のプルリクエストと issue で Claude Code を動かす GitHub Action。@claude のメンションや issue の割り当てなどのワークフローの状況から動作モードを自動で選び、コードに関する質問への回答、変更のレビュー、修正や機能の実装を行う。自身の GitHub ランナー上で実行され、入力 `prompt` と `claude_args` で設定する。",
+      "image": "https://opengraph.githubassets.com/1/anthropics/claude-code-action",
+      "rank": 6,
+      "stars": 251
+    },
+    {
+      "title": "thesysdev/openui",
+      "url": "https://github.com/thesysdev/openui",
+      "source": "GitHub, TypeScript",
+      "summary": "AI モデルが生成する UI のためのフレームワーク。ストリーミング前提の簡潔な言語 OpenUI Lang を中心に、許可したコンポーネントのライブラリからプロンプトを生成し、モデルの出力をトークンが届くたびに描画する。React、Vue、Svelte、Angular、SwiftUI、Jetpack Compose のランタイムを持ち、Slack や Teams、Discord などではネイティブのインタラクティブなカードとして表示できる。",
+      "image": "https://opengraph.githubassets.com/1/thesysdev/openui",
+      "rank": 7,
+      "stars": 910
+    },
+    {
+      "title": "alibaba/open-code-review",
+      "url": "https://github.com/alibaba/open-code-review",
+      "source": "GitHub, Go",
+      "summary": "Alibaba の社内で2年間、数万人の開発者に使われてきた AI コードレビューの CLI を公開したもの。決定論的なパイプラインと LLM エージェントを組み合わせ、Git の差分から行単位のレビューコメントを生成する。NPE やスレッド安全性、XSS、SQL インジェクションなどのルールを内蔵し、OpenAI と Anthropic 互換の API に対応する。",
+      "image": "https://opengraph.githubassets.com/1/alibaba/open-code-review",
+      "rank": 8,
+      "stars": 437
+    },
+    {
+      "title": "google-gemini/demolab",
+      "url": "https://github.com/google-gemini/demolab",
+      "source": "GitHub, JavaScript",
+      "summary": "Gemini チームが Gemini モデルのデモ制作に使った skill、プロンプト、スクリプトを集めたリポジトリ。並列のサブエージェントで調査して出典付きのレポートを作る `deep-research`、Web のデザインと構築向けの `gemini-frontend-design`、Nano Banana 3 を使うパララックスサイト向けの skill などを含む。",
+      "image": "https://opengraph.githubassets.com/1/google-gemini/demolab",
+      "rank": 9,
+      "stars": 736
+    },
+    {
+      "title": "future-agi/future-agi",
+      "url": "https://github.com/future-agi/future-agi",
+      "source": "GitHub, Python",
+      "summary": "LLM と AI エージェントのアプリケーションを評価、観測、改善するためのオープンソースのプラットフォーム。エージェント実行のトレース、評価、想定ユーザーを使ったシミュレーション、プロンプトの最適化、ゲートウェイとガードレールを1つの仕組みにまとめている。Docker でセルフホストでき、ライセンスは Apache 2.0。",
+      "image": "https://opengraph.githubassets.com/1/future-agi/future-agi",
+      "rank": 10,
+      "stars": 698
+    }
+  ]
+}
