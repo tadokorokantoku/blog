@@ -1,0 +1,20 @@
+{
+  "category": "xtrend",
+  "collectedAt": "2026-12-28T07:20",
+  "items": [
+    {
+      "title": "Google AI Studioへ、好きなコーディングエージェントから無料でデプロイできるように",
+      "url": "https://x.com/OfficialLoganK/status/2137237622418530322",
+      "source": "X, @OfficialLoganK",
+      "summary": "Logan Kilpatrick氏が、Antigravity、Codex、Claude Code、Open Codeなどのエージェントから、Google AI Studioに完全無料でデプロイできるようになると投稿した。現在は早期アクセスのテスト中で、続報を待ってほしいとしている。",
+      "publishedAt": "2026-12-27T17:22:11.000Z"
+    },
+    {
+      "title": "Laravel Rust and Go 0.7.0がリリース、二要素認証とパーソナルアクセストークンに対応",
+      "url": "https://x.com/taylorotwell/status/2137150945989726303",
+      "source": "X, @taylorotwell",
+      "summary": "Taylor Otwell氏が0.7.0のリリースを発表。二要素認証とパーソナルアクセストークンに対応し、ほかにも多数の改善と修正が入った。更新はエージェントにアップグレードスキルを使わせるだけでよいとしている。",
+      "publishedAt": "2026-12-27T11:37:46.000Z"
+    }
+  ]
+}
