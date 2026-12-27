@@ -1,0 +1,15 @@
+{
+  "category": "skills",
+  "collectedAt": "2026-12-28T08:36",
+  "items": [
+    {
+      "title": "implement が振る舞いを変える前に tdd を呼ぶように変わり、improve-codebase-architecture の HTML レポートが Mermaid の strict で描画されるように",
+      "url": "https://github.com/mattpocock/skills/compare/688f28b1fffc493a91d0d92f4a41ec1a8a853194...a4351dd7ce7ab86cc94a183efb05abaccbae2470",
+      "source": "GitHub Commits",
+      "tag": "mattpocock-skills",
+      "summary": "`implement` は「可能な場合に事前に合意した境界で」ではなく、振る舞いを変える前に必ず `tdd` を呼ぶように変わった。`improve-codebase-architecture` の HTML レポートは Mermaid の `securityLevel: \"loose\"` の指定をやめ、既定の strict で描画される。`grilling` の終わり方を変える変更は、同じ日に取り消された。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>2</strong> 件</span><span>不具合修正 <strong>0</strong> 件</span></p>\n\n- `implement` は振る舞いを変える前に `tdd` を呼ぶようになった\n- `improve-codebase-architecture` の HTML レポートから Mermaid の `securityLevel: \"loose\"` が外れた\n- `grilling` を要約のあとで止める変更が入ったが、数分後に取り消され、元の終わり方に戻った\n\n## 新機能\n\n- **`implement` が振る舞いを変える前に `tdd` を呼ぶ**: SKILL.md の指示が「Call the Skill tool with \"tdd\" where possible, at pre-agreed seams.」から「Before you change behaviour, call the Skill tool with \"tdd\".」に変わった。changeset によると、これまでの「事前に合意した境界で」は、誰も合意していないものを待つ形になっていた。ドキュメントでは、`tdd` が利用者と境界を合意すると説明している\n- **`improve-codebase-architecture` の Mermaid を strict に**: HTML レポートのテンプレートの `mermaid.initialize` から `securityLevel: \"loose\"` を外し、Mermaid の既定の strict で描画するようにした。changeset によると、レポートは HTML のラベルやクリックのハンドラーを使っていない\n\n## そのほかの変更\n\n- `grilling` で、論点が尽きたら決まったことを要約して止まり、「yes」や「lgtm」は要約の承認とみなし、利用者や呼び出し元の skill が明示的に頼んだときだけ作業を始める変更が入った。同じ日のうちに「Matt wants grilling's original ending kept.」として取り消され、利用者が共通の理解に達したと確認するまで動かないという元の記述に戻った\n- `.out-of-scope/` に、`grilling` の最初のラウンドの前に前提の確認や目的の把握などの手順を加える要望を対象外とする文書が追加された。前提や目的を問い直すのはラウンド自体の役目だとしている\n\n## コミット\n\n- [c00d736](https://github.com/mattpocock/skills/commit/c00d7366b32ef2322bdf338c32962d7599c189d9) Out of scope: a step before grilling's first round (#1650)（12/27）\n- [368d722](https://github.com/mattpocock/skills/commit/368d722bf705427c51418c802a20b1bf33ddb449) grilling: stop after the summary; act only on an explicit request (#1651)（12/28）\n- [5f1b898](https://github.com/mattpocock/skills/commit/5f1b898d6bba14deb58e3055ae5333753333b245) Revert \"grilling: stop after the summary; act only on an explicit request\" (#1651) (#1653)（12/28）\n- [7abba51](https://github.com/mattpocock/skills/commit/7abba51febbd2ba636a1b9198192ab673f650af2) improve-codebase-architecture: drop Mermaid's loose security level (#1652)（12/28）\n- [a4351dd](https://github.com/mattpocock/skills/commit/a4351dd7ce7ab86cc94a183efb05abaccbae2470) implement: call tdd before changing behaviour (#1654)（12/28）",
+      "publishedAt": "2026-12-28"
+    }
+  ]
+}

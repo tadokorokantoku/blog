@@ -1,0 +1,96 @@
+{
+  "category": "githubtrend",
+  "collectedAt": "2026-12-28T08:36",
+  "items": [
+    {
+      "title": "Thysrael/Horizon",
+      "url": "https://github.com/Thysrael/Horizon",
+      "source": "GitHub, Python",
+      "summary": "RSS、Hacker News、Reddit、Telegram、X、GitHub などの情報源から記事を集め、AI で選別・重複排除して日次のブリーフィングを英語と中国語で生成するツール。v2.0.0 で、内容の種類ごとに採点基準と出力の構成を定める Processing Profiles が加わった。結果は Markdown で出力し、GitHub Pages への公開やメール、WeChat、Webhook への配信に対応する。",
+      "image": "https://opengraph.githubassets.com/1/Thysrael/Horizon",
+      "rank": 1,
+      "stars": 1578
+    },
+    {
+      "title": "0x0funky/agent-sprite-forge",
+      "url": "https://github.com/0x0funky/agent-sprite-forge",
+      "source": "GitHub, Python",
+      "summary": "依頼の内容から 2D ゲームのキャラクター、動作、マップを生成するエージェント向けの skill 集。承認した1枚の静止画から動作ごとに image-to-video の動画を作り、Python のツールで切り抜き、ループ処理、タイミング調整を行ってスプライトとして書き出す。v1.0 では、ブラウザでプレイできる HD-2D のボス戦、横スクロール、見下ろし型マップのゲームを1つの HTML ファイルとして作れるようになった。Claude Code、Codex、Grok、Antigravity に対応する。",
+      "image": "https://opengraph.githubassets.com/1/0x0funky/agent-sprite-forge",
+      "rank": 2,
+      "stars": 770
+    },
+    {
+      "title": "Panniantong/Agent-Reach",
+      "url": "https://github.com/Panniantong/Agent-Reach",
+      "source": "GitHub, Python",
+      "summary": "AI エージェントに小紅書（RED）、Bilibili、YouTube、Reddit、V2EX、雪球、GitHub などの中身を読ませ、検索させるためのツール。字幕や音声の文字起こし、ログインが必要なページの読み取りに対応し、Claude Code、Codex、Cursor、OpenClaw などにローカルでインストールして使う。無料のオープンソース版は14のチャネルに対応し、60以上のデータソースを扱う有料のクラウド版もある。",
+      "image": "https://opengraph.githubassets.com/1/Panniantong/Agent-Reach",
+      "rank": 3,
+      "stars": 1925
+    },
+    {
+      "title": "sergebulaev/linkedin-skills",
+      "url": "https://github.com/sergebulaev/linkedin-skills",
+      "source": "GitHub, Python",
+      "summary": "LinkedIn の投稿、コメント、返信を利用者の文体で書く12個の skill を集めた、Claude Code と Codex 向けのプラグイン。下書きを作り、AI が書いたように見える表現を取り除き、公開の前に利用者の承認を待つ。Codex CLI のマーケットプレイスのほか、claude.ai、Claude Desktop、OpenClaw から導入できる。",
+      "image": "https://opengraph.githubassets.com/1/sergebulaev/linkedin-skills",
+      "rank": 4,
+      "stars": 679
+    },
+    {
+      "title": "google/or-tools",
+      "url": "https://github.com/google/or-tools",
+      "source": "GitHub, C++",
+      "summary": "Google が開発する組み合わせ最適化のためのオープンソースのソフトウェア群。制約プログラミングのソルバー CP-SAT、線形計画法のソルバー Glop と PDLP、商用・オープンソースの混合整数計画ソルバーのラッパーのほか、巡回セールスマン問題や配送計画問題、最短経路や最大流などのグラフアルゴリズムを含む。C++ で書かれ、Python、C#、Java から使える。",
+      "image": "https://opengraph.githubassets.com/1/google/or-tools",
+      "rank": 5,
+      "stars": 645
+    },
+    {
+      "title": "opendatalab/MinerU",
+      "url": "https://github.com/opendatalab/MinerU",
+      "source": "GitHub, Python",
+      "summary": "PDF、画像、Office の文書を、AI が扱いやすい Markdown や構造化された JSON に変換するツール。MinerU 4.5 では極端に縦長・横長の文書や折り込みの文書に対応し、スキャンや写真の傾きと歪みを自動で補正する。エージェントから使うための `mineru` skill も配布しており、`npx skills add` で導入できる。",
+      "image": "https://opengraph.githubassets.com/1/opendatalab/MinerU",
+      "rank": 6,
+      "stars": 962
+    },
+    {
+      "title": "google-gemini/demolab",
+      "url": "https://github.com/google-gemini/demolab",
+      "source": "GitHub, JavaScript",
+      "summary": "Gemini チームが Gemini モデルのデモ制作に使った skill、プロンプト、スクリプトを集めたリポジトリ。並列のサブエージェントで調査して出典付きのレポートを作る `deep-research`、Web のデザインと構築向けの `gemini-frontend-design`、Nano Banana 3 を使うパララックスサイト向けの skill などを含む。",
+      "image": "https://opengraph.githubassets.com/1/google-gemini/demolab",
+      "rank": 7,
+      "stars": 505
+    },
+    {
+      "title": "openai/whisper",
+      "url": "https://github.com/openai/whisper",
+      "source": "GitHub, Python",
+      "summary": "OpenAI が公開している汎用の音声認識モデル。多様な音声の大規模なデータセットで学習した Transformer の sequence-to-sequence モデルで、多言語の音声認識、音声翻訳、言語の識別を1つのモデルで行う。tiny から large、turbo まで6つのサイズがあり、`pip install -U openai-whisper` で導入でき、ffmpeg が必要になる。",
+      "image": "https://opengraph.githubassets.com/1/openai/whisper",
+      "rank": 8,
+      "stars": 249
+    },
+    {
+      "title": "yushui2022/Moltskin-Browser",
+      "url": "https://github.com/yushui2022/Moltskin-Browser",
+      "source": "GitHub, Python",
+      "summary": "パッチを当てた Chromium 159 を基にした、ローカルで動く MIT ライセンスのアンチディテクト型のフィンガープリントブラウザー。ウィンドウごとに独立したプロファイル、ハードウェアや OS のフィンガープリント、Cookie、プロキシを持ち、複数アカウントの操作や AI エージェントの実行環境として使う。CLI、MCP サーバー、Playwright などの CDP 連携で Antigravity、Claude Code、Codex から操作できる。",
+      "image": "https://opengraph.githubassets.com/1/yushui2022/Moltskin-Browser",
+      "rank": 9,
+      "stars": 227
+    },
+    {
+      "title": "HeyPuter/everything",
+      "url": "https://github.com/HeyPuter/everything",
+      "source": "GitHub, JavaScript",
+      "summary": "Office、Slack、Photoshop、AutoCAD などの商用ソフトウェアに代わる、無料のオープンソースのアプリをゼロから作り直すプロジェクトのモノレポ。表計算、文書、プレゼンテーション、ビデオ会議、チャット、メール、写真や動画の編集、CAD、回路設計などのアプリを含む。各アプリは Node.js 22.12 以降で `npm run dev` を実行して動かせる。",
+      "image": "https://opengraph.githubassets.com/1/HeyPuter/everything",
+      "rank": 10,
+      "stars": 1465
+    }
+  ]
+}
