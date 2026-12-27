@@ -1,0 +1,1185 @@
+<style>
+.dd-article {
+  box-sizing: border-box;
+  color: var(--fg);
+  line-height: 1.75;
+}
+.dd-article *,
+.dd-article *::before,
+.dd-article *::after {
+  box-sizing: border-box;
+}
+.dd-article h2 {
+  margin: 2.2rem 0 0.8rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 1.35rem;
+  line-height: 1.35;
+}
+.dd-article h2:first-of-type {
+  margin-top: 0.5rem;
+}
+.dd-article h3 {
+  margin: 1.6rem 0 0.55rem;
+  font-size: 1.08rem;
+  line-height: 1.4;
+}
+.dd-article p {
+  margin: 0.75rem 0;
+}
+.dd-article ul,
+.dd-article ol {
+  margin: 0.7rem 0;
+  padding-left: 1.35rem;
+}
+.dd-article li {
+  margin: 0.35rem 0;
+}
+.dd-article code {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.08em 0.32em;
+  font-size: 0.9em;
+}
+.dd-article pre {
+  margin: 0.85rem 0;
+  padding: 0.85rem 1rem;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow-x: auto;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--fg);
+}
+.dd-article pre code {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: inherit;
+  color: inherit;
+}
+.dd-article details {
+  margin: 0.75rem 0 1rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.45rem 0.75rem;
+  background: color-mix(in srgb, var(--code-bg) 55%, var(--bg));
+}
+.dd-article summary {
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+.dd-article details pre {
+  margin: 0.65rem 0 0.25rem;
+}
+.dd-article .dd-tag {
+  display: inline-block;
+  margin-right: 0.35em;
+  padding: 0.08em 0.45em;
+  border-radius: 4px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.45;
+  vertical-align: 0.08em;
+  border: 1px solid var(--border);
+}
+.dd-article .dd-tag-obs {
+  color: var(--dd-ok);
+  border-color: color-mix(in srgb, var(--dd-ok) 45%, var(--border));
+  background: color-mix(in srgb, var(--dd-ok) 12%, transparent);
+}
+.dd-article .dd-tag-doc {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+.dd-article .dd-tag-un {
+  color: var(--dd-warn);
+  border-color: color-mix(in srgb, var(--dd-warn) 45%, var(--border));
+  background: color-mix(in srgb, var(--dd-warn) 12%, transparent);
+}
+.dd-article .dd-fig {
+  margin: 1.25rem 0 1.4rem;
+  padding: 0.95rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--code-bg) 42%, var(--bg));
+}
+.dd-article .dd-fig figcaption {
+  margin-top: 0.75rem;
+  padding-top: 0.55rem;
+  border-top: 1px dashed var(--border);
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.dd-article .dd-radio-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.dd-article .dd-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.85rem;
+}
+.dd-article .dd-tab {
+  cursor: pointer;
+  padding: 0.4rem 0.72rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.3;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+.dd-article .dd-tab:hover {
+  border-color: var(--accent);
+}
+.dd-article .dd-radio-sr:focus-visible + .dd-tab,
+.dd-article #dd-w-main:focus-visible ~ .dd-tabs label[for="dd-w-main"],
+.dd-article #dd-w-t1:focus-visible ~ .dd-tabs label[for="dd-w-t1"],
+.dd-article #dd-w-t2:focus-visible ~ .dd-tabs label[for="dd-w-t2"],
+.dd-article #dd-inc-tag:focus-visible ~ .dd-tabs label[for="dd-inc-tag"],
+.dd-article #dd-inc-price:focus-visible ~ .dd-tabs label[for="dd-inc-price"],
+.dd-article #dd-inc-ship:focus-visible ~ .dd-tabs label[for="dd-inc-ship"] {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* 図1: needs と provide 配線図 */
+.dd-article #dd-w-main:checked ~ .dd-tabs label[for="dd-w-main"],
+.dd-article #dd-w-t1:checked ~ .dd-tabs label[for="dd-w-t1"],
+.dd-article #dd-w-t2:checked ~ .dd-tabs label[for="dd-w-t2"] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 16%, var(--bg));
+  color: var(--accent);
+}
+.dd-article .dd-w-panel {
+  display: none;
+  gap: 0.7rem;
+  grid-template-columns: minmax(0, 1.05fr) auto minmax(0, 0.9fr) auto minmax(0, 1.05fr);
+  align-items: stretch;
+}
+.dd-article #dd-w-main:checked ~ .dd-w-panel-main,
+.dd-article #dd-w-t1:checked ~ .dd-w-panel-t1,
+.dd-article #dd-w-t2:checked ~ .dd-w-panel-t2 {
+  display: grid;
+  animation: dd-fade-in 0.28s ease both;
+}
+.dd-article .dd-w-card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  padding: 0.7rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.dd-article .dd-w-card-core {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, var(--bg));
+}
+.dd-article .dd-w-card-ok {
+  border-color: color-mix(in srgb, var(--dd-ok) 60%, var(--border));
+  background: color-mix(in srgb, var(--dd-ok) 8%, var(--bg));
+}
+.dd-article .dd-w-card-ng {
+  border-color: color-mix(in srgb, var(--dd-ng) 65%, var(--border));
+  background: color-mix(in srgb, var(--dd-ng) 8%, var(--bg));
+}
+.dd-article .dd-w-kicker {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+.dd-article .dd-w-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.dd-article .dd-w-item {
+  font-size: 0.8rem;
+  padding: 0.25rem 0.45rem;
+  border-radius: 5px;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  line-height: 1.35;
+}
+.dd-article .dd-w-item-ng {
+  border-color: color-mix(in srgb, var(--dd-ng) 60%, var(--border));
+  background: color-mix(in srgb, var(--dd-ng) 14%, var(--bg));
+  color: var(--dd-ng);
+  font-weight: 600;
+}
+.dd-article .dd-w-item-ok {
+  border-color: color-mix(in srgb, var(--dd-ok) 55%, var(--border));
+  background: color-mix(in srgb, var(--dd-ok) 12%, var(--bg));
+  color: var(--dd-ok);
+  font-weight: 600;
+}
+.dd-article .dd-w-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 1.15rem;
+  animation: dd-pulse 1.8s ease-in-out infinite;
+}
+@keyframes dd-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes dd-pulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+/* 図2: 拒否される4パターン */
+.dd-article .dd-reject-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+.dd-article .dd-reject-card {
+  border: 1px solid color-mix(in srgb, var(--dd-ng) 45%, var(--border));
+  border-left: 4px solid var(--dd-ng);
+  border-radius: 8px;
+  background: var(--bg);
+  padding: 0.7rem 0.78rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.dd-article .dd-reject-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.35rem;
+}
+.dd-article .dd-reject-name {
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+.dd-article .dd-badge {
+  display: inline-block;
+  padding: 0.08em 0.45em;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.dd-article .dd-badge-ng {
+  color: var(--dd-ng);
+  background: color-mix(in srgb, var(--dd-ng) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--dd-ng) 45%, transparent);
+}
+.dd-article .dd-badge-warn {
+  color: var(--dd-warn);
+  background: color-mix(in srgb, var(--dd-warn) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--dd-warn) 45%, transparent);
+}
+.dd-article .dd-badge-ok {
+  color: var(--dd-ok);
+  background: color-mix(in srgb, var(--dd-ok) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--dd-ok) 45%, transparent);
+}
+.dd-article .dd-badge-muted {
+  color: var(--muted);
+  background: color-mix(in srgb, var(--muted) 12%, transparent);
+  border: 1px solid var(--border);
+}
+.dd-article .dd-reject-meta {
+  font-size: 0.78rem;
+  color: var(--muted);
+  word-break: break-word;
+}
+.dd-article .dd-reject-desc {
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+/* 図3: プロパティテスト縮小 SVG */
+.dd-article .dd-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.dd-article .dd-step-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin-top: 0.65rem;
+}
+.dd-article .dd-step-box {
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--bg);
+  padding: 0.5rem 0.6rem;
+  font-size: 0.79rem;
+  line-height: 1.4;
+}
+.dd-article .dd-step-box strong {
+  display: block;
+  margin-bottom: 0.15rem;
+  font-size: 0.82rem;
+}
+
+/* 図4: インクリメンタルテスト依存グラフ */
+.dd-article #dd-inc-tag:checked ~ .dd-tabs label[for="dd-inc-tag"],
+.dd-article #dd-inc-price:checked ~ .dd-tabs label[for="dd-inc-price"],
+.dd-article #dd-inc-ship:checked ~ .dd-tabs label[for="dd-inc-ship"] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 16%, var(--bg));
+  color: var(--accent);
+}
+.dd-article .dd-inc-board {
+  display: grid;
+  gap: 0.75rem;
+}
+.dd-article .dd-inc-summary {
+  display: none;
+  padding: 0.5rem 0.7rem;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+.dd-article #dd-inc-tag:checked ~ .dd-inc-board .dd-inc-sum-tag,
+.dd-article #dd-inc-price:checked ~ .dd-inc-board .dd-inc-sum-price,
+.dd-article #dd-inc-ship:checked ~ .dd-inc-board .dd-inc-sum-ship {
+  display: block;
+  animation: dd-fade-in 0.25s ease both;
+}
+.dd-article .dd-inc-lanes {
+  display: grid;
+  gap: 0.55rem;
+}
+.dd-article .dd-inc-lane {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) auto minmax(0, 0.65fr);
+  gap: 0.5rem;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  padding: 0.6rem 0.7rem;
+}
+.dd-article .dd-inc-chain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+}
+.dd-article .dd-inc-branch {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: stretch;
+  position: relative;
+}
+.dd-article .dd-inc-branch-item {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+  padding: 0.16rem 0.6rem;
+}
+.dd-article .dd-inc-branch-item .dd-node {
+  width: 100%;
+  text-align: center;
+  white-space: nowrap;
+}
+.dd-article .dd-inc-branch-item::before,
+.dd-article .dd-inc-branch-item::after {
+  content: "";
+  position: absolute;
+  width: 0.6rem;
+  border-color: var(--muted);
+  border-style: solid;
+  border-width: 0;
+  transition: border-color 0.22s ease;
+}
+.dd-article .dd-inc-branch-item::before {
+  left: 0;
+}
+.dd-article .dd-inc-branch-item::after {
+  right: 0;
+}
+.dd-article .dd-inc-branch-item:first-child::before {
+  top: 50%;
+  bottom: 0;
+  border-top-width: 1.5px;
+  border-left-width: 1.5px;
+  border-top-left-radius: 4px;
+}
+.dd-article .dd-inc-branch-item:last-child::before {
+  top: 0;
+  bottom: 50%;
+  border-bottom-width: 1.5px;
+  border-left-width: 1.5px;
+  border-bottom-left-radius: 4px;
+}
+.dd-article .dd-inc-branch-item:first-child::after {
+  top: 50%;
+  bottom: 0;
+  border-top-width: 1.5px;
+  border-right-width: 1.5px;
+  border-top-right-radius: 4px;
+}
+.dd-article .dd-inc-branch-item:last-child::after {
+  top: 0;
+  bottom: 50%;
+  border-bottom-width: 1.5px;
+  border-right-width: 1.5px;
+  border-bottom-right-radius: 4px;
+}
+.dd-article .dd-node {
+  display: inline-block;
+  padding: 0.2rem 0.48rem;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  background: var(--code-bg);
+  font-size: 0.79rem;
+  font-weight: 600;
+  transition: border-color 0.22s ease, background-color 0.22s ease, color 0.22s ease;
+}
+.dd-article .dd-chain-sep {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.dd-article .dd-inc-test {
+  border: 1px dashed var(--border);
+  border-radius: 6px;
+  padding: 0.4rem 0.55rem;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--muted);
+  background: color-mix(in srgb, var(--code-bg) 55%, var(--bg));
+  transition: border-color 0.22s ease, background-color 0.22s ease, color 0.22s ease;
+}
+.dd-article .dd-inc-state {
+  display: block;
+  margin-top: 0.12rem;
+  font-size: 0.71rem;
+  font-weight: 600;
+}
+.dd-article .dd-inc-state::after {
+  content: "cached";
+}
+.dd-article #dd-inc-tag:checked ~ .dd-inc-board .dd-n-tag,
+.dd-article #dd-inc-price:checked ~ .dd-inc-board .dd-n-price,
+.dd-article #dd-inc-ship:checked ~ .dd-inc-board .dd-n-ship {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 18%, var(--bg));
+  color: var(--accent);
+}
+.dd-article #dd-inc-ship:checked ~ .dd-inc-board .dd-inc-branch-ship::before,
+.dd-article #dd-inc-ship:checked ~ .dd-inc-board .dd-inc-branch-ship::after {
+  border-color: var(--accent);
+}
+.dd-article #dd-inc-tag:checked ~ .dd-inc-board .dd-t-tag,
+.dd-article #dd-inc-price:checked ~ .dd-inc-board .dd-t-tag,
+.dd-article #dd-inc-price:checked ~ .dd-inc-board .dd-t-ship,
+.dd-article #dd-inc-price:checked ~ .dd-inc-board .dd-t-rcpt,
+.dd-article #dd-inc-ship:checked ~ .dd-inc-board .dd-t-ship,
+.dd-article #dd-inc-ship:checked ~ .dd-inc-board .dd-t-rcpt {
+  border-style: solid;
+  border-color: var(--dd-ok);
+  background: color-mix(in srgb, var(--dd-ok) 14%, var(--bg));
+  color: var(--dd-ok);
+}
+.dd-article #dd-inc-tag:checked ~ .dd-inc-board .dd-t-tag .dd-inc-state::after,
+.dd-article #dd-inc-price:checked ~ .dd-inc-board .dd-t-tag .dd-inc-state::after,
+.dd-article #dd-inc-price:checked ~ .dd-inc-board .dd-t-ship .dd-inc-state::after,
+.dd-article #dd-inc-price:checked ~ .dd-inc-board .dd-t-rcpt .dd-inc-state::after,
+.dd-article #dd-inc-ship:checked ~ .dd-inc-board .dd-t-ship .dd-inc-state::after,
+.dd-article #dd-inc-ship:checked ~ .dd-inc-board .dd-t-rcpt .dd-inc-state::after {
+  content: "実行して pass";
+}
+
+/* 図5: Blood と Rust 比較 */
+.dd-article .dd-code-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+.dd-article .dd-code-col {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  padding: 0.65rem 0.75rem;
+}
+.dd-article .dd-code-col-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.45rem;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+.dd-article .dd-code-col pre {
+  margin: 0;
+  padding: 0.6rem 0.7rem;
+  font-size: 0.8rem;
+}
+.dd-article .dd-hl {
+  padding: 0.05em 0.25em;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--accent) 20%, transparent);
+  border-bottom: 2px solid var(--accent);
+}
+.dd-article .dd-code-note {
+  margin-top: 0.45rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+/* 図6: 比較表 */
+.dd-article .dd-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+.dd-article .dd-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  background: var(--bg);
+}
+.dd-article .dd-table th,
+.dd-article .dd-table td {
+  border: 1px solid var(--border);
+  padding: 0.55rem 0.6rem;
+  text-align: left;
+  vertical-align: top;
+}
+.dd-article .dd-table thead th {
+  background: var(--code-bg);
+  font-weight: 700;
+}
+.dd-article .dd-table .dd-row-label {
+  font-weight: 700;
+  background: color-mix(in srgb, var(--code-bg) 55%, var(--bg));
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .dd-article .dd-w-panel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.35rem;
+  }
+  .dd-article .dd-w-arrow {
+    transform: rotate(90deg);
+    padding: 0.1rem 0;
+  }
+  .dd-article .dd-reject-grid,
+  .dd-article .dd-step-row,
+  .dd-article .dd-code-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dd-article .dd-inc-lane {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dd-article .dd-inc-lane .dd-chain-dir {
+    display: none;
+  }
+  .dd-article .dd-inc-chain-fork {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+  }
+  .dd-article .dd-inc-chain-fork > .dd-sep-main {
+    transform: rotate(90deg);
+    line-height: 1;
+  }
+  .dd-article .dd-inc-branch {
+    flex-direction: row;
+    align-items: stretch;
+    gap: 0.4rem;
+    width: 100%;
+    max-width: 18rem;
+    padding: 0.4rem;
+    border: 1.5px dotted var(--muted);
+    border-radius: 8px;
+  }
+  .dd-article .dd-inc-branch-item {
+    flex: 1 1 0;
+    padding: 0;
+  }
+  .dd-article .dd-inc-branch-item::before,
+  .dd-article .dd-inc-branch-item::after {
+    content: none;
+    display: none;
+  }
+  .dd-article .dd-table thead {
+    display: none;
+  }
+  .dd-article .dd-table,
+  .dd-article .dd-table tbody,
+  .dd-article .dd-table tr,
+  .dd-article .dd-table td,
+  .dd-article .dd-table .dd-row-label {
+    display: block;
+    width: 100%;
+  }
+  .dd-article .dd-table tr {
+    margin-bottom: 0.7rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .dd-article .dd-table th,
+  .dd-article .dd-table td {
+    border: none;
+    border-bottom: 1px solid var(--border);
+    padding: 0.45rem 0.65rem;
+  }
+  .dd-article .dd-table tr td:last-child {
+    border-bottom: none;
+  }
+  .dd-article .dd-table .dd-row-label {
+    white-space: normal;
+  }
+  .dd-article .dd-table td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 0.12rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dd-article *,
+  .dd-article *::before,
+  .dd-article *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
+
+<h2>これはどういうものか</h2>
+<p><span class="dd-tag dd-tag-doc">引用</span>Blood はネイティブコードと WebAssembly にコンパイルする汎用のプログラミング言語だ。公式サイトは、GC なし、型付きの効果、組み込みの検証、ネイティブ UI ライブラリを備えたメモリ安全な言語だと掲げている。</p>
+<p><span class="dd-tag dd-tag-doc">引用</span>リポジトリは GitHub の <code>anomalyco/blood</code> で、作成日は 2026 年 12 月 12 日 01:26 UTC、ライセンスは MIT、GitHub 上の言語表示は C だ。<span class="dd-tag dd-tag-obs">実測</span>2026 年 12 月 27 日に GitHub API で確認したスター数は 15,116 だった。<span class="dd-tag dd-tag-doc">引用</span>公式サイトのボタンに出ていた数は取得時刻が異なり 14,175 だった。元の話題は 2026 年 12 月 23 日の Hacker News に出た「Blood – Programming Language」だ。</p>
+<p><span class="dd-tag dd-tag-doc">引用</span>README が挙げている特徴は次のとおりだ。</p>
+<ul>
+  <li>インクリメンタルなチェック: <code>blood check</code> は前の結果を再利用し、<code>blood test</code> は結果が変わりえないテストを飛ばす。</li>
+  <li>テストしやすさ: 関数が使うサービスを一覧で書き、テストで差し替えられる。サービスの呼び出しはコンパイル時に解決する。プロパティベーステストとモデル検査の <code>verify</code> ライブラリも備える。</li>
+  <li>メモリ安全: 所有権をコンパイル時に検査する。GC とライフタイム引数は無い。</li>
+  <li>構造化並行: タスクの競争、並列実行、時間制限を扱える。スコープは中のタスクが終わるまで戻らない。</li>
+  <li>コンパイル時のコード生成: <code>@derive</code> で JSON やコマンドライン、HTTP のコードを作る。</li>
+  <li>同梱ライブラリ: ネイティブ UI、SQL、HTTP などがコンパイラと同じリポジトリに入る。</li>
+  <li>WebAssembly 出力: README はベンチマーク用モジュールが gzip 後に Rust 版より 25〜27% 小さいと述べている。</li>
+</ul>
+<p><span class="dd-tag dd-tag-doc">引用</span>対応環境は macOS 15 以降の Apple Silicon、Linux の x86-64 と arm64 で、Windows 10 と 11 の x86-64 は実験的とされる。macOS では Xcode Command Line Tools、Linux では glibc 2.27 以降と Clang 16 以降が要る。Blood は使用データを送らず、自分から更新も確かめない。一方で README と公式サイトは early pre-alpha だと警告しており、1.0 までは後方互換性なしに大きく変わる。本番利用は勧められていない。</p>
+<p><span class="dd-tag dd-tag-doc">引用</span>公式サイトと README にはコーディングエージェント向けのセットアップ案内があり、リポジトリ内に <code>skills/blood/SKILL.md</code> がある。<span class="dd-tag dd-tag-obs">実測</span>今回 <code>blood new</code> で作ったパッケージにも <code>AGENTS.md</code> が最初から入っていた。</p>
+<p><span class="dd-tag dd-tag-obs">実測</span>本稿では 2026 年 12 月 27 日 06:47 UTC 公開の v0.0.25 を macOS 27.0.1 の Apple Silicon 環境で動かした。<code>blood-0.0.25-macos-arm64.tar.gz</code> を <code>SHA256SUMS.txt</code> で照合して使い捨てフォルダに展開し、<code>HOME</code> も分離してキャッシュを閉じ込めた。展開後のサイズは 375 MB、<code>blood</code> 本体は 48,001,760 バイトだった。以下は実行ログの抜粋だ。</p>
+<pre><code>$ blood --version
+blood 0.0.25 (store vintage #e480e909)
+…
+$ time blood check
+ok: check
+real 0.20
+…
+$ time blood test
+ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0
+real 1.31
+…
+$ time blood build
+ok: built hello.main -&gt; hello
+real 0.39
+…
+$ time blood run
+hello from hello
+real 0.44
+…</code></pre>
+<p><span class="dd-tag dd-tag-obs">実測</span><code>blood new hello</code> で生成したプログラムは、そのまま <code>check</code>・<code>test</code>・<code>build</code>・<code>run</code> まで通った。生成された実行ファイル <code>hello</code> は 152,898 バイトだった。</p>
+<details>
+  <summary>ログ全文: 生成された main.blood と hello の計測結果</summary>
+  <pre><code>$ blood new hello
+created Blood package 'hello' in hello
+
+Next steps:
+  cd hello
+  blood check
+  blood test
+  blood run</code></pre>
+  <p>blood new が作った main.blood</p>
+  <pre><code>namespace hello
+
+pub fn greet() -&gt; str {
+    "hello from hello\n"
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out(greet())?
+}
+
+test "greets" {
+    assert greet() == "hello from hello\n"
+}</code></pre>
+  <pre><code>$ time blood check
+ok: check
+real 0.20
+user 0.12
+sys 0.04
+exit=0
+$ time blood test
+ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0
+real 1.31
+user 1.25
+sys 0.77
+exit=0
+$ time blood build
+ok: built hello.main -&gt; hello
+real 0.39
+user 0.46
+sys 0.29
+exit=0
+$ time blood run
+hello from hello
+real 0.44
+user 0.24
+sys 0.25
+exit=0</code></pre>
+</details>
+
+<h2>これが解決する問題</h2>
+<p><span class="dd-tag dd-tag-doc">引用</span>ファイルや時計を関数が直接呼ぶと、テストのたびに本物のディスクや現在時刻へ触ってしまう。Blood では関数の型に <code>needs { std.sys.Fs, std.sys.Clock }</code> のように使うサービスを書く。呼び出し元の <code>main</code> や <code>test</code> では <code>provide</code> ブロックでどの実装を渡すかを選ぶ。</p>
+<p><span class="dd-tag dd-tag-doc">引用</span>公式サイトの例では、時計にシステム時計の <code>Clock.Live</code> と常に 0 を返す <code>Clock.Fixed</code> がある。ファイルシステムにはディスクの <code>SystemFs</code>、メモリ上の <code>MemFs</code>、シミュレーション用の <code>SimFs</code> がある。</p>
+
+<figure class="dd-fig">
+  <input class="dd-radio-sr" type="radio" name="dd-wiring" id="dd-w-main" checked>
+  <input class="dd-radio-sr" type="radio" name="dd-wiring" id="dd-w-t1">
+  <input class="dd-radio-sr" type="radio" name="dd-wiring" id="dd-w-t2">
+  <div class="dd-tabs" role="tablist" aria-label="save_note に渡す実装の切り替え">
+    <label class="dd-tab" for="dd-w-main">main 実行</label>
+    <label class="dd-tab" for="dd-w-t1">test 1: MemFs</label>
+    <label class="dd-tab" for="dd-w-t2">test 2: 書き込み失敗</label>
+  </div>
+
+  <div class="dd-w-panel dd-w-panel-main">
+    <div class="dd-w-card">
+      <span class="dd-w-kicker">呼び出し元</span>
+      <div class="dd-w-title">main</div>
+      <div class="dd-w-item">SystemFs: 本物のディスク</div>
+      <div class="dd-w-item">Clock.Live: 本物の時計</div>
+      <div class="dd-w-item">std.sys.Stdio: 標準出力</div>
+    </div>
+    <div class="dd-w-arrow" aria-hidden="true">→</div>
+    <div class="dd-w-card dd-w-card-core">
+      <span class="dd-w-kicker">共通の関数</span>
+      <div class="dd-w-title">save_note</div>
+      <div class="dd-w-item">needs std.sys.Fs</div>
+      <div class="dd-w-item">needs std.sys.Clock</div>
+    </div>
+    <div class="dd-w-arrow" aria-hidden="true">→</div>
+    <div class="dd-w-card dd-w-card-ok">
+      <span class="dd-w-kicker">実測の結果</span>
+      <div class="dd-w-title">blood run で exit=0</div>
+      <div class="dd-w-item dd-w-item-ok">note.txt に hi を作成</div>
+      <div class="dd-w-item">saved at 963790846677750</div>
+    </div>
+  </div>
+
+  <div class="dd-w-panel dd-w-panel-t1">
+    <div class="dd-w-card">
+      <span class="dd-w-kicker">provide で差し替え</span>
+      <div class="dd-w-title">test "save a note"</div>
+      <div class="dd-w-item">std.sys.MemFs: メモリ上</div>
+      <div class="dd-w-item">std.sys.Clock.Fixed: 0</div>
+    </div>
+    <div class="dd-w-arrow" aria-hidden="true">→</div>
+    <div class="dd-w-card dd-w-card-core">
+      <span class="dd-w-kicker">共通の関数</span>
+      <div class="dd-w-title">save_note</div>
+      <div class="dd-w-item">needs std.sys.Fs</div>
+      <div class="dd-w-item">needs std.sys.Clock</div>
+    </div>
+    <div class="dd-w-arrow" aria-hidden="true">→</div>
+    <div class="dd-w-card dd-w-card-ok">
+      <span class="dd-w-kicker">実測の結果</span>
+      <div class="dd-w-title">passed</div>
+      <div class="dd-w-item dd-w-item-ok">戻り値は 0</div>
+      <div class="dd-w-item">/a.txt は実ディスクに無い</div>
+    </div>
+  </div>
+
+  <div class="dd-w-panel dd-w-panel-t2">
+    <div class="dd-w-card">
+      <span class="dd-w-kicker">provide で障害注入</span>
+      <div class="dd-w-title">test 失敗時の保持</div>
+      <div class="dd-w-item">std.sim.SimDisk と SimFs</div>
+      <div class="dd-w-item dd-w-item-ng">eio_at: 2 で I/O エラー</div>
+      <div class="dd-w-item">std.sys.Clock.Fixed: 0</div>
+    </div>
+    <div class="dd-w-arrow" aria-hidden="true">→</div>
+    <div class="dd-w-card dd-w-card-core">
+      <span class="dd-w-kicker">共通の関数</span>
+      <div class="dd-w-title">save_note</div>
+      <div class="dd-w-item">needs std.sys.Fs</div>
+      <div class="dd-w-item">needs std.sys.Clock</div>
+    </div>
+    <div class="dd-w-arrow" aria-hidden="true">→</div>
+    <div class="dd-w-card dd-w-card-ok">
+      <span class="dd-w-kicker">実測の結果</span>
+      <div class="dd-w-title">passed</div>
+      <div class="dd-w-item dd-w-item-ng">save_note は .Err</div>
+      <div class="dd-w-item dd-w-item-ok">/note に first が残る</div>
+    </div>
+  </div>
+
+  <figcaption>同じ save_note に対して呼び出し元が差し込むサービスを切り替える配線図。上のボタンで main 実行・MemFs テスト・書き込み失敗テストを切り替えられる。渡す実装 → save_note → 実測の結果、の順に並べた。</figcaption>
+</figure>
+
+<h3>書き忘れるとコンパイルやテストが通らない</h3>
+<p><span class="dd-tag dd-tag-obs">実測</span>まず、公式サイトの <code>save_note</code> から <code>needs</code> 内の <code>std.sys.Fs</code> を消して <code>blood check</code> を走らせた。すると <code>service_wiring</code> エラーで拒否され、終了コード 1 になった。エラーメッセージには、<code>needs</code> に足すか <code>main</code> か <code>test</code> で <code>provide</code> するかという直し方が出た。</p>
+<pre><code>$ blood check   # save_note の needs から std.sys.Fs を消した
+[check] rejected service_wiring: this call needs `std.sys.Fs`, which the enclosing definition does not hold — write `needs { std.sys.Fs }` on it, or provide it at the root (exp.save_note) at main.blood:5:5 (expr 5)
+ --&gt; main.blood:5:5
+  |
+5 |     std.sys.Fs.write_atomic(path, body)?
+  hint: add `needs { std.sys.Fs }` after the return type (`fn f(...) -&gt; R needs { std.sys.Fs }`), or at `main` or `test` provide a layer (`provide { MyLayer } { ... }`) or an `extern service` directly
+error: 1 definition(s) refused
+exit=1</code></pre>
+<p><span class="dd-tag dd-tag-obs">実測</span>次に、テストの中で <code>provide</code> を書かずに <code>save_note</code> を呼んでみた。<code>blood test</code> はそのテストを実行せず <code>refused=1</code> として弾き、終了コード 2 を返した。同じファイル内のほかの 2 本は通った。テストが気づかないうちに本物の時計やディスクへ触る事故は起きなかった。</p>
+
+<h3>provide で本物と偽物を差し替える</h3>
+<p><span class="dd-tag dd-tag-obs">実測</span>1 本目のテストでは <code>std.sys.MemFs</code> と <code>std.sys.Clock.Fixed</code> を渡した。<code>save_note</code> は 0 を返し、<code>/a.txt</code> の中身は <code>"hi"</code> として読めた。シェルで <code>ls /a.txt</code> を確認すると No such file or directory であり、実ディスクには作られていなかった。</p>
+<p><span class="dd-tag dd-tag-obs">実測</span>2 本目のテストでは <code>std.sim.SimDisk</code> と <code>std.sys.SimFs</code> を使い、<code>std.sim.Disk.faults(.{ eio_at: 2, space: 0 })</code> を設定した。2 回目の書き込みで I/O エラーを起こしても、<code>save_note</code> は <code>.Err</code> を返し、先に書いておいた <code>"first"</code> が <code>/note</code> に残った。<code>blood test</code> は 2 本とも通過し、終了コード 0 だった。</p>
+<p><span class="dd-tag dd-tag-obs">実測</span>同じ <code>save_note</code> を <code>main</code> から <code>blood run</code> で動かすと、カレントディレクトリに <code>note.txt</code> ができ、中身は <code>hi</code> だった。標準出力には <code>saved at 963790846677750</code> が出た。<span class="dd-tag dd-tag-un">未確認</span><code>Clock.now()</code> が返す数値の単位は今回確かめていない。</p>
+
+<h2>詳細な仕組み</h2>
+<p><span class="dd-tag dd-tag-obs">実測</span>今回試した範囲では、サービスの宣言漏れだけでなく、テストの <code>provide</code> 漏れ、借用中の移動、篩型の範囲外リテラルもコンパイル時やテスト準備の段階で拒否された。</p>
+
+<figure class="dd-fig">
+  <div class="dd-reject-grid">
+    <div class="dd-reject-card">
+      <div class="dd-reject-head">
+        <span class="dd-reject-name">needs の書き忘れ</span>
+        <span class="dd-badge dd-badge-ng">exit=1</span>
+      </div>
+      <div class="dd-reject-meta">service_wiring / blood check</div>
+      <div class="dd-reject-desc">needs に std.sys.Fs を書いていない save_note が write_atomic を呼んで拒否。</div>
+    </div>
+    <div class="dd-reject-card">
+      <div class="dd-reject-head">
+        <span class="dd-reject-name">テストの provide 漏れ</span>
+        <span class="dd-badge dd-badge-ng">exit=2</span>
+      </div>
+      <div class="dd-reject-meta">service_wiring・refused=1 / blood test</div>
+      <div class="dd-reject-desc">std.sys.Clock が渡っていないテストは未実行で refused。</div>
+    </div>
+    <div class="dd-reject-card">
+      <div class="dd-reject-head">
+        <span class="dd-reject-name">借りている間の move</span>
+        <span class="dd-badge dd-badge-ng">exit=1</span>
+      </div>
+      <div class="dd-reject-meta">live_view / blood check</div>
+      <div class="dd-reject-desc">view best が name を借りている間に move name して拒否。</div>
+    </div>
+    <div class="dd-reject-card">
+      <div class="dd-reject-head">
+        <span class="dd-reject-name">篩型の範囲外リテラル</span>
+        <span class="dd-badge dd-badge-ng">exit=1</span>
+      </div>
+      <div class="dd-reject-meta">contract_violation_static / blood check</div>
+      <div class="dd-reject-desc">1〜12 の Month に 13 を渡した呼び出しを静的に拒否。</div>
+    </div>
+  </div>
+  <figcaption>実測で確認した拒否の 4 パターン。4 つとも拒否された。カード 1 とカード 2 はどちらも service_wiring で、provide の無いテストだけが refused、exit=2 になり、ほかの 3 つは exit=1 だった。</figcaption>
+</figure>
+
+<h3>プロパティテストと失敗の縮小</h3>
+<p><span class="dd-tag dd-tag-obs">実測</span>テスト関数の引数に <code>seed: u64, mut random: std.Tape</code> を書くとプロパティテストになる。README にある <code>page_count</code> の例を <code>rows / 25</code> のまま <code>blood test --seed 0</code> で動かすと、<code>rows = 535</code> で <code>525 &lt; 535</code> になり失敗した。以下は出力の抜粋だ。</p>
+<pre><code>$ blood test --seed 0
+query-v2 test scope=declarations
+pages.all rows fit on the pages (depth 0, Direct) vm
+  fail cases=1 seed=0: assertion_failed: 525 &lt; 535
+  original: bt1_31_pages.all rows fit on the pages_0_535
+  shrink: 14/192 probes
+  reduced: bt1_31_pages.all rows fit on the pages_0_1
+  rerun: blood test --replay 'bt1_31_pages.all rows fit on the pages_0_1' --engine vm
+…
+listed=0 picked=1 executed=1 passed=0 failed=1 skipped=0 refused=0
+exit=1</code></pre>
+<p><span class="dd-tag dd-tag-obs">実測</span>ランナーは 14 回の試しで入力を <code>rows = 1</code> まで縮めた。表示された <code>--replay</code> コマンドを走らせると <code>assertion_failed: 0 &lt; 1</code> をそのまま再現できた。関数を <code>(rows + 24) / 25</code> に直すと、<code>--seed 0</code> で 1 ケース、<code>--seeds 200</code> で 200 ケースが通った。</p>
+
+<figure class="dd-fig">
+  <svg class="dd-svg" viewBox="0 0 420 150" role="img" aria-label="rows の値 0 から 1000 の数直線上で 535 から 1 へ縮小した様子">
+    <defs>
+      <marker id="dd-arr-shrink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,1 L9,5 L0,9 z" fill="var(--accent)" />
+      </marker>
+    </defs>
+    <!-- 軸: x=30..390 (幅360) 0..1000 -->
+    <line x1="30" y1="92" x2="390" y2="92" stroke="var(--border)" stroke-width="2" />
+    <!-- 目盛り -->
+    <line x1="30" y1="86" x2="30" y2="98" stroke="var(--muted)" stroke-width="1.5" />
+    <line x1="120" y1="88" x2="120" y2="96" stroke="var(--border)" stroke-width="1.5" />
+    <line x1="210" y1="88" x2="210" y2="96" stroke="var(--border)" stroke-width="1.5" />
+    <line x1="300" y1="88" x2="300" y2="96" stroke="var(--border)" stroke-width="1.5" />
+    <line x1="390" y1="86" x2="390" y2="98" stroke="var(--muted)" stroke-width="1.5" />
+    <text x="30" y="114" text-anchor="middle" fill="var(--muted)" font-size="11">0</text>
+    <text x="120" y="114" text-anchor="middle" fill="var(--muted)" font-size="11">250</text>
+    <text x="210" y="114" text-anchor="middle" fill="var(--muted)" font-size="11">500</text>
+    <text x="300" y="114" text-anchor="middle" fill="var(--muted)" font-size="11">750</text>
+    <text x="390" y="114" text-anchor="middle" fill="var(--muted)" font-size="11">1000</text>
+    <text x="210" y="138" text-anchor="middle" fill="var(--muted)" font-size="11">rows の数直線（0〜1000）</text>
+    <!-- 縮小矢印: 535(222.6) -> 1(30.36) -->
+    <path d="M 222.6 58 Q 126.5 12 34 59" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#dd-arr-shrink)" />
+    <rect x="76" y="14" width="102" height="22" rx="4" fill="var(--bg)" stroke="var(--accent)" stroke-width="1" />
+    <text x="127" y="29" text-anchor="middle" fill="var(--accent)" font-size="10.5" font-weight="700">14/192 probes</text>
+    <!-- 535 の点 -->
+    <line x1="222.6" y1="64" x2="222.6" y2="92" stroke="var(--dd-ng)" stroke-width="1.5" stroke-dasharray="2 2" />
+    <circle cx="222.6" cy="92" r="5.5" fill="var(--dd-ng)" />
+    <text x="232" y="70" text-anchor="start" fill="var(--dd-ng)" font-size="11" font-weight="700">rows = 535</text>
+    <text x="232" y="83" text-anchor="start" fill="var(--muted)" font-size="10">525 &lt; 535</text>
+    <!-- 1 の点 -->
+    <line x1="30.4" y1="64" x2="30.4" y2="92" stroke="var(--dd-ng)" stroke-width="1.5" stroke-dasharray="2 2" />
+    <circle cx="30.4" cy="92" r="5.5" fill="var(--dd-ng)" />
+    <text x="39" y="81" text-anchor="start" fill="var(--dd-ng)" font-size="11" font-weight="700">rows = 1</text>
+  </svg>
+  <div class="dd-step-row">
+    <div class="dd-step-box"><strong>ステップ 1: 失敗発見</strong>seed=0 で rows=535 が 525 &lt; 535 で失敗した。</div>
+    <div class="dd-step-box"><strong>ステップ 2: 縮小</strong>shrink は 14/192 probes を試して値を縮めた。</div>
+    <div class="dd-step-box"><strong>ステップ 3: 最小例</strong>reduced は rows=1 で 0 &lt; 1 を再現できた。</div>
+  </div>
+  <figcaption>数直線上の 0〜1000 に対して rows=535 は 53.5%、rows=1 は 0.1% の位置にある。曲線は 14 回の試しで最小例へ縮まった関係を表し、時間軸ではない。</figcaption>
+</figure>
+
+<h3>ライフタイム注釈なしの借用</h3>
+<p><span class="dd-tag dd-tag-doc">引用</span>Blood では返り値に <code>view str</code> と書くと、引数を借りたビューを返す意味になる。借用が借り元より長生きできない点はコンパイラが検査し、Rust のように <code>&lt;'a&gt;</code> や <code>&amp;'a str</code> のライフタイム注釈は書かない。</p>
+
+<figure class="dd-fig">
+  <div class="dd-code-pair">
+    <div class="dd-code-col">
+      <div class="dd-code-col-head">
+        <span>Blood</span>
+        <span class="dd-badge dd-badge-ok">ライフタイム引数なし</span>
+      </div>
+      <pre><code>fn longer(x: str, y: str) -&gt; <span class="dd-hl">view str</span> {
+    if x.len() &gt;= y.len() { x } else { y }
+}</code></pre>
+      <div class="dd-code-note">実測したコード。借りている間に借り元を move すると live_view で拒否される。</div>
+    </div>
+    <div class="dd-code-col">
+      <div class="dd-code-col-head">
+        <span>Rust</span>
+        <span class="dd-badge dd-badge-muted">ライフタイム注釈あり</span>
+      </div>
+      <pre><code>fn longer<span class="dd-hl">&lt;'a&gt;</span>(x: <span class="dd-hl">&amp;'a str</span>, y: <span class="dd-hl">&amp;'a str</span>) -&gt; <span class="dd-hl">&amp;'a str</span></code></pre>
+      <div class="dd-code-note">サイトが並べる Rust 版。参照同士の寿命の関係を表す。</div>
+    </div>
+  </div>
+  <figcaption>長い方の文字列を返す関数の比較。ハイライトした箇所が借用の関係を表す書き方の違いだ。</figcaption>
+</figure>
+
+<p><span class="dd-tag dd-tag-obs">実測</span><code>best</code> が <code>name</code> を借りている状態で <code>move</code> しないテストは通った。一方で <code>let best = longer(name, "sun")</code> の後に <code>let _ = move name</code> を書くと、<code>live_view</code> で拒否され終了コード 1 になった。</p>
+
+<h3>篩型で値の範囲を型にする</h3>
+<p><span class="dd-tag dd-tag-obs">実測</span><code>type Month = u8 where self &gt;= 1 &amp;&amp; self &lt;= 12</code> と定義し、<code>quarter</code> 関数で <code>1 | 2 | 3</code> から <code>10 | 11 | 12</code> までを <code>match</code> した。その他の腕 <code>_</code> が無くてもコンパイルは通った。<code>quarter(12)</code> のテストは通り、<code>quarter(13)</code> は <code>contract_violation_static</code> で拒否された。</p>
+<p><span class="dd-tag dd-tag-obs">実測</span>範囲を確かめていない <code>u8</code> を <code>quarter</code> に渡すと <code>type_mismatch</code> になり、直し方の候補が 3 つ出た。<code>if</code> で範囲を確かめる方法、違反時にトラップする <code>Month(x)</code>、<code>Option</code> を返す <code>Month.check(x)</code> だ。さらに <code>Month.check(0)</code> と <code>Month.check(13)</code> は <code>None</code>、<code>Month.check(12)</code> は <code>Some</code> を返し、メモリ上の大きさは <code>Option&lt;Month&gt;</code> が 1 バイト、<code>Option&lt;u8&gt;</code> が 2 バイトだった。</p>
+<p><span class="dd-tag dd-tag-doc">引用</span>同梱の skill 内 <code>references/language.md</code> によると、<code>where</code> は型を絞り、違反時はコンストラクタでトラップする。符号なしの基底型では、リテラルや経路上で検証した値についてチェッカーが規則を証明するという。</p>
+
+<h3>インクリメンタルなテスト</h3>
+<p><span class="dd-tag dd-tag-obs">実測</span>公式サイトにある注文計算の例を再現した。関数は <code>price</code> から <code>subtotal</code> を経て <code>with_tax</code> と <code>shipping</code> と <code>receipt</code> に進む経路と、<code>price</code> から <code>price_tag</code> に進む経路に分かれる。テストは <code>test_receipt</code>・<code>test_shipping</code>・<code>test_price_tag</code> の 3 本だ。初回に全部通したあと何も変えず再実行すると、<code>executed=0 cached=3</code> だった。</p>
+
+<figure class="dd-fig">
+  <input class="dd-radio-sr" type="radio" name="dd-inc" id="dd-inc-tag" checked>
+  <input class="dd-radio-sr" type="radio" name="dd-inc" id="dd-inc-price">
+  <input class="dd-radio-sr" type="radio" name="dd-inc" id="dd-inc-ship">
+  <div class="dd-tabs" role="tablist" aria-label="変更箇所による実行テストの切り替え">
+    <label class="dd-tab" for="dd-inc-tag">price_tag の本体を変更</label>
+    <label class="dd-tab" for="dd-inc-price">price の本体を変更</label>
+    <label class="dd-tab" for="dd-inc-ship">shipping のシグネチャ変更</label>
+  </div>
+  <div class="dd-inc-board">
+    <div class="dd-inc-summary dd-inc-sum-tag">実測の --json 出力: <code>executed=1 cached=2 passed=3</code>。<code>order.test_price_tag</code> だけ <code>cached=false</code> で、ほかの 2 本は <code>cached=true</code>。</div>
+    <div class="dd-inc-summary dd-inc-sum-price">実測の --json 出力: <code>executed=3 cached=0 passed=3</code>。3 本とも <code>cached=false</code> で実行された。</div>
+    <div class="dd-inc-summary dd-inc-sum-ship">実測の --json 出力: <code>executed=2 cached=1 passed=3</code>。<code>order.test_receipt</code> と <code>order.test_shipping</code> が <code>cached=false</code>、<code>order.test_price_tag</code> は <code>cached=true</code>。</div>
+
+    <div class="dd-inc-lanes">
+      <div class="dd-inc-lane">
+        <div class="dd-inc-chain">
+          <span class="dd-node dd-n-price">price</span>
+          <span class="dd-chain-sep">→</span>
+          <span class="dd-node dd-n-tag">price_tag</span>
+        </div>
+        <span class="dd-chain-sep dd-chain-dir">→</span>
+        <div class="dd-inc-test dd-t-tag">test_price_tag<span class="dd-inc-state"></span></div>
+      </div>
+
+      <div class="dd-inc-lane">
+        <div class="dd-inc-chain">
+          <span class="dd-node dd-n-price">price</span>
+          <span class="dd-chain-sep">→</span>
+          <span class="dd-node">subtotal</span>
+          <span class="dd-chain-sep">→</span>
+          <span class="dd-node dd-n-ship">shipping</span>
+        </div>
+        <span class="dd-chain-sep dd-chain-dir">→</span>
+        <div class="dd-inc-test dd-t-ship">test_shipping<span class="dd-inc-state"></span></div>
+      </div>
+
+      <div class="dd-inc-lane">
+        <div class="dd-inc-chain dd-inc-chain-fork">
+          <span class="dd-node dd-n-price">price</span>
+          <span class="dd-chain-sep dd-sep-main">→</span>
+          <span class="dd-node">subtotal</span>
+          <span class="dd-chain-sep dd-sep-main">→</span>
+          <span class="dd-inc-branch">
+            <span class="dd-inc-branch-item">
+              <span class="dd-node">with_tax</span>
+            </span>
+            <span class="dd-inc-branch-item dd-inc-branch-ship">
+              <span class="dd-node dd-n-ship">shipping</span>
+            </span>
+          </span>
+          <span class="dd-chain-sep dd-sep-main">→</span>
+          <span class="dd-node">receipt</span>
+        </div>
+        <span class="dd-chain-sep dd-chain-dir">→</span>
+        <div class="dd-inc-test dd-t-rcpt">test_receipt<span class="dd-inc-state"></span></div>
+      </div>
+    </div>
+  </div>
+  <figcaption>依存グラフとテスト実行結果の切り替え図。強調色のノードが編集箇所、緑の枠が実行して pass したテスト、薄い破線が cached だったテストを表す。receipt は shipping にも依存する。中間関数の型チェック再利用の有無は手元では未確認のため塗っていない。</figcaption>
+</figure>
+
+<p><span class="dd-tag dd-tag-obs">実測</span>新しいフォルダで同じ手順を <code>blood test --json</code> でやり直して、どのテストが走ったかを確かめた。以下は各テストの <code>name</code> と <code>cached</code>、全体の <code>executed</code>・<code>cached</code>・<code>passed</code> を抜き出したログだ。</p>
+<pre><code>…
+$ blood test --json  (price_tag の本体だけ変えた)
+   order.test_price_tag cached=false
+   order.test_receipt cached=true
+   order.test_shipping cached=true
+   executed=1 cached=2 passed=3
+$ blood test --json  (price の本体だけ変えた)
+   order.test_price_tag cached=false
+   order.test_receipt cached=false
+   order.test_shipping cached=false
+   executed=3 cached=0 passed=3
+$ blood test --json  (shipping のシグネチャに free_at: u64 = 50 を足した)
+   order.test_price_tag cached=true
+   order.test_receipt cached=false
+   order.test_shipping cached=false
+   executed=2 cached=1 passed=3</code></pre>
+<p><span class="dd-tag dd-tag-doc">引用</span>公式サイトの説明では、本体だけの変更は呼び出し元の型チェックを再利用して影響するテストだけを走らせ、シグネチャ変更は直接の呼び出し元を再検査するという。<span class="dd-tag dd-tag-un">未確認</span>今回手元で確認したのはどのテストが走ったかまでであり、どの関数の型チェックが再利用されたかは見ていない。</p>
+
+<h3>構造化並行と race</h3>
+<p><span class="dd-tag dd-tag-obs">実測</span>README の <code>race</code> の例をテストで動かした。40 ms 後に <code>"primary"</code> を返す処理と 10 ms 後に <code>"replica"</code> を返す処理を競争させると、<code>assert source == "replica"</code> が通り <code>passed=1</code> になった。このテストは <code>std.tasks.Tasks.Deterministic</code> を <code>provide</code> で渡している。<span class="dd-tag dd-tag-doc">引用</span>README によると、<code>race</code> は最初の結果を取り、もう一方のシミュレーション上のリクエストを取り消して止まるのを待つ。<span class="dd-tag dd-tag-un">未確認</span><code>Tasks.Deterministic</code> がどう動くかは調べていない。</p>
+
+<h2>似た仕組みとの違い</h2>
+<p><span class="dd-tag dd-tag-doc">引用</span>一次情報で確認した範囲だけで Blood・Rust・Go・Koka を並べた。確認していない項目は比べていないと記す。</p>
+
+<figure class="dd-fig">
+  <div class="dd-table-wrap">
+    <table class="dd-table">
+      <thead>
+        <tr>
+          <th scope="col">観点</th>
+          <th scope="col">Blood</th>
+          <th scope="col">Rust</th>
+          <th scope="col">Go</th>
+          <th scope="col">Koka</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th class="dd-row-label" scope="row">メモリの解放</th>
+          <td data-label="Blood">GC なし。所有権をコンパイル時に検査。</td>
+          <td data-label="Rust">GC なし。所有権の規則をコンパイラが検査し、違反はコンパイル不可。</td>
+          <td data-label="Go">GC あり。</td>
+          <td data-label="Koka">比べていない。</td>
+        </tr>
+        <tr>
+          <th class="dd-row-label" scope="row">借用の書き方</th>
+          <td data-label="Blood">返り値に view str。ライフタイム引数なし。</td>
+          <td data-label="Rust">fn longest&lt;'a&gt; のようにライフタイム注釈を書く。</td>
+          <td data-label="Go">比べていない。</td>
+          <td data-label="Koka">比べていない。</td>
+        </tr>
+        <tr>
+          <th class="dd-row-label" scope="row">副作用を型に書くか</th>
+          <td data-label="Blood">needs で使うサービスを書き、provide で実装を選ぶ。</td>
+          <td data-label="Rust">調べた資料の範囲では出てこない。</td>
+          <td data-label="Go">調べた資料の範囲では出てこない。</td>
+          <td data-label="Koka">関数の型で副作用を追跡し、効果の型とハンドラーを持つ。</td>
+        </tr>
+        <tr>
+          <th class="dd-row-label" scope="row">生成入力で失敗を縮める</th>
+          <td data-label="Blood">標準のテストランナーに内蔵。blood test --seed で実行。</td>
+          <td data-label="Rust">比べていない。</td>
+          <td data-label="Go">go test -fuzz のファジングが失敗入力を最小化する。</td>
+          <td data-label="Koka">比べていない。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <figcaption>一次情報で確認した範囲の比較表。空欄を作らず、比較対象外の項目は「比べていない」「調べた資料の範囲では出てこない」と明示した。</figcaption>
+</figure>
+
+<p><span class="dd-tag dd-tag-doc">引用</span>Rust の公式書籍 The Rust Programming Language 10.3 章は、ライフタイム注釈は参照の寿命そのものを変えるのではなく、複数の参照の寿命同士の関係を記述するものだと説明している。Go には標準の <code>go test -fuzz</code> に入力を最小化する機能があり、失敗を縮めること自体は Blood だけの特徴ではない。</p>
+<p><span class="dd-tag dd-tag-doc">引用</span>副作用を型に書く考え方は Koka にもある。Koka book は各関数の副作用を型で追跡すると記している。<span class="dd-tag dd-tag-un">未確認</span>Blood の <code>needs</code>・<code>provide</code> と Koka のハンドラーが同じ仕組みかどうかは調べていない。Rust と Go に効果の型が無いかどうかも今回は調べていないため断言しない。</p>
+
+<h2>注意点と今後の展望</h2>
+<h3>既知の制約と本番利用の注意</h3>
+<p><span class="dd-tag dd-tag-doc">引用</span>README と <code>.github/SECURITY.md</code> は、Blood の現状について次の注意を明記している。</p>
+<ul>
+  <li>early pre-alpha であり、1.0 までは後方互換性なしに仕様が変わる。</li>
+  <li>所有権チェッカーには既知の穴があり、安全でないプログラムの一部をまだ受け入れる。</li>
+  <li><code>std.crypto</code> や <code>pkg/tls</code> などの暗号・TLS 実装は独立した監査を受けていない。本番サーバーでは Caddy・nginx・HAProxy・Cloudflare などで TLS を終端するか、監査済みのネイティブライブラリをリンクするよう書かれている。</li>
+  <li><code>requires</code> と <code>ensures</code> は実行時に確かめる契約であり、証明ではない。</li>
+  <li>信頼できないリポジトリに含まれる <code>.blood/</code> フォルダは使わず、消して作り直させる必要がある。</li>
+  <li>0.x の間、Windows 対応は実験的だ。</li>
+  <li>リポジトリは外部からのプルリクエストを受け付けていない。</li>
+</ul>
+<p><span class="dd-tag dd-tag-obs">実測</span>手元で試した際の細かい注意点も 2 つあった。<code>prop</code> は予約語でありパッケージ名に使えなかった。また <code>str</code> に <code>+</code> 演算子は無く、文字列の連結は <code>"${a}${b}"</code> の文字列補間を使うようエラーが出た。</p>
+
+<h3>未確認の項目と公式ベンチマークの引用</h3>
+<p><span class="dd-tag dd-tag-un">未確認</span>今回試していないのは、ネイティブ UI の <code>pkg/ui</code>、WebAssembly 出力、モデル検査の <code>verify</code>、<code>@derive</code>、Linux と Windows での動作、それに README が記す「Blood 自身の 360 万行で 1 行の変更チェックが約 0.2 秒」という値だ。</p>
+<p><span class="dd-tag dd-tag-doc">引用</span>公式サイトにはベンチマーク結果も載っている。<span class="dd-tag dd-tag-un">未確認</span>以下はいずれも手元では再現していない。公式サイトによると、50 MB のログ正規表現検索で ripgrep 14 より 2.37 倍速く 36.3 ms 対 86.2 ms、15 MB の JSON フィルタで jq より 15 倍速く、6 つの処理を含む WebAssembly モジュールは gzip 後で Rust より 1.36 倍小さい。</p>
+<p><span class="dd-tag dd-tag-doc">引用</span><code>bench/wasm/README.md</code> には 2026 年 12 月 22 日に Blood 0.0.18 と Rust 1.100.1 で測った数値がある。gzip 後のサイズは速度優先で Blood が 70,195 バイト対 Rust が 95,585 バイト、サイズ優先の <code>--opt z</code> と <code>opt-level="z"</code> で 56,040 バイト対 74,777 バイト、さらに <code>wasm-opt -Oz</code> を掛けると 52,093 バイト対 71,464 バイトで、圧縮後は 25〜27% 小さいと書かれている。</p>
+
+<h3>今後の展望について確認できた事実</h3>
+<p><span class="dd-tag dd-tag-obs">実測</span><code>gh release list</code> で確認すると、UTC の 2026 年 12 月 22 日から 27 日までの 6 日間に、v0.0.19 から v0.0.25 まで 7 つのリリースが出た。UTC の日付ごとの内訳は 12 月 22 日が v0.0.19、23 日が v0.0.20 と v0.0.21、24 日が v0.0.22、25 日が v0.0.23、26 日が v0.0.24、27 日が v0.0.25 だ。v0.0.24 は 12 月 26 日 19:17 UTC 公開で、日本時間では 12 月 27 日 04:17 だった。</p>
+<p><span class="dd-tag dd-tag-doc">引用</span>今回試した v0.0.25 は v0.0.24 からの修正リリースだ。リリースノートによると、v0.0.24 で出た所有権検査の誤った拒否 <code>view_escapes</code> やコールドチェックの遅さなど 5 件の不具合を直しており、新しい破壊的変更は無い。更新は <code>blood update</code> で行い、v0.0.23 から上げる場合は <code>blood rewrite --to 0.0.24 --from 0.0.23</code> の移行手順が案内されている。</p>
+
+<h2>出典</h2>
+<ol>
+  <li><a href="https://blood-lang.org/" target="_blank" rel="noopener noreferrer">Blood: a stupidly fast language for building anything 公式サイト</a></li>
+  <li><a href="https://blood-lang.org/llms.txt" target="_blank" rel="noopener noreferrer">Blood llms.txt</a></li>
+  <li><a href="https://github.com/anomalyco/blood" target="_blank" rel="noopener noreferrer">anomalyco/blood GitHub リポジトリ・README</a></li>
+  <li><a href="https://github.com/anomalyco/blood/releases/tag/v0.0.25" target="_blank" rel="noopener noreferrer">Blood v0.0.25 リリースノート</a></li>
+  <li><a href="https://github.com/anomalyco/blood/blob/HEAD/.github/SECURITY.md" target="_blank" rel="noopener noreferrer">Blood SECURITY.md</a></li>
+  <li><a href="https://github.com/anomalyco/blood/blob/HEAD/bench/wasm/README.md" target="_blank" rel="noopener noreferrer">Blood WebAssembly ベンチマーク bench/wasm/README.md</a></li>
+  <li><a href="https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html" target="_blank" rel="noopener noreferrer">The Rust Programming Language 4.1 What Is Ownership?</a></li>
+  <li><a href="https://doc.rust-lang.org/book/ch10-03-lifetime-syntax.html" target="_blank" rel="noopener noreferrer">The Rust Programming Language 10.3 Validating References with Lifetimes</a></li>
+  <li><a href="https://go.dev/doc/security/fuzz/" target="_blank" rel="noopener noreferrer">Go Fuzzing ドキュメント</a></li>
+  <li><a href="https://go.dev/doc/gc-guide" target="_blank" rel="noopener noreferrer">A Guide to the Go Garbage Collector</a></li>
+  <li><a href="https://koka-lang.github.io/koka/doc/book.html" target="_blank" rel="noopener noreferrer">The Koka Programming Language book</a></li>
+</ol>

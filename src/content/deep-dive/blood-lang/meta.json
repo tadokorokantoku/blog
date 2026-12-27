@@ -1,0 +1,62 @@
+{
+  "title": "GCなしで副作用を型に書く新言語 Blood v0.0.25 を試した",
+  "term": "Blood（プログラミング言語）",
+  "summary": [
+    "GCなしで所有権とサービス依存をコンパイル時に検査する新言語Bloodのv0.0.25を実測。",
+    "needsとprovideによる差し替え、プロパティテストの縮小、インクリメンタルなテストの挙動を確認。",
+    "early pre-alphaで既知の穴と未監査の暗号実装があり、本番利用は非推奨とされる。"
+  ],
+  "publishedAt": "2026-12-28",
+  "source": {
+    "category": "hackernews",
+    "date": "2026-12-23",
+    "url": "https://github.com/anomalyco/blood"
+  },
+  "verification": "partial",
+  "sources": [
+    {
+      "title": "Blood: a stupidly fast language for building anything 公式サイト",
+      "url": "https://blood-lang.org/"
+    },
+    {
+      "title": "Blood llms.txt",
+      "url": "https://blood-lang.org/llms.txt"
+    },
+    {
+      "title": "anomalyco/blood GitHub リポジトリ・README",
+      "url": "https://github.com/anomalyco/blood"
+    },
+    {
+      "title": "Blood v0.0.25 リリースノート",
+      "url": "https://github.com/anomalyco/blood/releases/tag/v0.0.25"
+    },
+    {
+      "title": "Blood SECURITY.md",
+      "url": "https://github.com/anomalyco/blood/blob/HEAD/.github/SECURITY.md"
+    },
+    {
+      "title": "Blood WebAssembly ベンチマーク bench/wasm/README.md",
+      "url": "https://github.com/anomalyco/blood/blob/HEAD/bench/wasm/README.md"
+    },
+    {
+      "title": "The Rust Programming Language 4.1 What Is Ownership?",
+      "url": "https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html"
+    },
+    {
+      "title": "The Rust Programming Language 10.3 Validating References with Lifetimes",
+      "url": "https://doc.rust-lang.org/book/ch10-03-lifetime-syntax.html"
+    },
+    {
+      "title": "Go Fuzzing ドキュメント",
+      "url": "https://go.dev/doc/security/fuzz/"
+    },
+    {
+      "title": "A Guide to the Go Garbage Collector",
+      "url": "https://go.dev/doc/gc-guide"
+    },
+    {
+      "title": "The Koka Programming Language book",
+      "url": "https://koka-lang.github.io/koka/doc/book.html"
+    }
+  ]
+}
