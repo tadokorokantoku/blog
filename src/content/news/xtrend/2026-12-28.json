@@ -1,6 +1,6 @@
 {
   "category": "xtrend",
-  "collectedAt": "2026-12-28T07:20",
+  "collectedAt": "2026-12-28T18:15",
   "items": [
     {
       "title": "Google AI Studioへ、好きなコーディングエージェントから無料でデプロイできるように",
@@ -15,6 +15,20 @@
       "source": "X, @taylorotwell",
       "summary": "Taylor Otwell氏が0.7.0のリリースを発表。二要素認証とパーソナルアクセストークンに対応し、ほかにも多数の改善と修正が入った。更新はエージェントにアップグレードスキルを使わせるだけでよいとしている。",
       "publishedAt": "2026-12-27T11:37:46.000Z"
+    },
+    {
+      "title": "Claude Desktopに端末情報を調べる「Umber Finch」モジュールがあるとして話題",
+      "url": "https://x.com/WildVariable01/status/2137028909870858703",
+      "source": "X, @WildVariable01",
+      "summary": "Claude Desktopを解析した投稿で、Windows版のオフラインテストでは153回のシステム照会を実行して136項目のレポートを作るモジュールがあるとされている。これに対しAnthropicのAddy Osmani氏は、アカウントの大量作成やポリシー違反のアクセス転売を見つけるため、一部アカウントで行ったテストだと返信したと引用投稿で伝えられている。Macではフィーチャーフラグでオフだったとの報告もあり、全体像はまだ確認できていない。",
+      "publishedAt": "2026-12-27T03:32:50.000Z"
+    },
+    {
+      "title": "富士通のフルスクラッチLLM「Kozuchi PHOTON 35B A3B」、コーディング性能のテックブログを公開",
+      "url": "https://x.com/yuma_1_or/status/2137387928557076486",
+      "source": "X, @yuma_1_or",
+      "summary": "事後学習のPhase 1でSWE-Bench Pro V2のスコア69.70%を達成し、Qwen3.6-35B-A3Bに迫る性能を示したという。推論スループットはGemma 4 26B A4B比で最大8.3倍としている。",
+      "publishedAt": "2026-12-28T03:19:27.000Z"
     }
   ]
 }
