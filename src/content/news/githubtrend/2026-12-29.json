@@ -1,0 +1,96 @@
+{
+  "category": "githubtrend",
+  "collectedAt": "2026-12-29T08:32",
+  "items": [
+    {
+      "title": "0x0funky/agent-sprite-forge",
+      "url": "https://github.com/0x0funky/agent-sprite-forge",
+      "source": "GitHub, Python",
+      "summary": "依頼の内容から 2D ゲームのキャラクター、動作、マップを生成するエージェント向けの skill 集。承認した1枚の静止画から動作ごとに image-to-video の動画を作り、Python のツールで切り抜き、ループ処理、タイミング調整を行ってスプライトとして書き出す。v1.0 では、ブラウザでプレイできる HD-2D のボス戦、横スクロール、見下ろし型マップのゲームを1つの HTML ファイルとして作れるようになった。Claude Code、Codex、Grok、Antigravity に対応する。",
+      "image": "https://opengraph.githubassets.com/1/0x0funky/agent-sprite-forge",
+      "rank": 1,
+      "stars": 1490
+    },
+    {
+      "title": "Thysrael/Horizon",
+      "url": "https://github.com/Thysrael/Horizon",
+      "source": "GitHub, Python",
+      "summary": "RSS、Hacker News、Reddit、Telegram、X、GitHub などの情報源から記事を集め、AI で選別・重複排除して日次のブリーフィングを英語と中国語で生成するツール。v2.0.0 で、内容の種類ごとに採点基準と出力の構成を定める Processing Profiles が加わった。結果は Markdown で出力し、GitHub Pages への公開やメール、WeChat、Webhook への配信に対応する。",
+      "image": "https://opengraph.githubassets.com/1/Thysrael/Horizon",
+      "rank": 2,
+      "stars": 1851
+    },
+    {
+      "title": "thisnick/agent-wechat",
+      "url": "https://github.com/thisnick/agent-wechat",
+      "source": "GitHub, Rust",
+      "summary": "公式の WeChat アプリを動かさずに WeChat を使うための、オープンソースのクライアント。公式の WeChat for Linux の実装を基に Rust で WeChat と直接通信し、デスクトップアプリ、`wx` CLI、HTTP/WebSocket API、OpenClaw のプラグインから同じバックエンドを使う。DM、グループ、音声メッセージ、モーメンツ、お気に入りなどに対応する。",
+      "image": "https://opengraph.githubassets.com/1/thisnick/agent-wechat",
+      "rank": 3,
+      "stars": 873
+    },
+    {
+      "title": "BitterSecurity/Decepticon",
+      "url": "https://github.com/BitterSecurity/Decepticon",
+      "source": "GitHub, Python",
+      "summary": "レッドチーム向けの自律型ハッキングエージェント。現在インストールできるのは Python の CLI と Docker Compose の構成で、`decepticon onboard` でモデルと API キーを設定して使う。Rust への移植と、エージェントの実行基盤を Quantum Agent へ移行する作業が進められており、デスクトップアプリは早期アクセスの登録を受け付けている。",
+      "image": "https://opengraph.githubassets.com/1/BitterSecurity/Decepticon",
+      "rank": 4,
+      "stars": 1547
+    },
+    {
+      "title": "NVIDIA/warp",
+      "url": "https://github.com/NVIDIA/warp",
+      "source": "GitHub, Python",
+      "summary": "GPU で高速化したシミュレーション、ロボティクス、機械学習のための NVIDIA の Python フレームワーク。通常の Python 関数を JIT コンパイルして CPU や GPU で動くカーネルにする。カーネルは微分可能で、PyTorch、JAX、Paddle と連携させて機械学習のパイプラインに組み込める。`pip install warp-lang` で導入でき、Python 3.11 以降が必要になる。",
+      "image": "https://opengraph.githubassets.com/1/NVIDIA/warp",
+      "rank": 5,
+      "stars": 680
+    },
+    {
+      "title": "lusor-ai/lusor",
+      "url": "https://github.com/lusor-ai/lusor",
+      "source": "GitHub, TypeScript",
+      "summary": "Claude、ChatGPT、Cursor、Codex などのエージェントや、`@lusor/sdk`、`npx lusor-ai` から実機の iPhone と Android のアプリを操作するためのツール。手元の端末を Wi-Fi や USB で操作できるほか、クラウド上の Android 端末も月額40ドルで提供する。コーディングエージェントの実行基盤 Pi 上に構築されている。",
+      "image": "https://opengraph.githubassets.com/1/lusor-ai/lusor",
+      "rank": 6,
+      "stars": 922
+    },
+    {
+      "title": "google/or-tools",
+      "url": "https://github.com/google/or-tools",
+      "source": "GitHub, C++",
+      "summary": "Google が開発する組み合わせ最適化のためのオープンソースのソフトウェア群。制約プログラミングのソルバー CP-SAT、線形計画法のソルバー Glop と PDLP、商用・オープンソースの混合整数計画ソルバーのラッパーのほか、巡回セールスマン問題や配送計画問題、最短経路や最大流などのグラフアルゴリズムを含む。C++ で書かれ、Python、C#、Java から使える。",
+      "image": "https://opengraph.githubassets.com/1/google/or-tools",
+      "rank": 7,
+      "stars": 604
+    },
+    {
+      "title": "yushui2022/Moltskin-Browser",
+      "url": "https://github.com/yushui2022/Moltskin-Browser",
+      "source": "GitHub, Python",
+      "summary": "パッチを当てた Chromium 159 を基にした、ローカルで動く MIT ライセンスのアンチディテクト型のフィンガープリントブラウザー。ウィンドウごとに独立したプロファイル、ハードウェアや OS のフィンガープリント、Cookie、プロキシを持ち、複数アカウントの操作や AI エージェントの実行環境として使う。CLI、MCP サーバー、Playwright などの CDP 連携で Antigravity、Claude Code、Codex から操作できる。",
+      "image": "https://opengraph.githubassets.com/1/yushui2022/Moltskin-Browser",
+      "rank": 8,
+      "stars": 532
+    },
+    {
+      "title": "Panniantong/Agent-Reach",
+      "url": "https://github.com/Panniantong/Agent-Reach",
+      "source": "GitHub, Python",
+      "summary": "AI エージェントに小紅書（RED）、Bilibili、YouTube、Reddit、V2EX、雪球、GitHub などの中身を読ませ、検索させるためのツール。字幕や音声の文字起こし、ログインが必要なページの読み取りに対応し、Claude Code、Codex、Cursor、OpenClaw などにローカルでインストールして使う。無料のオープンソース版は14のチャネルに対応し、60以上のデータソースを扱う有料のクラウド版もある。",
+      "image": "https://opengraph.githubassets.com/1/Panniantong/Agent-Reach",
+      "rank": 9,
+      "stars": 2228
+    },
+    {
+      "title": "opendatalab/MinerU",
+      "url": "https://github.com/opendatalab/MinerU",
+      "source": "GitHub, Python",
+      "summary": "PDF、画像、Office の文書を、AI が扱いやすい Markdown や構造化された JSON に変換するツール。MinerU 4.5 では極端に縦長・横長の文書や折り込みの文書に対応し、スキャンや写真の傾きと歪みを自動で補正する。エージェントから使うための `mineru` skill も配布しており、`npx skills add` で導入できる。",
+      "image": "https://opengraph.githubassets.com/1/opendatalab/MinerU",
+      "rank": 10,
+      "stars": 1076
+    }
+  ]
+}

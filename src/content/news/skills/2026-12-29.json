@@ -1,0 +1,15 @@
+{
+  "category": "skills",
+  "collectedAt": "2026-12-29T08:32",
+  "items": [
+    {
+      "title": "engineering の4つの skill の解説ページに aihero.dev へのリンクを追加",
+      "url": "https://github.com/mattpocock/skills/commit/558baad362af1352fb24c7998d758ba15ed8d581",
+      "source": "GitHub Commits",
+      "tag": "mattpocock-skills",
+      "summary": "mattpocock/skills で、codebase-design、domain-modeling、grill-with-docs、research の4つの skill の解説ページに、aihero.dev の記事へのリンクを加えるコミットが1件あった。変更は docs 以下だけで、skill の追加や削除、SKILL.md の変更は無い。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>0</strong> 件</span><span>不具合修正 <strong>0</strong> 件</span></p>\n\n- `docs/engineering/` にある4つの skill の解説ページで、本文中の語に aihero.dev の記事へのリンクを加えた（#1657）\n- skill の追加・削除や `SKILL.md` の変更は無く、skill の振る舞いは変わらない\n\n## 変更の内容\n\n- `codebase-design.md`: 「deep modules」に、コードベースを AI エージェント向けにする方法を解説した記事へのリンクを加えた\n- `domain-modeling.md`、`grill-with-docs.md`、`research.md`: 「grilling session」に、grill-me skill を紹介した記事へのリンクを加えた\n\n## コミット\n\n- [558baad](https://github.com/mattpocock/skills/commit/558baad362af1352fb24c7998d758ba15ed8d581) docs: add internal aihero.dev links to 4 skill docs (round 2) (#1657)（12/29）",
+      "publishedAt": "2026-12-29"
+    }
+  ]
+}
