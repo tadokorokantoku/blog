@@ -1,0 +1,34 @@
+{
+  "category": "xtrend",
+  "collectedAt": "2026-12-29T07:20",
+  "items": [
+    {
+      "title": "Codex CloudでスマホからiPhoneアプリを作ってその場でプレビューできるように",
+      "url": "https://x.com/OpenAIDevs/status/2137619257206976604",
+      "source": "X, @OpenAIDevs",
+      "summary": "Codex Cloudでアプリの内容を説明すると、チャットのすぐ横で動作中のプレビューを操作しながら改良できる。デスクトップでもモバイルでも使え、Xcodeのセットアップは不要。ChatGPT Plus、Pro、Businessが対象で、iPhoneとiPadアプリに対応するとされている。",
+      "publishedAt": "2026-12-28T18:38:00Z"
+    },
+    {
+      "title": "Vercel製のRust CLI「agent-browser」に差分だけ返す --observe が追加されたと紹介",
+      "url": "https://x.com/natsume_aurlia/status/2137486501810430418",
+      "source": "X, @natsume_aurlia",
+      "summary": "Playwright不要で、Claude CodeやCodexからコマンドでブラウザを動かせるCLI。ボタンや入力欄だけを短い番号付きで渡す。新機能の --observe は操作結果、通信エラー、画面の差分を1回で返し、作者はトークン5〜50倍減、ツール呼び出し3倍減としているとされている（投稿者による紹介で、公式は未確認）。",
+      "publishedAt": "2026-12-28T09:51:00Z"
+    },
+    {
+      "title": "AIが書いたテストこそmutation testingで検証すべきという実践報告",
+      "url": "https://x.com/cu30rry_/status/2137521445408264467",
+      "source": "X, @cu30rry_",
+      "summary": "AIで書いたテストでもmutation testのライブラリで不正なテストをかなり検出できるという。ロジックにはmizchi/mutator、UIやブラウザにはStrykerJSやTanStack Oraclesを挙げ、プロパティベース、モデルベースのテストも併用すすめている。",
+      "publishedAt": "2026-12-28T12:10:00Z"
+    },
+    {
+      "title": "4090でローカルLLMを動かすとコンテキスト64kが限界、実用にならないという悩みに反響",
+      "url": "https://x.com/orekyuu/status/2137485444590018821",
+      "source": "X, @orekyuu",
+      "summary": "4090環境でQwenを動かしたところ、コンテキストが64kまでで、すぐにコンパクションが入って作業内容を忘れてしまうという相談。888いいね、18万表示と反応が大きく、コーディングエージェントをローカルLLMで使う難しさが話題になっている。",
+      "publishedAt": "2026-12-28T09:46:00Z"
+    }
+  ]
+}
