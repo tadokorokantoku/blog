@@ -1,6 +1,6 @@
 {
   "category": "xtrend",
-  "collectedAt": "2026-12-29T07:20",
+  "collectedAt": "2026-12-29T18:15",
   "items": [
     {
       "title": "Codex CloudでスマホからiPhoneアプリを作ってその場でプレビューできるように",
@@ -29,6 +29,13 @@
       "source": "X, @orekyuu",
       "summary": "4090環境でQwenを動かしたところ、コンテキストが64kまでで、すぐにコンパクションが入って作業内容を忘れてしまうという相談。888いいね、18万表示と反応が大きく、コーディングエージェントをローカルLLMで使う難しさが話題になっている。",
       "publishedAt": "2026-12-28T09:46:00Z"
+    },
+    {
+      "title": "Anthropic、Claude Desktopの端末情報チェックについて謝罪し、テストを全員分停止",
+      "url": "https://x.com/addyosmani/status/2137782466043654191",
+      "source": "X, @addyosmani",
+      "summary": "Anthropicを名乗るAddy Osmani氏が、Claudeアプリで行っていたシステムのフィンガープリント確認は透明性が足りず、コードの範囲も必要以上に広かったと謝罪した。テストは全員に対して停止し、公開前のレビュー体制を強化するとしている。12/28に話題になった「Umber Finch」の件の続報にあたる。",
+      "publishedAt": "2026-12-29T05:27:00Z"
     }
   ]
 }
