@@ -1,0 +1,20 @@
+{
+  "category": "xtrend",
+  "collectedAt": "2026-12-30T07:20",
+  "items": [
+    {
+      "title": "GoogleがChromeのUIをRustで書き直す実験を進めているとして話題",
+      "url": "https://x.com/midudev/status/2137987790381920354",
+      "source": "X, @midudev",
+      "summary": "ChromiumのコードレビューにRust駆動のTop Chrome（タブやツールバー）のプロトタイプが上がっているとされている。まだ実験段階で、速度面ではむしろ遅くなることもあるという。報道では、Rustで作るかHTML/CSS/TypeScriptなどのWebベースにするかをGoogleが検討中とされている。",
+      "publishedAt": "2026-12-29T19:03:00Z"
+    },
+    {
+      "title": "Antigravityに4つの新機能、リモートの会話のフォークやプラグイン同期など",
+      "url": "https://x.com/antigravity/status/2138005673271075090",
+      "source": "X, @antigravity",
+      "summary": "リモートエージェント向けの強化されたファイルビューアがAntigravityアプリで使えるようになり、ウェブ版ではリモート会話のフォークとインタラクティブなMCPアプリに対応した。デスクトップ版とウェブ版のあいだでプラグインも同期できる。個人向けGoogleアカウントでは利用可能で、ファイルビューアはWorkspaceとEnterpriseにも提供される。",
+      "publishedAt": "2026-12-29T20:14:00Z"
+    }
+  ]
+}
