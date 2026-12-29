@@ -1,0 +1,96 @@
+{
+  "category": "githubtrend",
+  "collectedAt": "2026-12-30T08:32",
+  "items": [
+    {
+      "title": "0x0funky/agent-sprite-forge",
+      "url": "https://github.com/0x0funky/agent-sprite-forge",
+      "source": "GitHub, Python",
+      "summary": "依頼の内容から 2D ゲームのキャラクター、動作、マップを生成するエージェント向けの skill 集。承認した1枚の静止画から動作ごとに image-to-video の動画を作り、Python のツールで切り抜き、ループ処理、タイミング調整を行ってスプライトとして書き出す。v1.0 では、ブラウザでプレイできる HD-2D のボス戦、横スクロール、見下ろし型マップのゲームを1つの HTML ファイルとして作れるようになった。Claude Code、Codex、Grok、Antigravity に対応する。",
+      "image": "https://opengraph.githubassets.com/1/0x0funky/agent-sprite-forge",
+      "rank": 1,
+      "stars": 2028
+    },
+    {
+      "title": "BitterSecurity/Decepticon",
+      "url": "https://github.com/BitterSecurity/Decepticon",
+      "source": "GitHub, Python",
+      "summary": "レッドチーム向けの自律型ハッキングエージェント。現在インストールできるのは Python の CLI と Docker Compose の構成で、`decepticon onboard` でモデルと API キーを設定して使う。Rust への移植と、エージェントの実行基盤を Quantum Agent へ移行する作業が進められており、デスクトップアプリは早期アクセスの登録を受け付けている。",
+      "image": "https://opengraph.githubassets.com/1/BitterSecurity/Decepticon",
+      "rank": 2,
+      "stars": 2514
+    },
+    {
+      "title": "Thysrael/Horizon",
+      "url": "https://github.com/Thysrael/Horizon",
+      "source": "GitHub, Python",
+      "summary": "RSS、Hacker News、Reddit、Telegram、X、GitHub などの情報源から記事を集め、AI で選別・重複排除して日次のブリーフィングを英語と中国語で生成するツール。v2.0.0 で、内容の種類ごとに採点基準と出力の構成を定める Processing Profiles が加わった。結果は Markdown で出力し、GitHub Pages への公開やメール、WeChat、Webhook への配信に対応する。",
+      "image": "https://opengraph.githubassets.com/1/Thysrael/Horizon",
+      "rank": 3,
+      "stars": 1223
+    },
+    {
+      "title": "thisnick/agent-wechat",
+      "url": "https://github.com/thisnick/agent-wechat",
+      "source": "GitHub, Rust",
+      "summary": "公式の WeChat アプリを動かさずに WeChat を使うための、オープンソースのクライアント。公式の WeChat for Linux の実装を基に Rust で WeChat と直接通信し、デスクトップアプリ、`wx` CLI、HTTP/WebSocket API、OpenClaw のプラグインから同じバックエンドを使う。DM、グループ、音声メッセージ、モーメンツ、お気に入りなどに対応する。",
+      "image": "https://opengraph.githubassets.com/1/thisnick/agent-wechat",
+      "rank": 4,
+      "stars": 1875
+    },
+    {
+      "title": "shinyobjectz/raea",
+      "url": "https://github.com/shinyobjectz/raea",
+      "source": "GitHub, TypeScript",
+      "summary": "AI に指示して動画、モーショングラフィックス、3D、ゲームを作り、自分の GPU でレンダリングするエンジンとデスクトップアプリ。AI が React と TypeScript で書いたコードを Rust と Bevy の環境で描画し、Claude、ChatGPT、Kimi、ローカルのモデルに対応する。手で編集できるタイムライン、歩き回れる 3D シーン、レビュー用のタブを備え、macOS、Linux、Windows で動く。",
+      "image": "https://opengraph.githubassets.com/1/shinyobjectz/raea",
+      "rank": 5,
+      "stars": 222
+    },
+    {
+      "title": "infiniflow/ragflow",
+      "url": "https://github.com/infiniflow/ragflow",
+      "source": "GitHub, Go",
+      "summary": "検索拡張生成（RAG）とエージェントの機能を組み合わせ、LLM に渡すコンテキストの層を作るオープンソースのエンジン。複雑な形式の文書から知識を抽出し、テンプレートによるチャンク分割や引用付きの回答に対応する。2026年11月に 1.0.0 が公開され、文書から Wiki やグラフ、Skills などを生成する Knowledge Compilation や、Low から Ultra までの思考モードを持つ Agentic RAG を備える。",
+      "image": "https://opengraph.githubassets.com/1/infiniflow/ragflow",
+      "rank": 6,
+      "stars": 273
+    },
+    {
+      "title": "Panniantong/Agent-Reach",
+      "url": "https://github.com/Panniantong/Agent-Reach",
+      "source": "GitHub, Python",
+      "summary": "AI エージェントに小紅書（RED）、Bilibili、YouTube、Reddit、V2EX、雪球、GitHub などの中身を読ませ、検索させるためのツール。字幕や音声の文字起こし、ログインが必要なページの読み取りに対応し、Claude Code、Codex、Cursor、OpenClaw などにローカルでインストールして使う。無料のオープンソース版は14のチャネルに対応し、60以上のデータソースを扱う有料のクラウド版もある。",
+      "image": "https://opengraph.githubassets.com/1/Panniantong/Agent-Reach",
+      "rank": 7,
+      "stars": 1682
+    },
+    {
+      "title": "mattpocock/skills",
+      "url": "https://github.com/mattpocock/skills",
+      "source": "GitHub, Shell",
+      "summary": "Matt Pocock が日常の開発で使っているエージェント用スキル集（MIT ライセンス）。プロセス全体を管理する手法とは異なり、小さく改変しやすく組み合わせて使えるスキルとして作られており、モデルを問わず利用できる。Claude Code や Codex ではプラグインとして、skills.sh 経由では編集可能なファイルとしてプロジェクトに導入できる。",
+      "image": "https://opengraph.githubassets.com/1/mattpocock/skills",
+      "rank": 8,
+      "stars": 1073
+    },
+    {
+      "title": "pbakaus/impeccable",
+      "url": "https://github.com/pbakaus/impeccable",
+      "source": "GitHub, Rust",
+      "summary": "コーディングエージェントが作る UI の品質を上げるための skill 集。`npx impeccable install` で導入し、`bolder`、`polish`、`critique`、`audit` など24のコマンドで、デザインの調整、UX のレビュー、アクセシビリティや性能の確認を行う。AI が作りがちなデザインの癖を LLM を使わずに検出する63のルールを持ち、Claude Code、Codex CLI、GitHub Copilot、Google Antigravity など多くのツールに対応する。",
+      "image": "https://opengraph.githubassets.com/1/pbakaus/impeccable",
+      "rank": 9,
+      "stars": 528
+    },
+    {
+      "title": "HeyPuter/everything",
+      "url": "https://github.com/HeyPuter/everything",
+      "source": "GitHub, JavaScript",
+      "summary": "Office、Slack、Photoshop、AutoCAD などの商用ソフトウェアに代わる、無料のオープンソースのアプリをゼロから作り直すプロジェクトのモノレポ。表計算、文書、プレゼンテーション、ビデオ会議、チャット、メール、写真や動画の編集、CAD、回路設計などのアプリを含む。各アプリは Node.js 22.12 以降で `npm run dev` を実行して動かせる。",
+      "image": "https://opengraph.githubassets.com/1/HeyPuter/everything",
+      "rank": 10,
+      "stars": 865
+    }
+  ]
+}
