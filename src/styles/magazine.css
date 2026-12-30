@@ -1,4 +1,4 @@
-/* 深掘りの雑誌「HORU」の器。表紙と目次（/news/deep-dive/）、記事ページの枠、奥付。
+/* 深掘りの雑誌「DEEG」の器。本棚（/news/deep-dive/、magazine-shelf.css）、号の表紙・目次・奥付（magazine-cover.css）、記事ページの枠。
    特集の中の組み方は magazine-feature.css。色は light-dark() の1組ずつで、ヘッダーのテーマボタンに付いていく */
 
 .is-magazine {
@@ -93,6 +93,10 @@
   font-size: 1.25rem;
   font-weight: 800;
   letter-spacing: 0.18em;
+}
+
+.mg-bar-shelf {
+  color: var(--mg-soft);
 }
 
 .mg-bar-name small {

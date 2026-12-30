@@ -57,7 +57,7 @@ cd <使い捨ての空フォルダ>   # agy がファイルを触ってもリポ
 
 - タイトル、3行まとめ、検証の度合いなどのメタ情報（meta.json から）
 - 読み上げの「聴く」帯（narration.json があるとき。再生中は画面の上に貼り付き、読んでいる文を字幕の帯に出す。読んでいる段落の左の余白に朱の点を打つ）
-- 深掘りは雑誌「HORU」として組み直している途中（試作。README の「深掘り」）。特集として組む記事（meta.json の `feature`）の書き方はまだ決めていない。Lyren（src/content/deep-dive/lyren/）が最初の例
+- 深掘りは雑誌「DEEG」として組み直している途中（試作。README の「深掘り」）。記事は号（`src/content/deep-dive-issues/<id>.json`）に綴じて本棚（/news/deep-dive/）に並ぶ。記事ページの最後の「この記事が載っている号」はページが出す。特集として組む記事（meta.json の `"feature": true`）の書き方はまだ決めていない。Lyren（src/content/deep-dive/lyren/）が最初の例
 - インライン `<code>` の赤い文字色（global.css の `--code-fg`）。記事の CSS でインライン code の `color` を指定しない
 
 ## 形式と長さ
@@ -80,6 +80,7 @@ cd <使い捨ての空フォルダ>   # agy がファイルを触ってもリポ
 5. **事実確認（別サブエージェント）**: templates/factcheck-agent.md をそのまま渡す。references/checklist.md の項目を見させる
 6. **直し（agy）**: 指摘を templates/prompt-fix.md に書いて、いまの HTML と調査メモをつないで渡す。メモ自体が間違っていたら、先にメモを一次情報で直してから渡す。5〜6 を指摘が無くなるまで繰り返す
 7. **置く（Claude）**: 末尾の `<!-- meta: {...} -->` を外して article.html に、title と summary を meta.json に。`<pre>` の中身が調査メモと一字も違わないか機械で比べる
+   - **号に綴じる**: `publishedAt` の月の号 `src/content/deep-dive-issues/<YYYY-MM>.json` の `articles` に slug を足す（目次の順。新しい記事は表紙の記事のすぐ後ろ）。その月の号がまだ無ければ、下の「号のファイル」の形で作る。表紙（`cover`）を差し替えるのは、頼まれたときか特集を組んだときだけ。テーマの合うカテゴリの号があれば、そちらの `articles` にも足してよい。どの号にも入っていない記事はビルドが止まる
 8. **見る**: dev サーバー（`./node_modules/.bin/astro dev --port 4410 --host 127.0.0.1`）で記事ページを開き、templates/shots.cjs（`PLAYWRIGHT=<playwright のパス> node shots.cjs <slug> <出力フォルダ>`）で PC/スマホ × テーマボタンで切り替えたライト/ダーク、reduced-motion を撮る。動く図は2コマ。外部リクエスト0・script 0・横スクロール0・figure と figcaption の数を確かめる
 9. **build と check**: `./node_modules/.bin/astro check` と `./node_modules/.bin/astro build`。通ったらコミット（main には push しない）
 10. **読み上げを作る（Claude）**: build と check が通ったら、README の「読み上げ（試作）」の手順で `pnpm deep-dive-audio <slug> --dry` を見て、読み間違えそうな語を `scripts/deep-dive-audio/readings/<slug>.json` に足し、`pnpm deep-dive-audio <slug>` で音声と `narration.json` を作る。読むのは本文の最初の h2（「これはどういうものか」）からで、タイトル・3行まとめは読まない。文の中のかっこ書き（（）と ()、中身ごと）と印（実測・引用・未確認）、図・コード・ログ・表・出典も読まない（--dry の1行目がその見出しになっていることを見る）。R2 に上げてから `narration.json` をコミットする（上げられないときは narration.json をコミットせず、報告に書く）。記事ページで再生してハイライトが進むことを確かめる。本文を agy に直させたら作り直す
@@ -104,6 +105,28 @@ cd <使い捨ての空フォルダ>   # agy がファイルを触ってもリポ
 - `sources` は article.html の出典と同じもの
 - `source` は依頼に一番関係する /news の項目（`src/content/news/<category>/<日付>.json` から探す）の category・日付・url。依頼は語ではなく文なので、項目は自分で探す。見つからなければ依頼の `tab` がカテゴリならそのカテゴリと依頼の日付、`url` は依頼の `page`
 - `source.url` が /news の項目の `url` と一致すると、その項目の下に記事へのリンクが出る
+
+## 号のファイル
+
+```json
+{
+  "kind": "month",
+  "title": "2027年1月号",
+  "cover": {
+    "article": "表紙を飾る記事の slug（articles にも入れる）",
+    "kicker": "特集　短い肩書き",
+    "headline": "表紙の大見出し。<br> で改行できる",
+    "deck": "見出しの下の2〜3文",
+    "image": { "src": "/deep-dive/<slug>/<画像>.webp", "alt": "絵の説明", "credit": "出どころとライセンス" },
+    "thumb": { "src": "/deep-dive/<slug>/<画像>.webp", "alt": "目次に出す別の一枚の説明" }
+  },
+  "articles": ["slug", "slug"]
+}
+```
+
+- ファイル名が号の id で、URL は /news/deep-dive/<id>/。記事の slug とぶつけない（ぶつかるとビルドが止まる）
+- 月の号は id を `2027-01` の形、`kind` は `month`。カテゴリの号は id を英小文字とハイフン（例 `languages`）、`kind` は `category` で `"category": "言語"` を足す
+- 表紙の絵が無い月は、その月でいちばん絵になる記事の図をスクショして `public/deep-dive/<slug>/` に置く。置けないときは報告に書いて、オーナーに決めてもらう
 
 ## ファイル
 

@@ -1,4 +1,4 @@
-/* 雑誌の表紙・目次・奥付（/news/deep-dive/）。色と書体は magazine.css */
+/* 雑誌の1冊の表紙・目次・奥付（/news/deep-dive/<号の id>/）。色と書体は magazine.css */
 
 /* ---------- 表紙 ---------- */
 
@@ -191,6 +191,15 @@
   font-weight: 900;
   line-height: 1;
   letter-spacing: 0.04em;
+}
+
+.mg-contents-head h2 small {
+  display: block;
+  margin-top: 0.25rem;
+  font-family: var(--mg-sans);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
 }
 
 .mg-contents-head p {

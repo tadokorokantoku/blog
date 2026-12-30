@@ -1,121 +1,107 @@
 ---
 import '../../../styles/magazine.css';
-import '../../../styles/magazine-cover.css';
+import '../../../styles/magazine-shelf.css';
 import DeepDiveRequest from '../../../components/DeepDiveRequest.astro';
 import MagazineBar from '../../../components/MagazineBar.astro';
 import MagazineFonts from '../../../components/MagazineFonts.astro';
 import Base from '../../../layouts/Base.astro';
-import { deepDiveHref, getDeepDives, VERIFICATION_LABELS } from '../../../lib/deep-dive';
-import { formatDate } from '../../../lib/posts';
+import { getIssues, issueHref, issueNumber, type Issue } from '../../../lib/deep-dive-issues';
 
-// 雑誌「HORU」の表紙・目次・奥付。表紙は特集（meta.json に feature がある記事）のいちばん新しいもの
-const entries = await getDeepDives();
-const feature = entries.find((entry) => entry.data.feature);
-const others = entries.filter((entry) => entry !== feature);
-const issueDate = feature?.data.publishedAt ?? entries[0]?.data.publishedAt ?? new Date();
-const issueLabel = `${issueDate.getFullYear()}年${issueDate.getMonth() + 1}月${issueDate.getDate()}日号`;
-const no = (i: number) => String(i + 1).padStart(2, '0');
+// 雑誌「DEEG」の本棚。号を表紙の縮みで並べ、押すとその号（/news/deep-dive/<id>/）の表紙が開く。
+// 月の号とカテゴリの号は段を分け、表紙の飾りも変える（月は号数の帯、カテゴリは分野の名前の縦帯）
+const issues = await getIssues();
+const shelves: { kind: 'month' | 'category'; title: string; latin: string; note: string; empty: string; issues: Issue[] }[] = [
+  {
+    kind: 'month',
+    title: '月の号',
+    latin: 'Monthly',
+    note: 'その月に書いた深掘りを、ぜんぶ一冊に綴じる',
+    empty: '月の号はまだ無い。',
+    issues: issues.filter((issue) => issue.entry.data.kind === 'month'),
+  },
+  {
+    kind: 'category',
+    title: 'カテゴリの号',
+    latin: 'Special',
+    note: '分野ごとに、月をまたいで選んだ記事を綴じる',
+    empty: 'カテゴリの号はまだ無い。分野ごとに綴じた号ができると、ここに並ぶ。',
+    issues: issues.filter((issue) => issue.entry.data.kind === 'category'),
+  },
+];
 ---
 
-<Base magazine title="news / 深掘り" description="ニュースで気になった語を、調べて、動かして、眺める雑誌「HORU」">
+<Base magazine title="news / 深掘り" description="ニュースで気になった語を、掘って、動かして、眺める雑誌「DEEG」の本棚">
   <MagazineFonts slot="head" />
   <DeepDiveRequest slot="header-actions" active="deep-dive" />
   <MagazineBar slot="masthead" />
 
+  <header class="mg-shelf-head">
+    <p class="mg-shelf-eyebrow">inok.dev の深掘りの雑誌</p>
+    <h1 class="mg-shelf-name">DEEG</h1>
+    <p class="mg-shelf-tagline">掘って、動かして、眺める。</p>
+    <p class="mg-shelf-lead">
+      /news で気になった語を、一次情報を読み、手元で動かして確かめ、雑誌に組んでいる。読みたい号の表紙を開いてほしい。
+    </p>
+  </header>
+
   {
-    feature?.data.feature && (
-      <>
-        <section class="mg-cover" aria-label="表紙">
-          <img class="mg-cover-img" src={feature.data.feature.image.src} alt={feature.data.feature.image.alt} />
-          <div class="mg-cover-inner">
-            <h1 class="mg-cover-name">HORU</h1>
-            <p class="mg-cover-issue">
-              <span>掘って、動かして、眺める。</span>
-              <span>{issueLabel}</span>
-            </p>
-            <div class="mg-cover-main">
-              <p class="mg-cover-kicker">{feature.data.feature.kicker}</p>
-              <p class="mg-cover-headline">
-                <a href={deepDiveHref(feature)} set:html={feature.data.feature.headline} />
-              </p>
-              <p class="mg-cover-deck">{feature.data.feature.deck}</p>
-            </div>
-            <ul class="mg-cover-lines" aria-label="この号のほかの記事">
-              {others.slice(0, 6).map((entry) => (
-                <li>
-                  <b>{entry.data.term}</b> ― {entry.data.title}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-        <p class="mg-cover-credit">表紙の画像: {feature.data.feature.image.credit}</p>
-      </>
-    )
-  }
-
-  <section class="mg-contents" id="contents" aria-labelledby="mg-contents-title">
-    <header class="mg-contents-head">
-      <h2 id="mg-contents-title">Contents</h2>
-      <p>タブの右の「調査依頼」から頼まれたことを、調べて試して書いた記事</p>
-    </header>
-    {
-      feature?.data.feature && (
-        <a class="mg-contents-feature" href={deepDiveHref(feature)}>
-          <img src={feature.data.feature.thumb.src} alt={feature.data.feature.thumb.alt} loading="lazy" />
-          <div>
-            <span class="mg-contents-section">特集</span>
-            <span class="mg-contents-no">{no(0)}</span>
-            <h3>{feature.data.title}</h3>
-            <p>{feature.data.summary[0]}</p>
-          </div>
-        </a>
-      )
-    }
-    {entries.length === 0 && <p>まだ何も載っていない。</p>}
-    <ol class="mg-contents-list">
-      {
-        others.map((entry, i) => (
-          <li>
-            <a href={deepDiveHref(entry)}>
-              <span class="mg-contents-tile" aria-hidden="true">
-                <span class="mg-contents-no">{no(i + (feature ? 1 : 0))}</span>
-                <span class="mg-contents-initial">{entry.data.term.slice(0, 1)}</span>
-              </span>
-              <span>
-                <span class="mg-contents-section">
-                  {VERIFICATION_LABELS[entry.data.verification]}・{formatDate(entry.data.publishedAt)}
+    shelves.map((shelf) => (
+      <section class={`mg-shelf is-${shelf.kind}`} aria-labelledby={`mg-shelf-${shelf.kind}`}>
+        <header class="mg-shelf-label">
+          <h2 id={`mg-shelf-${shelf.kind}`}>
+            <span lang="en">{shelf.latin}</span>
+            {shelf.title}
+          </h2>
+          <p>{shelf.note}</p>
+        </header>
+        <ul class="mg-shelf-row">
+          {shelf.issues.map((issue, i) => (
+            <li class:list={['mg-book', { 'is-latest': shelf.kind === 'month' && i === 0 }]}>
+              <a href={issueHref(issue)} aria-label={`${issue.title}の表紙を開く`}>
+                <span class="mg-book-cover">
+                  <img src={issue.cover.image.src} alt="" loading="lazy" />
+                  <span class="mg-book-name">DEEG</span>
+                  <span class="mg-book-no">{shelf.kind === 'month' ? issueNumber(issue) : 'SPECIAL ISSUE'}</span>
+                  {shelf.kind === 'category' && <span class="mg-book-band">{issueNumber(issue)}</span>}
+                  <span class="mg-book-main">
+                    <span class="mg-book-kicker">{issue.cover.kicker}</span>
+                    <span class="mg-book-headline" set:html={issue.cover.headline} />
+                  </span>
                 </span>
-                <span class="mg-contents-term">{entry.data.term}</span>
-                <span class="mg-contents-title">{entry.data.title}</span>
-              </span>
-            </a>
-          </li>
-        ))
-      }
-    </ol>
-  </section>
-
-  <footer class="mg-colophon" aria-labelledby="mg-colophon-title">
-    <div class="mg-colophon-box">
-      <h2 id="mg-colophon-title">奥付</h2>
-      <dl>
-        <dt>誌名</dt>
-        <dd>HORU（ほる）― inok.dev の深掘り</dd>
-        <dt>発行</dt>
-        <dd>inok.dev</dd>
-        <dt>この号</dt>
-        <dd>{issueLabel}・{entries.length} 本</dd>
-        <dt>読み上げ</dt>
-        <dd>AivisSpeech Engine（声: morioki）</dd>
-      </dl>
-      <div>
-        <p>
-          /news で気になった語を、一次情報を読み、手元で動かして確かめ、記事にしている。調査と検証は Claude、本文はふだん Gemini
-          が書き、書いていない別の Claude が事実を確かめる。特集の書き手と写真・図の出どころは、各特集の最後のクレジットにある。
-        </p>
-        <p>写真と画面は実物、イラストと図解は誌面のために描いたもの。区別はキャプションに書く。</p>
-      </div>
-    </div>
-  </footer>
+                <span class="mg-book-caption">
+                  <span class="mg-book-kind">{shelf.title}</span>
+                  <b>{issue.title}</b>
+                  <span class="mg-book-count">{issue.articles.length} 本</span>
+                </span>
+              </a>
+              {shelf.kind === 'month' && i === 0 ? (
+                <div class="mg-book-detail">
+                  <p class="mg-book-latest">最新号</p>
+                  <p class="mg-book-deck">{issue.cover.deck}</p>
+                  <ol class="mg-book-list" aria-label={`${issue.title}に載っている記事`}>
+                    {issue.articles.map((entry) => (
+                      <li>{entry.data.term}</li>
+                    ))}
+                  </ol>
+                  <a class="mg-book-open" href={issueHref(issue)}>
+                    表紙を開く →
+                  </a>
+                </div>
+              ) : (
+                <p class="mg-book-terms">
+                  {issue.others.slice(0, 4).map((entry) => entry.data.term).join('・')}
+                  {issue.others.length > 4 && ' ほか'}
+                </p>
+              )}
+            </li>
+          ))}
+          {shelf.issues.length === 0 && (
+            <li class="mg-book is-empty">
+              <p>{shelf.empty}</p>
+            </li>
+          )}
+        </ul>
+      </section>
+    ))
+  }
 </Base>

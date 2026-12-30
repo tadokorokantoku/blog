@@ -59,18 +59,5 @@
       "url": "https://lean-lang.org/"
     }
   ],
-  "feature": {
-    "kicker": "特集　生まれて9日目の言語",
-    "headline": "走りだす前に、<br>止めてくれる。",
-    "deck": "配列の外の読み出し、書き忘れた副作用、渡した値の使い回し。新しい言語 Lyren は、間違いをプログラムが走る前に止めるという。手元の Mac で本当に止まるかを確かめた。",
-    "image": {
-      "src": "/deep-dive/lyren/sky.webp",
-      "alt": "濃紺の夜空を、青と象牙色の細い糸を張った布のような曲面が横切っている",
-      "credit": "Lyren 公式サイトの夜空（Lyren リポジトリ site/public/assets/sky.webp、Apache License 2.0）"
-    },
-    "thumb": {
-      "src": "/deep-dive/lyren/pg-reject.webp",
-      "alt": "Lyren の Playground で、弱めたガードに N30 の診断が出た画面"
-    }
-  }
+  "feature": true
 }

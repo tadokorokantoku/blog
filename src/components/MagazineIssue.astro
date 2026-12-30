@@ -1,0 +1,115 @@
+---
+import '../styles/magazine.css';
+import '../styles/magazine-cover.css';
+import DeepDiveRequest from './DeepDiveRequest.astro';
+import MagazineBar from './MagazineBar.astro';
+import MagazineFonts from './MagazineFonts.astro';
+import Base from '../layouts/Base.astro';
+import { deepDiveHref, VERIFICATION_LABELS } from '../lib/deep-dive';
+import { issueHref, issueNumber, type Issue } from '../lib/deep-dive-issues';
+import { formatDate } from '../lib/posts';
+
+// 雑誌「DEEG」の1冊（/news/deep-dive/<id>/）。表紙・目次・奥付。表紙の絵と見出しは号の cover、目次は号の articles の順
+interface Props {
+  issue: Issue;
+}
+const { issue } = Astro.props;
+const { cover, others, articles } = issue;
+const feature = cover.entry;
+const kindLabel = issue.entry.data.kind === 'month' ? '月の号' : 'カテゴリの号';
+const no = (i: number) => String(i + 1).padStart(2, '0');
+---
+
+<Base magazine title={`news / 深掘り / DEEG ${issue.title}`} description={`ニュースで気になった語を、掘って、動かして、眺める雑誌「DEEG」の${issue.title}`}>
+  <MagazineFonts slot="head" />
+  <DeepDiveRequest slot="header-actions" active="deep-dive" />
+  <MagazineBar slot="masthead" contents={{ href: issueHref(issue, 'contents'), label: '目次' }} />
+
+  <section class="mg-cover" aria-label="表紙">
+    <img class="mg-cover-img" src={cover.image.src} alt={cover.image.alt} />
+    <div class="mg-cover-inner">
+      <h1 class="mg-cover-name">DEEG</h1>
+      <p class="mg-cover-issue">
+        <span>掘って、動かして、眺める。</span>
+        <span>{kindLabel}　{issueNumber(issue)}　{issue.title}</span>
+      </p>
+      <div class="mg-cover-main">
+        <p class="mg-cover-kicker">{cover.kicker}</p>
+        <p class="mg-cover-headline">
+          <a href={deepDiveHref(feature)} set:html={cover.headline} />
+        </p>
+        <p class="mg-cover-deck">{cover.deck}</p>
+      </div>
+      <ul class="mg-cover-lines" aria-label="この号のほかの記事">
+        {
+          others.slice(0, 6).map((entry) => (
+            <li>
+              <b>{entry.data.term}</b> ― {entry.data.title}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+  <p class="mg-cover-credit">表紙の画像: {cover.image.credit}</p>
+
+  <section class="mg-contents" id="contents" aria-labelledby="mg-contents-title">
+    <header class="mg-contents-head">
+      <h2 id="mg-contents-title">Contents<small>{issue.title}</small></h2>
+      <p>タブの右の「調査依頼」から頼まれたことを、調べて試して書いた記事</p>
+    </header>
+    <a class="mg-contents-feature" href={deepDiveHref(feature)}>
+      <img src={cover.thumb.src} alt={cover.thumb.alt} loading="lazy" />
+      <div>
+        <span class="mg-contents-section">特集</span>
+        <span class="mg-contents-no">{no(0)}</span>
+        <h3>{feature.data.title}</h3>
+        <p>{feature.data.summary[0]}</p>
+      </div>
+    </a>
+    <ol class="mg-contents-list">
+      {
+        others.map((entry, i) => (
+          <li>
+            <a href={deepDiveHref(entry)}>
+              <span class="mg-contents-tile" aria-hidden="true">
+                <span class="mg-contents-no">{no(i + 1)}</span>
+                <span class="mg-contents-initial">{entry.data.term.slice(0, 1)}</span>
+              </span>
+              <span>
+                <span class="mg-contents-section">
+                  {VERIFICATION_LABELS[entry.data.verification]}・{formatDate(entry.data.publishedAt)}
+                </span>
+                <span class="mg-contents-term">{entry.data.term}</span>
+                <span class="mg-contents-title">{entry.data.title}</span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <footer class="mg-colophon" aria-labelledby="mg-colophon-title">
+    <div class="mg-colophon-box">
+      <h2 id="mg-colophon-title">奥付</h2>
+      <dl>
+        <dt>誌名</dt>
+        <dd>DEEG（ディーグ）― inok.dev の深掘りの雑誌。dig と deep から</dd>
+        <dt>発行</dt>
+        <dd>inok.dev</dd>
+        <dt>この号</dt>
+        <dd>{issue.title}（{kindLabel}）・{articles.length} 本</dd>
+        <dt>読み上げ</dt>
+        <dd>AivisSpeech Engine（声: morioki）</dd>
+      </dl>
+      <div>
+        <p>
+          /news で気になった語を、一次情報を読み、手元で動かして確かめ、記事にしている。調査と検証は Claude、本文はふだん Gemini
+          が書き、書いていない別の Claude が事実を確かめる。特集の書き手と写真・図の出どころは、各特集の最後のクレジットにある。
+        </p>
+        <p>写真と画面は実物、イラストと図解は誌面のために描いたもの。区別はキャプションに書く。</p>
+      </div>
+    </div>
+  </footer>
+</Base>

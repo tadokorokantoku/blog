@@ -1,10 +1,14 @@
 ---
-// 深掘りの雑誌「HORU」の誌名の帯。Base の masthead slot に入れる。/news へ戻るリンクと目次へのリンクを持つ
-// （「調査依頼」は Base の header-actions に DeepDiveRequest を入れる）。誌面の書体もここで読み込む
+// 深掘りの雑誌「DEEG」の誌名の帯。Base の masthead slot に入れる。/news へ戻るリンク、誌名（棚 /news/deep-dive/ へ）、
+// 号の中では目次へのリンク（contents）を持つ。「調査依頼」は Base の header-actions に DeepDiveRequest を入れる
+interface Props {
+  contents?: { href: string; label: string };
+}
+const { contents } = Astro.props;
 ---
 
 <nav class="mg-bar" aria-label="雑誌の案内">
   <a href="/news/">← news に戻る</a>
-  <a class="mg-bar-name" href="/news/deep-dive/">HORU<small>深掘りの雑誌</small></a>
-  <a href="/news/deep-dive/#contents">目次</a>
+  <a class="mg-bar-name" href="/news/deep-dive/">DEEG<small>深掘りの雑誌</small></a>
+  {contents ? <a href={contents.href}>{contents.label}</a> : <span class="mg-bar-shelf">本棚</span>}
 </nav>

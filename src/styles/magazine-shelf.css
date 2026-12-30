@@ -1,0 +1,441 @@
+/* 雑誌「DEEG」の本棚（/news/deep-dive/）。号を表紙の縮みで棚に立てる。色と書体は magazine.css */
+
+.mg-shelf-head {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0 auto;
+  padding: 2rem 0 2.5rem;
+  width: min(100% - 2 * var(--mg-gutter), var(--mg-wide) - 2 * var(--mg-gutter));
+  border-bottom: 1px solid var(--mg-ink);
+}
+
+.mg-shelf-eyebrow {
+  margin: 0;
+  font-family: var(--mg-sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  color: var(--mg-soft);
+}
+
+.mg-shelf-name {
+  margin: 0;
+  font-family: var(--mg-latin);
+  font-size: clamp(5rem, 30vw, 17rem);
+  font-weight: 900;
+  line-height: 0.8;
+  letter-spacing: -0.03em;
+}
+
+.mg-shelf-tagline {
+  margin: 0.75rem 0 0;
+  font-size: clamp(1.25rem, 5vw, 2rem);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.mg-shelf-lead {
+  margin: 0;
+  max-width: 34rem;
+  font-family: var(--mg-sans);
+  font-size: 0.875rem;
+  line-height: 1.9;
+  color: var(--mg-soft);
+}
+
+@media (min-width: 52rem) {
+  .mg-shelf-head {
+    grid-template-columns: 1fr minmax(16rem, 22rem);
+    align-items: end;
+    column-gap: 2rem;
+  }
+
+  .mg-shelf-eyebrow,
+  .mg-shelf-name {
+    grid-column: 1 / -1;
+  }
+
+  .mg-shelf-lead {
+    justify-self: end;
+  }
+}
+
+/* ---------- 棚の段 ---------- */
+
+.mg-shelf {
+  margin: 0 auto;
+  padding: 2.5rem var(--mg-gutter) 0;
+  max-width: var(--mg-wide);
+}
+
+.mg-shelf-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.mg-shelf-label h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin: 0;
+  font-size: 1.125rem;
+  letter-spacing: 0.1em;
+}
+
+.mg-shelf-label h2 span {
+  font-family: var(--mg-latin);
+  font-size: clamp(2rem, 8vw, 3rem);
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.mg-shelf.is-category .mg-shelf-label h2 span {
+  color: var(--mg-red);
+}
+
+.mg-shelf-label p {
+  margin: 0;
+  font-family: var(--mg-sans);
+  font-size: 0.8125rem;
+  color: var(--mg-soft);
+}
+
+/* 表紙は棚板の上に立てる。棚板は段の下の太い線と影 */
+.mg-shelf-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr));
+  gap: 2rem 1.25rem;
+  margin: 0;
+  padding: 0 0 1.5rem;
+  list-style: none;
+  border-bottom: 0.75rem solid var(--mg-ink);
+  box-shadow: 0 1.25rem 1rem -1rem color-mix(in srgb, var(--mg-ink) 45%, transparent);
+}
+
+@media (min-width: 40rem) {
+  .mg-shelf-row {
+    grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+    gap: 2.5rem 2rem;
+  }
+
+  .mg-book > a {
+    max-width: 15rem;
+  }
+}
+
+/* ---------- 1冊 ---------- */
+
+.mg-book {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.mg-book > a {
+  display: grid;
+  gap: 0.625rem;
+  color: var(--mg-ink);
+  text-decoration: none;
+}
+
+.mg-book-cover {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--mg-night);
+  color: var(--mg-ivory);
+  box-shadow:
+    -3px 0 0 color-mix(in srgb, var(--mg-ink) 25%, transparent),
+    6px 8px 18px -6px color-mix(in srgb, #000 55%, transparent);
+  transition: transform 0.25s ease;
+  isolation: isolate;
+}
+
+.mg-book a:hover .mg-book-cover,
+.mg-book a:focus-visible .mg-book-cover {
+  transform: translateY(-0.5rem) rotate(-1deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mg-book-cover {
+    transition: none;
+  }
+}
+
+.mg-book-cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% 50%;
+  z-index: -1;
+}
+
+.mg-book-cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--mg-night) 35%, transparent), transparent 35%, color-mix(in srgb, var(--mg-night) 90%, transparent) 70%);
+  z-index: -1;
+}
+
+.mg-book-name {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.625rem;
+  font-family: var(--mg-latin);
+  font-size: 3rem;
+  font-weight: 900;
+  line-height: 0.85;
+  letter-spacing: -0.02em;
+}
+
+.mg-book-no {
+  position: absolute;
+  top: 3.5rem;
+  left: 0.75rem;
+  right: 0.75rem;
+  padding-top: 0.25rem;
+  border-top: 1px solid color-mix(in srgb, var(--mg-ivory) 60%, transparent);
+  font-family: var(--mg-latin);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+.mg-book-main {
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.875rem;
+  display: grid;
+  justify-items: start;
+  gap: 0.375rem;
+}
+
+.mg-book-kicker {
+  padding: 0.0625rem 0.375rem;
+  background: var(--mg-red);
+  color: #fff;
+  font-family: var(--mg-sans);
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.mg-book-headline {
+  font-size: 1.1875rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+/* カテゴリの号は右端に分野の名前の縦帯を掛け、号数の欄には分野の名前を出す */
+.mg-book-band {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 1.75rem;
+  display: grid;
+  place-items: center;
+  background: var(--mg-red);
+  color: #fff;
+  font-family: var(--mg-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  writing-mode: vertical-rl;
+}
+
+.is-category .mg-book-no,
+.is-category .mg-book-main {
+  right: 2.5rem;
+}
+
+.mg-book-caption {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: 0.125rem 0.5rem;
+  font-family: var(--mg-sans);
+  font-size: 0.75rem;
+}
+
+.mg-book-kind {
+  grid-column: 1 / -1;
+  justify-self: start;
+  padding: 0 0.375rem;
+  border: 1px solid currentColor;
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+}
+
+.is-category .mg-book-kind {
+  border-color: var(--mg-red);
+  background: var(--mg-red);
+  color: #fff;
+}
+
+.mg-book-caption b {
+  font-family: var(--mg-serif);
+  font-size: 1.0625rem;
+}
+
+.mg-book a:hover b {
+  color: var(--mg-red);
+}
+
+.mg-book-count {
+  color: var(--mg-soft);
+}
+
+.mg-book-terms {
+  margin: 0;
+  font-family: var(--mg-sans);
+  font-size: 0.75rem;
+  line-height: 1.7;
+  color: var(--mg-soft);
+}
+
+/* まだ号の無い段。空いた棚を破線の枠で見せる */
+.mg-book.is-empty {
+  grid-column: 1 / -1;
+  place-items: center;
+  align-content: center;
+  min-height: 7rem;
+  padding: 1rem;
+  border: 1px dashed var(--mg-soft);
+}
+
+.mg-book.is-empty p {
+  margin: 0;
+  font-family: var(--mg-sans);
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  color: var(--mg-soft);
+  text-align: center;
+}
+
+/* ---------- 最新号。棚のいちばん左に大きく立て、横に載っている記事を並べる ---------- */
+
+.mg-book.is-latest {
+  grid-column: 1 / -1;
+  gap: 1.25rem;
+}
+
+.mg-book.is-latest > a {
+  max-width: 16rem;
+}
+
+.mg-book-detail {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+  font-family: var(--mg-sans);
+}
+
+.mg-book-latest {
+  justify-self: start;
+  margin: 0;
+  font-family: var(--mg-latin);
+  font-size: 1.5rem;
+  font-style: italic;
+  font-weight: 700;
+  color: var(--mg-red);
+}
+
+.mg-book-latest::after {
+  content: ' / Latest';
+}
+
+.mg-book-deck {
+  margin: 0;
+  font-family: var(--mg-serif);
+  font-size: 0.9375rem;
+  line-height: 1.9;
+}
+
+.mg-book-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: mg-book;
+  border-top: 1px solid var(--mg-ink);
+  font-size: 0.8125rem;
+}
+
+.mg-book-list li {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.375rem 0;
+  border-bottom: 1px solid var(--mg-rule);
+  counter-increment: mg-book;
+}
+
+.mg-book-list li::before {
+  content: counter(mg-book, decimal-leading-zero);
+  font-family: var(--mg-latin);
+  font-weight: 700;
+  color: var(--mg-red);
+}
+
+.mg-book-detail .mg-book-open {
+  justify-self: start;
+  padding: 0.5rem 1rem;
+  background: var(--mg-ink);
+  color: var(--mg-paper);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.mg-book-detail .mg-book-open:hover {
+  background: var(--mg-red);
+}
+
+@media (min-width: 40rem) {
+  .mg-book.is-latest {
+    grid-template-columns: minmax(13rem, 18rem) minmax(0, 1fr);
+    align-items: start;
+    gap: 2rem;
+  }
+
+  .mg-book.is-latest > a {
+    max-width: none;
+  }
+
+  .mg-book-list {
+    grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+    column-gap: 1.5rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .mg-book.is-latest {
+    grid-template-columns: 22rem minmax(0, 1fr);
+    gap: 3rem;
+  }
+
+  .is-latest .mg-book-name {
+    font-size: 4.5rem;
+  }
+
+  .is-latest .mg-book-no {
+    top: 4.75rem;
+  }
+
+  .is-latest .mg-book-headline {
+    font-size: 1.75rem;
+  }
+
+  .is-latest .mg-book-kicker {
+    font-size: 0.75rem;
+  }
+}

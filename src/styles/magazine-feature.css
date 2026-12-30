@@ -389,23 +389,86 @@
 }
 
 /* 記事の終わりの戻り道 */
+/* 記事の最後。載っている号の表紙と目次へ */
 .mg-page-end {
-  display: flex;
-  justify-content: center;
-  gap: 2rem;
   margin: 3rem auto 0;
   padding: 1.5rem var(--mg-gutter);
   border-top: 3px double var(--mg-ink);
-  max-width: var(--mg-wide);
+  max-width: var(--mg-measure);
   font-family: var(--mg-sans);
   font-size: 0.875rem;
+}
+
+.mg-page-end h2 {
+  margin: 0 0 0.75rem;
+  font-family: var(--mg-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--mg-soft);
+}
+
+.mg-page-end ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mg-page-end li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--mg-rule);
+}
+
+.mg-page-end-kind {
+  padding: 0 0.375rem;
+  border: 1px solid currentColor;
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+}
+
+.mg-page-end li.is-category .mg-page-end-kind {
+  border-color: var(--mg-red);
+  background: var(--mg-red);
+  color: #fff;
+}
+
+.mg-page-end-no {
+  font-family: var(--mg-latin);
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+
+.mg-page-end li b {
+  font-family: var(--mg-serif);
+  font-size: 1.0625rem;
+}
+
+.mg-page-end-links {
+  display: flex;
+  gap: 1rem;
+  margin-left: auto;
 }
 
 .mg-page-end a {
   color: var(--mg-ink);
 }
 
-.mg-page-end::before {
+.mg-page-end a:hover {
+  color: var(--mg-red);
+}
+
+.mg-page-end-out {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin: 1.25rem 0 0;
+}
+
+.mg-page-end-out::before {
   content: '■';
   color: var(--mg-red);
 }

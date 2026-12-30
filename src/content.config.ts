@@ -143,18 +143,40 @@ const deepDive = defineCollection({
     // tried は実際に動かして確かめた、partial は一部だけ、sources-only は資料を読んだだけ
     verification: z.enum(['tried', 'partial', 'sources-only']),
     sources: z.array(z.object({ title: z.string(), url: z.url() })).min(1),
-    // 雑誌の特集として組んだ記事だけが持つ。表紙と目次に絵と見出しを出し、記事ページは article.html をそのまま特集として組む
-    feature: z
-      .object({
-        kicker: z.string(),
-        headline: z.string(),
-        deck: z.string(),
-        image: z.object({ src: z.string(), alt: z.string(), credit: z.string() }),
-        // 目次に出す絵（表紙と違う一枚）
-        thumb: z.object({ src: z.string(), alt: z.string() }),
-      })
-      .optional(),
+    // 雑誌の特集として組んだ記事だけが true。記事ページは article.html を扉からクレジットまでそのまま特集として組む。
+    // 表紙に出す見出しや絵は記事ではなく号（deep-dive-issues）の cover が持つ
+    feature: z.boolean().default(false),
   }),
 });
 
-export const collections = { posts, notes, news, newsWeekly, 'deep-dive': deepDive };
+// 深掘りの雑誌「DEEG」の号。1ファイルが <id>.json で1冊。URL は /news/deep-dive/<id>/（記事と同じ階層なので id は記事の slug とぶつけない。
+// ぶつかったら src/lib/deep-dive-issues.ts がビルドを止める）。
+// 月の号は id を 2026-12 の形にする。カテゴリの号は id を英小文字とハイフンにして category に分野の名前を書く。
+// 記事はいくつの号に入ってもよいが、どれか1冊には必ず入れる
+const issueCover = z.object({
+  // 表紙を飾る記事の slug。articles にも入れる
+  article: z.string(),
+  kicker: z.string(),
+  // <br> で改行してよい（set:html で出す）
+  headline: z.string(),
+  deck: z.string(),
+  image: z.object({ src: z.string(), alt: z.string(), credit: z.string() }),
+  // 目次に出す絵（表紙と違う一枚）
+  thumb: z.object({ src: z.string(), alt: z.string() }),
+});
+const issueBase = {
+  // 表紙と棚に出す号の名前。「2026年12月号」「言語の号」
+  title: z.string(),
+  cover: issueCover,
+  // 目次の順に並べる slug
+  articles: z.array(z.string()).min(1),
+};
+const deepDiveIssues = defineCollection({
+  loader: glob({ base: './src/content/deep-dive-issues', pattern: '*.json' }),
+  schema: z.discriminatedUnion('kind', [
+    z.object({ kind: z.literal('month'), ...issueBase }),
+    z.object({ kind: z.literal('category'), category: z.string(), ...issueBase }),
+  ]),
+});
+
+export const collections = { posts, notes, news, newsWeekly, 'deep-dive': deepDive, 'deep-dive-issues': deepDiveIssues };

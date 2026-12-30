@@ -1,0 +1,86 @@
+---
+import '../styles/magazine.css';
+import '../styles/magazine-feature.css';
+import '../styles/magazine-parts.css';
+import DeepDiveNarration from './DeepDiveNarration.astro';
+import DeepDiveRequest from './DeepDiveRequest.astro';
+import MagazineBar from './MagazineBar.astro';
+import MagazineFonts from './MagazineFonts.astro';
+import Base from '../layouts/Base.astro';
+import { articleHtml, narrationOf, VERIFICATION_LABELS, type DeepDive } from '../lib/deep-dive';
+import { issueHref, issueNumber, type Issue } from '../lib/deep-dive-issues';
+import { formatDate } from '../lib/posts';
+
+// 記事ページ（/news/deep-dive/<slug>/）。issues はこの記事が載っている号（棚の順）。誌名の帯の目次は最初の号へ、
+// 最後に載っている号すべての表紙と目次へのリンクを出す。
+// 特集（meta.json の feature が true）は article.html が扉から奥付前のクレジットまでを全部持つ。
+// 特集に組んでいない記事は、扉（語・題・3行まとめ）をここで組み、本文をその下に置く
+interface Props {
+  entry: DeepDive;
+  issues: Issue[];
+}
+const { entry, issues } = Astro.props;
+const { title, term, summary, publishedAt, verification, feature } = entry.data;
+const narration = narrationOf(entry);
+const html = articleHtml(entry);
+// 特集は扉のあと（<!--narration--> の位置）に「聴く」帯を置く
+const [opener, rest] = feature && html.includes('<!--narration-->') ? html.split('<!--narration-->') : ['', html];
+const home = issues[0];
+---
+
+<Base magazine title={`news / 深掘り / ${term}`} description={summary.join(' ')}>
+  <MagazineFonts slot="head" />
+  <DeepDiveRequest slot="header-actions" active="deep-dive" />
+  <MagazineBar slot="masthead" contents={home && { href: issueHref(home, 'contents'), label: `${home.title}の目次` }} />
+  <article class="mg-page">
+    {
+      feature ? (
+        <>
+          <Fragment set:html={opener} />
+          {narration && <DeepDiveNarration narration={narration} />}
+          <Fragment set:html={rest} />
+        </>
+      ) : (
+        <>
+          <header class="mg-article-head">
+            <p class="mg-article-kicker">深掘り</p>
+            <h1 class="mg-article-term">{term}</h1>
+            <p class="mg-article-title">{title}</p>
+            <div class="mg-article-lead">
+              {summary.map((line) => (
+                <p>{line}</p>
+              ))}
+            </div>
+            <p class="mg-article-meta">
+              {VERIFICATION_LABELS[verification]}・<time datetime={publishedAt.toISOString()}>{formatDate(publishedAt)}</time>
+            </p>
+          </header>
+          {narration && <DeepDiveNarration narration={narration} />}
+          <div class="mg-article-body dd-article" set:html={html} />
+        </>
+      )
+    }
+    <nav class="mg-page-end" aria-labelledby="mg-page-end-title">
+      <h2 id="mg-page-end-title">この記事が載っている号</h2>
+      <ul>
+        {
+          issues.map((issue) => (
+            <li class={`is-${issue.entry.data.kind}`}>
+              <span class="mg-page-end-kind">{issue.entry.data.kind === 'month' ? '月の号' : 'カテゴリの号'}</span>
+              <span class="mg-page-end-no">{issueNumber(issue)}</span>
+              <b>{issue.title}</b>
+              <span class="mg-page-end-links">
+                <a href={issueHref(issue)}>表紙</a>
+                <a href={issueHref(issue, 'contents')}>目次</a>
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="mg-page-end-out">
+        <a href="/news/deep-dive/">本棚へ</a>
+        <a href="/news/">news へ戻る</a>
+      </p>
+    </nav>
+  </article>
+</Base>
