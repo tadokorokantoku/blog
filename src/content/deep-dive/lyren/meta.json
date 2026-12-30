@@ -1,0 +1,50 @@
+{
+  "title": "Lyren実測解説: 境界証明・効果・所有権",
+  "term": "Lyren",
+  "summary": [
+    "2026-12-21作成のPre-alpha関数型言語LyrenをM4 Pro上でビルドし検証した。",
+    "配列範囲外や効果漏れ、ムーブ後の再利用がコンパイル時にN30で拒否される挙動を実測した。",
+    "依存型の検査は実測したが、Tonoの関わり方やセルフホストのバイト一致は未確認で、各機能の入口は未統合。"
+  ],
+  "publishedAt": "2026-12-30",
+  "source": {
+    "category": "githubtrend",
+    "date": "2026-12-30",
+    "url": "https://inok.dev/news/githubtrend/"
+  },
+  "verification": "tried",
+  "sources": [
+    {
+      "title": "ubugeeei-prod/lyren — GitHub リポジトリと README",
+      "url": "https://github.com/ubugeeei-prod/lyren"
+    },
+    {
+      "title": "Lyren Releases — nightly リリース一覧",
+      "url": "https://github.com/ubugeeei-prod/lyren/releases"
+    },
+    {
+      "title": "Operations and handlers of a program — lyren/elaborate/handlers.md",
+      "url": "https://github.com/ubugeeei-prod/lyren/blob/main/lyren/elaborate/handlers.md"
+    },
+    {
+      "title": "Tono — tono/README.md",
+      "url": "https://github.com/ubugeeei-prod/lyren/blob/main/tono/README.md"
+    },
+    {
+      "title": "Lyren の読み方 · Lyren",
+      "url": "https://lyren.cc/ja/learn/reading/"
+    },
+    {
+      "title": "The Koka Programming Language",
+      "url": "https://koka-lang.github.io/koka/doc/book.html"
+    },
+    {
+      "title": "What is Ownership? — The Rust Programming Language",
+      "url": "https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html"
+    },
+    {
+      "title": "Lean Programming Language",
+      "url": "https://lean-lang.org/"
+    }
+  ]
+}

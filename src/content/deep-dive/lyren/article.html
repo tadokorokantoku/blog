@@ -1,0 +1,876 @@
+<style>
+.dd-article {
+  box-sizing: border-box;
+  line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.dd-article *,
+.dd-article *::before,
+.dd-article *::after {
+  box-sizing: border-box;
+}
+.dd-article h2 {
+  margin-top: 2.2em;
+  margin-bottom: 0.8em;
+  padding-bottom: 0.3em;
+  border-bottom: 2px solid var(--border);
+  font-size: 1.35em;
+  line-height: 1.35;
+}
+.dd-article h3 {
+  margin-top: 1.7em;
+  margin-bottom: 0.6em;
+  font-size: 1.1em;
+  line-height: 1.4;
+}
+.dd-article p {
+  margin: 0.85em 0;
+}
+.dd-article ul,
+.dd-article ol {
+  margin: 0.7em 0 1em;
+  padding-left: 1.4em;
+}
+.dd-article li {
+  margin: 0.35em 0;
+}
+.dd-article code {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+  font-size: 0.9em;
+}
+.dd-article pre {
+  margin: 0.9em 0;
+  padding: 0.85em 1em;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow-x: auto;
+  font-size: 0.84em;
+  line-height: 1.5;
+}
+.dd-article pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: inherit;
+  color: inherit;
+  white-space: pre;
+}
+.dd-article .dd-tag {
+  display: inline-block;
+  margin-right: 0.35em;
+  padding: 0.08em 0.45em;
+  border-radius: 4px;
+  font-size: 0.76em;
+  font-weight: 700;
+  line-height: 1.4;
+  vertical-align: 0.08em;
+  border: 1px solid var(--border);
+}
+.dd-article .dd-tag-obs {
+  color: var(--dd-ok);
+  border-color: color-mix(in srgb, var(--dd-ok) 55%, var(--border));
+  background: color-mix(in srgb, var(--dd-ok) 12%, transparent);
+}
+.dd-article .dd-tag-doc {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+.dd-article .dd-tag-un {
+  color: var(--dd-warn);
+  border-color: color-mix(in srgb, var(--dd-warn) 55%, var(--border));
+  background: color-mix(in srgb, var(--dd-warn) 14%, transparent);
+}
+.dd-article .dd-fig {
+  margin: 1.4em 0;
+  padding: 1em;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.dd-article .dd-fig svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.dd-article .dd-fig figcaption {
+  margin-top: 0.75em;
+  padding-top: 0.6em;
+  border-top: 1px dashed var(--border);
+  color: var(--muted);
+  font-size: 0.86em;
+  line-height: 1.55;
+}
+.dd-article .dd-parts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75em;
+}
+.dd-article .dd-part-card {
+  padding: 0.85em;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--code-bg);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45em;
+}
+.dd-article .dd-part-card-main {
+  border-color: color-mix(in srgb, var(--accent) 60%, var(--border));
+  background: color-mix(in srgb, var(--accent) 8%, var(--code-bg));
+}
+.dd-article .dd-part-badge {
+  align-self: flex-start;
+  font-size: 0.74em;
+  font-weight: 700;
+  padding: 0.1em 0.45em;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  background: var(--bg);
+}
+.dd-article .dd-part-title {
+  font-weight: 700;
+  font-size: 0.98em;
+  color: var(--fg);
+}
+.dd-article .dd-part-cmd {
+  font-size: 0.82em;
+  color: var(--muted);
+}
+.dd-article .dd-part-desc {
+  font-size: 0.86em;
+  line-height: 1.5;
+  color: var(--fg);
+}
+.dd-article .dd-parts-note {
+  margin-top: 0.7em;
+  padding: 0.5em 0.75em;
+  border-radius: 6px;
+  border: 1px dashed var(--dd-warn);
+  background: color-mix(in srgb, var(--dd-warn) 10%, transparent);
+  font-size: 0.84em;
+  color: var(--fg);
+  text-align: center;
+}
+.dd-article .dd-tl {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65em;
+}
+.dd-article .dd-tl-head,
+.dd-article .dd-tl-row {
+  display: grid;
+  grid-template-columns: 5.5em repeat(3, minmax(0, 1fr));
+  gap: 0.5em;
+  align-items: stretch;
+}
+.dd-article .dd-tl-head {
+  font-size: 0.8em;
+  font-weight: 700;
+  color: var(--muted);
+  text-align: center;
+}
+.dd-article .dd-tl-head span:first-child {
+  text-align: left;
+}
+.dd-article .dd-tl-lang {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.92em;
+  padding: 0.4em 0.2em;
+}
+.dd-article .dd-tl-lang small {
+  font-weight: 400;
+  font-size: 0.76em;
+  color: var(--muted);
+}
+.dd-article .dd-tl-cell {
+  padding: 0.55em 0.6em;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--code-bg);
+  font-size: 0.8em;
+  line-height: 1.4;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.15em;
+}
+.dd-article .dd-tl-step-label {
+  display: none;
+  font-size: 0.75em;
+  color: var(--muted);
+  font-weight: 700;
+}
+.dd-article .dd-tl-pass {
+  border-color: color-mix(in srgb, var(--border) 100%, transparent);
+  color: var(--muted);
+}
+.dd-article .dd-tl-stop-warn {
+  border-color: var(--dd-warn);
+  background: color-mix(in srgb, var(--dd-warn) 15%, var(--code-bg));
+  color: var(--fg);
+  font-weight: 700;
+}
+.dd-article .dd-tl-stop-ng {
+  border-color: var(--dd-ng);
+  background: color-mix(in srgb, var(--dd-ng) 14%, var(--code-bg));
+  color: var(--fg);
+  font-weight: 700;
+}
+.dd-article .dd-tl-skip {
+  border-style: dashed;
+  color: var(--muted);
+  text-align: center;
+}
+.dd-article .dd-eff-wrap {
+  position: relative;
+}
+.dd-article .dd-eff-radio {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.dd-article .dd-eff-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45em;
+  margin-bottom: 0.9em;
+}
+.dd-article .dd-eff-tab {
+  cursor: pointer;
+  padding: 0.4em 0.8em;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--code-bg);
+  font-size: 0.85em;
+  font-weight: 700;
+  color: var(--fg);
+  user-select: none;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+.dd-article .dd-eff-r1:checked ~ .dd-eff-tabs .dd-eff-tab-1,
+.dd-article .dd-eff-r2:checked ~ .dd-eff-tabs .dd-eff-tab-2 {
+  background: color-mix(in srgb, var(--accent) 18%, var(--bg));
+  border-color: var(--accent);
+}
+.dd-article .dd-eff-r3:checked ~ .dd-eff-tabs .dd-eff-tab-3 {
+  background: color-mix(in srgb, var(--dd-ng) 16%, var(--bg));
+  border-color: var(--dd-ng);
+}
+.dd-article .dd-eff-r1:focus-visible ~ .dd-eff-tabs .dd-eff-tab-1,
+.dd-article .dd-eff-r2:focus-visible ~ .dd-eff-tabs .dd-eff-tab-2,
+.dd-article .dd-eff-r3:focus-visible ~ .dd-eff-tabs .dd-eff-tab-3 {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.dd-article .dd-eff-flow {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.5em;
+  align-items: stretch;
+}
+.dd-article .dd-eff-node {
+  padding: 0.65em 0.5em;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--code-bg);
+  text-align: center;
+  font-size: 0.8em;
+  line-height: 1.4;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.2em;
+  transition: border-color 0.25s ease, background 0.25s ease, opacity 0.25s ease;
+}
+.dd-article .dd-eff-node-step {
+  font-size: 0.72em;
+  color: var(--muted);
+  font-weight: 700;
+}
+.dd-article .dd-eff-node-main {
+  font-weight: 700;
+  color: var(--fg);
+}
+.dd-article .dd-eff-r1:checked ~ .dd-eff-flow .dd-eff-n-sig,
+.dd-article .dd-eff-r2:checked ~ .dd-eff-flow .dd-eff-n-sig {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--code-bg));
+}
+.dd-article .dd-eff-r1:checked ~ .dd-eff-flow .dd-eff-n-res,
+.dd-article .dd-eff-r2:checked ~ .dd-eff-flow .dd-eff-n-res {
+  border-color: var(--dd-ok);
+  background: color-mix(in srgb, var(--dd-ok) 15%, var(--code-bg));
+}
+.dd-article .dd-eff-r3:checked ~ .dd-eff-flow .dd-eff-n-sig,
+.dd-article .dd-eff-r3:checked ~ .dd-eff-flow .dd-eff-n-res {
+  border-color: var(--dd-ng);
+  background: color-mix(in srgb, var(--dd-ng) 15%, var(--code-bg));
+}
+.dd-article .dd-eff-r3:checked ~ .dd-eff-flow .dd-eff-n-dim {
+  opacity: 0.45;
+  border-style: dashed;
+}
+.dd-article .dd-eff-v1,
+.dd-article .dd-eff-v2,
+.dd-article .dd-eff-v3 {
+  display: none;
+}
+.dd-article .dd-eff-r1:checked ~ .dd-eff-flow .dd-eff-v1,
+.dd-article .dd-eff-r2:checked ~ .dd-eff-flow .dd-eff-v2,
+.dd-article .dd-eff-r3:checked ~ .dd-eff-flow .dd-eff-v3 {
+  display: inline;
+}
+.dd-article .dd-eff-status {
+  margin-top: 0.7em;
+  padding: 0.55em 0.75em;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--code-bg);
+  font-size: 0.84em;
+  display: none;
+}
+.dd-article .dd-eff-r1:checked ~ .dd-eff-s1,
+.dd-article .dd-eff-r2:checked ~ .dd-eff-s2 {
+  display: block;
+  border-color: color-mix(in srgb, var(--dd-ok) 60%, var(--border));
+  background: color-mix(in srgb, var(--dd-ok) 10%, var(--code-bg));
+}
+.dd-article .dd-eff-r3:checked ~ .dd-eff-s3 {
+  display: block;
+  border-color: color-mix(in srgb, var(--dd-ng) 65%, var(--border));
+  background: color-mix(in srgb, var(--dd-ng) 10%, var(--code-bg));
+}
+.dd-article .dd-boot-bar-track {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  margin-bottom: 0.8em;
+}
+.dd-article .dd-boot-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  border-radius: 999px;
+  animation: dd-boot-bar 8s linear infinite;
+}
+.dd-article .dd-boot-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.55em;
+}
+.dd-article .dd-boot-step {
+  padding: 0.65em 0.55em;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--code-bg);
+  font-size: 0.82em;
+  line-height: 1.45;
+  opacity: 0.55;
+}
+.dd-article .dd-boot-step-num {
+  display: block;
+  font-size: 0.75em;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 0.2em;
+}
+.dd-article .dd-boot-step-title {
+  display: block;
+  font-weight: 700;
+  color: var(--fg);
+  margin-bottom: 0.2em;
+}
+.dd-article .dd-boot-s1 {
+  animation: dd-boot-step-1 8s linear infinite;
+}
+.dd-article .dd-boot-s2 {
+  animation: dd-boot-step-2 8s linear infinite;
+}
+.dd-article .dd-boot-s3 {
+  animation: dd-boot-step-3 8s linear infinite;
+}
+.dd-article .dd-boot-s4 {
+  animation: dd-boot-step-4 8s linear infinite;
+}
+.dd-article .dd-boot-meta {
+  margin-top: 0.7em;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em 1.2em;
+  font-size: 0.82em;
+  color: var(--muted);
+}
+@keyframes dd-boot-bar {
+  0% { width: 0%; background: var(--accent); }
+  25% { width: 25%; background: var(--accent); }
+  50% { width: 50%; background: var(--accent); }
+  75% { width: 75%; background: var(--accent); }
+  95% { width: 100%; background: var(--accent); }
+  100% { width: 100%; background: var(--accent); }
+}
+@keyframes dd-boot-step-1 {
+  0%, 24% { opacity: 1; border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, var(--code-bg)); }
+  25%, 100% { opacity: 0.55; border-color: var(--border); background: var(--code-bg); }
+}
+@keyframes dd-boot-step-2 {
+  0%, 24% { opacity: 0.55; border-color: var(--border); background: var(--code-bg); }
+  25%, 49% { opacity: 1; border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, var(--code-bg)); }
+  50%, 100% { opacity: 0.55; border-color: var(--border); background: var(--code-bg); }
+}
+@keyframes dd-boot-step-3 {
+  0%, 49% { opacity: 0.55; border-color: var(--border); background: var(--code-bg); }
+  50%, 74% { opacity: 1; border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, var(--code-bg)); }
+  75%, 100% { opacity: 0.55; border-color: var(--border); background: var(--code-bg); }
+}
+@keyframes dd-boot-step-4 {
+  0%, 74% { opacity: 0.55; border-color: var(--border); background: var(--code-bg); }
+  75%, 100% { opacity: 1; border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, var(--code-bg)); }
+}
+.dd-article .dd-table-wrap {
+  margin: 1.2em 0;
+  overflow-x: auto;
+}
+.dd-article .dd-cmp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86em;
+  line-height: 1.5;
+}
+.dd-article .dd-cmp-table th,
+.dd-article .dd-cmp-table td {
+  padding: 0.6em 0.7em;
+  border: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+.dd-article .dd-cmp-table thead th {
+  background: var(--code-bg);
+  font-weight: 700;
+}
+.dd-article .dd-cmp-table tbody tr:first-child th,
+.dd-article .dd-cmp-table tbody tr:first-child td {
+  background: color-mix(in srgb, var(--accent) 6%, var(--bg));
+}
+@media (max-width: 640px) {
+  .dd-article .dd-parts-grid {
+    grid-template-columns: 1fr;
+  }
+  .dd-article .dd-tl-head {
+    display: none;
+  }
+  .dd-article .dd-tl-row {
+    grid-template-columns: 1fr;
+    padding: 0.65em;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+  }
+  .dd-article .dd-tl-step-label {
+    display: block;
+  }
+  .dd-article .dd-eff-flow {
+    grid-template-columns: 1fr;
+  }
+  .dd-article .dd-boot-steps {
+    grid-template-columns: 1fr;
+  }
+  .dd-article .dd-cmp-table thead {
+    display: none;
+  }
+  .dd-article .dd-cmp-table,
+  .dd-article .dd-cmp-table tbody,
+  .dd-article .dd-cmp-table tr,
+  .dd-article .dd-cmp-table th,
+  .dd-article .dd-cmp-table td {
+    display: block;
+    width: 100%;
+  }
+  .dd-article .dd-cmp-table tr {
+    margin-bottom: 0.85em;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .dd-article .dd-cmp-table tbody th {
+    background: var(--code-bg);
+    border: none;
+    border-bottom: 1px solid var(--border);
+  }
+  .dd-article .dd-cmp-table td {
+    border: none;
+    border-bottom: 1px solid var(--border);
+  }
+  .dd-article .dd-cmp-table td:last-child {
+    border-bottom: none;
+  }
+  .dd-article .dd-cmp-table td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.78em;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 0.15em;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dd-article .dd-eff-tab,
+  .dd-article .dd-eff-node {
+    transition: none;
+  }
+  .dd-article .dd-boot-bar-fill {
+    animation: none;
+    width: 100%;
+    background: var(--accent);
+  }
+  .dd-article .dd-boot-step {
+    animation: none;
+    opacity: 1;
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 10%, var(--code-bg));
+  }
+}
+</style>
+<h2>これはどういうものか</h2>
+<p><span class="dd-tag dd-tag-doc">引用</span>Lyren は、システムプログラミング向けの関数型言語である。リポジトリは <code>ubugeeei-prod/lyren</code>、ライセンスは Apache License 2.0、公式サイトは <code>lyren.cc</code> だ。値には所有者が 1 つあり借用もできる。関数の型に効果が書かれ、コンパイラは条件から配列やスライスの境界を証明してネイティブコードにコンパイルする。</p>
+<p><span class="dd-tag dd-tag-doc">引用</span>リポジトリの作成日時は 2026-12-21 03:55:55 UTC、2026-12-30 時点でのスター数は 49、フォーク数は 3 だった。Releases には Pre-release の nightly が <code>nightly-YYYY-MM-DD.N</code> の形式で並び、調べた時点での最新は 2026-12-30 07:17:58 UTC 公開の <code>nightly-2026-12-30.721</code> で、その後 <code>nightly-2026-12-30.727</code> まで進んでいた。</p>
+<p><span class="dd-tag dd-tag-obs">実測</span>今回の確認に使ったのは main の最新コミット <code>175c766e7eea</code> である。日時は 2026-12-30 07:16:21 UTC、日本時間で 16:16 だ。</p>
+<p><span class="dd-tag dd-tag-doc">引用</span>名前は竪琴を意味する lyre と seven の末尾をつないだもので、出発点の 7 言語 Rust・OCaml・Lean・Cubical Agda・Haskell・MoonBit・Go にちなむ。日本語ドキュメントも <code>lyren.cc/ja</code> にあり、スライスと境界の証明やエフェクト、借用とムーブ、依存型の解説ページが並ぶ。</p>
+<p><span class="dd-tag dd-tag-doc">引用</span>状態は Pre-alpha で、README は「小さなプログラムは今日動くが、言語全体、依存型の検査器、セルフホストのブートストラップはまだ入口が別々」と記している。</p>
+<figure class="dd-fig">
+  <div class="dd-parts-grid">
+    <div class="dd-part-card dd-part-card-main">
+      <span class="dd-part-badge">入口 1</span>
+      <div class="dd-part-title">full dialect</div>
+      <div class="dd-part-cmd"><code>lyr new</code> または <code>dialect := full</code></div>
+      <div class="dd-part-desc">設計どおりの言語。小さなプログラムの検査・実行・コンパイルが可能。残りは <code>Not checked yet</code> を返す。</div>
+    </div>
+    <div class="dd-part-card">
+      <span class="dd-part-badge">入口 2</span>
+      <div class="dd-part-title">依存型と証明</div>
+      <div class="dd-part-cmd"><code>check --dependent</code></div>
+      <div class="dd-part-desc">依存型の証明を検査する。cubical paths も扱う。full dialect とは未接続。</div>
+    </div>
+    <div class="dd-part-card">
+      <span class="dd-part-badge">入口 3</span>
+      <div class="dd-part-title">S0 サブセット</div>
+      <div class="dd-part-cmd"><code>dialect := s0</code></div>
+      <div class="dd-part-desc">コンパイラのブートストラップに使う小さなサブセット。ブラウザのエディタでも動く。</div>
+    </div>
+  </div>
+  <div class="dd-parts-note">Pre-alpha 時点では 3 つの入口がまだ統合されていない</div>
+  <figcaption>README にもとづく Lyren の 3 部構成。用途ごとに起動方法や設定が分かれている点に注目。</figcaption>
+</figure>
+<h2>これが解決する問題</h2>
+<p><span class="dd-tag dd-tag-doc">引用</span>README の最初の例 <code>frames.lyr</code> は、パケット先頭 2 バイトからフレーム長を読む関数 <code>length</code> だ。<code>xs when 2 ≤ slice.len xs</code> の枝で <code>xs[0]</code> と <code>xs[1]</code> を読む。ガードが 2 バイト以上の存在を証明するため実行時に境界検査せず、1 に弱めると 2 つめの読み出しをコンパイラが指摘する。</p>
+<figure class="dd-fig">
+  <svg viewBox="0 0 640 296" role="img" aria-label="4バイト配列と長さ4および長さ1のスライス">
+    <text x="16" y="28" font-size="19" font-weight="700" fill="var(--fg)">配列 packet は 4 バイト</text>
+    <rect x="16" y="42" width="104" height="64" rx="6" fill="var(--code-bg)" stroke="var(--accent)" stroke-width="2"></rect>
+    <rect x="130" y="42" width="104" height="64" rx="6" fill="var(--code-bg)" stroke="var(--dd-ng)" stroke-width="2"></rect>
+    <rect x="244" y="42" width="104" height="64" rx="6" fill="var(--code-bg)" stroke="var(--border)" stroke-width="1.5"></rect>
+    <rect x="358" y="42" width="104" height="64" rx="6" fill="var(--code-bg)" stroke="var(--border)" stroke-width="1.5"></rect>
+    <text x="68" y="71" font-size="22" font-weight="700" text-anchor="middle" fill="var(--fg)">1</text>
+    <text x="68" y="96" font-size="16" text-anchor="middle" fill="var(--muted)">index 0</text>
+    <text x="182" y="71" font-size="22" font-weight="700" text-anchor="middle" fill="var(--fg)">44</text>
+    <text x="182" y="96" font-size="16" text-anchor="middle" fill="var(--muted)">index 1</text>
+    <text x="296" y="71" font-size="22" font-weight="700" text-anchor="middle" fill="var(--fg)">7</text>
+    <text x="296" y="96" font-size="16" text-anchor="middle" fill="var(--muted)">index 2</text>
+    <text x="410" y="71" font-size="22" font-weight="700" text-anchor="middle" fill="var(--fg)">9</text>
+    <text x="410" y="96" font-size="16" text-anchor="middle" fill="var(--muted)">index 3</text>
+    <line x1="16" y1="126" x2="462" y2="126" stroke="var(--dd-ok)" stroke-width="4" stroke-linecap="round"></line>
+    <text x="474" y="132" font-size="18" font-weight="700" fill="var(--dd-ok)">長さ 4 スライス</text>
+    <line x1="16" y1="154" x2="120" y2="154" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"></line>
+    <text x="16" y="180" font-size="16" font-weight="700" fill="var(--accent)">長さ 1 スライス</text>
+    <text x="16" y="202" font-size="16" font-weight="700" fill="var(--accent)">packet[0..1]</text>
+    <line x1="182" y1="111" x2="182" y2="214" stroke="var(--dd-ng)" stroke-width="2.5" stroke-dasharray="5 3"></line>
+    <circle cx="182" cy="106" r="5" fill="var(--dd-ng)"></circle>
+    <text x="196" y="174" font-size="17" font-weight="700" fill="var(--dd-ng)">xs[1] の読み出し位置</text>
+    <rect x="16" y="216" width="608" height="68" rx="6" fill="var(--code-bg)" stroke="var(--dd-warn)" stroke-width="1.5"></rect>
+    <text x="32" y="242" font-size="17" font-weight="700" fill="var(--fg)">スライス外だが元配列の内側</text>
+    <text x="32" y="270" font-size="16" fill="var(--muted)">C では 44 がそのまま読まれ、1 × 256 + 44 = 300 になる</text>
+  </svg>
+  <figcaption>配列 <code>[1, 44, 7, 9]</code> と 2 種類のスライス。長さ 1 のスライスから <code>xs[1]</code> を読むとスライス外だが元配列の内側にある。C では値 44 がそのまま読まれ、1 × 256 + 44 = 300 になる。Lyren はコンパイルで拒否し、Rust は実行時に panic する。</figcaption>
+</figure>
+<p><span class="dd-tag dd-tag-obs">実測</span>Apple M4 Pro の 12 コア Mac 上で <code>git clone --depth 50</code> し、<code>./x boot</code> でツールチェーンを構築した。実時間は 12.74 秒、ログは 153 行だった。README 表の Apple M5 Pro における 12 秒に近い。</p>
+<pre><code>$ ./x boot
+Locating macOS SDK
+Compiling c0
+Compiling bind and link
+...
+Checking lyr tasks
+Built /private/var/folders/.../lyren/.work/boot.P6y8mCht/lyr
+real 12.74
+user 30.03
+sys 9.61</code></pre>
+<p><span class="dd-tag dd-tag-obs">実測</span>実験 A では、ガードを <code>1 ≤ 長さ</code> に弱めた <code>length</code> を Lyren・C・Rust の 3 言語で動かし、長さ 1 の <code>packet[0..1]</code> を渡した。</p>
+<figure class="dd-fig">
+  <div class="dd-tl">
+    <div class="dd-tl-head">
+      <span>言語</span>
+      <span>ステップ 1: 書く</span>
+      <span>ステップ 2: コンパイル</span>
+      <span>ステップ 3: 実行</span>
+    </div>
+    <div class="dd-tl-row">
+      <div class="dd-tl-lang">Lyren<small>reject/frames.lyr</small></div>
+      <div class="dd-tl-cell dd-tl-pass"><span class="dd-tl-step-label">ステップ 1: 書く</span>ガードを 1 に弱める</div>
+      <div class="dd-tl-cell dd-tl-stop-ng"><span class="dd-tl-step-label">ステップ 2: コンパイル</span>error[N30] で拒否<br>exit=1</div>
+      <div class="dd-tl-cell dd-tl-skip"><span class="dd-tl-step-label">ステップ 3: 実行</span>到達しない</div>
+    </div>
+    <div class="dd-tl-row">
+      <div class="dd-tl-lang">Rust<small>rustc 1.95.0</small></div>
+      <div class="dd-tl-cell dd-tl-pass"><span class="dd-tl-step-label">ステップ 1: 書く</span>ガードを 1 に弱める</div>
+      <div class="dd-tl-cell dd-tl-pass"><span class="dd-tl-step-label">ステップ 2: コンパイル</span>通過 exit=0</div>
+      <div class="dd-tl-cell dd-tl-stop-ng"><span class="dd-tl-step-label">ステップ 3: 実行</span>panic で停止<br>exit=101</div>
+    </div>
+    <div class="dd-tl-row">
+      <div class="dd-tl-lang">C<small>Apple clang 21</small></div>
+      <div class="dd-tl-cell dd-tl-pass"><span class="dd-tl-step-label">ステップ 1: 書く</span>ガードを 1 に弱める</div>
+      <div class="dd-tl-cell dd-tl-pass"><span class="dd-tl-step-label">ステップ 2: コンパイル</span>警告なし exit=0</div>
+      <div class="dd-tl-cell dd-tl-stop-warn"><span class="dd-tl-step-label">ステップ 3: 実行</span>黙って 300 bytes<br>ASan も exit=0</div>
+    </div>
+  </div>
+  <figcaption>実験 A で誤りが検出される段階の比較。均等な 3 ステップ軸であり実時間には比例しない。赤はエラーや panic による停止、黄は警告なしに誤答へ進んだ注意すべき結果を表す。Lyren だけがステップ 2 のコンパイル段階で止めた。</figcaption>
+</figure>
+<p><span class="dd-tag dd-tag-obs">実測</span>Lyren の拒否ログは次のとおりだ。</p>
+<pre><code>$ lyr check lyren/compiler/examples/next/reject/frames.lyr
+lyren/compiler/examples/next/reject/frames.lyr:13:65  error[N30] Nothing shows that the index 1 is below the length of xs. Test it in a guard. If the function should fail instead, write / fail bounds behind the result type
+  |   | xs when 1 ≤ slice.len xs -&gt; some ((u16 xs[0] &lt;&lt; 8) | u16 xs[1])
+  |                                                                 ^
+exit=1</code></pre>
+<p><span class="dd-tag dd-tag-obs">実測</span>C は Apple clang 21.0.0 の <code>-Wall -Wextra -O0</code> と <code>-fsanitize=address -g</code> の両方で異常が出ず、2 行とも <code>the frame has 300 bytes</code>、終了コード 0 だった。ASan が報告しなかった理由は未確認だ。Rust は <code>rustc 1.95.0</code> で通過し、実行時に <code>index out of bounds: the len is 1 but the index is 1</code> で exit=101 した。</p>
+<p><span class="dd-tag dd-tag-obs">実測</span>実験 B の正しいガードの <code>frames.lyr</code> は、<code>lyr run</code> と <code>--interpret</code> で同じ 2 行を出した。<code>lyr check</code> は 3 回で 0.04・0.02・0.02 秒だった。README は 0.03 s とする。</p>
+<pre><code>$ lyr run lyren/compiler/examples/next/frames.lyr
+the frame has 300 bytes
+the packet is too short
+value ()
+exit=0</code></pre>
+<p><span class="dd-tag dd-tag-un">未確認</span>末尾に README 例に無い <code>value ()</code> が出たが仕組みは未確認だ。<span class="dd-tag dd-tag-obs">実測</span><code>lyr build</code> の出力は macOS arm64 の 33,896 バイトで <code>/usr/lib/libSystem.B.dylib</code> のみリンクした。README の 85 KB との差の理由は未確認だ。</p>
+<h2>詳細な仕組み</h2>
+<h3>効果は型のスラッシュの後ろに書く</h3>
+<p><span class="dd-tag dd-tag-doc">引用</span>Lyren では関数が値を返す以外に行うことが型のスラッシュの後ろに書かれる。<code>effects.lyr</code> では <code>total : u32 -> u32 / rate</code> が税率を <code>rate ()</code> で尋ね、呼び出し側が <code>with taxed 10</code> で答える。失敗・タスク・状態・割り当ても同じ並びに載る。<code>/ rate</code> を省くと拒否され、<code>rate</code> は言語の一部ではない。</p>
+<figure class="dd-fig">
+  <div class="dd-eff-wrap">
+    <input class="dd-eff-radio dd-eff-r1" type="radio" name="dd-eff-mode" id="dd-eff-1" checked>
+    <input class="dd-eff-radio dd-eff-r2" type="radio" name="dd-eff-mode" id="dd-eff-2">
+    <input class="dd-eff-radio dd-eff-r3" type="radio" name="dd-eff-mode" id="dd-eff-3">
+    <div class="dd-eff-tabs">
+      <label class="dd-eff-tab dd-eff-tab-1" for="dd-eff-1">taxed 10</label>
+      <label class="dd-eff-tab dd-eff-tab-2" for="dd-eff-2">taxed 19</label>
+      <label class="dd-eff-tab dd-eff-tab-3" for="dd-eff-3">/ rate を削除</label>
+    </div>
+    <div class="dd-eff-flow">
+      <div class="dd-eff-node dd-eff-n-dim">
+        <span class="dd-eff-node-step">ステップ 1</span>
+        <span class="dd-eff-node-main">main</span>
+        <span>ハンドラを張る</span>
+      </div>
+      <div class="dd-eff-node dd-eff-n-dim">
+        <span class="dd-eff-node-step">ステップ 2</span>
+        <span class="dd-eff-node-main"><span class="dd-eff-v1">with taxed 10</span><span class="dd-eff-v2">with taxed 19</span><span class="dd-eff-v3">with taxed 10</span></span>
+        <span>税率を供給</span>
+      </div>
+      <div class="dd-eff-node dd-eff-n-sig">
+        <span class="dd-eff-node-step">ステップ 3</span>
+        <span class="dd-eff-node-main">total 200</span>
+        <span><span class="dd-eff-v1">型に / rate あり</span><span class="dd-eff-v2">型に / rate あり</span><span class="dd-eff-v3">型に / rate なし</span></span>
+      </div>
+      <div class="dd-eff-node dd-eff-n-dim">
+        <span class="dd-eff-node-step">ステップ 4</span>
+        <span class="dd-eff-node-main">rate ()</span>
+        <span><span class="dd-eff-v1">10 が返る</span><span class="dd-eff-v2">19 が返る</span><span class="dd-eff-v3">到達せず</span></span>
+      </div>
+      <div class="dd-eff-node dd-eff-n-res">
+        <span class="dd-eff-node-step">ステップ 5</span>
+        <span class="dd-eff-node-main"><span class="dd-eff-v1">Japan: 220</span><span class="dd-eff-v2">Germany: 238</span><span class="dd-eff-v3">error[N30]</span></span>
+        <span><span class="dd-eff-v1">exit=0</span><span class="dd-eff-v2">exit=0</span><span class="dd-eff-v3">exit=1</span></span>
+      </div>
+    </div>
+    <div class="dd-eff-status dd-eff-s1"><code>total</code> の型に <code>/ rate</code> があるため検査を通過し、200 に 10% が加わって 220 になる。</div>
+    <div class="dd-eff-status dd-eff-s2">ハンドラを <code>taxed 19</code> に差し替えるだけで、同じ <code>total</code> が 238 を返す。</div>
+    <div class="dd-eff-status dd-eff-s3"><code>/ rate</code> を消した <code>effects_norow.lyr</code> はコンパイル時に <code>error[N30]</code> で拒否され、実行前に止まる。</div>
+  </div>
+  <figcaption>上のボタンでハンドラや型注釈を切り替える効果の流れ図。<code>/ rate</code> を外した場合のみステップ 3 と 5 が赤くなり N30 で停止する。</figcaption>
+</figure>
+<p><span class="dd-tag dd-tag-obs">実測</span><code>effects.lyr</code> は <code>Japan:   220</code> と <code>Germany: 238</code> を返し、<code>/ rate</code> を消した版は <code>error[N30]</code> で落ちた。<code>tasks.lyr</code> は 2 つの spawn を await して <code>left works</code>、<code>right works</code>、<code>value 25</code> を出した。</p>
+<pre><code>$ lyr check work/effects_norow.lyr   # total の型から / rate を消した
+../work/effects_norow.lyr:15:11  error[N30] Calling rate has the effect rate, which the type leaves out. Write / rate behind the result type
+  | let total : u32 -&gt; u32 :=
+  |           ^
+exit=1</code></pre>
+<p><span class="dd-tag dd-tag-doc">引用</span><code>lyren/elaborate/handlers.md</code> では、継続 <code>k</code> を保存・受け渡しする節と <code>async</code> 操作は検査器・評価器・生成器のいずれでも <code>No</code> で <code>unsupported</code> だ。</p>
+<h3>所有権とメモリ管理</h3>
+<p><span class="dd-tag dd-tag-doc">引用</span>所有者がスコープを出るとき値は決まった順で破棄され、GC も参照カウントも持たない。ムーブ後の使用はコンパイル時に拒否される。Rust と共通すると確認できたのは、所有者が 1 つであること、スコープを出ると drop されること、ムーブ後の使用が <code>E0382</code> で拒否されること、GC を持たないことの 4 点だ。<code>with alloc scratch</code> でブロック内の割り当てをアリーナからまとめて解放でき、<code>comptime</code> は生成した表を残す。</p>
+<p><span class="dd-tag dd-tag-obs">実測</span><code>reject/owners.lyr</code> の <code>shred novel + shred novel</code> は 2 回目が <code>error[N30]</code> で拒否され、<code>ref book</code> を使うよう案内が出た。</p>
+<pre><code>$ lyr check lyren/compiler/examples/next/reject/owners.lyr
+lyren/compiler/examples/next/reject/owners.lyr:12:25  error[N30] An earlier use moved novel, and a value of type book does not copy. If a function only reads it, let it take a ref book and leave its call as it is
+  |     shred novel + shred novel
+  |                         ^
+exit=1</code></pre>
+<h3>依存型と証明</h3>
+<p><span class="dd-tag dd-tag-doc">引用</span>ベクトルは要素数を型に持つ。<code>doubled</code> は長さ <code>(m + n) + (n + m)</code> から <code>2 * (n + m)</code> を約束し、多項式の恒等式 <code>(m + n) * (m + n) = m * m + 2 * m * n + n * n</code> も <code>refl</code> として受け付ける。証明・レベル・型は実行時コードを残さず、等値 <code>x = y</code> は cubical paths を使う。</p>
+<figure class="dd-fig">
+  <svg viewBox="0 0 640 256" role="img" aria-label="依存型によるベクトルの長さ一致と不一致の図">
+    <text x="20" y="26" font-size="18" font-weight="700" fill="var(--muted)">入力ベクトル</text>
+    <rect x="20" y="40" width="72" height="48" rx="5" fill="var(--code-bg)" stroke="var(--accent)" stroke-width="2"></rect>
+    <rect x="92" y="40" width="72" height="48" rx="5" fill="var(--code-bg)" stroke="var(--accent)" stroke-width="2"></rect>
+    <text x="56" y="70" font-size="20" font-weight="700" text-anchor="middle" fill="var(--fg)">7</text>
+    <text x="128" y="70" font-size="20" font-weight="700" text-anchor="middle" fill="var(--fg)">8</text>
+    <text x="176" y="69" font-size="17" fill="var(--muted)">pair 長さ 2</text>
+    <rect x="290" y="40" width="72" height="48" rx="5" fill="var(--code-bg)" stroke="var(--accent)" stroke-width="2"></rect>
+    <text x="326" y="70" font-size="20" font-weight="700" text-anchor="middle" fill="var(--fg)">9</text>
+    <text x="374" y="69" font-size="17" fill="var(--muted)">one 長さ 1</text>
+    <text x="20" y="118" font-size="18" font-weight="700" fill="var(--fg)">doubled pair one の結果: 長さ 6 = 2 × (1 + 2)</text>
+    <rect x="20" y="130" width="72" height="48" rx="5" fill="var(--code-bg)" stroke="var(--dd-ok)" stroke-width="2"></rect>
+    <rect x="92" y="130" width="72" height="48" rx="5" fill="var(--code-bg)" stroke="var(--dd-ok)" stroke-width="2"></rect>
+    <rect x="164" y="130" width="72" height="48" rx="5" fill="var(--code-bg)" stroke="var(--dd-ok)" stroke-width="2"></rect>
+    <rect x="236" y="130" width="72" height="48" rx="5" fill="var(--code-bg)" stroke="var(--dd-ok)" stroke-width="2"></rect>
+    <rect x="308" y="130" width="72" height="48" rx="5" fill="var(--code-bg)" stroke="var(--dd-ok)" stroke-width="2"></rect>
+    <rect x="380" y="130" width="72" height="48" rx="5" fill="var(--code-bg)" stroke="var(--dd-ok)" stroke-width="2"></rect>
+    <text x="56" y="161" font-size="20" font-weight="700" text-anchor="middle" fill="var(--fg)">7</text>
+    <text x="128" y="161" font-size="20" font-weight="700" text-anchor="middle" fill="var(--fg)">8</text>
+    <text x="200" y="161" font-size="20" font-weight="700" text-anchor="middle" fill="var(--fg)">9</text>
+    <text x="272" y="161" font-size="20" font-weight="700" text-anchor="middle" fill="var(--fg)">9</text>
+    <text x="344" y="161" font-size="20" font-weight="700" text-anchor="middle" fill="var(--fg)">7</text>
+    <text x="416" y="161" font-size="20" font-weight="700" text-anchor="middle" fill="var(--fg)">8</text>
+    <text x="466" y="160" font-size="17" font-weight="700" fill="var(--dd-ok)">vec u32 6 は通過</text>
+    <rect x="20" y="196" width="360" height="42" rx="5" fill="none" stroke="var(--dd-ng)" stroke-width="2" stroke-dasharray="6 4"></rect>
+    <text x="200" y="223" font-size="17" font-weight="700" text-anchor="middle" fill="var(--dd-ng)">宣言型 vec u32 5</text>
+    <text x="394" y="223" font-size="17" font-weight="700" fill="var(--dd-ng)">1 要素ぶん不一致で E38</text>
+  </svg>
+  <figcaption>要素数に比例した長さで描いた <code>doubled pair one</code>。1 要素あたり同じ幅で並べており、<code>vec u32 6</code> は通過し <code>vec u32 5</code> は E38 で落ちる。</figcaption>
+</figure>
+<p><span class="dd-tag dd-tag-obs">実測</span><code>lyr check --dependent</code> で <code>numbers.lyr</code> は exit=0、型を 5 に変えた版と係数 2 を消した版は <code>error[E38]</code> だった。</p>
+<pre><code>$ lyr check --dependent work/numbers_five.lyr   # six の型を 6 から 5 に
+../work/numbers_five.lyr:53:24  error[E38] Declared result mismatch. Expected vec u32 5, found vec u32 6.
+  | let six : vec u32 5 := doubled pair one
+  |                        ^
+  = help: Check the body against its result type. The universe of type u is type (u + 1).
+exit=1
+$ lyr check --dependent work/numbers_square.lyr   # 2 * m * n を m * n に
+../work/numbers_square.lyr:13:12  error[E38] Declared result mismatch. Expected ((m * m + 2 * m * n + n * n) = (m * m + m * n + n * n)), found ((m * m + 2 * m * n + n * n) = (m * m + 2 * m * n + n * n)).
+  |   | m n -&gt; refl
+  |            ^
+  = help: Check the body against its result type. The universe of type u is type (u + 1).
+exit=1</code></pre>
+<h3>境界を証明するソルバ Tono</h3>
+<p><span class="dd-tag dd-tag-doc">引用</span>Tono は証明を出す独立 Pre-alpha ソルバで、Lyren 本体を import せず、外部ソルバ・libc・グローバルアロケータ不要、状態は呼び出し側が持つ領域にあり、アリーナは少なくとも 156,032 バイトだ。<code>problem</code>・<code>replay</code>・単体法 simplex を持つ <code>search</code>・<code>tono</code> の 4 パッケージ構成だ。<span class="dd-tag dd-tag-un">未確認</span><code>frames.lyr</code> や N30 の判定にどう関わるかは未確認だ。</p>
+<h3>セルフホストとブートの流れ</h3>
+<p><span class="dd-tag dd-tag-doc">引用</span>コンパイラやビルドシステム、テストランナー、言語サーバ、最適化器は Lyren 製で、171 KB のイメージと Linux で 71 KB の機械語翻訳器の 2 ファイルからブートする。途中で自分自身をコンパイルし、バイト単位で同じイメージを再び出さなければならない、と README は書く。</p>
+<figure class="dd-fig">
+  <div class="dd-boot-bar-track" aria-hidden="true">
+    <div class="dd-boot-bar-fill"></div>
+  </div>
+  <div class="dd-boot-steps">
+    <div class="dd-boot-step dd-boot-s1">
+      <span class="dd-boot-step-num">ステップ 1</span>
+      <span class="dd-boot-step-title">種ファイル</span>
+      171 KB イメージと 71 KB 翻訳器
+    </div>
+    <div class="dd-boot-step dd-boot-s2">
+      <span class="dd-boot-step-num">ステップ 2</span>
+      <span class="dd-boot-step-title">ツールチェーン構築</span>
+      他コンパイラ不要でビルド
+    </div>
+    <div class="dd-boot-step dd-boot-s3">
+      <span class="dd-boot-step-num">ステップ 3</span>
+      <span class="dd-boot-step-title">自己コンパイル</span>
+      コンパイラ自身を再構築
+    </div>
+    <div class="dd-boot-step dd-boot-s4">
+      <span class="dd-boot-step-num">ステップ 4</span>
+      <span class="dd-boot-step-title">同じイメージを出すのが要件</span>
+      バイト一致は手元で未確認
+    </div>
+  </div>
+  <div class="dd-boot-meta">
+    <span><span class="dd-tag dd-tag-obs">実測</span>手元 ./x boot: 12.74 秒</span>
+    <span><span class="dd-tag dd-tag-doc">引用</span>README 表: 12 秒</span>
+    <span><span class="dd-tag dd-tag-doc">引用</span>翻訳器 71 KB は Linux 時の値</span>
+  </div>
+  <figcaption>README にもとづくブートの 4 段階。均等なステップ表示で実時間の比率は表さない。ステップ 4 のバイト一致は手元で未確認。</figcaption>
+</figure>
+<p><span class="dd-tag dd-tag-doc">引用</span>README の 2026-12-25 計測表は Apple M5 Pro で 63 プログラムの <code>lyr build</code> 1.7 秒、1 ファイル変更後か変更なし 0.1 秒、<code>.work</code> 37 MB、キャッシュ既定 512 MiB、ピークメモリ 2.2 MB とする。<span class="dd-tag dd-tag-un">未確認</span>手元で測ったのは <code>./x boot</code> と <code>frames.lyr</code> の check 時間だけで、ほかは未確認だ。</p>
+<h2>似た仕組みとの違い</h2>
+<p>実験 A で動かした Rust・C と、効果や依存型の代表例である Koka・Lean を並べた表を示す。</p>
+<div class="dd-table-wrap">
+  <table class="dd-cmp-table">
+    <thead>
+      <tr>
+        <th>言語</th>
+        <th>範囲外の添字</th>
+        <th>効果を型に書くか</th>
+        <th>所有権とメモリ</th>
+        <th>依存型と証明</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th>Lyren</th>
+        <td data-label="範囲外の添字"><span class="dd-tag dd-tag-obs">実測</span>コンパイル時に N30 で拒否</td>
+        <td data-label="効果を型に書くか"><span class="dd-tag dd-tag-obs">実測</span>書く。<code>/ rate</code> が無いと拒否</td>
+        <td data-label="所有権とメモリ"><span class="dd-tag dd-tag-doc">引用</span>所有者 1 つ。GC も参照カウントも無し</td>
+        <td data-label="依存型と証明"><span class="dd-tag dd-tag-obs">実測</span><code>check --dependent</code> で検査。<span class="dd-tag dd-tag-doc">引用</span>full dialect とは別</td>
+      </tr>
+      <tr>
+        <th>Rust 1.95.0</th>
+        <td data-label="範囲外の添字"><span class="dd-tag dd-tag-obs">実測</span>コンパイルは通過し、実行時に panic で exit 101</td>
+        <td data-label="効果を型に書くか">今回は調べていない</td>
+        <td data-label="所有権とメモリ"><span class="dd-tag dd-tag-doc">引用</span>所有者は同時に 1 つ、スコープ離脱で drop。ムーブ後の使用はコンパイルエラー <code>E0382</code>。GC を持たない</td>
+        <td data-label="依存型と証明">今回は調べていない</td>
+      </tr>
+      <tr>
+        <th>C clang 21</th>
+        <td data-label="範囲外の添字"><span class="dd-tag dd-tag-obs">実測</span>警告なしで通過し、黙って 300 bytes</td>
+        <td data-label="効果を型に書くか">今回は調べていない</td>
+        <td data-label="所有権とメモリ">今回は調べていない</td>
+        <td data-label="依存型と証明">今回は調べていない</td>
+      </tr>
+      <tr>
+        <th>Koka</th>
+        <td data-label="範囲外の添字">試していない</td>
+        <td data-label="効果を型に書くか"><span class="dd-tag dd-tag-doc">引用</span>各関数の副作用を型で追跡</td>
+        <td data-label="所有権とメモリ">今回は調べていない</td>
+        <td data-label="依存型と証明">今回は調べていない</td>
+      </tr>
+      <tr>
+        <th>Lean</th>
+        <td data-label="範囲外の添字">試していない。<span class="dd-tag dd-tag-doc">引用</span>公式サイトの例に「Every a[m] is proven in bounds at compile time」とあり、コンパイル時に添字の範囲を証明する</td>
+        <td data-label="効果を型に書くか">今回は調べていない</td>
+        <td data-label="所有権とメモリ">今回は調べていない</td>
+        <td data-label="依存型と証明"><span class="dd-tag dd-tag-doc">引用</span>プログラミング言語かつ証明支援系。ネイティブコードにコンパイルし、依存型で仕様を書いて証明できる</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<p><span class="dd-tag dd-tag-doc">引用</span>どの特徴も Lyren だけのものではない。効果を型に書くのは Koka もする。所有者 1 つ、ムーブ後の使用を <code>E0382</code> で拒否すること、GC を持たないことは Rust にもある。コンパイル時の添字範囲の証明と依存型、ネイティブコードへのコンパイルは Lean にもある。</p>
+<p><span class="dd-tag dd-tag-doc">引用</span>ここで言える Lyren の違いは、これらを 1 つの言語に入れようとしている点と、<span class="dd-tag dd-tag-obs">実測</span>実験 A の同じ誤りが C では黙って通り、Rust では実行時に止まり、Lyren ではコンパイル時に止まった点だ。Lean では実験 A を試していない。<span class="dd-tag dd-tag-un">未確認</span>README が挙げる 7 言語の各々から何を取り入れたかは未確認だ。</p>
+<h2>注意点と今後の展望</h2>
+<p><span class="dd-tag dd-tag-doc">引用</span>Pre-alpha のため、full dialect と依存型検査器は未接続で、未対応部分は <code>Not checked yet</code> となる。継続を保存するハンドラや <code>async</code> 操作も <code>unsupported</code> だ。ビルドはタスクをサンドボックスなしで走らせるため、信頼できるチェックアウトを使う必要がある。</p>
+<p><span class="dd-tag dd-tag-obs">実測</span><code>frames</code> の実行ファイルサイズと出力末尾の <code>value ()</code> は README の記載と異なった。<span class="dd-tag dd-tag-un">未確認</span>どちらも理由は未確認だ。Linux・WSL、<code>nix run</code>、Wasm 出力、言語サーバ、ブラウザの Playground、ベンチマーク、セルフホストのバイト一致、63 プログラムのビルド時間やメモリ量も試していない。</p>
+<p><span class="dd-tag dd-tag-doc">引用</span>今後の展望として確認できたのは、README が「所有者が 1 つの値のその場での更新」と「呼び出し側が望む場所への結果の構築」をまだ先と書いている点だ。<code>coda/optimizations/memory.md</code> は 21 の最適化を LLVM・MLIR・V8・JavaScriptCore・Cranelift・Zig と比べている。README の Start here に不足項目が並び、nightly は 2026-12-30 だけで調べた時点の番号が <code>.721</code> まで進んでいた。</p>
+<h2>出典</h2>
+<ol>
+  <li><a href="https://github.com/ubugeeei-prod/lyren" target="_blank" rel="noopener noreferrer">ubugeeei-prod/lyren — GitHub リポジトリと README</a></li>
+  <li><a href="https://github.com/ubugeeei-prod/lyren/releases" target="_blank" rel="noopener noreferrer">Lyren Releases — nightly リリース一覧</a></li>
+  <li><a href="https://github.com/ubugeeei-prod/lyren/blob/main/lyren/elaborate/handlers.md" target="_blank" rel="noopener noreferrer">Operations and handlers of a program — lyren/elaborate/handlers.md</a></li>
+  <li><a href="https://github.com/ubugeeei-prod/lyren/blob/main/tono/README.md" target="_blank" rel="noopener noreferrer">Tono — tono/README.md</a></li>
+  <li><a href="https://lyren.cc/ja/learn/reading/" target="_blank" rel="noopener noreferrer">Lyren の読み方 · Lyren</a></li>
+  <li><a href="https://koka-lang.github.io/koka/doc/book.html" target="_blank" rel="noopener noreferrer">The Koka Programming Language</a></li>
+  <li><a href="https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html" target="_blank" rel="noopener noreferrer">What is Ownership? — The Rust Programming Language</a></li>
+  <li><a href="https://lean-lang.org/" target="_blank" rel="noopener noreferrer">Lean Programming Language</a></li>
+</ol>
