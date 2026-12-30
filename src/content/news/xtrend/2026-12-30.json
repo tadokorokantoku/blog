@@ -1,6 +1,6 @@
 {
   "category": "xtrend",
-  "collectedAt": "2026-12-30T07:20",
+  "collectedAt": "2026-12-30T18:15",
   "items": [
     {
       "title": "GoogleがChromeのUIをRustで書き直す実験を進めているとして話題",
@@ -15,6 +15,13 @@
       "source": "X, @antigravity",
       "summary": "リモートエージェント向けの強化されたファイルビューアがAntigravityアプリで使えるようになり、ウェブ版ではリモート会話のフォークとインタラクティブなMCPアプリに対応した。デスクトップ版とウェブ版のあいだでプラグインも同期できる。個人向けGoogleアカウントでは利用可能で、ファイルビューアはWorkspaceとEnterpriseにも提供される。",
       "publishedAt": "2026-12-29T20:14:00Z"
+    },
+    {
+      "title": "Claude Desktopが別のフィンガープリント処理「Sift」も使っているとの解析が拡散",
+      "url": "https://x.com/kimmonismus/status/2138187152961703945",
+      "source": "X, @kimmonismus",
+      "summary": "投稿者のMacでの検証では、Claude Desktopが送信前にSiftで78個のパラメータ（音声やGPUのフィンガープリント、画面解像度、CPUスレッド数など）をs-cdn.anthropic.comへ送っていたとされている。WindowsでもSiftの通信を見たという別ユーザーの報告があるが、Anthropicの公式な説明は確認できていない。",
+      "publishedAt": "2026-12-30T08:15:00Z"
     }
   ]
 }
