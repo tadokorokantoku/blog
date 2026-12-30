@@ -1,0 +1,20 @@
+{
+  "category": "xtrend",
+  "collectedAt": "2026-12-31T07:20",
+  "items": [
+    {
+      "title": "生成中のモデルの潜在表現をLLMに編集させる「Latent Space Programming」が発表",
+      "url": "https://x.com/deepakpathak/status/2138320054005686614",
+      "source": "X, @deepakpathak",
+      "summary": "生成モデルが生成している最中に、LLMに潜在表現を編集させる手法。学習は不要で、動画の物理法則の変更、写真をインタラクティブな世界にすること、音声編集、タンパク質の折りたたみの制御などに使えるとしている。Physics-IQ VerifiedでMiniMax-H3のスコアを39.8%から64.9%に上げ、SOTAを達成したと投稿者は述べている。",
+      "publishedAt": "2026-12-30T17:03:00Z"
+    },
+    {
+      "title": "CodexのGPT-6.3 Astraが動画の映像と音声を理解できるようになったと紹介",
+      "url": "https://x.com/jxnlco/status/2138366091823038713",
+      "source": "X, @jxnlco",
+      "summary": "動画を添付して@を入力し、Video Understandingを選ぶと、Codexが動画を見て音も聞けるとされている。投稿者による紹介で、公式の発表は自分では確認できていない。",
+      "publishedAt": "2026-12-30T20:06:00Z"
+    }
+  ]
+}
