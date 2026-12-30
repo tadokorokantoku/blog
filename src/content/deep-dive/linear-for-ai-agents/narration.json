@@ -1,0 +1,738 @@
+{
+  "audio": "deep-dive/linear-for-ai-agents/narration-da9a4dc5e2.m4a",
+  "duration": 1128.803,
+  "voice": {
+    "engine": "AivisSpeech Engine",
+    "speaker": "morioki",
+    "style": "ノーマル",
+    "styleId": 497929760,
+    "speedScale": 0.92
+  },
+  "segments": [
+    {
+      "text": "これはどういうものか",
+      "start": 0,
+      "end": 2.039
+    },
+    {
+      "text": "Linear が AI 駆動開発に向いたタスク管理だと言われる背景を、公式の機能と公開スキーマ、SDK と MCP への実測、さらに GitHub Issues や Jira との比較から確かめる。",
+      "start": 2.739,
+      "end": 17.98
+    },
+    {
+      "text": "調査時点は 2026 年 12 月 30 日である。",
+      "start": 18.23,
+      "end": 22.975
+    },
+    {
+      "text": "アカウントやトークンは使わず、公開スキーマ、npm の @linear/sdk 104.3.0、認証なしで見える MCP サーバーの応答だけで検証した。",
+      "start": 23.225,
+      "end": 35.516
+    },
+    {
+      "text": "引用AI に向いていると言われる中身を公式ドキュメントで分解すると、次の 4 つの柱に分かれる。",
+      "start": 36.016,
+      "end": 43.801
+    },
+    {
+      "text": "エージェントを「チームの一員」として置く Agent platform。",
+      "start": 44.301,
+      "end": 49.092
+    },
+    {
+      "text": "Linear 自身の Linear Agent は最初から動き、自作を含む外部エージェント向けのプラットフォームも開かれている。",
+      "start": 49.342,
+      "end": 57.791
+    },
+    {
+      "text": "issue の割り当てによる委任か、コメントや説明文での @メンションで動く。",
+      "start": 58.041,
+      "end": 63.994
+    },
+    {
+      "text": "課金対象の席に数えない。",
+      "start": 64.244,
+      "end": 66.911
+    },
+    {
+      "text": "アプリにサインインできず管理機能やユーザー管理にも触れない。",
+      "start": 67.161,
+      "end": 71.94
+    },
+    {
+      "text": "ワークスペース全体とチームごとに Markdown の指示である Additional guidance を履歴つきで書け、両方あればチーム側が優先される。",
+      "start": 72.19,
+      "end": 83.09
+    },
+    {
+      "text": "ただしどう解釈するかはエージェント次第と明記されている。",
+      "start": 83.34,
+      "end": 88.12
+    },
+    {
+      "text": "エージェント専用の API である Agent Session と Agent Activity。",
+      "start": 88.62,
+      "end": 94.192
+    },
+    {
+      "text": "メンションか委任で 1 回の作業の流れを表す AgentSession が自動で作られる。",
+      "start": 94.442,
+      "end": 100.858
+    },
+    {
+      "text": "進み具合は thought・elicitation・action・response・error の activity で送る。",
+      "start": 101.108,
+      "end": 108.094
+    },
+    {
+      "text": "サーバー側で形が検証され、違う形は拒否される。",
+      "start": 108.344,
+      "end": 113.344
+    },
+    {
+      "text": "セッション状態は最後に送った activity から Linear が自動で決める。",
+      "start": 113.594,
+      "end": 119.209
+    },
+    {
+      "text": "MCP サーバーである https://mcp.linear.app/mcp。",
+      "start": 119.709,
+      "end": 124.257
+    },
+    {
+      "text": "Streamable HTTP に対応し、Claude や Cursor などから issue・プロジェクト・コメントの検索や作成、更新ができる。",
+      "start": 124.507,
+      "end": 134.534
+    },
+    {
+      "text": "対話的な設定は OAuth 2.1 と動的クライアント登録を使い、Authorization: Bearer で API キーや OAuth トークンを直接渡すこともできる。",
+      "start": 134.784,
+      "end": 147.598
+    },
+    {
+      "text": "読み取り専用の入り口 /mcp/readonly もある。",
+      "start": 147.848,
+      "end": 152.488
+    },
+    {
+      "text": "GitHub 連携。",
+      "start": 152.988,
+      "end": 154.807
+    },
+    {
+      "text": "issue の画面で Cmd/Ctrl + Shift + . を押すと issue ID 入りのブランチ名をコピーできる。",
+      "start": 155.057,
+      "end": 163.413
+    },
+    {
+      "text": "PR のタイトルや説明に Fixes ENG-123 のような magic word と issue ID を書くと PR と issue が結びつく。",
+      "start": 163.663,
+      "end": 173.516
+    },
+    {
+      "text": "close・fixes・resolves・completes・implements などの closing の語を使うと、マージ時にチーム設定の状態へ進む。",
+      "start": 173.766,
+      "end": 184.072
+    },
+    {
+      "text": "これが解決する問題",
+      "start": 184.572,
+      "end": 186.821
+    },
+    {
+      "text": "コーディングエージェントに作業を渡すとき、タスク管理側で困るのは次の 3 点に整理できる。",
+      "start": 187.521,
+      "end": 194.727
+    },
+    {
+      "text": "第 1 に「だれの仕事か」が見えなくなること。",
+      "start": 194.977,
+      "end": 198.979
+    },
+    {
+      "text": "第 2 に「いま何をしているか」が分からないこと。",
+      "start": 199.229,
+      "end": 203.115
+    },
+    {
+      "text": "第 3 に「追加の指示をどこで渡すか」が迷いやすいことである。",
+      "start": 203.365,
+      "end": 208.586
+    },
+    {
+      "text": "引用GitHub Docs によると、GitHub で issue を Copilot に割り当てたときに送られるのは、issue のタイトル・説明・その時点のコメント・追加の指示までである。",
+      "start": 209.086,
+      "end": 221.574
+    },
+    {
+      "text": "割り当て後に issue へ足したコメントに Copilot は気づかず反応しない。",
+      "start": 221.824,
+      "end": 227.277
+    },
+    {
+      "text": "追加の情報は Copilot が作った PR のコメントに書くよう書かれている。",
+      "start": 227.527,
+      "end": 233.618
+    },
+    {
+      "text": "引用一方 Linear の開発者ドキュメントには、issue をエージェントに割り当てると assignee ではなく delegate に入り、人がオーナーのままエージェントが代わりに動くと説明されている。",
+      "start": 234.118,
+      "end": 247.164
+    },
+    {
+      "text": "さらに既存のセッションへ新しいメッセージを送ると、prompted の webhook が本文の agentActivity.body を載せてエージェントに届く。",
+      "start": 247.414,
+      "end": 258.533
+    },
+    {
+      "text": "実測の準備と限界",
+      "start": 259.033,
+      "end": 261.398
+    },
+    {
+      "text": "実測使い捨ての作業フォルダに @linear/sdk@104.3.0 と graphql@16 の 16.16.0 を入れ、Node v24.11.1 で動かした。",
+      "start": 262.098,
+      "end": 276.28
+    },
+    {
+      "text": "対象のスキーマは linear/linear リポジトリの packages/sdk/src/schema.graphql、コミット aacef31、全 47,646 行である。",
+      "start": 276.53,
+      "end": 287.728
+    },
+    {
+      "text": "localhost に偽の Linear API を立て、届いた GraphQL 操作を本物のスキーマで検証し、常に成功を返した。",
+      "start": 287.978,
+      "end": 297.749
+    },
+    {
+      "text": "webhook の受け口は SDK の LinearWebhookClient を使い、自前で HMAC-SHA256 署名した webhook を送った。",
+      "start": 297.999,
+      "end": 308.781
+    },
+    {
+      "text": "偽サーバーのため、Linear 本体の activity 形式チェックや 10 秒ルール、画面上の表示は試していない。",
+      "start": 309.031,
+      "end": 317.143
+    },
+    {
+      "text": "実験A: スキーマで担当者と委任先が分かれている",
+      "start": 317.643,
+      "end": 322.295
+    },
+    {
+      "text": "実測公開スキーマを検査すると、Issue 型に assignee と delegate が別々のフィールドとして定義されていた。",
+      "start": 322.995,
+      "end": 331.453
+    },
+    {
+      "text": "Mutation 351 個のうち agent で始まるものは 8 個ある。",
+      "start": 331.703,
+      "end": 337.331
+    },
+    {
+      "text": "実測スキーマで確かめたのは、1 つの issue に assignee と delegate という別のフィールドがあることまでである。",
+      "start": 337.831,
+      "end": 345.478
+    },
+    {
+      "text": "引用人がオーナーのままエージェントが代わりに動くという意味づけは、開発者ドキュメントの developers/agents に書かれた説明である。",
+      "start": 345.728,
+      "end": 355.999
+    },
+    {
+      "text": "実験B: SDK で 1 往復と追加指示、署名検証を再現",
+      "start": 356.499,
+      "end": 362.405
+    },
+    {
+      "text": "実測@linear/sdk 104.3.0 を使い、エージェントが created の webhook を受けて作業し、さらに追加の指示である prompted を受けるまでをローカルで再現した。",
+      "start": 363.105,
+      "end": 376.058
+    },
+    {
+      "text": "実測created を受けてから、思考、計画の更新、操作開始、操作結果、PR の URL 登録、完了応答の順に 6 回 API を呼んだ。",
+      "start": 376.558,
+      "end": 388.606
+    },
+    {
+      "text": "偽の API に届いた 6 回の操作が、本物の公開スキーマで schemaErrors=0 になったところまで確かめた。",
+      "start": 388.856,
+      "end": 397.315
+    },
+    {
+      "text": "実測続けて 335ms に自分で署名した prompted を送ると、SDK が同じ sess-1 で「ボタンのラベルも日本語にして」を受け取り、応答を返した。",
+      "start": 397.815,
+      "end": 410.885
+    },
+    {
+      "text": "実測署名を 1 文字変えた要求と 2 分前の時刻の要求は、SDK の webhooks-DyX3tY_A.mjs が HMAC-SHA256 署名と 1 分の時刻ずれを検証し、HTTP 400 Invalid webhook で弾いた。",
+      "start": 411.135,
+      "end": 427.884
+    },
+    {
+      "text": "未確認これらは偽の API と自分で送った webhook での結果であり、Linear 側の検証や 10 秒ルール、画面の表示は未確認である。",
+      "start": 428.134,
+      "end": 438.543
+    },
+    {
+      "text": "詳細な仕組み",
+      "start": 439.043,
+      "end": 440.723
+    },
+    {
+      "text": "引用開発者ドキュメントに沿うと、外部エージェントの連携は次の順で組む。",
+      "start": 441.423,
+      "end": 446.834
+    },
+    {
+      "text": "まず OAuth アプリを作り、webhook の「Agent session events」を有効にする。",
+      "start": 447.084,
+      "end": 453.303
+    },
+    {
+      "text": "インストール時に actor=app を付けるとユーザーではなくアプリとして入る。",
+      "start": 453.553,
+      "end": 460.005
+    },
+    {
+      "text": "ワークスペース単位の設定なので管理者権限がいる。",
+      "start": 460.255,
+      "end": 464.489
+    },
+    {
+      "text": "スコープに app:assignable と app:mentionable を頼むと、委任やメンションの候補に出る。",
+      "start": 464.739,
+      "end": 472.444
+    },
+    {
+      "text": "actor=app では admin スコープは頼めない。",
+      "start": 472.694,
+      "end": 476.832
+    },
+    {
+      "text": "引用issue が委任またはメンションされると AgentSessionEvent の created が届き、中に issue・コメント・guidance をまとめた XML 風の文字列 promptContext が入る。",
+      "start": 477.332,
+      "end": 491.18
+    },
+    {
+      "text": "実測実験B でも先頭行に <issue identifier=\"ENG-123\"> を確認した。",
+      "start": 491.43,
+      "end": 498.427
+    },
+    {
+      "text": "ただし中身は自分で用意したデータである。",
+      "start": 498.677,
+      "end": 502.354
+    },
+    {
+      "text": "引用受け取ったエージェントは 10 秒以内に最初の activity を送るか外部 URL を設定する。",
+      "start": 502.854,
+      "end": 509.619
+    },
+    {
+      "text": "送らないと unresponsive、つまり応答なし扱いになる。",
+      "start": 509.869,
+      "end": 514.568
+    },
+    {
+      "text": "さらに webhook 自体には 5 秒以内に返事をする決まりである。",
+      "start": 514.818,
+      "end": 519.829
+    },
+    {
+      "text": "実測今回の実験では SDK の handler が 6 回の API 呼び出しを終えてから +31ms で HTTP 200 を返した。",
+      "start": 520.079,
+      "end": 530.908
+    },
+    {
+      "text": "実運用で重い処理を handler の中で待つと 5 秒を超えうる。",
+      "start": 531.158,
+      "end": 536.332
+    },
+    {
+      "text": "なお実際に 5 秒を超えたときの Linear 側の挙動は未確認である。",
+      "start": 536.582,
+      "end": 541.71
+    },
+    {
+      "text": "引用作業中は activity で進捗を送る。",
+      "start": 542.21,
+      "end": 545.702
+    },
+    {
+      "text": "thought と action は ephemeral にでき、次の activity が届くと置き換わる。",
+      "start": 545.952,
+      "end": 551.8
+    },
+    {
+      "text": "チェックリストの plan は pending・inProgress・completed・canceled の状態を持ち、agentSessionUpdate で丸ごと置き換える。",
+      "start": 552.05,
+      "end": 562.423
+    },
+    {
+      "text": "Agent Plan API は technology preview とされる。",
+      "start": 562.673,
+      "end": 567.091
+    },
+    {
+      "text": "PR を作ったら externalUrls に登録すると、Workbench でレビュー用に開ける。",
+      "start": 567.341,
+      "end": 574.478
+    },
+    {
+      "text": "また issueRepositorySuggestions は候補リポジトリの一覧を受け取り、issue・セッション・guidance などから LLM で順位と confidence を返す。",
+      "start": 574.728,
+      "end": 586.023
+    },
+    {
+      "text": "実測スキーマに Query として存在することだけ確かめた。",
+      "start": 586.273,
+      "end": 590.53
+    },
+    {
+      "text": "実測ここでドキュメントとスキーマに小さなずれが見つかった。",
+      "start": 591.03,
+      "end": 595.392
+    },
+    {
+      "text": "AgentActivityType はスキーマに 6 つある。",
+      "start": 595.642,
+      "end": 599.504
+    },
+    {
+      "text": "引用そのうち prompt はユーザーが送るもので、エージェントは作れない。",
+      "start": 599.754,
+      "end": 604.871
+    },
+    {
+      "text": "実測一方 AgentSessionStatus はドキュメントが 6 つと書くのに対し、スキーマには stopping を含めた 7 つがある。",
+      "start": 605.121,
+      "end": 613.789
+    },
+    {
+      "text": "実験C: MCP サーバーは認証なしでどう応答するか",
+      "start": 614.289,
+      "end": 619.568
+    },
+    {
+      "text": "実測2026 年 12 月 30 日 10:33 UTC、https://mcp.linear.app/mcp へトークンなしで initialize を送ると、HTTP/2 401 と www-authenticate ヘッダーが返った。",
+      "start": 620.268,
+      "end": 635.996
+    },
+    {
+      "text": "そこに示されたメタデータ URL をたどると、認可サーバーの情報に registration_endpoint と PKCE の S256 があった。",
+      "start": 636.246,
+      "end": 647.26
+    },
+    {
+      "text": "実測これらのメタデータからは、MCP クライアントが事前にアプリを登録しなくても、401 からメタデータ取得、クライアント登録、ブラウザでの OAuth と進める作りだと読める。",
+      "start": 647.76,
+      "end": 661.711
+    },
+    {
+      "text": "引用これはドキュメントにある「OAuth 2.1 with dynamic client registration」とも合う。",
+      "start": 661.961,
+      "end": 668.784
+    },
+    {
+      "text": "実測読み取り専用の /mcp/readonly のメタデータでは scopes_supported が [\"read\"] だけだった。",
+      "start": 669.034,
+      "end": 676.81
+    },
+    {
+      "text": "一方 /mcp/readonly への 401 の WWW-Authenticate には scope=\"read write\" と出ていた。",
+      "start": 677.06,
+      "end": 686.518
+    },
+    {
+      "text": "未確認相手サーバーへ登録を作らないため実際の登録や OAuth、ログイン、ツール一覧の取得は行っていない。",
+      "start": 686.768,
+      "end": 694.761
+    },
+    {
+      "text": "似た仕組みとの違い",
+      "start": 695.261,
+      "end": 697.324
+    },
+    {
+      "text": "「MCP があるから AI に向く」「issue をエージェントに渡せるから Linear が特別」という点は Linear だけの話ではない。",
+      "start": 698.024,
+      "end": 707.494
+    },
+    {
+      "text": "実測公式のリモート MCP サーバーは Linear だけでなく、GitHub の https://api.githubcopilot.com/mcp/ や Jira の https://mcp.atlassian.com/v1/mcp にも存在し、どちらもトークンなしで 401 が返った。",
+      "start": 707.744,
+      "end": 725.503
+    },
+    {
+      "text": "Jira 側の認可サーバー情報にも registration_endpoint があった。",
+      "start": 725.753,
+      "end": 730.926
+    },
+    {
+      "text": "GitHub 側メタデータの認可サーバーは https://github.com/login/oauth である。",
+      "start": 731.176,
+      "end": 737.569
+    },
+    {
+      "text": "引用issue の割り当ても同様だ。",
+      "start": 738.069,
+      "end": 740.49
+    },
+    {
+      "text": "GitHub では Copilot のほか public preview として Anthropic Claude と OpenAI Codex を選べる。",
+      "start": 740.74,
+      "end": 749.397
+    },
+    {
+      "text": "Jira でも作業項目の Agents ボタンや @メンション、ワークフロー遷移、ボードの列で Rovo エージェントや外部エージェントを使える。",
+      "start": 749.647,
+      "end": 759.349
+    },
+    {
+      "text": "引用追加の指示を足す仕組み自体は Linear・GitHub・Jira の 3 つともにある。",
+      "start": 759.849,
+      "end": 766.01
+    },
+    {
+      "text": "違いは場所と相手である。",
+      "start": 766.26,
+      "end": 768.858
+    },
+    {
+      "text": "Linear は issue に結びついた同じセッションに、そのセッションを見られる人が書ける。",
+      "start": 769.108,
+      "end": 775.42
+    },
+    {
+      "text": "GitHub は issue ではなく PR やセッションの画面で足す。",
+      "start": 775.67,
+      "end": 780.543
+    },
+    {
+      "text": "Jira は割り当てた人か遷移させた人だけがやり取りできる。",
+      "start": 780.793,
+      "end": 785.572
+    },
+    {
+      "text": "今回の比較範囲の一次情報で Linear に目立つ特徴は 3 点である。",
+      "start": 786.072,
+      "end": 792.057
+    },
+    {
+      "text": "第 1 に assignee と delegate を別フィールドで持つこと。",
+      "start": 792.307,
+      "end": 797.261
+    },
+    {
+      "text": "第 2 に、誰でも作れる外部エージェントが、GraphQL スキーマに載っている公開された共通の API、つまりセッションと activity の型で画面に進み具合を出せること。",
+      "start": 797.511,
+      "end": 811.102
+    },
+    {
+      "text": "セッションの表示自体は GitHub のセッションログにも Jira の Agent sessions にもある。",
+      "start": 811.352,
+      "end": 817.895
+    },
+    {
+      "text": "第 3 に追加の指示も issue に結びついた同じセッションに届くことである。",
+      "start": 818.145,
+      "end": 824.19
+    },
+    {
+      "text": "これは Linear だけが追加の指示を受けられるという意味ではない。",
+      "start": 824.44,
+      "end": 829.02
+    },
+    {
+      "text": "未確認なお Jira の REST API にエージェントセッションの型があるか、GitHub の REST API のエージェント関連 endpoint、Asana や Notion、Backlog など他ツールとの比較は行っていない。",
+      "start": 829.27,
+      "end": 842.646
+    },
+    {
+      "text": "利用者の声: 良い点と否定的な点",
+      "start": 843.146,
+      "end": 846.754
+    },
+    {
+      "text": "引用Hacker News 上の個人のコメントを見ると、評価は割れている。",
+      "start": 847.454,
+      "end": 852.419
+    },
+    {
+      "text": "数や割合を取った調査ではない。",
+      "start": 852.669,
+      "end": 855.603
+    },
+    {
+      "text": "良い声: 2026 年 1 月の harlanlewis は、Linear を Cursor の web エージェントにつなぐと issue を直接割り当ててリモートで動かせる点に満足している。",
+      "start": 856.103,
+      "end": 868.229
+    },
+    {
+      "text": "ただし GitHub Issues や Asana でも同様につなげるだろうとも書く。",
+      "start": 868.479,
+      "end": 874.223
+    },
+    {
+      "text": "2026 年 6 月の rcleveng も Linear で issue を割り当てる手軽さを挙げる。",
+      "start": 874.473,
+      "end": 881.075
+    },
+    {
+      "text": "2026 年 1 月の _bramses は Claude Code を Linear の MCP につなぎ、standup で自然言語のスタンドアップをさせている。",
+      "start": 881.325,
+      "end": 891.237
+    },
+    {
+      "text": "否定的な声: 同じ rcleveng は、Linear ネイティブの Linear Agent は Cursor に比べていまいちに見えると評する。",
+      "start": 891.737,
+      "end": 900.649
+    },
+    {
+      "text": "2025 年 9 月の makk は、Linear の MCP サーバーが長い issue を切り詰めるが API を curl すれば切り詰められないと報告する。",
+      "start": 900.899,
+      "end": 911.449
+    },
+    {
+      "text": "MCP は要らない、API で十分という意見: 2026 年 2 月の Spivak は、既存の GraphQL API をエージェントが使えるなら MCP サーバーは要らず、うまく動いていると述べる。",
+      "start": 911.949,
+      "end": 926.887
+    },
+    {
+      "text": "makk も MCP より API を直接使うほうを推している。",
+      "start": 927.137,
+      "end": 931.998
+    },
+    {
+      "text": "注意点と今後の展望",
+      "start": 932.498,
+      "end": 935.142
+    },
+    {
+      "text": "使う前・作る前の注意点",
+      "start": 935.842,
+      "end": 938.613
+    },
+    {
+      "text": "引用Additional guidance をどう使うかはエージェント次第である。",
+      "start": 939.313,
+      "end": 943.732
+    },
+    {
+      "text": "従わないときはエージェントの提供元へ伝えるよう書かれている。",
+      "start": 943.982,
+      "end": 949.133
+    },
+    {
+      "text": "引用created から 10 秒以内に activity か外部 URL を送らないと unresponsive になる。",
+      "start": 949.633,
+      "end": 956.874
+    },
+    {
+      "text": "webhook には 5 秒以内に返事をする。",
+      "start": 957.124,
+      "end": 960.279
+    },
+    {
+      "text": "実測今回の実験では、SDK の handler は登録した処理が終わってから 200 を返した。",
+      "start": 960.529,
+      "end": 967.519
+    },
+    {
+      "text": "重い処理を handler の中で待つと 5 秒の制限にかかりうる。",
+      "start": 967.769,
+      "end": 972.723
+    },
+    {
+      "text": "未確認実際に 5 秒を超えたときの Linear 側の挙動は未確認である。",
+      "start": 972.973,
+      "end": 977.823
+    },
+    {
+      "text": "実測ドキュメントはセッション状態を 6 つとするが、スキーマには stopping を含む 7 つがあり一致していない。",
+      "start": 978.323,
+      "end": 986.284
+    },
+    {
+      "text": "引用Agent Plan API は technology preview であり、変更される可能性がある。",
+      "start": 986.534,
+      "end": 992.753
+    },
+    {
+      "text": "引用エージェントはプロジェクトのメンバーやリードにはできない。",
+      "start": 993.253,
+      "end": 997.185
+    },
+    {
+      "text": "また GitHub 連携の「Ready for merge」は GitHub が mergeable と報告することに依存し、必須でないチェックが 1 つ落ちても動かない。",
+      "start": 997.435,
+      "end": 1007.205
+    },
+    {
+      "text": "PR が 2 本ある場合は最後の 1 本が条件を満たした時点で状態が変わる。",
+      "start": 1007.455,
+      "end": 1013.776
+    },
+    {
+      "text": "引用標準の MCP OAuth 接続は 25 日の refresh window で始まる。",
+      "start": 1014.276,
+      "end": 1020.264
+    },
+    {
+      "text": "401 と error=\"invalid_token\" が返っても、期限切れか取り消しかは区別されない。",
+      "start": 1020.514,
+      "end": 1027.505
+    },
+    {
+      "text": "未確認長い issue の切り詰めが現在も起きるか、本物のワークスペースでの委任・画面表示・サーバー側の activity 検証・10 秒ルール・MCP のツール一覧、さらに Linear Agent の coding sessions の出来は今回試していない。",
+      "start": 1028.005,
+      "end": 1045.846
+    },
+    {
+      "text": "changelog に出ている今後の動き",
+      "start": 1046.346,
+      "end": 1049.372
+    },
+    {
+      "text": "以下は 2026 年の Linear changelog に書かれている事実だけを時系列に並べたものである。",
+      "start": 1050.072,
+      "end": 1057.883
+    },
+    {
+      "text": "引用2026 年 6 月 11 日: Linear Agent が Claude Code と Codex でコードを書く coding sessions を発表。",
+      "start": 1058.383,
+      "end": 1067.795
+    },
+    {
+      "text": "Basic・Business・Enterprise プランで利用でき、GitHub 接続と AI クレジットが必要である。",
+      "start": 1068.045,
+      "end": 1076.422
+    },
+    {
+      "text": "引用2026 年 9 月 24 日: coding sessions に、簡単な作業を速いモデルへ振る adaptive routing、environment secrets、GLM を起点とする open-weight モデルを追加した。",
+      "start": 1076.922,
+      "end": 1091.765
+    },
+    {
+      "text": "引用2026 年 11 月 12 日: クラウドのコーディングエージェントへ自分の API キーを持ち込める BYOK に対応した。",
+      "start": 1092.265,
+      "end": 1101.723
+    },
+    {
+      "text": "引用2026 年 12 月 3 日: MCP 接続の認証時に、アクセスできるチームを絞れるようになった。",
+      "start": 1102.223,
+      "end": 1110.637
+    },
+    {
+      "text": "引用2026 年 12 月 17 日 Orbit: ローカルとクラウドのエージェントを並べて動かす Workbench を beta で公開した。",
+      "start": 1111.137,
+      "end": 1120.711
+    },
+    {
+      "text": "ほか Linear Code、Review Agent、Preview の Signals、Coming soon の Autopilot が挙げられている。",
+      "start": 1120.961,
+      "end": 1128.803
+    }
+  ]
+}

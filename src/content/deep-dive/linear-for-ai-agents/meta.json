@@ -1,0 +1,94 @@
+{
+  "title": "Linear が AI 駆動開発に向くと言われる理由と実測",
+  "term": "Linear",
+  "summary": [
+    "Linear の AI 向け機能はエージェント配置・専用 API・MCP・GitHub 連携の4つに分かれる。",
+    "スキーマで assignee と delegate の分離を確かめ、SDK と偽サーバーで1往復を再現した。",
+    "MCP や割り当て、追加の指示は GitHub と Jira にもある。違いは委任の分離と共通のセッション API。"
+  ],
+  "publishedAt": "2026-12-30",
+  "source": {
+    "category": "coding-agent",
+    "date": "2026-12-30",
+    "url": "https://linear.app/agents"
+  },
+  "verification": "partial",
+  "sources": [
+    {
+      "title": "Agent platform — Linear Docs",
+      "url": "https://linear.app/docs/agents-in-linear"
+    },
+    {
+      "title": "Getting Started — Linear Developers",
+      "url": "https://linear.app/developers/agents"
+    },
+    {
+      "title": "Developing the Agent Interaction — Linear Developers",
+      "url": "https://linear.app/developers/agent-interaction"
+    },
+    {
+      "title": "MCP server — Linear Docs",
+      "url": "https://linear.app/docs/mcp"
+    },
+    {
+      "title": "GitHub integration — Linear Docs",
+      "url": "https://linear.app/docs/github"
+    },
+    {
+      "title": "Linear Agent — Linear Docs",
+      "url": "https://linear.app/docs/linear-agent"
+    },
+    {
+      "title": "Changelog — Linear",
+      "url": "https://linear.app/changelog"
+    },
+    {
+      "title": "Coding sessions in Linear — 2026-06-11",
+      "url": "https://linear.app/changelog/2026-06-11-coding-sessions"
+    },
+    {
+      "title": "New controls for Linear coding agent — 2026-09-24",
+      "url": "https://linear.app/changelog/2026-09-24-new-controls-for-linear-coding-agent"
+    },
+    {
+      "title": "Linear GraphQL schema — packages/sdk/src/schema.graphql",
+      "url": "https://github.com/linear/linear/blob/master/packages/sdk/src/schema.graphql"
+    },
+    {
+      "title": "Use cloud agent on GitHub — GitHub Docs",
+      "url": "https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/use-cloud-agent-on-github"
+    },
+    {
+      "title": "Third-party coding agents — GitHub Docs",
+      "url": "https://docs.github.com/en/copilot/concepts/agents/about-third-party-agents"
+    },
+    {
+      "title": "GitHub GraphQL public schema",
+      "url": "https://docs.github.com/public/fpt/schema.docs.graphql"
+    },
+    {
+      "title": "Collaborate on work items with AI agents — Atlassian Support",
+      "url": "https://support.atlassian.com/jira-software-cloud/docs/collaborate-on-work-items-with-ai-agents/"
+    },
+    {
+      "title": "Hacker News コメント — harlanlewis, 2026-01-06",
+      "url": "https://news.ycombinator.com/item?id=46519511"
+    },
+    {
+      "title": "Hacker News コメント — rcleveng, 2026-06-16",
+      "url": "https://news.ycombinator.com/item?id=48557973"
+    },
+    {
+      "title": "Hacker News コメント — _bramses, 2026-01-30",
+      "url": "https://news.ycombinator.com/item?id=46827302"
+    },
+    {
+      "title": "Hacker News コメント — makk, 2025-09-03",
+      "url": "https://news.ycombinator.com/item?id=45112239"
+    },
+    {
+      "title": "Hacker News コメント — Spivak, 2026-02-18",
+      "url": "https://news.ycombinator.com/item?id=47055568"
+    }
+  ]
+}

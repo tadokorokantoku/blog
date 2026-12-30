@@ -1,0 +1,1197 @@
+<style>
+.dd-article {
+  color: var(--fg);
+  line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.dd-article h2 {
+  margin-top: 2.2em;
+  margin-bottom: 0.7em;
+  padding-bottom: 0.35em;
+  border-bottom: 2px solid var(--border);
+  font-size: 1.35rem;
+  line-height: 1.35;
+}
+.dd-article h2:first-of-type {
+  margin-top: 0.4em;
+}
+.dd-article h3 {
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+  font-size: 1.08rem;
+  line-height: 1.4;
+}
+.dd-article p {
+  margin: 0.8em 0;
+}
+.dd-article ul,
+.dd-article ol {
+  margin: 0.8em 0;
+  padding-left: 1.4em;
+}
+.dd-article li {
+  margin: 0.35em 0;
+}
+.dd-article code {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.08em 0.32em;
+  font-size: 0.9em;
+}
+.dd-article pre {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.9em 1em;
+  overflow-x: auto;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  margin: 1em 0;
+}
+.dd-article pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: inherit;
+}
+.dd-article details {
+  margin: 0.8em 0 1.2em;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--code-bg);
+  padding: 0.5em 0.9em;
+}
+.dd-article summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+.dd-article details pre {
+  margin: 0.7em 0 0.2em;
+  background: var(--bg);
+}
+.dd-article .dd-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
+  padding: 0.24em 0.5em;
+  border-radius: 999px;
+  vertical-align: middle;
+  margin-right: 0.35em;
+  border: 1px solid transparent;
+}
+.dd-article .dd-tag-obs {
+  color: var(--dd-ok);
+  background: color-mix(in srgb, var(--dd-ok) 14%, transparent);
+  border-color: color-mix(in srgb, var(--dd-ok) 45%, transparent);
+}
+.dd-article .dd-tag-doc {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.dd-article .dd-tag-un {
+  color: var(--dd-warn);
+  background: color-mix(in srgb, var(--dd-warn) 14%, transparent);
+  border-color: color-mix(in srgb, var(--dd-warn) 45%, transparent);
+}
+.dd-article figure {
+  margin: 1.5em 0;
+  padding: 1em;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--code-bg);
+}
+.dd-article figcaption {
+  margin-top: 0.8em;
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.dd-article .dd-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* 図1: 4つの柱 */
+.dd-article .dd-pillars {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75em;
+}
+.dd-article .dd-pillar {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.85em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45em;
+}
+.dd-article .dd-pillar-main {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 6%, var(--bg));
+}
+.dd-article .dd-pillar-num {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+.dd-article .dd-pillar-title {
+  font-weight: 700;
+  font-size: 0.98rem;
+  line-height: 1.35;
+}
+.dd-article .dd-pillar-desc {
+  font-size: 0.84rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.dd-article .dd-badge {
+  align-self: flex-start;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.2em 0.55em;
+  border-radius: 999px;
+  margin-top: auto;
+}
+.dd-article .dd-badge-accent {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.dd-article .dd-badge-shared {
+  color: var(--dd-warn);
+  background: color-mix(in srgb, var(--dd-warn) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--dd-warn) 45%, transparent);
+}
+.dd-article .dd-badge-neutral {
+  color: var(--muted);
+  background: color-mix(in srgb, var(--muted) 12%, transparent);
+  border: 1px solid var(--border);
+}
+
+/* 図2: assignee と delegate */
+.dd-article .dd-assign-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9em;
+}
+.dd-article .dd-issue-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.9em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6em;
+}
+.dd-article .dd-issue-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5em;
+  font-weight: 700;
+  font-size: 0.92rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.4em;
+}
+.dd-article .dd-issue-id {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.dd-article .dd-slot {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.55em 0.7em;
+  font-size: 0.85rem;
+}
+.dd-article .dd-slot-human {
+  border-color: var(--dd-ok);
+  background: color-mix(in srgb, var(--dd-ok) 8%, var(--bg));
+}
+.dd-article .dd-slot-agent {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, var(--bg));
+}
+.dd-article .dd-slot-mixed {
+  border-color: var(--dd-warn);
+  background: color-mix(in srgb, var(--dd-warn) 8%, var(--bg));
+}
+.dd-article .dd-slot-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 0.2em;
+}
+.dd-article .dd-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em;
+  margin-top: 0.2em;
+}
+.dd-article .dd-chip {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.16em 0.5em;
+  border-radius: 999px;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+}
+.dd-article .dd-assign-note {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: auto;
+  line-height: 1.45;
+}
+
+/* 図3: 動くステップ図 (実験B) */
+.dd-article .dd-tl-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85em;
+}
+.dd-article .dd-tl-radio {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.dd-article .dd-tl-controls {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 0.35em;
+}
+.dd-article .dd-tl-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15em;
+  padding: 0.45em 0.2em;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  text-align: center;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+.dd-article .dd-tl-ms {
+  font-weight: 400;
+  font-size: 0.65rem;
+  color: var(--muted);
+}
+.dd-article .dd-tl-track {
+  position: relative;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+}
+.dd-article .dd-tl-fill {
+  height: 100%;
+  width: 11.1%;
+  background: var(--accent);
+  border-radius: 999px;
+  transition: width 0.28s ease;
+}
+.dd-article .dd-tl-panels {
+  position: relative;
+}
+.dd-article .dd-tl-panel {
+  display: none;
+  background: var(--bg);
+  border: 1px solid var(--accent);
+  border-left-width: 4px;
+  border-radius: 8px;
+  padding: 0.85em 1em;
+}
+.dd-article .dd-tl-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.4em;
+  margin-bottom: 0.4em;
+}
+.dd-article .dd-tl-panel-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.dd-article .dd-tl-panel-time {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+.dd-article .dd-tl-panel-ok .dd-tl-panel-time {
+  color: var(--dd-ok);
+}
+.dd-article .dd-tl-panel-ok {
+  border-color: var(--dd-ok);
+}
+.dd-article .dd-tl-panel-body {
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+.dd-article .dd-tl-dir {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.14em 0.45em;
+  border-radius: 4px;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  margin-right: 0.4em;
+}
+.dd-article .dd-tl-sep {
+  font-size: 0.75rem;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5em;
+  flex-wrap: wrap;
+}
+
+.dd-article #dd-s1:checked ~ .dd-tl-controls label[for="dd-s1"],
+.dd-article #dd-s2:checked ~ .dd-tl-controls label[for="dd-s2"],
+.dd-article #dd-s3:checked ~ .dd-tl-controls label[for="dd-s3"],
+.dd-article #dd-s4:checked ~ .dd-tl-controls label[for="dd-s4"],
+.dd-article #dd-s5:checked ~ .dd-tl-controls label[for="dd-s5"],
+.dd-article #dd-s6:checked ~ .dd-tl-controls label[for="dd-s6"],
+.dd-article #dd-s7:checked ~ .dd-tl-controls label[for="dd-s7"],
+.dd-article #dd-s8:checked ~ .dd-tl-controls label[for="dd-s8"],
+.dd-article #dd-s9:checked ~ .dd-tl-controls label[for="dd-s9"] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 16%, var(--bg));
+  transform: translateY(-1px);
+}
+.dd-article #dd-s7:checked ~ .dd-tl-controls label[for="dd-s7"],
+.dd-article #dd-s9:checked ~ .dd-tl-controls label[for="dd-s9"] {
+  border-color: var(--dd-ok);
+  background: color-mix(in srgb, var(--dd-ok) 14%, var(--bg));
+}
+
+.dd-article #dd-s1:checked ~ .dd-tl-track .dd-tl-fill { width: 11.1%; }
+.dd-article #dd-s2:checked ~ .dd-tl-track .dd-tl-fill { width: 22.2%; }
+.dd-article #dd-s3:checked ~ .dd-tl-track .dd-tl-fill { width: 33.3%; }
+.dd-article #dd-s4:checked ~ .dd-tl-track .dd-tl-fill { width: 44.4%; }
+.dd-article #dd-s5:checked ~ .dd-tl-track .dd-tl-fill { width: 55.6%; }
+.dd-article #dd-s6:checked ~ .dd-tl-track .dd-tl-fill { width: 66.7%; }
+.dd-article #dd-s7:checked ~ .dd-tl-track .dd-tl-fill { width: 77.8%; background: var(--dd-ok); }
+.dd-article #dd-s8:checked ~ .dd-tl-track .dd-tl-fill { width: 88.9%; }
+.dd-article #dd-s9:checked ~ .dd-tl-track .dd-tl-fill { width: 100%; background: var(--dd-ok); }
+
+.dd-article #dd-s1:checked ~ .dd-tl-panels .dd-tl-p1,
+.dd-article #dd-s2:checked ~ .dd-tl-panels .dd-tl-p2,
+.dd-article #dd-s3:checked ~ .dd-tl-panels .dd-tl-p3,
+.dd-article #dd-s4:checked ~ .dd-tl-panels .dd-tl-p4,
+.dd-article #dd-s5:checked ~ .dd-tl-panels .dd-tl-p5,
+.dd-article #dd-s6:checked ~ .dd-tl-panels .dd-tl-p6,
+.dd-article #dd-s7:checked ~ .dd-tl-panels .dd-tl-p7,
+.dd-article #dd-s8:checked ~ .dd-tl-panels .dd-tl-p8,
+.dd-article #dd-s9:checked ~ .dd-tl-panels .dd-tl-p9 {
+  display: block;
+}
+
+/* 図4: AgentSessionStatus (HTML グリッド) */
+.dd-article .dd-states {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.9em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7em;
+}
+.dd-article .dd-states-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25em;
+}
+.dd-article .dd-states-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+.dd-article .dd-states-sub {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em 1em;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.dd-article .dd-states-key {
+  display: inline-block;
+  width: 12px;
+  height: 10px;
+  border-radius: 2px;
+  margin-right: 0.35em;
+  vertical-align: -1px;
+  background: var(--code-bg);
+}
+.dd-article .dd-states-key-solid {
+  border: 2px solid var(--border);
+}
+.dd-article .dd-states-key-dashed {
+  border: 2px dashed var(--muted);
+}
+.dd-article .dd-states-loop {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.45em 0.75em;
+  border: 1px dashed var(--accent);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--accent) 8%, var(--bg));
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+.dd-article .dd-states-loop-arrow {
+  font-size: 1rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.dd-article .dd-states-row-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.6em;
+}
+.dd-article .dd-states-row-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6em;
+}
+.dd-article .dd-state {
+  border-radius: 8px;
+  padding: 0.65em 0.55em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.2em;
+}
+.dd-article .dd-state-name {
+  font-weight: 700;
+  font-size: 0.9rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.dd-article .dd-state-desc {
+  font-size: 0.75rem;
+  line-height: 1.3;
+}
+.dd-article .dd-state-neutral {
+  background: var(--code-bg);
+  border: 2px solid var(--border);
+}
+.dd-article .dd-state-neutral .dd-state-desc {
+  color: var(--muted);
+}
+.dd-article .dd-state-active {
+  background: color-mix(in srgb, var(--accent) 14%, var(--bg));
+  border: 2px solid var(--accent);
+}
+.dd-article .dd-state-active .dd-state-desc {
+  color: var(--accent);
+}
+.dd-article .dd-state-warn {
+  background: color-mix(in srgb, var(--dd-warn) 12%, var(--bg));
+  border: 2px solid var(--dd-warn);
+}
+.dd-article .dd-state-warn .dd-state-desc {
+  color: var(--dd-warn);
+}
+.dd-article .dd-state-ok {
+  background: color-mix(in srgb, var(--dd-ok) 14%, var(--bg));
+  border: 2px solid var(--dd-ok);
+}
+.dd-article .dd-state-ok .dd-state-desc {
+  color: var(--dd-ok);
+}
+.dd-article .dd-state-ng {
+  background: color-mix(in srgb, var(--dd-ng) 12%, var(--bg));
+  border: 2px solid var(--dd-ng);
+}
+.dd-article .dd-state-ng .dd-state-desc {
+  color: var(--dd-ng);
+}
+.dd-article .dd-state-schema-only {
+  background: var(--code-bg);
+  border: 2px dashed var(--muted);
+}
+.dd-article .dd-state-schema-only .dd-state-name,
+.dd-article .dd-state-schema-only .dd-state-desc {
+  color: var(--muted);
+}
+
+/* 図5: MCP 認証の流れ (CSS アニメーション) */
+.dd-article .dd-mcp-steps {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.5em;
+  align-items: stretch;
+}
+.dd-article .dd-mcp-step {
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 0.65em 0.55em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25em;
+  position: relative;
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+.dd-article .dd-mcp-step-num {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+.dd-article .dd-mcp-step-title {
+  font-weight: 700;
+  font-size: 0.82rem;
+}
+.dd-article .dd-mcp-step-ng {
+  border-color: var(--dd-ng);
+  animation: dd-mcp-pulse-ng 8s infinite;
+}
+.dd-article .dd-mcp-step-ok {
+  border-color: var(--dd-ok);
+  animation: dd-mcp-pulse-ok 8s infinite;
+}
+.dd-article .dd-mcp-step-ac {
+  border-color: var(--accent);
+  animation: dd-mcp-pulse-ac 8s infinite;
+}
+.dd-article .dd-mcp-step-un {
+  border-style: dashed;
+  border-color: var(--muted);
+  opacity: 0.85;
+}
+.dd-article .dd-mcp-step-s1 { animation-delay: 0s; }
+.dd-article .dd-mcp-step-s2 { animation-delay: 1.6s; }
+.dd-article .dd-mcp-step-s3 { animation-delay: 3.2s; }
+.dd-article .dd-mcp-bar {
+  margin-top: 0.75em;
+  height: 6px;
+  background: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.dd-article .dd-mcp-bar-fill {
+  height: 100%;
+  width: 60%;
+  background: linear-gradient(90deg, var(--dd-ng), var(--accent), var(--dd-ok));
+  border-radius: 999px;
+  transform-origin: left center;
+  animation: dd-mcp-progress 8s linear infinite;
+}
+.dd-article .dd-mcp-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8em;
+  margin-top: 0.55em;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.dd-article .dd-mcp-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  margin-right: 0.3em;
+  vertical-align: -1px;
+}
+.dd-article .dd-mcp-dot-obs {
+  border: 2px solid var(--dd-ok);
+  background: color-mix(in srgb, var(--dd-ok) 20%, transparent);
+}
+.dd-article .dd-mcp-dot-un {
+  border: 1.5px dashed var(--muted);
+  background: transparent;
+}
+
+@keyframes dd-mcp-pulse-ng {
+  0%, 19% { background: color-mix(in srgb, var(--dd-ng) 15%, var(--bg)); box-shadow: 0 0 0 2px color-mix(in srgb, var(--dd-ng) 35%, transparent); }
+  22%, 100% { background: var(--bg); box-shadow: none; }
+}
+@keyframes dd-mcp-pulse-ac {
+  0%, 19% { background: color-mix(in srgb, var(--accent) 15%, var(--bg)); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 35%, transparent); }
+  22%, 100% { background: var(--bg); box-shadow: none; }
+}
+@keyframes dd-mcp-pulse-ok {
+  0%, 19% { background: color-mix(in srgb, var(--dd-ok) 15%, var(--bg)); box-shadow: 0 0 0 2px color-mix(in srgb, var(--dd-ok) 35%, transparent); }
+  22%, 100% { background: var(--bg); box-shadow: none; }
+}
+@keyframes dd-mcp-progress {
+  0% { transform: scaleX(0.05); }
+  60% { transform: scaleX(1); }
+  85%, 100% { transform: scaleX(1); opacity: 0.45; }
+}
+
+/* 図6: 比較表 */
+.dd-article .dd-table-wrap {
+  overflow-x: auto;
+}
+.dd-article .dd-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--bg);
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+.dd-article .dd-table th,
+.dd-article .dd-table td {
+  border: 1px solid var(--border);
+  padding: 0.6em 0.7em;
+  text-align: left;
+  vertical-align: top;
+}
+.dd-article .dd-table thead th {
+  background: var(--code-bg);
+  font-weight: 700;
+}
+.dd-article .dd-table tbody th {
+  background: color-mix(in srgb, var(--code-bg) 55%, var(--bg));
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* 狭い画面 */
+@media (max-width: 640px) {
+  .dd-article .dd-pillars,
+  .dd-article .dd-assign-grid {
+    grid-template-columns: 1fr;
+  }
+  .dd-article .dd-tl-controls {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .dd-article .dd-tl-track {
+    display: none;
+  }
+  .dd-article .dd-states-row-4,
+  .dd-article .dd-states-row-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dd-article .dd-state-schema-only {
+    grid-column: span 2;
+  }
+  .dd-article .dd-mcp-steps {
+    grid-template-columns: 1fr;
+  }
+  .dd-article .dd-mcp-bar {
+    display: none;
+  }
+  .dd-article .dd-table thead {
+    display: none;
+  }
+  .dd-article .dd-table,
+  .dd-article .dd-table tbody,
+  .dd-article .dd-table tr,
+  .dd-article .dd-table th,
+  .dd-article .dd-table td {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .dd-article .dd-table tr {
+    margin-bottom: 0.9em;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .dd-article .dd-table tbody th {
+    border: none;
+    border-bottom: 1px solid var(--border);
+    white-space: normal;
+  }
+  .dd-article .dd-table td {
+    border: none;
+    border-bottom: 1px solid var(--border);
+    padding-top: 0.45em;
+    padding-bottom: 0.45em;
+  }
+  .dd-article .dd-table td:last-child {
+    border-bottom: none;
+  }
+  .dd-article .dd-table td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 0.15em;
+  }
+}
+
+/* アニメーション削減設定 */
+@media (prefers-reduced-motion: reduce) {
+  .dd-article .dd-tl-btn,
+  .dd-article .dd-tl-fill,
+  .dd-article .dd-mcp-step,
+  .dd-article .dd-mcp-bar-fill {
+    animation: none;
+    transition: none;
+  }
+  .dd-article .dd-tl-track .dd-tl-fill,
+  .dd-article #dd-s1:checked ~ .dd-tl-track .dd-tl-fill,
+  .dd-article #dd-s2:checked ~ .dd-tl-track .dd-tl-fill,
+  .dd-article #dd-s3:checked ~ .dd-tl-track .dd-tl-fill,
+  .dd-article #dd-s4:checked ~ .dd-tl-track .dd-tl-fill,
+  .dd-article #dd-s5:checked ~ .dd-tl-track .dd-tl-fill,
+  .dd-article #dd-s6:checked ~ .dd-tl-track .dd-tl-fill,
+  .dd-article #dd-s7:checked ~ .dd-tl-track .dd-tl-fill,
+  .dd-article #dd-s8:checked ~ .dd-tl-track .dd-tl-fill,
+  .dd-article #dd-s9:checked ~ .dd-tl-track .dd-tl-fill {
+    width: 100%;
+  }
+  .dd-article .dd-tl-panels .dd-tl-panel {
+    display: block;
+    margin-bottom: 0.5em;
+  }
+  .dd-article .dd-mcp-bar-fill {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+</style>
+
+<h2>これはどういうものか</h2>
+<p>Linear が AI 駆動開発に向いたタスク管理だと言われる背景を、公式の機能と公開スキーマ、SDK と MCP への実測、さらに GitHub Issues や Jira との比較から確かめる。調査時点は 2026 年 12 月 30 日である。アカウントやトークンは使わず、公開スキーマ、npm の <code>@linear/sdk</code> 104.3.0、認証なしで見える MCP サーバーの応答だけで検証した。</p>
+<p><span class="dd-tag dd-tag-doc">引用</span>AI に向いていると言われる中身を公式ドキュメントで分解すると、次の 4 つの柱に分かれる。</p>
+<ul>
+  <li>エージェントを「チームの一員」として置く Agent platform。Linear 自身の Linear Agent は最初から動き、自作を含む外部エージェント向けのプラットフォームも開かれている。issue の割り当てによる委任か、コメントや説明文での @メンションで動く。課金対象の席に数えない。アプリにサインインできず管理機能やユーザー管理にも触れない。ワークスペース全体とチームごとに Markdown の指示である Additional guidance を履歴つきで書け、両方あればチーム側が優先される。ただしどう解釈するかはエージェント次第と明記されている。</li>
+  <li>エージェント専用の API である Agent Session と Agent Activity。メンションか委任で 1 回の作業の流れを表す <code>AgentSession</code> が自動で作られる。進み具合は <code>thought</code>・<code>elicitation</code>・<code>action</code>・<code>response</code>・<code>error</code> の activity で送る。サーバー側で形が検証され、違う形は拒否される。セッション状態は最後に送った activity から Linear が自動で決める。</li>
+  <li>MCP サーバーである <code>https://mcp.linear.app/mcp</code>。Streamable HTTP に対応し、Claude や Cursor などから issue・プロジェクト・コメントの検索や作成、更新ができる。対話的な設定は OAuth 2.1 と動的クライアント登録を使い、<code>Authorization: Bearer</code> で API キーや OAuth トークンを直接渡すこともできる。読み取り専用の入り口 <code>/mcp/readonly</code> もある。</li>
+  <li>GitHub 連携。issue の画面で <code>Cmd/Ctrl + Shift + .</code> を押すと issue ID 入りのブランチ名をコピーできる。PR のタイトルや説明に <code>Fixes ENG-123</code> のような magic word と issue ID を書くと PR と issue が結びつく。close・fixes・resolves・completes・implements などの closing の語を使うと、マージ時にチーム設定の状態へ進む。</li>
+</ul>
+
+<figure>
+  <div class="dd-pillars">
+    <div class="dd-pillar dd-pillar-main">
+      <div class="dd-pillar-num">柱 1</div>
+      <div class="dd-pillar-title">エージェントをチームの一員として置く</div>
+      <div class="dd-pillar-desc">委任や @メンションで起動。課金席に数えない。エージェントのユーザーページや Delegate 軸のビューで作業を追える。</div>
+      <span class="dd-badge dd-badge-accent">委任の分離が目立つ</span>
+    </div>
+    <div class="dd-pillar dd-pillar-main">
+      <div class="dd-pillar-num">柱 2</div>
+      <div class="dd-pillar-title">Agent Session / Activity API</div>
+      <div class="dd-pillar-desc">外部エージェントが 5 種類の activity で思考・確認・操作・応答・エラーを送信。状態は Linear が自動で決める。</div>
+      <span class="dd-badge dd-badge-accent">公開スキーマに専用の型</span>
+    </div>
+    <div class="dd-pillar">
+      <div class="dd-pillar-num">柱 3</div>
+      <div class="dd-pillar-title">リモート MCP サーバー</div>
+      <div class="dd-pillar-desc">OAuth 2.1 と動的登録で Claude Code や Cursor から読み書き。読み取り専用の入口とチーム単位の制限も持つ。</div>
+      <span class="dd-badge dd-badge-shared">GitHub・Jira にもあり</span>
+    </div>
+    <div class="dd-pillar">
+      <div class="dd-pillar-num">柱 4</div>
+      <div class="dd-pillar-title">GitHub 連携の自動化</div>
+      <div class="dd-pillar-desc">ブランチ名コピーと magic word で PR と issue を結び、既定では PR 作成で In Progress、マージで Done へ遷移する。</div>
+      <span class="dd-badge dd-badge-neutral">外部の PR と状態を同期</span>
+    </div>
+  </div>
+  <figcaption>図1: 「Linear は AI に向く」と言われる中身を 4 つの柱に分解した図。アクセント色の枠は今回比べた範囲で Linear の設計差が出た柱、黄バッジの MCP は GitHub や Jira も提供している。柱 4 の GitHub 連携は今回他社と比べていないため中立の色にしている。</figcaption>
+</figure>
+
+<h2>これが解決する問題</h2>
+<p>コーディングエージェントに作業を渡すとき、タスク管理側で困るのは次の 3 点に整理できる。第 1 に「だれの仕事か」が見えなくなること。第 2 に「いま何をしているか」が分からないこと。第 3 に「追加の指示をどこで渡すか」が迷いやすいことである。</p>
+<p><span class="dd-tag dd-tag-doc">引用</span>GitHub Docs によると、GitHub で issue を Copilot に割り当てたときに送られるのは、issue のタイトル・説明・その時点のコメント・追加の指示までである。割り当て後に issue へ足したコメントに Copilot は気づかず反応しない。追加の情報は Copilot が作った PR のコメントに書くよう書かれている。</p>
+<p><span class="dd-tag dd-tag-doc">引用</span>一方 Linear の開発者ドキュメントには、issue をエージェントに割り当てると <code>assignee</code> ではなく <code>delegate</code> に入り、人がオーナーのままエージェントが代わりに動くと説明されている。さらに既存のセッションへ新しいメッセージを送ると、<code>prompted</code> の webhook が本文の <code>agentActivity.body</code> を載せてエージェントに届く。</p>
+
+<h3>実測の準備と限界</h3>
+<p><span class="dd-tag dd-tag-obs">実測</span>使い捨ての作業フォルダに <code>@linear/sdk@104.3.0</code> と <code>graphql@16</code> の 16.16.0 を入れ、Node v24.11.1 で動かした。対象のスキーマは <code>linear/linear</code> リポジトリの <code>packages/sdk/src/schema.graphql</code>、コミット <code>aacef31</code>、全 47,646 行である。localhost に偽の Linear API を立て、届いた GraphQL 操作を本物のスキーマで検証し、常に成功を返した。webhook の受け口は SDK の <code>LinearWebhookClient</code> を使い、自前で HMAC-SHA256 署名した webhook を送った。偽サーバーのため、Linear 本体の activity 形式チェックや 10 秒ルール、画面上の表示は試していない。</p>
+
+<h3>実験A: スキーマで担当者と委任先が分かれている</h3>
+<p><span class="dd-tag dd-tag-obs">実測</span>公開スキーマを検査すると、Issue 型に <code>assignee</code> と <code>delegate</code> が別々のフィールドとして定義されていた。Mutation 351 個のうち <code>agent</code> で始まるものは 8 個ある。</p>
+<pre><code>$ node inspect.mjs schema.graphql   # linear/linear packages/sdk/src/schema.graphql @ aacef31 (2026-12-17, @linear/sdk 104.3.0)
+AgentSessionStatus = active, awaitingInput, complete, error, pending, stale, stopping
+AgentActivityType  = action, elicitation, error, prompt, response, thought
+Issue.assignee: User  # The user to whom the issue is assigned. Null if the issue is unassigned.
+Issue.delegate: User  # The agent delegated to work on the issue. Null if no agent is delegated.
+AgentSession.status: AgentSessionStatus!  # The current session status: pending, active, stopping, awaitingInput, complete, error, or stale. A completed session can become active again when a new turn starts.
+Mutation total=351 agent*=8: agentActivityCreate, agentSessionCreateOnComment, agentSessionCreateOnIssue, agentSessionUpdate, agentSessionUpdateExternalUrl, agentSkillCreate, agentSkillDelete, agentSkillUpdate
+Query issueRepositorySuggestions: true</code></pre>
+<p><span class="dd-tag dd-tag-obs">実測</span>スキーマで確かめたのは、1 つの issue に <code>assignee</code> と <code>delegate</code> という別のフィールドがあることまでである。<span class="dd-tag dd-tag-doc">引用</span>人がオーナーのままエージェントが代わりに動くという意味づけは、開発者ドキュメントの developers/agents に書かれた説明である。</p>
+
+<figure>
+  <div class="dd-assign-grid">
+    <div class="dd-issue-card">
+      <div class="dd-issue-head">
+        <span>Linear の Issue</span>
+        <span class="dd-issue-id">スキーマ実測・Docs 引用</span>
+      </div>
+      <div class="dd-slot dd-slot-human">
+        <span class="dd-slot-label">assignee フィールド</span>
+        <div class="dd-chip-row"><span class="dd-chip">人: オーナーのまま</span></div>
+      </div>
+      <div class="dd-slot dd-slot-agent">
+        <span class="dd-slot-label">delegate フィールド</span>
+        <div class="dd-chip-row"><span class="dd-chip">エージェント: 代わりに動く</span></div>
+      </div>
+      <div class="dd-assign-note">2 つの枠が別々にある。委任しても My issues に残り、Delegate 軸で絞り込める。</div>
+    </div>
+    <div class="dd-issue-card">
+      <div class="dd-issue-head">
+        <span>GitHub Issues</span>
+        <span class="dd-issue-id">Docs 引用・スキーマ実測</span>
+      </div>
+      <div class="dd-slot dd-slot-mixed">
+        <span class="dd-slot-label">Assignees / assignedActors フィールド</span>
+        <div class="dd-chip-row">
+          <span class="dd-chip">人</span>
+          <span class="dd-chip">Copilot</span>
+        </div>
+      </div>
+      <div class="dd-assign-note">公開スキーマの AgentAssignmentInput の説明は「Copilot を issue に割り当てる設定」。同じ枠に並ぶ構造である。</div>
+    </div>
+  </div>
+  <figcaption>図2: issue にエージェントを割り当てるときのデータ構造の比較。Linear は人とエージェントを別フィールドで持ち、GitHub は同じ枠に並ぶ。</figcaption>
+</figure>
+
+<h3>実験B: SDK で 1 往復と追加指示、署名検証を再現</h3>
+<p><span class="dd-tag dd-tag-obs">実測</span><code>@linear/sdk</code> 104.3.0 を使い、エージェントが <code>created</code> の webhook を受けて作業し、さらに追加の指示である <code>prompted</code> を受けるまでをローカルで再現した。</p>
+<pre><code>$ node agent.mjs schema.graphql   # @linear/sdk 104.3.0, graphql 16.16.0, node v24.11.1
++  14ms AGENT &lt;- AgentSessionEvent/created session=sess-1
++  15ms AGENT promptContext first line: &lt;issue identifier="ENG-123"&gt;
++  23ms API &lt;- mutation agentActivityCreate schemaErrors=0 {"type":"thought","body":"ENG-123 を読んでいる"}
++  27ms API &lt;- mutation agentSessionUpdate schemaErrors=0 [{"content":"チェックアウト画面の aria 属性を直す","status":"inProgress"},{"content":"PR を作る","status":"pending"}]
++  28ms API &lt;- mutation agentActivityCreate schemaErrors=0 {"type":"action","action":"Editing","parameter":"checkout.tsx"}
++  29ms API &lt;- mutation agentActivityCreate schemaErrors=0 {"type":"action","action":"Edited","parameter":"checkout.tsx","result":"aria-label を3か所追加"}
++  29ms API &lt;- mutation agentSessionUpdate schemaErrors=0 {"addedExternalUrls":[{"label":"PR #42","url":"https://github.com/example/shop/pull/42"}]}
++  30ms API &lt;- mutation agentActivityCreate schemaErrors=0 {"type":"response","body":"PR #42 を出した。レビューをお願い"}
++  31ms SEND signed -&gt; HTTP 200 OK
++ 335ms AGENT &lt;- AgentSessionEvent/prompted session=sess-1
++ 335ms AGENT follow-up body: ボタンのラベルも日本語にして
++ 337ms API &lt;- mutation agentActivityCreate schemaErrors=0 {"type":"response","body":"ラベルも直して PR #42 に push した"}
++ 338ms SEND prompted -&gt; HTTP 200 OK
++ 340ms SEND tampered-signature -&gt; HTTP 400 Invalid webhook
++ 340ms SEND timestamp-2min-old -&gt; HTTP 400 Invalid webhook</code></pre>
+<p><span class="dd-tag dd-tag-obs">実測</span><code>created</code> を受けてから、思考、計画の更新、操作開始、操作結果、PR の URL 登録、完了応答の順に 6 回 API を呼んだ。偽の API に届いた 6 回の操作が、本物の公開スキーマで <code>schemaErrors=0</code> になったところまで確かめた。</p>
+<p><span class="dd-tag dd-tag-obs">実測</span>続けて 335ms に自分で署名した <code>prompted</code> を送ると、SDK が同じ <code>sess-1</code> で「ボタンのラベルも日本語にして」を受け取り、応答を返した。<span class="dd-tag dd-tag-obs">実測</span>署名を 1 文字変えた要求と 2 分前の時刻の要求は、SDK の <code>webhooks-DyX3tY_A.mjs</code> が HMAC-SHA256 署名と 1 分の時刻ずれを検証し、HTTP 400 <code>Invalid webhook</code> で弾いた。<span class="dd-tag dd-tag-un">未確認</span>これらは偽の API と自分で送った webhook での結果であり、Linear 側の検証や 10 秒ルール、画面の表示は未確認である。</p>
+
+<figure>
+  <div class="dd-tl-wrap">
+    <input class="dd-tl-radio" type="radio" name="dd-tl" id="dd-s1" checked>
+    <input class="dd-tl-radio" type="radio" name="dd-tl" id="dd-s2">
+    <input class="dd-tl-radio" type="radio" name="dd-tl" id="dd-s3">
+    <input class="dd-tl-radio" type="radio" name="dd-tl" id="dd-s4">
+    <input class="dd-tl-radio" type="radio" name="dd-tl" id="dd-s5">
+    <input class="dd-tl-radio" type="radio" name="dd-tl" id="dd-s6">
+    <input class="dd-tl-radio" type="radio" name="dd-tl" id="dd-s7">
+    <input class="dd-tl-radio" type="radio" name="dd-tl" id="dd-s8">
+    <input class="dd-tl-radio" type="radio" name="dd-tl" id="dd-s9">
+
+    <div class="dd-tl-controls">
+      <label class="dd-tl-btn" for="dd-s1">1. created<span class="dd-tl-ms">+14ms</span></label>
+      <label class="dd-tl-btn" for="dd-s2">2. thought<span class="dd-tl-ms">+23ms</span></label>
+      <label class="dd-tl-btn" for="dd-s3">3. plan<span class="dd-tl-ms">+27ms</span></label>
+      <label class="dd-tl-btn" for="dd-s4">4. action<span class="dd-tl-ms">+28ms</span></label>
+      <label class="dd-tl-btn" for="dd-s5">5. 結果<span class="dd-tl-ms">+29ms</span></label>
+      <label class="dd-tl-btn" for="dd-s6">6. PR URL<span class="dd-tl-ms">+29ms</span></label>
+      <label class="dd-tl-btn" for="dd-s7">7. response<span class="dd-tl-ms">+30ms</span></label>
+      <label class="dd-tl-btn" for="dd-s8">8. prompted<span class="dd-tl-ms">+335ms</span></label>
+      <label class="dd-tl-btn" for="dd-s9">9. 再応答<span class="dd-tl-ms">+337ms</span></label>
+    </div>
+
+    <div class="dd-tl-track"><div class="dd-tl-fill"></div></div>
+    <div class="dd-tl-sep">
+      <span>ボタンはステップ順で、時間には比例しない</span>
+      <span>+31ms で created 側 200 OK、+338ms で prompted 側 200 OK</span>
+    </div>
+
+    <div class="dd-tl-panels">
+      <div class="dd-tl-panel dd-tl-p1">
+        <div class="dd-tl-panel-head">
+          <span class="dd-tl-panel-title"><span class="dd-tl-dir">webhook 受信</span>AgentSessionEvent / created</span>
+          <span class="dd-tl-panel-time">ログ時刻 +14ms</span>
+        </div>
+        <div class="dd-tl-panel-body">セッション <code>sess-1</code> が始まる。+15ms に <code>promptContext</code> の先頭行として <code>&lt;issue identifier="ENG-123"&gt;</code> を読んだ。</div>
+      </div>
+      <div class="dd-tl-panel dd-tl-p2">
+        <div class="dd-tl-panel-head">
+          <span class="dd-tl-panel-title"><span class="dd-tl-dir">API 送信 1/6</span>agentActivityCreate: thought</span>
+          <span class="dd-tl-panel-time">ログ時刻 +23ms</span>
+        </div>
+        <div class="dd-tl-panel-body">本文は「ENG-123 を読んでいる」。スキーマ検証エラーは 0。ドキュメントが求める 10 秒以内の最初の送信にあたる動きだが、偽サーバーのため制限自体は未検証。</div>
+      </div>
+      <div class="dd-tl-panel dd-tl-p3">
+        <div class="dd-tl-panel-head">
+          <span class="dd-tl-panel-title"><span class="dd-tl-dir">API 送信 2/6</span>agentSessionUpdate: plan</span>
+          <span class="dd-tl-panel-time">ログ時刻 +27ms</span>
+        </div>
+        <div class="dd-tl-panel-body">チェックリスト 2 項目を丸ごと送信。「チェックアウト画面の aria 属性を直す」が <code>inProgress</code>、「PR を作る」が <code>pending</code>。エラー 0。</div>
+      </div>
+      <div class="dd-tl-panel dd-tl-p4">
+        <div class="dd-tl-panel-head">
+          <span class="dd-tl-panel-title"><span class="dd-tl-dir">API 送信 3/6</span>agentActivityCreate: action 開始</span>
+          <span class="dd-tl-panel-time">ログ時刻 +28ms</span>
+        </div>
+        <div class="dd-tl-panel-body"><code>action</code> が <code>Editing</code>、<code>parameter</code> が <code>checkout.tsx</code>。エラー 0。</div>
+      </div>
+      <div class="dd-tl-panel dd-tl-p5">
+        <div class="dd-tl-panel-head">
+          <span class="dd-tl-panel-title"><span class="dd-tl-dir">API 送信 4/6</span>agentActivityCreate: action 結果</span>
+          <span class="dd-tl-panel-time">ログ時刻 +29ms</span>
+        </div>
+        <div class="dd-tl-panel-body"><code>action</code> が <code>Edited</code>、<code>result</code> が「aria-label を3か所追加」。エラー 0。</div>
+      </div>
+      <div class="dd-tl-panel dd-tl-p6">
+        <div class="dd-tl-panel-head">
+          <span class="dd-tl-panel-title"><span class="dd-tl-dir">API 送信 5/6</span>agentSessionUpdate: externalUrls</span>
+          <span class="dd-tl-panel-time">ログ時刻 +29ms</span>
+        </div>
+        <div class="dd-tl-panel-body"><code>PR #42</code> の URL を <code>addedExternalUrls</code> に登録した。エラー 0。</div>
+      </div>
+      <div class="dd-tl-panel dd-tl-p7 dd-tl-panel-ok">
+        <div class="dd-tl-panel-head">
+          <span class="dd-tl-panel-title"><span class="dd-tl-dir">API 送信 6/6</span>agentActivityCreate: response</span>
+          <span class="dd-tl-panel-time">ログ時刻 +30ms</span>
+        </div>
+        <div class="dd-tl-panel-body">「PR #42 を出した。レビューをお願い」を送信。この後の +31ms に webhook handler が HTTP 200 OK を返した。</div>
+      </div>
+      <div class="dd-tl-panel dd-tl-p8">
+        <div class="dd-tl-panel-head">
+          <span class="dd-tl-panel-title"><span class="dd-tl-dir">webhook 受信</span>AgentSessionEvent / prompted</span>
+          <span class="dd-tl-panel-time">ログ時刻 +335ms</span>
+        </div>
+        <div class="dd-tl-panel-body">同じ <code>sess-1</code> に追加指示「ボタンのラベルも日本語にして」が届いた。</div>
+      </div>
+      <div class="dd-tl-panel dd-tl-p9 dd-tl-panel-ok">
+        <div class="dd-tl-panel-head">
+          <span class="dd-tl-panel-title"><span class="dd-tl-dir">API 送信</span>agentActivityCreate: response</span>
+          <span class="dd-tl-panel-time">ログ時刻 +337ms</span>
+        </div>
+        <div class="dd-tl-panel-body">「ラベルも直して PR #42 に push した」を送信。+338ms に HTTP 200 OK が返った。</div>
+      </div>
+    </div>
+  </div>
+  <figcaption>図3: 実験B の 1 往復と追加指示を 9 ステップで切り替えて見る図。ボタンを押すと対応するログ時刻と操作内容が出る。広い画面では進行バーがステップの進み具合に合わせて伸び、狭い画面ではボタンが 3×3 に折り返すためバーを表示しない。</figcaption>
+</figure>
+
+<h2>詳細な仕組み</h2>
+<p><span class="dd-tag dd-tag-doc">引用</span>開発者ドキュメントに沿うと、外部エージェントの連携は次の順で組む。まず OAuth アプリを作り、webhook の「Agent session events」を有効にする。インストール時に <code>actor=app</code> を付けるとユーザーではなくアプリとして入る。ワークスペース単位の設定なので管理者権限がいる。スコープに <code>app:assignable</code> と <code>app:mentionable</code> を頼むと、委任やメンションの候補に出る。<code>actor=app</code> では <code>admin</code> スコープは頼めない。</p>
+<p><span class="dd-tag dd-tag-doc">引用</span>issue が委任またはメンションされると <code>AgentSessionEvent</code> の <code>created</code> が届き、中に issue・コメント・guidance をまとめた XML 風の文字列 <code>promptContext</code> が入る。<span class="dd-tag dd-tag-obs">実測</span>実験B でも先頭行に <code>&lt;issue identifier="ENG-123"&gt;</code> を確認した。ただし中身は自分で用意したデータである。</p>
+<p><span class="dd-tag dd-tag-doc">引用</span>受け取ったエージェントは 10 秒以内に最初の activity を送るか外部 URL を設定する。送らないと unresponsive、つまり応答なし扱いになる。さらに webhook 自体には 5 秒以内に返事をする決まりである。<span class="dd-tag dd-tag-obs">実測</span>今回の実験では SDK の handler が 6 回の API 呼び出しを終えてから +31ms で HTTP 200 を返した。実運用で重い処理を handler の中で待つと 5 秒を超えうる。なお実際に 5 秒を超えたときの Linear 側の挙動は未確認である。</p>
+<p><span class="dd-tag dd-tag-doc">引用</span>作業中は activity で進捗を送る。<code>thought</code> と <code>action</code> は <code>ephemeral</code> にでき、次の activity が届くと置き換わる。チェックリストの plan は <code>pending</code>・<code>inProgress</code>・<code>completed</code>・<code>canceled</code> の状態を持ち、<code>agentSessionUpdate</code> で丸ごと置き換える。Agent Plan API は technology preview とされる。PR を作ったら <code>externalUrls</code> に登録すると、Workbench でレビュー用に開ける。また <code>issueRepositorySuggestions</code> は候補リポジトリの一覧を受け取り、issue・セッション・guidance などから LLM で順位と confidence を返す。<span class="dd-tag dd-tag-obs">実測</span>スキーマに Query として存在することだけ確かめた。</p>
+<p><span class="dd-tag dd-tag-obs">実測</span>ここでドキュメントとスキーマに小さなずれが見つかった。<code>AgentActivityType</code> はスキーマに 6 つある。<span class="dd-tag dd-tag-doc">引用</span>そのうち <code>prompt</code> はユーザーが送るもので、エージェントは作れない。<span class="dd-tag dd-tag-obs">実測</span>一方 <code>AgentSessionStatus</code> はドキュメントが 6 つと書くのに対し、スキーマには <code>stopping</code> を含めた 7 つがある。</p>
+
+<figure>
+  <div class="dd-states">
+    <div class="dd-states-head">
+      <div class="dd-states-title">AgentSessionStatus: ドキュメントの 6 状態とスキーマの 7 状態</div>
+      <div class="dd-states-sub">
+        <span><span class="dd-states-key dd-states-key-solid"></span>実線: ドキュメントとスキーマの両方に記載</span>
+        <span><span class="dd-states-key dd-states-key-dashed"></span>破線: 公開スキーマのみ確認</span>
+      </div>
+    </div>
+    <div class="dd-states-loop">
+      <span class="dd-states-loop-arrow" aria-hidden="true">↩</span>
+      <span>スキーマ説明文: 新しいターンで <code>complete</code> から <code>active</code> へ戻る</span>
+    </div>
+    <div class="dd-states-row-4">
+      <div class="dd-state dd-state-neutral">
+        <span class="dd-state-name">pending</span>
+        <span class="dd-state-desc">意味の記載なし</span>
+      </div>
+      <div class="dd-state dd-state-active">
+        <span class="dd-state-name">active</span>
+        <span class="dd-state-desc">作業中</span>
+      </div>
+      <div class="dd-state dd-state-warn">
+        <span class="dd-state-name">awaitingInput</span>
+        <span class="dd-state-desc">人の確認待ち</span>
+      </div>
+      <div class="dd-state dd-state-ok">
+        <span class="dd-state-name">complete</span>
+        <span class="dd-state-desc">完了</span>
+      </div>
+    </div>
+    <div class="dd-states-row-3">
+      <div class="dd-state dd-state-ng">
+        <span class="dd-state-name">error</span>
+        <span class="dd-state-desc">失敗</span>
+      </div>
+      <div class="dd-state dd-state-neutral">
+        <span class="dd-state-name">stale</span>
+        <span class="dd-state-desc">意味の記載なし</span>
+      </div>
+      <div class="dd-state dd-state-schema-only">
+        <span class="dd-state-name">stopping</span>
+        <span class="dd-state-desc">スキーマのみ確認</span>
+      </div>
+    </div>
+  </div>
+  <figcaption>図4: 公開スキーマの <code>AgentSessionStatus</code> にある 7 状態。ドキュメントには 6 つしか書かれておらず、<code>stopping</code> は公開スキーマのみにあるため、<code>awaitingInput</code> の黄色の実線枠と分けて薄い色の破線枠で示した。ドキュメントに状態ごとの説明はなく、4 つの訳はドキュメントが状態全体について書いた一文（作業中・人の入力待ち・エラー・作業を終えた、を知らせる）に合わせた。<code>pending</code> と <code>stale</code> の意味は書かれていない。スキーマ説明文に「完了したセッションは新ターンで active に戻れる」とある。</figcaption>
+</figure>
+
+<h3>実験C: MCP サーバーは認証なしでどう応答するか</h3>
+<p><span class="dd-tag dd-tag-obs">実測</span>2026 年 12 月 30 日 10:33 UTC、<code>https://mcp.linear.app/mcp</code> へトークンなしで <code>initialize</code> を送ると、HTTP/2 401 と <code>www-authenticate</code> ヘッダーが返った。そこに示されたメタデータ URL をたどると、認可サーバーの情報に <code>registration_endpoint</code> と PKCE の <code>S256</code> があった。</p>
+<pre><code>$ curl -si -X POST https://mcp.linear.app/mcp (initialize, no token)
+HTTP/2 401 
+www-authenticate: Bearer realm="OAuth", resource_metadata="https://mcp.linear.app/.well-known/oauth-protected-resource/mcp", scope="read write"
+$ curl -s https://mcp.linear.app/.well-known/oauth-authorization-server | jq
+  "registration_endpoint": "https://mcp.linear.app/register",
+  "grant_types_supported": ["authorization_code", "refresh_token", "urn:ietf:params:oauth:grant-type:jwt-bearer"],
+  "code_challenge_methods_supported": ["S256"],</code></pre>
+<p><span class="dd-tag dd-tag-obs">実測</span>これらのメタデータからは、MCP クライアントが事前にアプリを登録しなくても、401 からメタデータ取得、クライアント登録、ブラウザでの OAuth と進める作りだと読める。<span class="dd-tag dd-tag-doc">引用</span>これはドキュメントにある「OAuth 2.1 with dynamic client registration」とも合う。<span class="dd-tag dd-tag-obs">実測</span>読み取り専用の <code>/mcp/readonly</code> のメタデータでは <code>scopes_supported</code> が <code>["read"]</code> だけだった。一方 <code>/mcp/readonly</code> への 401 の <code>WWW-Authenticate</code> には <code>scope="read write"</code> と出ていた。<span class="dd-tag dd-tag-un">未確認</span>相手サーバーへ登録を作らないため実際の登録や OAuth、ログイン、ツール一覧の取得は行っていない。</p>
+
+<figure>
+  <div class="dd-mcp-steps">
+    <div class="dd-mcp-step dd-mcp-step-ng dd-mcp-step-s1">
+      <span class="dd-mcp-step-num">ステップ 1・実測</span>
+      <span class="dd-mcp-step-title">401 を受信</span>
+      <span>トークンなしで initialize を送ると HTTP/2 401 と <code>WWW-Authenticate</code> が返る。</span>
+    </div>
+    <div class="dd-mcp-step dd-mcp-step-ac dd-mcp-step-s2">
+      <span class="dd-mcp-step-num">ステップ 2・実測</span>
+      <span class="dd-mcp-step-title">保護リソース情報</span>
+      <span><code>resource_metadata</code> の URL から認可サーバーの場所をたどる。</span>
+    </div>
+    <div class="dd-mcp-step dd-mcp-step-ok dd-mcp-step-s3">
+      <span class="dd-mcp-step-num">ステップ 3・実測</span>
+      <span class="dd-mcp-step-title">認可サーバー情報</span>
+      <span><code>registration_endpoint</code> と PKCE <code>S256</code> を確認。</span>
+    </div>
+    <div class="dd-mcp-step dd-mcp-step-un">
+      <span class="dd-mcp-step-num">ステップ 4・未実施</span>
+      <span class="dd-mcp-step-title">動的登録</span>
+      <span>サーバーに登録を作らないため未実施。</span>
+    </div>
+    <div class="dd-mcp-step dd-mcp-step-un">
+      <span class="dd-mcp-step-num">ステップ 5・未実施</span>
+      <span class="dd-mcp-step-title">ブラウザで OAuth</span>
+      <span>ログインとツール一覧の取得は未実施。</span>
+    </div>
+  </div>
+  <div class="dd-mcp-bar"><div class="dd-mcp-bar-fill"></div></div>
+  <div class="dd-mcp-legend">
+    <span><span class="dd-mcp-dot dd-mcp-dot-obs"></span>実線: 認証なしで実測した区間</span>
+    <span><span class="dd-mcp-dot dd-mcp-dot-un"></span>破線: 今回は実施していない区間</span>
+  </div>
+  <figcaption>図5: Linear のリモート MCP サーバーの認証フロー。実測済みの 3 ステップが順に光り、広い画面では下の進行バーも実測区間の 60% まで連動する。狭い画面では縦並びのカードが順に光り、進行バーは表示しない。後半 2 ステップは破線で未実施と分けた。</figcaption>
+</figure>
+
+<h2>似た仕組みとの違い</h2>
+<p>「MCP があるから AI に向く」「issue をエージェントに渡せるから Linear が特別」という点は Linear だけの話ではない。<span class="dd-tag dd-tag-obs">実測</span>公式のリモート MCP サーバーは Linear だけでなく、GitHub の <code>https://api.githubcopilot.com/mcp/</code> や Jira の <code>https://mcp.atlassian.com/v1/mcp</code> にも存在し、どちらもトークンなしで 401 が返った。Jira 側の認可サーバー情報にも <code>registration_endpoint</code> があった。GitHub 側メタデータの認可サーバーは <code>https://github.com/login/oauth</code> である。</p>
+<p><span class="dd-tag dd-tag-doc">引用</span>issue の割り当ても同様だ。GitHub では Copilot のほか public preview として Anthropic Claude と OpenAI Codex を選べる。Jira でも作業項目の Agents ボタンや @メンション、ワークフロー遷移、ボードの列で Rovo エージェントや外部エージェントを使える。</p>
+
+<figure>
+  <div class="dd-table-wrap">
+    <table class="dd-table">
+      <thead>
+        <tr>
+          <th>観点</th>
+          <th>Linear</th>
+          <th>GitHub Issues</th>
+          <th>Jira</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>issue を渡す仕組み</th>
+          <td data-label="Linear">割り当てで <code>delegate</code> に入る。<code>assignee</code> と別フィールド。実測: スキーマ</td>
+          <td data-label="GitHub Issues">Assignees に Copilot を選択。スキーマは assignees と assignedActors の枠。引用と実測</td>
+          <td data-label="Jira">Agents ボタン、@メンション、ワークフロー遷移、ボードの列。引用</td>
+        </tr>
+        <tr>
+          <th>外部エージェント</th>
+          <td data-label="Linear">開かれたプラットフォーム。自作でき、開発は無料、ディレクトリ申請も可。引用</td>
+          <td data-label="GitHub Issues">Copilot に加え Claude と Codex が public preview。有料 Copilot プランが必要。引用</td>
+          <td data-label="Jira">Rovo と外部エージェント。管理画面から外部 MCP を追加可。最初のパートナーは Copilot coding agent。引用</td>
+        </tr>
+        <tr>
+          <th>追加の指示</th>
+          <td data-label="Linear">issue 上の同じセッションに書くと <code>prompted</code> が届く。引用。実測は偽のサーバーで自分で送った webhook のみ</td>
+          <td data-label="GitHub Issues">追加の指示の仕組みはある。セッション中に follow-up prompts で舵を取れ、PR で <code>@copilot</code> とコメントすると同じ PR の前のセッションの文脈を覚える。ただし割り当て後の issue コメントは届かないため PR にコメントで書く。引用</td>
+          <td data-label="Jira">two-way interaction、つまり双方向のやり取りになる。直接やり取りできるのは割り当てた人か遷移させた人のみ。出力はまず本人だけに見え、コメントや添付で共有する。引用</td>
+        </tr>
+        <tr>
+          <th>進み具合の見え方</th>
+          <td data-label="Linear">5 種類の activity を送り状態は Linear が決める。引用とスキーマ実測</td>
+          <td data-label="GitHub Issues">セッションログで追う。スキーマに Copilot 用購読はあるが AgentSession 型は無い。引用と実測</td>
+          <td data-label="Jira">作業項目の Agents 欄に出力が出る。作業項目で「Agent sessions」を開くとエージェントの activity が見える。出力を直し、入力が要る手順を済ませてから Publish する。引用: 同じヘルプの Share the output の節</td>
+        </tr>
+        <tr>
+          <th>料金の数え方</th>
+          <td data-label="Linear">エージェントは課金席に数えない。Linear Agent の coding sessions は AI クレジット消費。引用</td>
+          <td data-label="GitHub Issues">外部エージェントは有料の Copilot プランで利用可能。引用</td>
+          <td data-label="Jira">呼ぶたびに組織の Rovo クレジットを消費。上限は 2026-12-03 から適用。引用</td>
+        </tr>
+        <tr>
+          <th>公式リモート MCP</th>
+          <td data-label="Linear">あり。401 からメタデータ、動的登録 endpoint。実測</td>
+          <td data-label="GitHub Issues">あり。401、認可サーバーは github.com/login/oauth。実測</td>
+          <td data-label="Jira">あり。401、認可サーバーに registration_endpoint あり。実測</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <figcaption>図6: Linear・GitHub Issues・Jira の一次情報による比較表。狭い画面では項目ごとにカード表示へ切り替わる。</figcaption>
+</figure>
+
+<p><span class="dd-tag dd-tag-doc">引用</span>追加の指示を足す仕組み自体は Linear・GitHub・Jira の 3 つともにある。違いは場所と相手である。Linear は issue に結びついた同じセッションに、そのセッションを見られる人が書ける。GitHub は issue ではなく PR やセッションの画面で足す。Jira は割り当てた人か遷移させた人だけがやり取りできる。</p>
+<p>今回の比較範囲の一次情報で Linear に目立つ特徴は 3 点である。第 1 に <code>assignee</code> と <code>delegate</code> を別フィールドで持つこと。第 2 に、誰でも作れる外部エージェントが、GraphQL スキーマに載っている公開された共通の API、つまりセッションと activity の型で画面に進み具合を出せること。セッションの表示自体は GitHub のセッションログにも Jira の Agent sessions にもある。第 3 に追加の指示も issue に結びついた同じセッションに届くことである。これは Linear だけが追加の指示を受けられるという意味ではない。<span class="dd-tag dd-tag-un">未確認</span>なお Jira の REST API にエージェントセッションの型があるか、GitHub の REST API のエージェント関連 endpoint、Asana や Notion、Backlog など他ツールとの比較は行っていない。</p>
+
+<h3>利用者の声: 良い点と否定的な点</h3>
+<p><span class="dd-tag dd-tag-doc">引用</span>Hacker News 上の個人のコメントを見ると、評価は割れている。数や割合を取った調査ではない。</p>
+<ul>
+  <li>良い声: 2026 年 1 月の harlanlewis は、Linear を Cursor の web エージェントにつなぐと issue を直接割り当ててリモートで動かせる点に満足している。ただし GitHub Issues や Asana でも同様につなげるだろうとも書く。2026 年 6 月の rcleveng も Linear で issue を割り当てる手軽さを挙げる。2026 年 1 月の _bramses は Claude Code を Linear の MCP につなぎ、<code>standup</code> で自然言語のスタンドアップをさせている。</li>
+  <li>否定的な声: 同じ rcleveng は、Linear ネイティブの Linear Agent は Cursor に比べていまいちに見えると評する。2025 年 9 月の makk は、Linear の MCP サーバーが長い issue を切り詰めるが API を curl すれば切り詰められないと報告する。</li>
+  <li>MCP は要らない、API で十分という意見: 2026 年 2 月の Spivak は、既存の GraphQL API をエージェントが使えるなら MCP サーバーは要らず、うまく動いていると述べる。makk も MCP より API を直接使うほうを推している。</li>
+</ul>
+
+<h2>注意点と今後の展望</h2>
+<h3>使う前・作る前の注意点</h3>
+<ul>
+  <li><span class="dd-tag dd-tag-doc">引用</span>Additional guidance をどう使うかはエージェント次第である。従わないときはエージェントの提供元へ伝えるよう書かれている。</li>
+  <li><span class="dd-tag dd-tag-doc">引用</span><code>created</code> から 10 秒以内に activity か外部 URL を送らないと unresponsive になる。webhook には 5 秒以内に返事をする。<span class="dd-tag dd-tag-obs">実測</span>今回の実験では、SDK の handler は登録した処理が終わってから 200 を返した。重い処理を handler の中で待つと 5 秒の制限にかかりうる。<span class="dd-tag dd-tag-un">未確認</span>実際に 5 秒を超えたときの Linear 側の挙動は未確認である。</li>
+  <li><span class="dd-tag dd-tag-obs">実測</span>ドキュメントはセッション状態を 6 つとするが、スキーマには <code>stopping</code> を含む 7 つがあり一致していない。<span class="dd-tag dd-tag-doc">引用</span>Agent Plan API は technology preview であり、変更される可能性がある。</li>
+  <li><span class="dd-tag dd-tag-doc">引用</span>エージェントはプロジェクトのメンバーやリードにはできない。また GitHub 連携の「Ready for merge」は GitHub が mergeable と報告することに依存し、必須でないチェックが 1 つ落ちても動かない。PR が 2 本ある場合は最後の 1 本が条件を満たした時点で状態が変わる。</li>
+  <li><span class="dd-tag dd-tag-doc">引用</span>標準の MCP OAuth 接続は 25 日の refresh window で始まる。401 と <code>error="invalid_token"</code> が返っても、期限切れか取り消しかは区別されない。</li>
+  <li><span class="dd-tag dd-tag-un">未確認</span>長い issue の切り詰めが現在も起きるか、本物のワークスペースでの委任・画面表示・サーバー側の activity 検証・10 秒ルール・MCP のツール一覧、さらに Linear Agent の coding sessions の出来は今回試していない。</li>
+</ul>
+
+<h3>changelog に出ている今後の動き</h3>
+<p>以下は 2026 年の Linear changelog に書かれている事実だけを時系列に並べたものである。</p>
+<ul>
+  <li><span class="dd-tag dd-tag-doc">引用</span>2026 年 6 月 11 日: Linear Agent が Claude Code と Codex でコードを書く coding sessions を発表。Basic・Business・Enterprise プランで利用でき、GitHub 接続と AI クレジットが必要である。</li>
+  <li><span class="dd-tag dd-tag-doc">引用</span>2026 年 9 月 24 日: coding sessions に、簡単な作業を速いモデルへ振る adaptive routing、environment secrets、GLM を起点とする open-weight モデルを追加した。</li>
+  <li><span class="dd-tag dd-tag-doc">引用</span>2026 年 11 月 12 日: クラウドのコーディングエージェントへ自分の API キーを持ち込める BYOK に対応した。</li>
+  <li><span class="dd-tag dd-tag-doc">引用</span>2026 年 12 月 3 日: MCP 接続の認証時に、アクセスできるチームを絞れるようになった。</li>
+  <li><span class="dd-tag dd-tag-doc">引用</span>2026 年 12 月 17 日 Orbit: ローカルとクラウドのエージェントを並べて動かす Workbench を beta で公開した。ほか Linear Code、Review Agent、Preview の Signals、Coming soon の Autopilot が挙げられている。</li>
+</ul>
+
+<h2>出典</h2>
+<ol>
+  <li><a href="https://linear.app/docs/agents-in-linear" target="_blank" rel="noopener noreferrer">Agent platform — Linear Docs</a></li>
+  <li><a href="https://linear.app/developers/agents" target="_blank" rel="noopener noreferrer">Getting Started — Linear Developers</a></li>
+  <li><a href="https://linear.app/developers/agent-interaction" target="_blank" rel="noopener noreferrer">Developing the Agent Interaction — Linear Developers</a></li>
+  <li><a href="https://linear.app/docs/mcp" target="_blank" rel="noopener noreferrer">MCP server — Linear Docs</a></li>
+  <li><a href="https://linear.app/docs/github" target="_blank" rel="noopener noreferrer">GitHub integration — Linear Docs</a></li>
+  <li><a href="https://linear.app/docs/linear-agent" target="_blank" rel="noopener noreferrer">Linear Agent — Linear Docs</a></li>
+  <li><a href="https://linear.app/changelog" target="_blank" rel="noopener noreferrer">Changelog — Linear</a></li>
+  <li><a href="https://linear.app/changelog/2026-06-11-coding-sessions" target="_blank" rel="noopener noreferrer">Coding sessions in Linear — 2026-06-11</a></li>
+  <li><a href="https://linear.app/changelog/2026-09-24-new-controls-for-linear-coding-agent" target="_blank" rel="noopener noreferrer">New controls for Linear coding agent — 2026-09-24</a></li>
+  <li><a href="https://github.com/linear/linear/blob/master/packages/sdk/src/schema.graphql" target="_blank" rel="noopener noreferrer">Linear GraphQL schema — packages/sdk/src/schema.graphql</a></li>
+  <li><a href="https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/use-cloud-agent-on-github" target="_blank" rel="noopener noreferrer">Use cloud agent on GitHub — GitHub Docs</a></li>
+  <li><a href="https://docs.github.com/en/copilot/concepts/agents/about-third-party-agents" target="_blank" rel="noopener noreferrer">Third-party coding agents — GitHub Docs</a></li>
+  <li><a href="https://docs.github.com/public/fpt/schema.docs.graphql" target="_blank" rel="noopener noreferrer">GitHub GraphQL public schema</a></li>
+  <li><a href="https://support.atlassian.com/jira-software-cloud/docs/collaborate-on-work-items-with-ai-agents/" target="_blank" rel="noopener noreferrer">Collaborate on work items with AI agents — Atlassian Support</a></li>
+  <li><a href="https://news.ycombinator.com/item?id=46519511" target="_blank" rel="noopener noreferrer">Hacker News コメント — harlanlewis, 2026-01-06</a></li>
+  <li><a href="https://news.ycombinator.com/item?id=48557973" target="_blank" rel="noopener noreferrer">Hacker News コメント — rcleveng, 2026-06-16</a></li>
+  <li><a href="https://news.ycombinator.com/item?id=46827302" target="_blank" rel="noopener noreferrer">Hacker News コメント — _bramses, 2026-01-30</a></li>
+  <li><a href="https://news.ycombinator.com/item?id=45112239" target="_blank" rel="noopener noreferrer">Hacker News コメント — makk, 2025-09-03</a></li>
+  <li><a href="https://news.ycombinator.com/item?id=47055568" target="_blank" rel="noopener noreferrer">Hacker News コメント — Spivak, 2026-02-18</a></li>
+</ol>
