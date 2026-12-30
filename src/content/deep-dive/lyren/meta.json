@@ -1,10 +1,10 @@
 {
-  "title": "Lyren実測解説: 境界証明・効果・所有権",
+  "title": "走りだす前に、止めてくれる言語 Lyren",
   "term": "Lyren",
   "summary": [
-    "2026-12-21作成のPre-alpha関数型言語LyrenをM4 Pro上でビルドし検証した。",
-    "配列範囲外や効果漏れ、ムーブ後の再利用がコンパイル時にN30で拒否される挙動を実測した。",
-    "依存型の検査は実測したが、Tonoの関わり方やセルフホストのバイト一致は未確認で、各機能の入口は未統合。"
+    "2026年12月21日に生まれた Pre-alpha の関数型言語 Lyren を、生後9日目に手元の Mac と公式 Playground で動かした。",
+    "配列の外の読み出し、型に書き忘れた効果、渡した値の使い回しは、どれも走る前に N30 で止まった。配列の外の読み出しは、C は黙って通し、Rust は実行中に止めた。",
+    "依存型の検査は別の入口で動いた。Tono の関わり方とセルフホストのバイト一致は確かめていない。"
   ],
   "publishedAt": "2026-12-30",
   "source": {
@@ -19,7 +19,7 @@
       "url": "https://github.com/ubugeeei-prod/lyren"
     },
     {
-      "title": "Lyren Releases — nightly リリース一覧",
+      "title": "Lyren Releases — nightly の一覧",
       "url": "https://github.com/ubugeeei-prod/lyren/releases"
     },
     {
@@ -29,6 +29,18 @@
     {
       "title": "Tono — tono/README.md",
       "url": "https://github.com/ubugeeei-prod/lyren/blob/main/tono/README.md"
+    },
+    {
+      "title": "Native first boot — lyren/bootstrap/b0/native/README.md",
+      "url": "https://github.com/ubugeeei-prod/lyren/blob/main/lyren/bootstrap/b0/native/README.md"
+    },
+    {
+      "title": "Strings — site/DESIGN.md",
+      "url": "https://github.com/ubugeeei-prod/lyren/blob/main/site/DESIGN.md"
+    },
+    {
+      "title": "Playground · Lyren",
+      "url": "https://lyren.cc/playground/"
     },
     {
       "title": "Lyren の読み方 · Lyren",
@@ -46,5 +58,19 @@
       "title": "Lean Programming Language",
       "url": "https://lean-lang.org/"
     }
-  ]
+  ],
+  "feature": {
+    "kicker": "特集　生まれて9日目の言語",
+    "headline": "走りだす前に、<br>止めてくれる。",
+    "deck": "配列の外の読み出し、書き忘れた副作用、渡した値の使い回し。新しい言語 Lyren は、間違いをプログラムが走る前に止めるという。手元の Mac で本当に止まるかを確かめた。",
+    "image": {
+      "src": "/deep-dive/lyren/sky.webp",
+      "alt": "濃紺の夜空を、青と象牙色の細い糸を張った布のような曲面が横切っている",
+      "credit": "Lyren 公式サイトの夜空（Lyren リポジトリ site/public/assets/sky.webp、Apache License 2.0）"
+    },
+    "thumb": {
+      "src": "/deep-dive/lyren/pg-reject.webp",
+      "alt": "Lyren の Playground で、弱めたガードに N30 の診断が出た画面"
+    }
+  }
 }

@@ -1,0 +1,217 @@
+/* 深掘りの雑誌「HORU」の器。表紙と目次（/news/deep-dive/）、記事ページの枠、奥付。
+   特集の中の組み方は magazine-feature.css。色は light-dark() の1組ずつで、ヘッダーのテーマボタンに付いていく */
+
+.is-magazine {
+  --mg-paper: light-dark(#f4efe4, #16140f);
+  --mg-paper-2: light-dark(#ebe3d3, #201d17);
+  --mg-ink: light-dark(#1c1a16, #ede7da);
+  --mg-soft: light-dark(#6a6357, #a69e90);
+  --mg-rule: light-dark(#cdc3b0, #3b362d);
+  --mg-red: light-dark(#cf3a20, #ff7356);
+  /* Lyren の夜空と弦。特集の夜のページは明暗どちらでも同じ色 */
+  --mg-night: #0b1020;
+  --mg-night-2: #141b33;
+  --mg-ivory: #f1ebdd;
+  --mg-gold: #e7c27c;
+  --mg-blue: #6f93ff;
+  --mg-serif: 'Shippori Mincho B1', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+  --mg-sans: 'Zen Kaku Gothic New', 'Hiragino Sans', system-ui, sans-serif;
+  --mg-latin: 'Bodoni Moda', 'Didot', 'Times New Roman', serif;
+  --mg-mono: ui-monospace, 'SF Mono', Menlo, monospace;
+  --mg-measure: 40rem;
+  --mg-wide: 76rem;
+  --mg-gutter: 1rem;
+  --page-width: none;
+  max-width: none;
+  padding: 0;
+  background: var(--mg-paper);
+  color: var(--mg-ink);
+  font-family: var(--mg-serif);
+  overflow-x: clip;
+}
+
+@media (min-width: 37.5rem) {
+  .is-magazine {
+    --mg-gutter: 2rem;
+  }
+}
+
+.is-magazine .site-masthead,
+.is-magazine .site-masthead.is-sticky,
+.is-magazine .site-footer {
+  margin: 0 auto;
+  max-width: var(--mg-wide);
+  padding: 0 var(--mg-gutter);
+}
+
+/* 雑誌は誌名の帯を上に貼り付けない（誌面を画面いっぱいに使う） */
+.is-magazine .site-masthead.is-sticky {
+  position: static;
+  background: none;
+}
+
+.is-magazine .site-masthead.is-sticky + main {
+  padding-top: 0;
+}
+
+.is-magazine .site-header {
+  padding: 1rem 0;
+}
+
+.is-magazine .site-footer {
+  padding-bottom: 2rem;
+  color: var(--mg-soft);
+  font-family: var(--mg-sans);
+  font-size: 0.75rem;
+}
+
+/* 誌名の帯（MagazineBar.astro）。/news へ戻る・誌名・目次 */
+.mg-bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  flex-wrap: wrap;
+  padding: 0.5rem 0;
+  border-top: 3px double var(--mg-ink);
+  border-bottom: 1px solid var(--mg-ink);
+  font-family: var(--mg-sans);
+  font-size: 0.8125rem;
+}
+
+.mg-bar a {
+  color: var(--mg-ink);
+  text-decoration: none;
+}
+
+.mg-bar a:hover {
+  color: var(--mg-red);
+}
+
+.mg-bar-name {
+  font-family: var(--mg-latin);
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+}
+
+.mg-bar-name small {
+  margin-left: 0.5rem;
+  font-family: var(--mg-sans);
+  font-size: 0.6875rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  color: var(--mg-soft);
+}
+
+/* ---------- 記事ページ（特集に組んでいない記事）---------- */
+
+.mg-article-head {
+  margin: 2.5rem auto 0;
+  max-width: var(--mg-measure);
+  padding: 0 var(--mg-gutter);
+}
+
+.mg-article-kicker {
+  margin: 0;
+  color: var(--mg-red);
+  font-family: var(--mg-sans);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.mg-article-term {
+  margin: 0.25rem 0 0;
+  font-family: var(--mg-latin);
+  font-size: clamp(2.75rem, 12vw, 5.5rem);
+  font-weight: 900;
+  line-height: 1;
+  overflow-wrap: anywhere;
+}
+
+.mg-article-title {
+  margin: 1rem 0 0;
+  font-size: clamp(1.375rem, 4.5vw, 2rem);
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.mg-article-lead {
+  margin: 1.5rem 0;
+  padding: 1rem 0;
+  border-top: 1px solid var(--mg-ink);
+  border-bottom: 1px solid var(--mg-ink);
+  font-size: 1.0625rem;
+  line-height: 2;
+}
+
+.mg-article-lead p {
+  margin: 0;
+}
+
+.mg-article-meta {
+  margin: 0 0 1.5rem;
+  color: var(--mg-soft);
+  font-family: var(--mg-sans);
+  font-size: 0.75rem;
+}
+
+.mg-article-body {
+  margin: 2rem auto 0;
+  max-width: var(--mg-measure);
+  padding: 0 var(--mg-gutter);
+  font-size: 1rem;
+  line-height: 2;
+}
+
+/* 特集に組み直していない記事の本文（article.html の <style> がこの変数を使う） */
+.dd-article {
+  --fg: var(--mg-ink);
+  --bg: var(--mg-paper);
+  --muted: var(--mg-soft);
+  --border: var(--mg-rule);
+  --code-bg: var(--mg-paper-2);
+  --accent: var(--mg-red);
+  --dd-ok: var(--rank-up);
+  --dd-ng: var(--rank-down);
+  --dd-warn: var(--rank-new);
+  margin-bottom: 2rem;
+  overflow-wrap: anywhere;
+}
+
+.dd-article h2 {
+  margin: 3rem 0 0.75rem;
+  padding-top: 0.5rem;
+  border-top: 2px solid var(--mg-ink);
+  font-size: 1.375rem;
+  line-height: 1.5;
+}
+
+/* 読み上げで読んでいる段落。左の余白に朱の点を打つ */
+.is-magazine [data-reading] {
+  position: relative;
+}
+
+.is-magazine [data-reading]::before {
+  content: '';
+  position: absolute;
+  top: 0.75em;
+  left: -0.875rem;
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border-radius: 999px;
+  background: var(--mg-red);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .is-magazine [data-reading]::before {
+    animation: mg-reading 1.6s ease-in-out infinite;
+  }
+}
+
+@keyframes mg-reading {
+  50% {
+    opacity: 0.35;
+  }
+}

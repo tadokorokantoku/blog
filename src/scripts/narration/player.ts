@@ -1,9 +1,9 @@
 // 深掘り記事の読み上げ（src/components/DeepDiveNarration.astro）。
-// <audio> を鳴らし、いま読んでいる文の下にペンで線を引く（pen.ts。本文の DOM は書き換えない）。
-// 文の切り方は音声づくりと同じ segments.ts。並びと文字が narration.json と食い違うときは、音声だけ鳴らしてハイライトしない
-import { createPen } from './pen';
+// <audio> を鳴らし、いま読んでいる段落の余白に印を付け（data-reading。見た目は magazine.css）、
+// 読んでいる文をプレーヤーの字幕の帯に出す。本文の文字は書き換えない。
+// 文の切り方は音声づくりと同じ segments.ts。並びと文字が narration.json と食い違うときは、音声だけ鳴らして印も字幕も出さない
 import { bindSpaceToggle } from './space-key';
-import { narrationRoots, narrationSegments, type NarrationSegment } from './segments';
+import { NARRATION_BLOCK, narrationRoots, narrationSegments, type NarrationSegment } from './segments';
 
 type Timing = [text: string, start: number, end: number];
 
@@ -80,6 +80,7 @@ export function mountNarration() {
   const seek = root.querySelector<HTMLInputElement>('.dd-narration-seek')!;
   const now = root.querySelector<HTMLElement>('.dd-narration-now')!;
   const rate = root.querySelector<HTMLSelectElement>('.dd-narration-rate')!;
+  const line = root.querySelector<HTMLElement>('.dd-narration-line');
   const timings: Timing[] = JSON.parse(root.querySelector('.dd-narration-data')?.textContent ?? '[]');
   const segments = narrationSegments(narrationRoots(document));
   const synced =
@@ -90,12 +91,15 @@ export function mountNarration() {
     console.warn(`読み上げ: 本文と narration.json がずれている（${at} 文目）。ハイライトなしで再生する`);
   }
 
-  const host = root.closest<HTMLElement>('.deep-dive') ?? document.body;
-  const pen = synced ? createPen(host) : undefined;
   let current = -1;
+  let marked: Element | null = null;
   let handsOffUntil = 0;
   let seeking = false;
-  const mastheadHeight = () => document.querySelector('.site-masthead.is-sticky')?.getBoundingClientRect().height ?? 0;
+  // 上に貼り付いている固定エリアの高さ。雑誌のページは貼り付けないので 0
+  const mastheadHeight = () => {
+    const masthead = document.querySelector<HTMLElement>('.site-masthead.is-sticky');
+    return masthead && getComputedStyle(masthead).position === 'sticky' ? masthead.getBoundingClientRect().height : 0;
+  };
 
   const follow = (range: Range) => {
     if (Date.now() < handsOffUntil) return;
@@ -110,9 +114,13 @@ export function mountNarration() {
     if (!synced || index === current) return;
     current = index;
     const range = rangeOf(segments[index]);
-    const [, start, end] = timings[index];
-    pen?.draw(range, (end - start) / (audio.playbackRate || 1));
-    host.dataset.narrationIndex = String(index);
+    const block = segments[index].pieces[0].node.parentElement?.closest(NARRATION_BLOCK) ?? null;
+    if (block !== marked) {
+      marked?.removeAttribute('data-reading');
+      block?.setAttribute('data-reading', '');
+      marked = block;
+    }
+    if (line) line.textContent = segments[index].text;
     if (!audio.paused) follow(range);
   };
 
@@ -134,25 +142,9 @@ export function mountNarration() {
     void audio.play();
   };
 
-  // 目次で見出しへ飛んだら、再生中ならその節の頭から読む（前の位置へ追従スクロールで引き戻さない）
-  const jumpToHeading = (id: string) => {
-    const heading = document.getElementById(id);
-    if (!heading) return;
-    const index = segments.findIndex(
-      ({ pieces }) =>
-        heading.contains(pieces[0].node) || !!(heading.compareDocumentPosition(pieces[0].node) & Node.DOCUMENT_POSITION_FOLLOWING),
-    );
-    if (index >= 0) playFrom(timings[index][1]);
-  };
-
   const onClick = (event: MouseEvent) => {
     if (!synced || root.dataset.state === 'idle') return;
     const target = event.target as Element;
-    const tocLink = target.closest<HTMLAnchorElement>('.dd-toc a[data-toc-id]');
-    if (tocLink) {
-      if (root.dataset.state === 'playing') jumpToHeading(tocLink.dataset.tocId!);
-      return;
-    }
     if (target.closest('a, button, input, select, summary, label, .dd-narration')) return;
     if (!document.getSelection()?.isCollapsed) return;
     const index = segmentAtPoint(segments, event.clientX, event.clientY);
@@ -193,7 +185,7 @@ export function mountNarration() {
 
   teardown = () => {
     audio.pause();
-    pen?.destroy();
+    marked?.removeAttribute('data-reading');
     unbindSpace();
     document.removeEventListener('click', onClick);
     window.removeEventListener('wheel', onHandScroll);

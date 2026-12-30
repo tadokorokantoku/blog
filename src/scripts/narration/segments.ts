@@ -23,19 +23,20 @@ export interface NarrationSegment {
 }
 
 // 読む要素。ブロックの中の文字だけを読み、ブロックの外（図の箱など）は読まない
-const BLOCK = 'h1, h2, h3, h4, p, li';
+export const NARRATION_BLOCK = 'h1, h2, h3, h4, p, li';
+const BLOCK = NARRATION_BLOCK;
 // 読まないもの: 図（キャプション込み）、コードやログ、畳んだ全文、表
-const SKIP = 'figure, pre, details, table, style, script, svg';
+const SKIP = 'figure, pre, details, table, style, script, svg, [data-narration-skip]';
 const TAG = '.dd-tag';
 // この見出しから後ろ（出典のリスト）は読まない
 const SOURCES = /^出典/;
 const SENTENCE_END = /[。！？]+[」』）)]*/g;
 const CODE_MAX = 48;
 
-// 記事ページで読む範囲は本文だけ。その中でも最初の h2（「これはどういうものか」）より前は読まない
-// （タイトル・3行まとめ・導入文・印の説明は飛ばす）
+// 読む範囲。雑誌の特集（.mg-feature）は特集の中を頭から、data-narration-skip の付いた所（クレジット・出典・図鑑の札など）を飛ばして読む。
+// 特集でない記事（.dd-article）は本文の最初の h2（「これはどういうものか」）から「出典」の見出しの前まで
 export function narrationRoots(doc: Document): Element[] {
-  const article = doc.querySelector('.dd-article');
+  const article = doc.querySelector('.mg-feature') ?? doc.querySelector('.dd-article');
   return article ? [article] : [];
 }
 
@@ -69,7 +70,8 @@ interface Run {
 }
 
 function runsOf(root: Element): Run[] {
-  const headings = [...root.querySelectorAll('h2')];
+  const feature = root.classList.contains('mg-feature');
+  const headings = feature ? [] : [...root.querySelectorAll('h2')];
   const first = headings[0];
   const sources = headings.find((h) => SOURCES.test(squash(h.textContent ?? '')));
   const walker = root.ownerDocument.createTreeWalker(root, NodeFilter.SHOW_TEXT);

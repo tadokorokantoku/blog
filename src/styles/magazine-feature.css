@@ -1,0 +1,416 @@
+/* 雑誌の特集の誌面（article.html の .mg-feature の中）。器と色は magazine.css。
+   見開き（.mg-spread）ごとに組み方を変え、絵・写真・図を主役にする。文字は絵の横か下に置く */
+
+.mg-feature {
+  overflow-wrap: anywhere;
+}
+
+.mg-feature img,
+.mg-feature svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.mg-feature a {
+  color: inherit;
+}
+
+/* ---------- 扉 ---------- */
+
+.mg-opener {
+  position: relative;
+  display: grid;
+  min-height: min(48rem, 150vw);
+  background: var(--mg-night);
+  color: var(--mg-ivory);
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.mg-opener-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100% !important;
+  object-fit: cover;
+  object-position: 72% 40%;
+  z-index: -1;
+}
+
+.mg-opener::after {
+  content: '';
+  position: absolute;
+  inset: 20% 0 0;
+  background: linear-gradient(transparent, color-mix(in srgb, var(--mg-night) 92%, transparent) 45%);
+  z-index: -1;
+}
+
+@media (min-width: 40rem) {
+  .mg-opener::after {
+    inset: 0;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--mg-night) 90%, transparent) 0 35%, transparent 65%);
+  }
+}
+
+.mg-opener-text {
+  align-self: end;
+  margin: 0 auto;
+  width: 100%;
+  max-width: var(--mg-wide);
+  padding: 6rem var(--mg-gutter) 2rem;
+}
+
+.mg-kicker {
+  display: inline-block;
+  margin: 0 0 1rem;
+  padding: 0.125rem 0.625rem;
+  background: var(--mg-red);
+  color: #fff;
+  font-family: var(--mg-sans);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.mg-headline {
+  margin: 0;
+  font-size: clamp(2.5rem, 11vw, 6.5rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: 0.01em;
+}
+
+.mg-headline em {
+  font-style: normal;
+  color: var(--mg-gold);
+}
+
+.mg-deck {
+  margin: 1.5rem 0 0;
+  max-width: 36rem;
+  font-size: 1.0625rem;
+  line-height: 2;
+  text-wrap: pretty;
+}
+
+.mg-byline {
+  margin: 1.5rem 0 0;
+  font-family: var(--mg-sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  opacity: 0.85;
+}
+
+.mg-opener-credit {
+  position: absolute;
+  top: 0.75rem;
+  right: var(--mg-gutter);
+  margin: 0;
+  font-family: var(--mg-sans);
+  font-size: 0.625rem;
+  opacity: 0.75;
+}
+
+/* ---------- 見開き ---------- */
+
+.mg-spread {
+  margin: 0 auto;
+  max-width: var(--mg-wide);
+  padding: 4rem var(--mg-gutter);
+}
+
+.mg-spread + .mg-spread {
+  border-top: 1px solid var(--mg-ink);
+}
+
+/* 夜のページ。Lyren の夜空の色で、明暗どちらのテーマでも同じ */
+.mg-night-band {
+  background: var(--mg-night);
+  color: var(--mg-ivory);
+  --mg-ink: var(--mg-ivory);
+  --mg-soft: #a9b0c6;
+  --mg-rule: #2c3554;
+  --mg-paper: var(--mg-night);
+  --mg-paper-2: var(--mg-night-2);
+  --mg-red: #ff7a5c;
+}
+
+.mg-night-band + .mg-spread,
+.mg-spread + .mg-night-band {
+  border-top: 0;
+}
+
+.mg-night-band > .mg-spread {
+  border-top: 0;
+}
+
+.mg-spread-head {
+  display: grid;
+  gap: 0.25rem;
+  margin-bottom: 2rem;
+}
+
+.mg-no {
+  margin: 0;
+  font-family: var(--mg-latin);
+  font-size: clamp(3.5rem, 14vw, 7rem);
+  font-weight: 900;
+  line-height: 0.9;
+  color: var(--mg-red);
+}
+
+.mg-label {
+  margin: 0;
+  font-family: var(--mg-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+.mg-title {
+  margin: 0;
+  font-size: clamp(1.875rem, 7vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.mg-standfirst {
+  margin: 0.75rem 0 0;
+  max-width: 40rem;
+  font-size: 1.125rem;
+  line-height: 1.9;
+  color: var(--mg-soft);
+}
+
+/* 本文。段落は明朝で行を広く。最初の段落は一字目を大きく落とす */
+.mg-text {
+  max-width: var(--mg-measure);
+  font-size: 1rem;
+  line-height: 2.05;
+}
+
+.mg-text p {
+  margin: 0 0 1.25em;
+  text-wrap: pretty;
+}
+
+.mg-text > .mg-dropcap::first-letter {
+  float: left;
+  margin: 0.1em 0.12em 0 0;
+  font-size: 3.4em;
+  font-weight: 800;
+  line-height: 0.9;
+  color: var(--mg-red);
+}
+
+.mg-text code,
+.mg-feature code {
+  padding: 0 0.2em;
+  background: none;
+  color: inherit;
+  font-family: var(--mg-mono);
+  font-size: 0.9em;
+  border-bottom: 1px dotted var(--mg-soft);
+}
+
+/* 絵と文の並び。狭い画面は縦に積み、広い画面は絵を大きく横に置く */
+.mg-grid {
+  display: grid;
+  gap: 2rem;
+}
+
+@media (min-width: 37.5rem) {
+  .mg-grid {
+    gap: 2.5rem;
+  }
+}
+
+@media (min-width: 40rem) {
+  .mg-grid-art-left {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .mg-grid-art-right {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    align-items: start;
+  }
+
+  .mg-grid-art-right > :first-child {
+    order: 2;
+  }
+
+  .mg-sticky {
+    position: sticky;
+    top: 5rem;
+  }
+}
+
+/* ---------- 絵・写真とキャプション ---------- */
+
+.mg-fig {
+  margin: 0;
+}
+
+.mg-fig-art {
+  padding: 1rem;
+  background: var(--mg-paper-2);
+}
+
+.mg-fig-photo picture {
+  display: block;
+}
+
+.mg-fig-photo img {
+  border: 1px solid var(--mg-ink);
+  box-shadow: 0.5rem 0.5rem 0 color-mix(in srgb, var(--mg-ink) 14%, transparent);
+}
+
+.mg-fig figcaption,
+.mg-caption {
+  margin-top: 0.75rem;
+  font-family: var(--mg-sans);
+  font-size: 0.8125rem;
+  line-height: 1.75;
+  color: var(--mg-soft);
+}
+
+.mg-fig figcaption b {
+  color: var(--mg-ink);
+}
+
+/* 何の絵か（写真・画面・イラスト・図解）。実物の写真かどうかをここで分ける */
+.mg-kind {
+  display: inline-block;
+  margin-right: 0.5em;
+  padding: 0 0.4em;
+  border: 1px solid currentColor;
+  color: var(--mg-red);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.6;
+}
+
+/* 誌面いっぱいに広げる写真 */
+.mg-bleed {
+  margin-inline: calc(var(--mg-gutter) * -1);
+}
+
+@media (min-width: 40rem) {
+  .mg-bleed {
+    margin-inline: 0;
+  }
+}
+
+.mg-bleed figcaption {
+  padding-inline: var(--mg-gutter);
+}
+
+/* ---------- 引用の大きな文字 ---------- */
+
+.mg-pull {
+  margin: 2.5rem 0;
+  padding: 1.5rem 0;
+  border-top: 3px solid var(--mg-ink);
+  border-bottom: 1px solid var(--mg-ink);
+}
+
+.mg-pull p {
+  margin: 0;
+  font-family: var(--mg-latin);
+  font-size: clamp(1.5rem, 5.5vw, 2.5rem);
+  font-style: italic;
+  line-height: 1.3;
+}
+
+.mg-pull p::before {
+  content: '“';
+  color: var(--mg-red);
+}
+
+.mg-pull p::after {
+  content: '”';
+  color: var(--mg-red);
+}
+
+.mg-pull footer {
+  margin-top: 0.75rem;
+  font-family: var(--mg-sans);
+  font-size: 0.8125rem;
+  color: var(--mg-soft);
+}
+
+/* ---------- クレジットと出典 ---------- */
+
+.mg-credits {
+  display: grid;
+  gap: 2rem;
+  font-family: var(--mg-sans);
+  font-size: 0.8125rem;
+  line-height: 1.8;
+}
+
+@media (min-width: 40rem) {
+  .mg-credits {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.mg-credits h3 {
+  margin: 0 0 0.5rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 2px solid var(--mg-ink);
+  font-family: var(--mg-serif);
+  font-size: 1rem;
+  letter-spacing: 0.2em;
+}
+
+.mg-credits dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.25rem 1rem;
+  margin: 0;
+}
+
+.mg-credits dt {
+  color: var(--mg-soft);
+}
+
+.mg-credits dd {
+  margin: 0;
+}
+
+.mg-credits ol {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+/* 記事の終わりの戻り道 */
+.mg-page-end {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin: 3rem auto 0;
+  padding: 1.5rem var(--mg-gutter);
+  border-top: 3px double var(--mg-ink);
+  max-width: var(--mg-wide);
+  font-family: var(--mg-sans);
+  font-size: 0.875rem;
+}
+
+.mg-page-end a {
+  color: var(--mg-ink);
+}
+
+.mg-page-end::before {
+  content: '■';
+  color: var(--mg-red);
+}
+
+/* 読み上げの帯は扉のすぐ下に置く */
+.mg-page > .dd-narration {
+  margin-top: 0;
+}

@@ -1,0 +1,499 @@
+/* 特集の誌面で使う部品: プロフィールの札、関所、レシート、囲み記事と扉、図鑑の札、Q&A。
+   並べ方と絵・写真の枠は magazine-feature.css */
+
+/* ---------- プロフィールの札 ---------- */
+
+.mg-profile {
+  position: relative;
+  padding: 1.25rem 1.25rem 1rem;
+  border: 2px solid var(--mg-ink);
+  background: var(--mg-paper);
+  font-family: var(--mg-sans);
+}
+
+.mg-profile-head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px dashed var(--mg-rule);
+}
+
+.mg-profile-head img {
+  width: 5.5rem;
+  border-radius: 999px;
+  border: 2px solid var(--mg-ink);
+  background: #fff;
+}
+
+.mg-profile-name {
+  margin: 0;
+  font-family: var(--mg-latin);
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.mg-profile-name small {
+  display: block;
+  margin-top: 0.25rem;
+  font-family: var(--mg-sans);
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--mg-soft);
+}
+
+.mg-profile dl {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 0.375rem 0.75rem;
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.mg-profile dt {
+  color: var(--mg-soft);
+  font-size: 0.75rem;
+  padding-top: 0.125rem;
+}
+
+.mg-profile dd {
+  margin: 0;
+}
+
+.mg-profile-stamp {
+  position: absolute;
+  top: -0.875rem;
+  right: 1rem;
+  margin: 0;
+  padding: 0.125rem 0.625rem;
+  background: var(--mg-red);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  transform: rotate(3deg);
+}
+
+/* ---------- 三つの関所（C・Rust・Lyren）---------- */
+
+.mg-gates {
+  display: grid;
+  gap: 1.25rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 37.5rem) {
+  .mg-gates {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.mg-gate {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  border: 2px solid var(--mg-ink);
+  background: var(--mg-paper);
+}
+
+.mg-gate-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--mg-ink);
+  color: var(--mg-paper);
+}
+
+.mg-gate-head b {
+  font-family: var(--mg-latin);
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.mg-gate-head span {
+  font-family: var(--mg-sans);
+  font-size: 0.6875rem;
+}
+
+.mg-gate svg {
+  width: 100%;
+  background: var(--mg-paper-2);
+}
+
+.mg-gate-say {
+  margin: 0;
+  padding: 0.75rem;
+  font-family: var(--mg-sans);
+  font-size: 0.8125rem;
+  line-height: 1.7;
+}
+
+.mg-gate-say strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-family: var(--mg-serif);
+  font-size: 1.125rem;
+}
+
+.mg-gate-lyren {
+  border-color: var(--mg-red);
+  box-shadow: 0.5rem 0.5rem 0 color-mix(in srgb, var(--mg-red) 30%, transparent);
+}
+
+.mg-gate-lyren .mg-gate-head {
+  background: var(--mg-red);
+  color: #fff;
+}
+
+/* ---------- レシート（効果）---------- */
+
+.mg-receipts {
+  display: grid;
+  gap: 1.5rem;
+  align-items: start;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 37.5rem) {
+  .mg-receipts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.mg-receipt {
+  --zig: radial-gradient(circle at 50% 0, transparent 0.42rem, #000 0.45rem) 0 100% / 0.9rem 0.6rem repeat-x;
+  padding: 1.25rem 1rem 1.75rem;
+  background: #fffdf7;
+  color: #1c1a16;
+  font-family: var(--mg-mono);
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  box-shadow: 0 0.5rem 1.25rem rgb(0 0 0 / 0.12);
+  mask: linear-gradient(#000, #000) 0 0 / 100% calc(100% - 0.55rem) no-repeat, var(--zig);
+}
+
+.mg-receipt:nth-child(1) {
+  transform: rotate(-1.5deg);
+}
+
+.mg-receipt:nth-child(2) {
+  transform: rotate(1deg);
+}
+
+.mg-receipt:nth-child(3) {
+  transform: rotate(-0.5deg);
+}
+
+.mg-receipt h3 {
+  margin: 0 0 0.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px dashed #1c1a16;
+  font-family: var(--mg-latin);
+  font-size: 1.375rem;
+  letter-spacing: 0.12em;
+  text-align: center;
+}
+
+.mg-receipt dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 0.5rem;
+  margin: 0;
+}
+
+.mg-receipt dt,
+.mg-receipt dd {
+  margin: 0;
+  line-height: 1.8;
+}
+
+.mg-receipt dd {
+  text-align: right;
+}
+
+.mg-receipt-total {
+  margin: 0.75rem 0 0;
+  padding-top: 0.5rem;
+  border-top: 2px solid #1c1a16;
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.mg-receipt-void {
+  position: relative;
+  background: #f6efe0;
+}
+
+.mg-receipt-void .mg-receipt-total {
+  color: #b3261e;
+  font-size: 1.125rem;
+}
+
+.mg-stamp {
+  display: inline-block;
+  padding: 0.125rem 0.5rem;
+  border: 3px double #b3261e;
+  color: #b3261e;
+  font-family: var(--mg-sans);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  transform: rotate(-8deg);
+}
+
+.mg-receipt-void .mg-stamp {
+  display: table;
+  margin: 0.75rem auto 0;
+  font-size: 1.125rem;
+}
+
+/* ---------- 囲み記事 ---------- */
+
+.mg-boxes {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 40rem) {
+  .mg-boxes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .mg-boxes > :first-child {
+    grid-row: span 2;
+  }
+}
+
+.mg-box {
+  border: 2px solid var(--mg-ink);
+  background: var(--mg-paper);
+}
+
+.mg-box-title {
+  margin: 0;
+  padding: 0.625rem 1rem;
+  border-bottom: 2px solid var(--mg-ink);
+  font-size: 1.375rem;
+  line-height: 1.4;
+}
+
+.mg-box-title small {
+  display: block;
+  color: var(--mg-red);
+  font-family: var(--mg-sans);
+  font-size: 0.6875rem;
+  letter-spacing: 0.2em;
+}
+
+.mg-box-body {
+  padding: 1rem;
+  font-size: 0.9375rem;
+  line-height: 1.95;
+}
+
+.mg-box-body p {
+  margin: 0 0 1em;
+}
+
+.mg-box-body p:last-child {
+  margin-bottom: 0;
+}
+
+/* 三つの入口（扉の絵） */
+.mg-doors {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+  font-family: var(--mg-sans);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.mg-door {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.mg-door-shape {
+  aspect-ratio: 3 / 3.4;
+  max-height: 9rem;
+  border: 2px solid var(--mg-ink);
+  border-radius: 999px 999px 0 0;
+  background: repeating-linear-gradient(90deg, transparent 0 0.6rem, color-mix(in srgb, var(--mg-ink) 10%, transparent) 0.6rem 0.65rem), var(--mg-paper-2);
+  display: grid;
+  place-items: center;
+  font-family: var(--mg-latin);
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.mg-door b {
+  font-size: 0.8125rem;
+}
+
+.mg-door code {
+  font-size: 0.6875rem;
+  border: 0;
+  word-break: break-all;
+}
+
+/* ---------- 図鑑 ---------- */
+
+.mg-specimens {
+  display: grid;
+  gap: 1rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 37.5rem) {
+  .mg-specimens {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .mg-specimens {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.mg-specimen {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  border: 1px solid var(--mg-ink);
+  background: var(--mg-paper);
+  font-family: var(--mg-sans);
+}
+
+.mg-specimen-plate {
+  display: grid;
+  place-items: center;
+  padding: 1rem 0 0.5rem;
+  background: var(--mg-paper-2);
+}
+
+.mg-specimen-plate svg {
+  width: 5.5rem;
+}
+
+.mg-specimen-name {
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  border-top: 1px solid var(--mg-ink);
+  border-bottom: 1px solid var(--mg-ink);
+  font-family: var(--mg-latin);
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.mg-specimen-name small {
+  display: block;
+  font-family: var(--mg-sans);
+  font-size: 0.6875rem;
+  font-weight: 400;
+  color: var(--mg-soft);
+}
+
+.mg-specimen dl {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.75rem;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
+.mg-specimen dt {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: var(--mg-red);
+  letter-spacing: 0.08em;
+}
+
+.mg-specimen dd {
+  margin: 0;
+}
+
+.mg-specimen .mg-unknown {
+  color: var(--mg-soft);
+}
+
+/* ---------- 編集部 Q&A ---------- */
+
+.mg-qa {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  max-width: 48rem;
+}
+
+.mg-qa-q,
+.mg-qa-a {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  gap: 0 0.75rem;
+  margin: 0;
+}
+
+.mg-qa-q {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--mg-rule);
+  font-weight: 800;
+  font-size: 1.1875rem;
+  line-height: 1.6;
+}
+
+.mg-qa-a {
+  padding: 0.5rem 0 1.5rem;
+  line-height: 2;
+}
+
+.mg-qa-q::before,
+.mg-qa-a::before {
+  font-family: var(--mg-latin);
+  font-size: 2rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.mg-qa-q::before {
+  content: 'Q';
+  color: var(--mg-red);
+}
+
+.mg-qa-a::before {
+  content: 'A';
+}
+
+.mg-qa-with-art {
+  display: grid;
+  gap: 2rem;
+}
+
+.mg-qa-with-art > figure {
+  max-width: 14rem;
+}
+
+@media (min-width: 40rem) {
+  .mg-qa-with-art {
+    grid-template-columns: minmax(0, 1fr) 14rem;
+  }
+}
+

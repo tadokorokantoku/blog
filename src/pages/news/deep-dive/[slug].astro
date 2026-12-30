@@ -1,44 +1,64 @@
 ---
-import '../../../styles/news.css';
-import '../../../styles/news-deep-dive.css';
+import '../../../styles/magazine.css';
+import '../../../styles/magazine-feature.css';
+import '../../../styles/magazine-parts.css';
 import DeepDiveNarration from '../../../components/DeepDiveNarration.astro';
 import DeepDiveRequest from '../../../components/DeepDiveRequest.astro';
-import DeepDiveToc from '../../../components/DeepDiveToc.astro';
-import NewsTabs from '../../../components/NewsTabs.astro';
+import MagazineBar from '../../../components/MagazineBar.astro';
+import MagazineFonts from '../../../components/MagazineFonts.astro';
 import Base from '../../../layouts/Base.astro';
-import { articleHtml, getDeepDives, narrationOf, VERIFICATION_LABELS, withToc } from '../../../lib/deep-dive';
+import { articleHtml, getDeepDives, narrationOf, VERIFICATION_LABELS } from '../../../lib/deep-dive';
 import { formatDate } from '../../../lib/posts';
 
 export async function getStaticPaths() {
   return (await getDeepDives()).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
 }
 
+// 特集（meta.json に feature がある）は article.html が扉から奥付前のクレジットまでを全部持つ。
+// 特集に組んでいない記事は、扉（語・題・3行まとめ）をここで組み、本文をその下に置く
 const { entry } = Astro.props;
-const { title, term, summary, publishedAt, verification } = entry.data;
+const { title, term, summary, publishedAt, verification, feature } = entry.data;
 const narration = narrationOf(entry);
-const article = withToc(articleHtml(entry));
+const html = articleHtml(entry);
+// 特集は扉のあと（<!--narration--> の位置）に「聴く」帯を置く
+const [opener, rest] = feature && html.includes('<!--narration-->') ? html.split('<!--narration-->') : ['', html];
 ---
 
-<Base wide title={`news / 深掘り / ${term}`} description={summary.join(' ')}>
+<Base magazine title={`news / 深掘り / ${term}`} description={summary.join(' ')}>
+  <MagazineFonts slot="head" />
   <DeepDiveRequest slot="header-actions" active="deep-dive" />
-  <Fragment slot="masthead">
-    <NewsTabs active="deep-dive" />
-  </Fragment>
-  <article class="deep-dive">
-    <header class="deep-dive-header">
-      <h1 class="deep-dive-title">{title}</h1>
-      <p class="news-from">
-        <span class:list={['deep-dive-verification', `is-${verification}`]}>{VERIFICATION_LABELS[verification]}</span>
-        <time datetime={publishedAt.toISOString()}>{formatDate(publishedAt)}</time>
-      </p>
-    </header>
-    {narration && <DeepDiveNarration narration={narration} />}
-    <section class="deep-dive-summary" aria-labelledby="deep-dive-summary">
-      <h2 id="deep-dive-summary">3行まとめ</h2>
-      <ol>{summary.map((line) => <li>{line}</li>)}</ol>
-    </section>
-    <!-- 図解中心の本文。CSS は本文の <style> が .dd-article の下だけに当てる -->
-    <div class="prose deep-dive-body dd-article" set:html={article.html} />
-    <DeepDiveToc toc={article.toc} />
+  <MagazineBar slot="masthead" />
+  <article class="mg-page">
+    {
+      feature ? (
+        <>
+          <Fragment set:html={opener} />
+          {narration && <DeepDiveNarration narration={narration} />}
+          <Fragment set:html={rest} />
+        </>
+      ) : (
+        <>
+          <header class="mg-article-head">
+            <p class="mg-article-kicker">深掘り</p>
+            <h1 class="mg-article-term">{term}</h1>
+            <p class="mg-article-title">{title}</p>
+            <div class="mg-article-lead">
+              {summary.map((line) => (
+                <p>{line}</p>
+              ))}
+            </div>
+            <p class="mg-article-meta">
+              {VERIFICATION_LABELS[verification]}・<time datetime={publishedAt.toISOString()}>{formatDate(publishedAt)}</time>
+            </p>
+          </header>
+          {narration && <DeepDiveNarration narration={narration} />}
+          <div class="mg-article-body dd-article" set:html={html} />
+        </>
+      )
+    }
+    <nav class="mg-page-end" aria-label="この記事のあと">
+      <a href="/news/deep-dive/#contents">目次へ戻る</a>
+      <a href="/news/">news へ戻る</a>
+    </nav>
   </article>
 </Base>

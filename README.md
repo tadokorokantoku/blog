@@ -231,6 +231,7 @@ git add src/content/weekly-videos.json && git commit -m "$WEEK の週のまと�
 - `pnpm dev` では同じ口を dev サーバーが受ける（`src/integrations/dev-deep-dive-request.ts`）。設定は依頼のたびに env、無ければ `.dev.vars`（git に入れない）から読む。`ORCA_DEEP_DIVE_WEBHOOK_URL` に値があれば本番と同じ処理でその webhook に送り（ローカルからも本当に依頼できる）、無ければ受け取った body をログに出すだけ。合言葉は `DEEP_DIVE_PASSPHRASE`、無いか空なら `dev-deep-dive`。ログに URL は出さず、送れたかと HTTP 状態だけ出す
 
 - 記事は `src/content/deep-dive/<slug>/` に2ファイル。`meta.json`（メタデータ）と `article.html`（本文）。一覧は `/news/deep-dive/`、記事は `/news/deep-dive/<slug>/`
+- 深掘りは雑誌「HORU」として組む（試作）。`/news/deep-dive/` が表紙・目次・奥付、記事ページは誌面（`src/styles/magazine*.css`、誌名の帯は `src/components/MagazineBar.astro`）。`meta.json` に `feature`（`kicker`・`headline`・`deck`・`image`・`thumb`）がある記事は特集で、表紙を飾り、`article.html` が扉からクレジットまでを全部持つ（`.mg-feature` の中に `mg-` のクラスで組む。扉の後ろの `<!--narration-->` の位置に「聴く」帯が入る。画像は `public/deep-dive/<slug>/`）。`feature` の無い記事は、ページが扉（語・題・3行まとめ）を組み、本文をその下に置く
 - `meta.json` の形は `src/content.config.ts` の `deep-dive` が正。`title`・`term`（深掘りした語）・`summary`（3行まとめ、ちょうど3つ）・`publishedAt`・`source`（`category`・`date`・`url`。`url` は元のニュースの項目の `url`）・`issue`（任意）・`verification`（`tried` / `partial` / `sources-only`）・`sources`（`title` と `url`）
 - `article.html` は図解中心の HTML 断片で、ページが `<div class="dd-article">` の中にそのまま入れる（サニタイズしない）。見出しは「これはどういうものか / これが解決する問題 / 詳細な仕組み / 似た仕組みとの違い / 注意点と今後の展望 / 出典」。CSS は先頭の `<style>` に `.dd-article` で始まるセレクタだけ、色は `--fg`・`--muted`・`--bg`・`--code-bg`・`--border`・`--accent`・`--dd-ok`・`--dd-ng`・`--dd-warn` だけ（ライト/ダークはページ側が切り替える）。`<script>` と外部の CSS・画像・スクリプトは使わない。動きは CSS アニメーションか `:checked` の切り替えで、`prefers-reduced-motion` では止める
 - 調べものと検証は Claude、本文の執筆は Gemini（`agy`）が受け持つ。手順は `.claude/skills/deep-dive-article/SKILL.md`。3行まとめはページの頭に `meta.json` から出す
@@ -239,11 +240,9 @@ git add src/content/weekly-videos.json && git commit -m "$WEEK の週のまと�
 
 #### 読み上げ（試作）
 
-`<slug>/narration.json` がある記事は、頭に読み上げのプレーヤー（再生/一時停止・位置・速度 0.75〜2x）が出る。声は週まとめ動画と同じ AivisSpeech の morioki / ノーマル（速度 0.92）。読んでいる文の下に黄色いペンの線を、左から右へ・行ごとに順に引き（`src/scripts/narration/pen.ts`。記事の上に重ねた層に描くので本文の HTML は書き換えない。線を引く時間は文を読む実時間の半分で 0.18〜0.9 秒、reduced-motion では動かさない）、手でスクロールしていなければ追従する。再生を始めるとプレーヤーはタブの下に貼り付き、文を押すとそこから読む。
+`<slug>/narration.json` がある記事は、扉の下に「聴く」帯（再生/一時停止・位置・速度 0.75〜2x、スペースキーで再生・停止）が出る。声は週まとめ動画と同じ AivisSpeech の morioki / ノーマル（速度 0.92）。再生を始めると帯は画面の上に貼り付き、読んでいる文をその下の字幕の帯に出す。読んでいる段落には左の余白に朱の点を打つ（`data-reading`。本文の文字は書き換えない）。手でスクロールしていなければ追従し、文を押すとそこから読む。
 
-本文の h2 / h3 から目次を作る（`withToc` が見出しに id を振る）。PC 幅（64rem 以上）では本文の右の列に貼り付き、いま読んでいる節を強調する。列の分だけページの幅を 72.5rem に広げ、本文の幅は変えない。狭い画面では3行まとめの下に畳んだ「目次」として出す。再生中に目次で飛ぶと、その節の頭から読む。
-
-- 読むのは本文の最初の h2（「これはどういうものか」）から後ろの見出し・段落・箇条書き。それより前（タイトル・3行まとめ・導入文・印の説明）は読まない。図（figcaption 込み）・`<pre>`・`<details>`・表・「出典」の見出しから後ろは読まない。かっこ書き（`（）` と `()` の中身）と実測/引用/未確認の印も読まず、印の説明の文（「実測 は自分で…」）は文ごと飛ばす。インラインの `<code>` は記号を間引いて読み、48字を超えるものと JSON は読まない。切り方は `src/scripts/narration/segments.ts` が決め、ページと音声づくりの両方が使う
+- 特集（`.mg-feature`）は頭から、`data-narration-skip` の付いた所（扉の題・番号・図鑑の札・クレジットなど）を飛ばして読む。特集でない記事は、本文の最初の h2（「これはどういうものか」）から後ろの見出し・段落・箇条書き。それより前（タイトル・3行まとめ・導入文・印の説明）は読まない。図（figcaption 込み）・`<pre>`・`<details>`・表・「出典」の見出しから後ろは読まない。かっこ書き（`（）` と `()` の中身）と実測/引用/未確認の印も読まず、印の説明の文（「実測 は自分で…」）は文ごと飛ばす。インラインの `<code>` は記号を間引いて読み、48字を超えるものと JSON は読まない。切り方は `src/scripts/narration/segments.ts` が決め、ページと音声づくりの両方が使う
 - `narration.json` は `audio`（R2 のキー）・`duration`・`voice`・`segments`（文ごとの `text`・`start`・`end` 秒）。ページは切り出した文と `text` を一字ずつ比べ、ずれていたら音声だけ鳴らしてハイライトしない（本文を直したら作り直す）
 - 音声は dev では `scripts/deep-dive-audio/out/` を `/media-local/` で、本番では `https://media.inok.dev/<audio>` で配る
 

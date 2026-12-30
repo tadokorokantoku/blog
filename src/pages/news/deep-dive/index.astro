@@ -1,48 +1,121 @@
 ---
-import '../../../styles/news.css';
-import '../../../styles/news-dialog.css';
-import '../../../styles/news-deep-dive.css';
-import '../../../styles/news-weekly.css';
+import '../../../styles/magazine.css';
+import '../../../styles/magazine-cover.css';
 import DeepDiveRequest from '../../../components/DeepDiveRequest.astro';
-import NewsTabs from '../../../components/NewsTabs.astro';
+import MagazineBar from '../../../components/MagazineBar.astro';
+import MagazineFonts from '../../../components/MagazineFonts.astro';
 import Base from '../../../layouts/Base.astro';
 import { deepDiveHref, getDeepDives, VERIFICATION_LABELS } from '../../../lib/deep-dive';
 import { formatDate } from '../../../lib/posts';
 
+// 雑誌「HORU」の表紙・目次・奥付。表紙は特集（meta.json に feature がある記事）のいちばん新しいもの
 const entries = await getDeepDives();
+const feature = entries.find((entry) => entry.data.feature);
+const others = entries.filter((entry) => entry !== feature);
+const issueDate = feature?.data.publishedAt ?? entries[0]?.data.publishedAt ?? new Date();
+const issueLabel = `${issueDate.getFullYear()}年${issueDate.getMonth() + 1}月${issueDate.getDate()}日号`;
+const no = (i: number) => String(i + 1).padStart(2, '0');
 ---
 
-<Base wide title="news / 深掘り" description="ニュースで気になった語を、調べて試して書いた記事">
+<Base magazine title="news / 深掘り" description="ニュースで気になった語を、調べて、動かして、眺める雑誌「HORU」">
+  <MagazineFonts slot="head" />
   <DeepDiveRequest slot="header-actions" active="deep-dive" />
-  <Fragment slot="masthead">
-    <NewsTabs active="deep-dive" />
-  </Fragment>
-  <header class="weekly-head news-day-head">
-    <div>
-      <h2 class="weekly-title">深掘り</h2>
-      <p class="weekly-note">タブの右の「調査依頼」から頼まれたことを、調べて試して書いた記事</p>
-    </div>
-  </header>
-  {entries.length === 0 && <p class="news-empty">まだ何も書いていない。</p>}
-  <ul class="news-list">
+  <MagazineBar slot="masthead" />
+
+  {
+    feature?.data.feature && (
+      <>
+        <section class="mg-cover" aria-label="表紙">
+          <img class="mg-cover-img" src={feature.data.feature.image.src} alt={feature.data.feature.image.alt} />
+          <div class="mg-cover-inner">
+            <h1 class="mg-cover-name">HORU</h1>
+            <p class="mg-cover-issue">
+              <span>掘って、動かして、眺める。</span>
+              <span>{issueLabel}</span>
+            </p>
+            <div class="mg-cover-main">
+              <p class="mg-cover-kicker">{feature.data.feature.kicker}</p>
+              <p class="mg-cover-headline">
+                <a href={deepDiveHref(feature)} set:html={feature.data.feature.headline} />
+              </p>
+              <p class="mg-cover-deck">{feature.data.feature.deck}</p>
+            </div>
+            <ul class="mg-cover-lines" aria-label="この号のほかの記事">
+              {others.slice(0, 6).map((entry) => (
+                <li>
+                  <b>{entry.data.term}</b> ― {entry.data.title}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+        <p class="mg-cover-credit">表紙の画像: {feature.data.feature.image.credit}</p>
+      </>
+    )
+  }
+
+  <section class="mg-contents" id="contents" aria-labelledby="mg-contents-title">
+    <header class="mg-contents-head">
+      <h2 id="mg-contents-title">Contents</h2>
+      <p>タブの右の「調査依頼」から頼まれたことを、調べて試して書いた記事</p>
+    </header>
     {
-      entries.map((entry) => {
-        const { title, summary, publishedAt, verification } = entry.data;
-        return (
-          <li class="news-item">
-            <a class="news-card" href={deepDiveHref(entry)}>
-              <div class="news-body">
-                <h2 class="news-title">{title}</h2>
-                <p class="news-from">
-                  <span class:list={['deep-dive-verification', `is-${verification}`]}>{VERIFICATION_LABELS[verification]}</span>
-                  <time datetime={publishedAt.toISOString()}>{formatDate(publishedAt)}</time>
-                </p>
-                <p class="news-summary">{summary[0]}</p>
-              </div>
+      feature?.data.feature && (
+        <a class="mg-contents-feature" href={deepDiveHref(feature)}>
+          <img src={feature.data.feature.thumb.src} alt={feature.data.feature.thumb.alt} loading="lazy" />
+          <div>
+            <span class="mg-contents-section">特集</span>
+            <span class="mg-contents-no">{no(0)}</span>
+            <h3>{feature.data.title}</h3>
+            <p>{feature.data.summary[0]}</p>
+          </div>
+        </a>
+      )
+    }
+    {entries.length === 0 && <p>まだ何も載っていない。</p>}
+    <ol class="mg-contents-list">
+      {
+        others.map((entry, i) => (
+          <li>
+            <a href={deepDiveHref(entry)}>
+              <span class="mg-contents-tile" aria-hidden="true">
+                <span class="mg-contents-no">{no(i + (feature ? 1 : 0))}</span>
+                <span class="mg-contents-initial">{entry.data.term.slice(0, 1)}</span>
+              </span>
+              <span>
+                <span class="mg-contents-section">
+                  {VERIFICATION_LABELS[entry.data.verification]}・{formatDate(entry.data.publishedAt)}
+                </span>
+                <span class="mg-contents-term">{entry.data.term}</span>
+                <span class="mg-contents-title">{entry.data.title}</span>
+              </span>
             </a>
           </li>
-        );
-      })
-    }
-  </ul>
+        ))
+      }
+    </ol>
+  </section>
+
+  <footer class="mg-colophon" aria-labelledby="mg-colophon-title">
+    <div class="mg-colophon-box">
+      <h2 id="mg-colophon-title">奥付</h2>
+      <dl>
+        <dt>誌名</dt>
+        <dd>HORU（ほる）― inok.dev の深掘り</dd>
+        <dt>発行</dt>
+        <dd>inok.dev</dd>
+        <dt>この号</dt>
+        <dd>{issueLabel}・{entries.length} 本</dd>
+        <dt>読み上げ</dt>
+        <dd>AivisSpeech Engine（声: morioki）</dd>
+      </dl>
+      <div>
+        <p>
+          /news で気になった語を、一次情報を読み、手元で動かして確かめ、記事にしている。調査と検証は Claude、本文はふだん Gemini
+          が書き、書いていない別の Claude が事実を確かめる。特集の書き手と写真・図の出どころは、各特集の最後のクレジットにある。
+        </p>
+        <p>写真と画面は実物、イラストと図解は誌面のために描いたもの。区別はキャプションに書く。</p>
+      </div>
+    </div>
+  </footer>
 </Base>

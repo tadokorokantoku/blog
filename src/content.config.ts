@@ -143,6 +143,17 @@ const deepDive = defineCollection({
     // tried は実際に動かして確かめた、partial は一部だけ、sources-only は資料を読んだだけ
     verification: z.enum(['tried', 'partial', 'sources-only']),
     sources: z.array(z.object({ title: z.string(), url: z.url() })).min(1),
+    // 雑誌の特集として組んだ記事だけが持つ。表紙と目次に絵と見出しを出し、記事ページは article.html をそのまま特集として組む
+    feature: z
+      .object({
+        kicker: z.string(),
+        headline: z.string(),
+        deck: z.string(),
+        image: z.object({ src: z.string(), alt: z.string(), credit: z.string() }),
+        // 目次に出す絵（表紙と違う一枚）
+        thumb: z.object({ src: z.string(), alt: z.string() }),
+      })
+      .optional(),
   }),
 });
 

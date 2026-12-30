@@ -8,9 +8,11 @@ interface Props {
   description?: string;
   // 本文の幅をモーダルと同じ 56rem まで広げる
   wide?: boolean;
+  // 深掘りの雑誌。本文の幅を決めず、ページが画面の端まで絵を広げる（src/styles/magazine.css）
+  magazine?: boolean;
 }
 
-const { title, description = SITE_DESCRIPTION, wide = false } = Astro.props;
+const { title, description = SITE_DESCRIPTION, wide = false, magazine = false } = Astro.props;
 const pageTitle = title ? `${title} | ${SITE_TITLE}` : SITE_TITLE;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 // masthead slot を渡したページだけ、ヘッダーからその中身までをスクロールしても上に残す
@@ -75,9 +77,10 @@ const sticky = Astro.slots.has('masthead');
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    <slot name="head" />
     <ClientRouter />
   </head>
-  <body class:list={{ 'is-wide': wide }}>
+  <body class:list={{ 'is-wide': wide, 'is-magazine': magazine }}>
     <div class:list={['site-masthead', { 'is-sticky': sticky }]}>
       <header class="site-header">
         <a class="site-title" href="/">

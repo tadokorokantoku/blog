@@ -1,0 +1,402 @@
+/* 雑誌の表紙・目次・奥付（/news/deep-dive/）。色と書体は magazine.css */
+
+/* ---------- 表紙 ---------- */
+
+.mg-cover {
+  position: relative;
+  display: grid;
+  margin: 1rem auto 0;
+  max-width: var(--mg-wide);
+  min-height: min(56rem, 140vw);
+  overflow: hidden;
+  background: var(--mg-night);
+  color: var(--mg-ivory);
+  isolation: isolate;
+}
+
+.mg-cover-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% 50%;
+  z-index: -1;
+}
+
+.mg-cover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 18%, color-mix(in srgb, var(--mg-night) 92%, transparent) 42%);
+  z-index: -1;
+}
+
+@media (min-width: 64rem) {
+  .mg-cover::before {
+    background: linear-gradient(90deg, color-mix(in srgb, var(--mg-night) 85%, transparent) 0 40%, transparent 70%);
+  }
+}
+
+.mg-cover-inner {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: 1rem;
+  padding: 1.25rem var(--mg-gutter) 1.5rem;
+}
+
+.mg-cover-name {
+  margin: 0;
+  font-family: var(--mg-latin);
+  font-size: clamp(4rem, 21vw, 15rem);
+  font-weight: 900;
+  line-height: 0.82;
+  letter-spacing: -0.02em;
+  color: var(--mg-ivory);
+}
+
+.mg-cover-issue {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid color-mix(in srgb, var(--mg-ivory) 60%, transparent);
+  font-family: var(--mg-sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+}
+
+.mg-cover-main {
+  align-self: end;
+  max-width: 34rem;
+}
+
+.mg-cover-kicker {
+  display: inline-block;
+  margin: 0 0 0.75rem;
+  padding: 0.125rem 0.625rem;
+  background: var(--mg-red);
+  color: #fff;
+  font-family: var(--mg-sans);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.mg-cover-headline {
+  margin: 0;
+  font-size: clamp(2.1rem, 8.4vw, 4.6rem);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: 0.02em;
+  text-wrap: balance;
+}
+
+.mg-cover-headline a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.mg-cover-deck {
+  margin: 1rem 0 0;
+  font-size: 1rem;
+  line-height: 1.9;
+  text-wrap: pretty;
+}
+
+.mg-cover-lines {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0.75rem 0 0;
+  list-style: none;
+  border-top: 1px solid color-mix(in srgb, var(--mg-ivory) 60%, transparent);
+  font-family: var(--mg-sans);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
+.mg-cover-lines b {
+  font-family: var(--mg-serif);
+  font-size: 1rem;
+}
+
+.mg-cover-credit {
+  margin: 0.5rem auto 0;
+  max-width: var(--mg-wide);
+  padding: 0 var(--mg-gutter);
+  color: var(--mg-soft);
+  font-family: var(--mg-sans);
+  font-size: 0.6875rem;
+}
+
+@media (min-width: 37.5rem) {
+  .mg-cover {
+    min-height: min(52rem, 110vw);
+  }
+
+  .mg-cover-lines {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.25rem 1.5rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .mg-cover {
+    min-height: 46rem;
+  }
+
+  .mg-cover-inner {
+    grid-template-columns: minmax(0, 1fr) 20rem;
+    grid-template-rows: auto auto 1fr;
+    column-gap: 3rem;
+  }
+
+  .mg-cover-name,
+  .mg-cover-issue {
+    grid-column: 1 / -1;
+  }
+
+  .mg-cover-lines {
+    grid-column: 2;
+    grid-row: 3;
+    align-self: end;
+    grid-template-columns: 1fr;
+    padding: 0.75rem 1rem;
+    border: 1px solid color-mix(in srgb, var(--mg-ivory) 60%, transparent);
+    background: color-mix(in srgb, var(--mg-night) 70%, transparent);
+  }
+}
+
+/* ---------- 目次 ---------- */
+
+.mg-contents {
+  margin: 3rem auto 0;
+  max-width: var(--mg-wide);
+  padding: 0 var(--mg-gutter);
+}
+
+.mg-contents-head {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  margin: 0 0 1.5rem;
+  border-bottom: 3px solid var(--mg-ink);
+}
+
+.mg-contents-head h2 {
+  margin: 0;
+  font-family: var(--mg-latin);
+  font-size: clamp(2.5rem, 10vw, 5rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.04em;
+}
+
+.mg-contents-head p {
+  margin: 0;
+  color: var(--mg-soft);
+  font-family: var(--mg-sans);
+  font-size: 0.8125rem;
+}
+
+.mg-contents-feature {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.mg-contents-feature img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.mg-contents-feature .mg-contents-no {
+  color: var(--mg-red);
+}
+
+.mg-contents-feature h3 {
+  margin: 0.25rem 0 0.5rem;
+  font-size: clamp(1.5rem, 5vw, 2.25rem);
+  line-height: 1.3;
+}
+
+.mg-contents-feature p {
+  margin: 0;
+  line-height: 1.9;
+}
+
+.mg-contents-feature:hover h3 {
+  color: var(--mg-red);
+}
+
+.mg-contents-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--mg-ink);
+}
+
+.mg-contents-list a {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: 0 0.75rem;
+  padding: 0.875rem 0;
+  border-bottom: 1px solid var(--mg-rule);
+  color: inherit;
+  text-decoration: none;
+}
+
+.mg-contents-list a:hover .mg-contents-term {
+  color: var(--mg-red);
+}
+
+/* 目次の札。記事の語の頭文字を大きく刷る。色は4色を順に回す */
+.mg-contents-tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--mg-ink);
+  color: var(--mg-paper);
+}
+
+.mg-contents-list li:nth-child(4n + 2) .mg-contents-tile {
+  background: var(--mg-red);
+  color: #fff;
+}
+
+.mg-contents-list li:nth-child(4n + 3) .mg-contents-tile {
+  background: var(--mg-night);
+  color: var(--mg-gold);
+}
+
+.mg-contents-list li:nth-child(4n + 4) .mg-contents-tile {
+  background: var(--mg-gold);
+  color: #1c1a16;
+}
+
+.mg-contents-tile .mg-contents-no {
+  position: absolute;
+  top: 0.25rem;
+  left: 0.375rem;
+  font-size: 0.75rem;
+  color: inherit;
+}
+
+.mg-contents-initial {
+  font-family: var(--mg-latin);
+  font-size: 2.75rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.mg-contents-no {
+  font-family: var(--mg-latin);
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.mg-contents-term {
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.mg-contents-title {
+  display: block;
+  margin-top: 0.125rem;
+  color: var(--mg-soft);
+  font-family: var(--mg-sans);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
+.mg-contents-section {
+  display: block;
+  margin-bottom: 0.125rem;
+  font-family: var(--mg-sans);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+@media (min-width: 37.5rem) {
+  .mg-contents-feature {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: end;
+  }
+
+  .mg-contents-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .mg-contents-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ---------- 奥付 ---------- */
+
+.mg-colophon {
+  margin: 4rem auto 2rem;
+  max-width: var(--mg-wide);
+  padding: 0 var(--mg-gutter);
+}
+
+.mg-colophon-box {
+  display: grid;
+  gap: 1rem 2rem;
+  padding: 1.25rem;
+  border: 1px solid var(--mg-ink);
+  font-family: var(--mg-sans);
+  font-size: 0.8125rem;
+  line-height: 1.8;
+}
+
+.mg-colophon h2 {
+  margin: 0;
+  font-family: var(--mg-serif);
+  font-size: 1.125rem;
+  letter-spacing: 0.3em;
+}
+
+.mg-colophon dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.125rem 1rem;
+  margin: 0;
+}
+
+.mg-colophon dt {
+  color: var(--mg-soft);
+}
+
+.mg-colophon dd {
+  margin: 0;
+}
+
+.mg-colophon p {
+  margin: 0;
+}
+
+.mg-colophon a {
+  color: inherit;
+}
+
+@media (min-width: 37.5rem) {
+  .mg-colophon-box {
+    grid-template-columns: 10rem minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
