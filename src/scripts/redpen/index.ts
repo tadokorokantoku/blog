@@ -1,5 +1,6 @@
 // 赤ペン。記事の文字を選ぶと吹き出しが出て、質問するか赤ペンだけ残せる。選んだところに赤い線が残る。
 // 線は CSS Custom Highlight API で引く。本文の DOM を書き換えないので、カードのリンクや行数の切り詰めを壊さない
+import { ITEMS_ADDED_EVENT } from '../news-filter';
 import { anchorOf, locate, ROOT } from './anchor';
 import { closePanel, mountHandle, openedPenId, openList, openThread, setHandleCount } from './panel';
 import { hidePopover, watchSelection, type Picked } from './selection';
@@ -174,4 +175,8 @@ function init() {
 // このスクリプトは dompurify や marked も読むぶん遅く、最初のページの astro:page-load が先に終わっていることがある。
 // そのときは待たずにその場で始める（待つだけだと、最初に開いたページでは吹き出しが一度も出ない）
 document.addEventListener('astro:page-load', init);
+// 無限スクロールで足された項目に付いていた赤ペンも引き直す
+document.addEventListener(ITEMS_ADDED_EVENT, () => {
+  if (enabled) paint();
+});
 if (document.readyState !== 'loading') init();

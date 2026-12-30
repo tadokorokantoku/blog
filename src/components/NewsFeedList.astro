@@ -1,0 +1,163 @@
+---
+import NewsSummaryItem from './NewsSummaryItem.astro';
+import type { NewsCategory, NewsFeed, NewsSummaryArticle } from '../lib/news';
+
+// 無限スクロールの一覧。1ページ目はここで描き、下端が近づいたら /news/<category>/page/<n>/ の断片を読み足す。
+// タグで絞り込んでいるときは、合う項目が画面を埋めるまで続けて読む
+interface Props {
+  category: NewsCategory;
+  articles: NewsSummaryArticle[];
+  feed: NewsFeed;
+}
+
+const { category, articles, feed } = Astro.props;
+---
+
+<div class="news-feed" data-base={`/news/${category}/page/`} data-pages={feed.pages}>
+  <ul class="news-list">
+    {articles.map((article) => <NewsSummaryItem article={article} />)}
+  </ul>
+  <div class="news-feed-sentinel"></div>
+  <p class="news-feed-status" aria-live="polite">
+    <span class="news-feed-message"></span>
+    <button class="news-feed-retry" type="button" hidden>もう一度読む</button>
+  </p>
+</div>
+
+<style>
+  .news-feed-status {
+    margin: 1.5rem 0 0;
+    padding: 1rem 0;
+    border-top: 1px dashed var(--border);
+    color: var(--muted);
+    font-size: 0.875rem;
+    text-align: center;
+  }
+
+  .news-feed-status:has(.news-feed-message:empty):has(.news-feed-retry[hidden]) {
+    visibility: hidden;
+  }
+
+  .news-feed-retry {
+    margin-left: 0.5rem;
+    padding: 0.125rem 0.75rem;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .news-feed-retry[hidden] {
+    display: none;
+  }
+</style>
+
+<script>
+  import { applyTagFilter, FILTER_EVENT, ITEMS_ADDED_EVENT } from '../scripts/news-filter';
+
+  // 下端がこの距離まで近づいたら続きを読む
+  const MARGIN = 800;
+
+  let teardown: (() => void) | undefined;
+
+  function start(feed: HTMLElement) {
+    const list = feed.querySelector<HTMLElement>('.news-list');
+    const sentinel = feed.querySelector<HTMLElement>('.news-feed-sentinel');
+    const message = feed.querySelector<HTMLElement>('.news-feed-message');
+    const retry = feed.querySelector<HTMLButtonElement>('.news-feed-retry');
+    if (!list || !sentinel || !message || !retry) return;
+
+    const base = feed.dataset.base ?? '';
+    const pages = Number(feed.dataset.pages ?? 1);
+    const abort = new AbortController();
+    let next = 2;
+    let running = false;
+    let failed = false;
+
+    const near = () => sentinel.getBoundingClientRect().top < innerHeight + MARGIN;
+
+    function render() {
+      retry!.hidden = !failed;
+      if (failed) {
+        message!.textContent = '続きを読み込めなかった。';
+        return;
+      }
+      if (next <= pages) {
+        message!.textContent = running ? '続きを読み込み中…' : '';
+        return;
+      }
+      const shown = list!.querySelectorAll(':scope > .news-item:not([hidden])').length;
+      const label = list!.dataset.tagLabel;
+      if (label === undefined) message!.textContent = `これで全部（${shown}件）`;
+      else if (shown === 0) message!.textContent = `「${label}」に合う項目はない。`;
+      else message!.textContent = `「${label}」はこれで全部（${shown}件）`;
+    }
+
+    async function load(page: number) {
+      const res = await fetch(`${base}${page}/`, { signal: abort.signal });
+      if (!res.ok) throw new Error(`${res.status}`);
+      const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
+      const items = [...doc.querySelectorAll<HTMLElement>('.news-list > .news-item')].map((item) =>
+        document.adoptNode(item),
+      );
+      applyTagFilter(list!, items);
+      list!.append(...items);
+      document.dispatchEvent(new CustomEvent(ITEMS_ADDED_EVENT));
+    }
+
+    // 下端が近いあいだ読み続ける。絞り込みで足した分が全部隠れても、下端は近いままなので次のページへ進む
+    async function fill() {
+      if (running) return;
+      running = true;
+      try {
+        while (!failed && next <= pages && near()) {
+          render();
+          await load(next);
+          next += 1;
+        }
+      } catch (error) {
+        if (abort.signal.aborted) return;
+        console.error('news feed:', error);
+        failed = true;
+      } finally {
+        running = false;
+        if (!abort.signal.aborted) render();
+      }
+    }
+
+    // 絞り込みを変えたら、一覧の先頭から見せ直す。読み込み済みの分は残したまま隠し分けるだけ
+    function refilter() {
+      const top = document.querySelector<HTMLElement>('.site-masthead.is-sticky')?.offsetHeight ?? 0;
+      const slot = feed.parentElement?.querySelector<HTMLElement>('.news-tag-filter-slot') ?? feed;
+      const y = slot.getBoundingClientRect().top - top;
+      if (y < 0) scrollTo({ top: scrollY + y });
+      render();
+      fill();
+    }
+
+    retry.addEventListener('click', () => {
+      failed = false;
+      fill();
+    });
+    list.addEventListener(FILTER_EVENT, refilter);
+    const observer = new IntersectionObserver(([entry]) => entry?.isIntersecting && fill(), {
+      rootMargin: `0px 0px ${MARGIN}px 0px`,
+    });
+    observer.observe(sentinel);
+    render();
+
+    teardown = () => {
+      abort.abort();
+      observer.disconnect();
+    };
+  }
+
+  document.addEventListener('astro:page-load', () => {
+    teardown?.();
+    teardown = undefined;
+    const feed = document.querySelector<HTMLElement>('.news-feed');
+    if (feed) start(feed);
+  });
+</script>

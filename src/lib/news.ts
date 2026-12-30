@@ -69,7 +69,13 @@ export interface NewsRanking {
 export type NewsCategoryView =
   | { layout: 'list'; articles: NewsArticle[] }
   | { layout: 'ranking'; ranking: NewsRanking | null; series: TrendSeries }
-  | { layout: 'summary'; articles: NewsSummaryArticle[]; day?: NewsDayPage };
+  | { layout: 'summary'; articles: NewsSummaryArticle[]; tags: NewsTag[]; day?: NewsDayPage; feed?: NewsFeed };
+
+// snapshot でない summary カテゴリは、全記事を NEWS_PAGE_SIZE 件ずつのページに分けて無限スクロールで出す。
+// 1ページ目は一覧ページに埋め、2ページ目からは /news/<category>/page/<n>/ の断片を読み足す
+export interface NewsFeed {
+  pages: number;
+}
 
 // snapshot カテゴリの1日分のページ。日は日本時間の YYYY-MM-DD で、prev は古い側・next は新しい側のデータのある日
 export interface NewsDayPage {
@@ -78,8 +84,11 @@ export interface NewsDayPage {
   next?: string;
 }
 
-// どのカテゴリも新しい順にこの件数まで
+// list と ranking のカテゴリは新しい順にこの件数まで
 const NEWS_LIMIT = 15;
+
+// 無限スクロールの1回に読み足す件数
+const NEWS_PAGE_SIZE = 15;
 
 type NewsDay = CollectionEntry<'news'>;
 type NewsDayItem = NewsDay['data']['items'][number];
@@ -138,10 +147,34 @@ function dayArticles(entry: NewsDay): NewsArticle[] {
   );
 }
 
+async function getAllArticlesOf(category: NewsCategory): Promise<NewsArticle[]> {
+  return (await getNewsArticles()).filter((article) => article.category === category);
+}
+
 export async function getNewsArticlesByCategory(category: NewsCategory): Promise<NewsArticle[]> {
-  return (await getNewsArticles())
-    .filter((article) => article.category === category)
-    .slice(0, NEWS_LIMIT);
+  return (await getAllArticlesOf(category)).slice(0, NEWS_LIMIT);
+}
+
+function toSummary({ detail, ...article }: NewsArticle): NewsSummaryArticle {
+  // Shiki は通らないので、フェンスコードブロックに色は付かない
+  return { ...article, detailHtml: detail === undefined ? undefined : marked.parse(detail, { async: false }) };
+}
+
+function tagsOf(articles: { tag?: NewsTag }[]): NewsTag[] {
+  return [...new Set(articles.flatMap(({ tag }) => (tag ? [tag] : [])))];
+}
+
+// 無限スクロールで出すカテゴリの全記事を、新しい順に NEWS_PAGE_SIZE 件ずつ。記事が無ければ空の配列
+export async function getNewsFeedPages(category: NewsCategory): Promise<NewsSummaryArticle[][]> {
+  const articles = (await getAllArticlesOf(category)).map(toSummary);
+  const pages: NewsSummaryArticle[][] = [];
+  for (let i = 0; i < articles.length; i += NEWS_PAGE_SIZE) pages.push(articles.slice(i, i + NEWS_PAGE_SIZE));
+  return pages;
+}
+
+export function isFeedCategory(category: NewsCategory) {
+  const config = NEWS_CATEGORIES[category];
+  return config.layout === 'summary' && !('snapshot' in config);
 }
 
 // snapshot カテゴリの収集日を新しい順に。日はファイル名（<YYYY-MM-DD>.json）から取る。
@@ -163,28 +196,25 @@ export async function getNewsCategoryView(category: NewsCategory, day?: string):
   if (layout === 'ranking') {
     return { layout: 'ranking', ranking: await getNewsRanking(category), series: await getRankingSeries(category) };
   }
+  if (layout === 'summary' && isFeedCategory(category)) {
+    const pages = await getNewsFeedPages(category);
+    // チップは1ページ目の分ではなく、カテゴリの全記事に出てくるタグから作る
+    return { layout: 'summary', articles: pages[0] ?? [], tags: tagsOf(pages.flat()), feed: { pages: pages.length } };
+  }
   if (layout === 'summary') {
-    let articles = await getNewsArticlesByCategory(category);
-    let page: NewsDayPage | undefined;
-    if ('snapshot' in NEWS_CATEGORIES[category]) {
-      // 日をまたいで混ぜず、その日の分だけを順位どおりに全部
-      const days = await getSnapshotDays(category);
-      const index = day === undefined ? 0 : days.findIndex((d) => d.day === day);
-      const current = days[index];
-      articles = current ? dayArticles(current.entry).sort((a, b) => (a.rank ?? Infinity) - (b.rank ?? Infinity)) : [];
-      page = current && { day: current.day, prev: days[index + 1]?.day, next: index > 0 ? days[index - 1]?.day : undefined };
-    }
-    return {
-      layout: 'summary',
-      articles: articles.map(
-        ({ detail, ...article }): NewsSummaryArticle => ({
-          ...article,
-          // Shiki は通らないので、フェンスコードブロックに色は付かない
-          detailHtml: detail === undefined ? undefined : marked.parse(detail, { async: false }),
-        }),
-      ),
-      day: page,
+    // snapshot カテゴリ。日をまたいで混ぜず、その日の分だけを順位どおりに全部
+    const days = await getSnapshotDays(category);
+    const index = day === undefined ? 0 : days.findIndex((d) => d.day === day);
+    const current = days[index];
+    const articles = current
+      ? dayArticles(current.entry).sort((a, b) => (a.rank ?? Infinity) - (b.rank ?? Infinity))
+      : [];
+    const page = current && {
+      day: current.day,
+      prev: days[index + 1]?.day,
+      next: index > 0 ? days[index - 1]?.day : undefined,
     };
+    return { layout: 'summary', articles: articles.map(toSummary), tags: tagsOf(articles), day: page };
   }
   return { layout: 'list', articles: await getNewsArticlesByCategory(category) };
 }

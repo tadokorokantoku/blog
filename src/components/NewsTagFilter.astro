@@ -23,6 +23,8 @@ const tags = Astro.props.tags.map(newsTag);
 </div>
 
 <script>
+  import { setTagFilter } from '../scripts/news-filter';
+
   // 選んだタグと合わないカードを隠す。タグを増やしても CSS を足さずに済むよう、ここで hidden を付け外しする
   document.addEventListener('click', (event) => {
     const chip = (event.target as Element)?.closest<HTMLButtonElement>('.news-tag-chip');
@@ -31,11 +33,9 @@ const tags = Astro.props.tags.map(newsTag);
     for (const other of slot?.querySelectorAll('.news-tag-chip') ?? []) {
       other.setAttribute('aria-pressed', String(other === chip));
     }
-    const { tag } = chip.dataset;
     // 隣の要素ではなく親から探す。Astro はコンポーネントの直後に <script> を差し込むので、隣は一覧とは限らない
-    for (const item of slot?.parentElement?.querySelectorAll<HTMLElement>('.news-list .news-item') ?? []) {
-      item.hidden = tag !== undefined && item.dataset.tag !== tag;
-    }
+    const list = slot?.parentElement?.querySelector<HTMLElement>('.news-list');
+    if (list) setTagFilter(list, chip.dataset.tag, chip.textContent?.trim());
   });
 
   // 元の場所が固定ヘッダーの下に隠れたら、チップを一覧の横に浮かせる

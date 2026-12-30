@@ -1,0 +1,30 @@
+---
+import NewsSummaryItem from '../../../../components/NewsSummaryItem.astro';
+import { getNewsFeedPages, isFeedCategory, newsCategoryList, type NewsSummaryArticle } from '../../../../lib/news';
+
+// 無限スクロールが読み足す断片。<html> を持たない <ul> だけを返し、NewsFeedList が中の .news-item を一覧の末尾に移す。
+// 1ページ目は一覧ページ（/news/<category>/）に埋まっているので、2ページ目から作る
+export async function getStaticPaths() {
+  const paths = await Promise.all(
+    newsCategoryList()
+      .filter(({ id }) => isFeedCategory(id))
+      .map(async ({ id }) =>
+        (await getNewsFeedPages(id)).slice(1).map((articles, i) => ({
+          params: { category: id, page: String(i + 2) },
+          props: { articles },
+        })),
+      ),
+  );
+  return paths.flat();
+}
+
+interface Props {
+  articles: NewsSummaryArticle[];
+}
+
+const { articles } = Astro.props;
+---
+
+<ul class="news-list">
+  {articles.map((article) => <NewsSummaryItem article={article} />)}
+</ul>
