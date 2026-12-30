@@ -1,0 +1,96 @@
+{
+  "category": "githubtrend",
+  "collectedAt": "2026-12-31T08:32",
+  "items": [
+    {
+      "title": "cursor/plugins",
+      "url": "https://github.com/cursor/plugins",
+      "source": "GitHub, TypeScript",
+      "summary": "Cursor のプラグイン仕様と、Cursor が公開する公式プラグインをまとめたリポジトリ。各プラグインはルート直下の独立したディレクトリにあり、`.cursor-plugin/plugin.json` のマニフェストを持つ。CI やコードレビュー向けの Cursor Team Kit、並列のクラウドエージェントに作業を振り分ける Orchestrate、pstack のほか、Gmail、GitHub、Salesforce、Playwright などの外部サービス連携のプラグインが含まれる。",
+      "image": "https://opengraph.githubassets.com/1/cursor/plugins",
+      "rank": 1,
+      "stars": 2631
+    },
+    {
+      "title": "0x0funky/agent-sprite-forge",
+      "url": "https://github.com/0x0funky/agent-sprite-forge",
+      "source": "GitHub, Python",
+      "summary": "依頼の内容から 2D ゲームのキャラクター、動作、マップを生成するエージェント向けの skill 集。承認した1枚の静止画から動作ごとに image-to-video の動画を作り、Python のツールで切り抜き、ループ処理、タイミング調整を行ってスプライトとして書き出す。v1.0 では、ブラウザでプレイできる HD-2D のボス戦、横スクロール、見下ろし型マップのゲームを1つの HTML ファイルとして作れるようになった。Claude Code、Codex、Grok、Antigravity に対応する。",
+      "image": "https://opengraph.githubassets.com/1/0x0funky/agent-sprite-forge",
+      "rank": 2,
+      "stars": 2252
+    },
+    {
+      "title": "mattpocock/skills",
+      "url": "https://github.com/mattpocock/skills",
+      "source": "GitHub, Shell",
+      "summary": "Matt Pocock が日常の開発で使っているエージェント用スキル集（MIT ライセンス）。プロセス全体を管理する手法とは異なり、小さく改変しやすく組み合わせて使えるスキルとして作られており、モデルを問わず利用できる。Claude Code や Codex ではプラグインとして、skills.sh 経由では編集可能なファイルとしてプロジェクトに導入できる。",
+      "image": "https://opengraph.githubassets.com/1/mattpocock/skills",
+      "rank": 3,
+      "stars": 1703
+    },
+    {
+      "title": "OpenBMB/VoxCPM",
+      "url": "https://github.com/OpenBMB/VoxCPM",
+      "source": "GitHub, Python",
+      "summary": "トークナイザーを使わない音声合成（TTS）システム。拡散と自己回帰を組み合わせたエンドツーエンドの構成で、離散的なトークンを介さずに連続的な音声表現を直接生成する。最新の VoxCPM2 は200万時間以上の多言語音声で学習した 2B パラメーターのモデルで、30言語、自然言語の説明から声を作る Voice Design、声のクローン、48kHz の出力に対応する。重みとコードは Apache-2.0 で公開されている。",
+      "image": "https://opengraph.githubassets.com/1/OpenBMB/VoxCPM",
+      "rank": 4,
+      "stars": 487
+    },
+    {
+      "title": "pbakaus/impeccable",
+      "url": "https://github.com/pbakaus/impeccable",
+      "source": "GitHub, Rust",
+      "summary": "コーディングエージェントが作る UI の品質を上げるための skill 集。`npx impeccable install` で導入し、`bolder`、`polish`、`critique`、`audit` など24のコマンドで、デザインの調整、UX のレビュー、アクセシビリティや性能の確認を行う。AI が作りがちなデザインの癖を LLM を使わずに検出する63のルールを持ち、Claude Code、Codex CLI、GitHub Copilot、Google Antigravity など多くのツールに対応する。",
+      "image": "https://opengraph.githubassets.com/1/pbakaus/impeccable",
+      "rank": 5,
+      "stars": 1077
+    },
+    {
+      "title": "BitterSecurity/Decepticon",
+      "url": "https://github.com/BitterSecurity/Decepticon",
+      "source": "GitHub, Python",
+      "summary": "レッドチーム向けの自律型ハッキングエージェント。現在インストールできるのは Python の CLI と Docker Compose の構成で、`decepticon onboard` でモデルと API キーを設定して使う。Rust への移植と、エージェントの実行基盤を Quantum Agent へ移行する作業が進められており、デスクトップアプリは早期アクセスの登録を受け付けている。",
+      "image": "https://opengraph.githubassets.com/1/BitterSecurity/Decepticon",
+      "rank": 6,
+      "stars": 2028
+    },
+    {
+      "title": "infiniflow/ragflow",
+      "url": "https://github.com/infiniflow/ragflow",
+      "source": "GitHub, Go",
+      "summary": "検索拡張生成（RAG）とエージェントの機能を組み合わせ、LLM に渡すコンテキストの層を作るオープンソースのエンジン。複雑な形式の文書から知識を抽出し、テンプレートによるチャンク分割や引用付きの回答に対応する。2026年11月に 1.0.0 が公開され、文書から Wiki やグラフ、Skills などを生成する Knowledge Compilation や、Low から Ultra までの思考モードを持つ Agentic RAG を備える。",
+      "image": "https://opengraph.githubassets.com/1/infiniflow/ragflow",
+      "rank": 7,
+      "stars": 626
+    },
+    {
+      "title": "thisnick/agent-wechat",
+      "url": "https://github.com/thisnick/agent-wechat",
+      "source": "GitHub, HTML",
+      "summary": "公式の WeChat アプリを動かさずに WeChat を使うためのオープンソースのクライアント。作者は README で開発の一時停止を告知し、リリースのダウンロードを削除した。Issue と Pull Request の受け付けも止めている。12月27日にアカウントが制限されたという報告が利用者からあったとして、手元に残っている版を使う場合は注意するよう呼びかけている。",
+      "image": "https://opengraph.githubassets.com/1/thisnick/agent-wechat",
+      "rank": 8,
+      "stars": 978
+    },
+    {
+      "title": "coreyhaines31/marketingskills",
+      "url": "https://github.com/coreyhaines31/marketingskills",
+      "source": "GitHub, JavaScript",
+      "summary": "マーケティングの作業向けの AI エージェント用 skill 集（MIT ライセンス）。コンバージョン最適化、コピーライティング、SEO、分析、グロースの施策などを扱い、Claude Code、OpenAI Codex、Cursor、Windsurf などで使える。製品や顧客、ポジショニングをまとめる `product-marketing` skill を土台に、ほかの skill がそれを最初に読んでから作業する構成になっている。",
+      "image": "https://opengraph.githubassets.com/1/coreyhaines31/marketingskills",
+      "rank": 9,
+      "stars": 409
+    },
+    {
+      "title": "opendatalab/MinerU",
+      "url": "https://github.com/opendatalab/MinerU",
+      "source": "GitHub, Python",
+      "summary": "PDF、画像、Office の文書を、AI が扱いやすい Markdown や構造化された JSON に変換するツール。MinerU 4.5 では極端に縦長・横長の文書や折り込みの文書に対応し、スキャンや写真の傾きと歪みを自動で補正する。エージェントから使うための `mineru` skill も配布しており、`npx skills add` で導入できる。",
+      "image": "https://opengraph.githubassets.com/1/opendatalab/MinerU",
+      "rank": 10,
+      "stars": 487
+    }
+  ]
+}

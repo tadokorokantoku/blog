@@ -1,0 +1,25 @@
+{
+  "category": "coding-agent",
+  "collectedAt": "2026-12-31T08:32",
+  "items": [
+    {
+      "title": "Antigravity CLI（agy）1.6.6 をリリース、未認証のヘッドレス実行は即座に失敗するように変更、起動と Remote Control の応答を改善",
+      "url": "https://antigravity.google/changelog",
+      "source": "Antigravity Changelog",
+      "tag": "gemini",
+      "summary": "Google は12月30日、Antigravity CLI 1.6.6 を公開した。未認証のまま `-p` などのヘッドレス実行を行うと、認可コードの入力を求めず即座にエラーで終了するようになった。起動の高速化、WebRTC 経由の Remote Control の応答性の改善のほか、ワークスペースのシンボリックリンク、Vim モード、音声入力などで50件の不具合が修正された。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>1</strong> 件</span><span>新機能 <strong>0</strong> 件</span><span>不具合修正 <strong>50</strong> 件</span></p>\n\n- **未認証のヘッドレス実行は即座に失敗**: `-p` と `--input-format stream-json` の実行で未ログインの場合、OAuth の認可コードの入力を求めず、`agy login` か `agy` を実行して再試行するよう案内するエラーで終了する\n- **起動の高速化**: カスタムのステータスラインやターミナルのタイトルのスクリプトを設定し、Sandbox Mode がオフの場合、OS のサンドボックスの確認を起動後に回すことで、特に Linux で起動が速くなった\n- **Remote Control の応答性**: WebRTC 経由で、ハートビートや操作などの小さな要求を、会話一覧やプラグインの同期といった大きな転送より優先して送る\n\n<div class=\"note\"><strong>更新時の注意</strong> 未認証の状態で <code>-p</code> や <code>--input-format stream-json</code> を実行すると、対話できるターミナルでもすぐにエラーで終了するようになった。スクリプトなどで使う場合は、事前に <code>agy login</code> でサインインしておく必要がある。</div>\n\n## 破壊的変更\n\n- 未認証の `-p` と `--input-format stream-json` の実行は、既定で即座に失敗するようになった。これまでは人が操作しているターミナルでは OAuth の認可コードの入力に切り替わっていたが、その経路ではプランの選択を飛ばしたり、保存済みのサインインのトークンを消したりする場合があった\n\n## 主な変更と改善\n\n- **ターミナルの通知**: `/config` で Notifications をオンにしている場合（既定はオフ）、準備完了の通知はデーモン以外のバックグラウンドの作業が終わるまで待つ。自動承認されたサブエージェントの手順、パネルを開く操作、キャンセル、会話の切り替えでは通知しない。開いたパネルの裏で待っているプロンプトは通知されるようになった\n- **起動の高速化**: `--sandbox` を付けず Sandbox Mode がオフの場合、OS のサンドボックスが使えるかの確認を起動後に行う。表示されるサンドボックスの状態は変わらず、Auto モードでは有効になった時点でサンドボックスが適用される\n- **利用できない地域のエラー**: モデルが地域の制限で拒否された場合、`This feature is not available in your location.` と表示する。このエラーでは再試行せず、ストリーミングの途中でも止まり、print モードでは再試行できないエラーとして扱う\n- **Remote Control と WebRTC**: 遅い回線や混雑した回線で、小さな対話的な要求と実行中のストリームを優先する。キャンセルやタイムアウトになった送信はすぐに止め、古いデータを送らない。大きな同期のバッファの上限は下げられた\n\n## 注目すべき不具合修正\n\n- シンボリックリンクや Windows のディレクトリジャンクションから開いたワークスペースが、ワークスペースの外として扱われていた問題を修正した。accept-edits と auto のモードで、ワークスペース内への書き込みが自動で承認される\n- ストリーミングの応答で引用が重複して残り、メモリー使用量や保存サイズが増えていた問題を修正した。同じ出典の引用は `Sources:` の下で1つにまとめられ、抜粋は1件あたり 4 KiB、1応答あたり 64 KiB までに制限される\n- 異常終了で壊れた会話の注釈ファイルがあると、名前の変更やピン留め、アーカイブができなくなる問題を修正した\n- `!` のシェルモードでキューに入れたメッセージを呼び戻すと、Enter でその文がローカルのシェルコマンドとして実行される問題を修正した\n- `/swarm` のメンバーで `swarm_wait` の `since` を省略すると検証に失敗する問題を修正した。`since` は省略でき、既定では既読の最新の番号が使われる\n- 負の値の `--print-timeout` がタイムアウトを無効にしていた問題を修正し、起動時に終了コード 2 で拒否するようにした\n- 名前に `/` を含むタグ（`release/v1.0` など）の GitHub の URL から、`agy plugin install` などでプラグインを正しく導入できるようにした\n- このほか、Vim モード、音声入力、`/resume`、`/rewind`、プラグインの導入、`agy usage` などの出力、Windows の `agy remote-control start` の修正を含む",
+      "publishedAt": "2026-12-30"
+    },
+    {
+      "title": "GitHub ブログ、2026年に読まれた記事を振り返り、Copilot SDK や Copilot Fusion、エージェント向けの Git の基盤を紹介",
+      "url": "https://github.blog/ai-and-ml/generative-ai/coding-agents-automation-and-git-under-the-hood-top-blog-posts-of-2026/",
+      "source": "GitHub Blog",
+      "tag": "copilot",
+      "summary": "GitHub ブログは、2026年に多く読まれた記事をまとめた。GitHub Copilot SDK や GitHub Agentic Workflows、Copilot のメモリーの仕組み、複数のモデルを組み合わせる Copilot Fusion や Copilot CLI の Rubber Duck、多数のエージェントの push に耐える Git ストレージの構成などを取り上げている。",
+      "detail": "- GitHub ブログのコンテンツマネージャーが、2026年に多く読まれた記事を振り返った\n- 取り上げられたのは、エージェントをアプリやリポジトリに組み込む方法、コーディングエージェントの内部の仕組み、Git とその基盤に関する記事\n- 複数のエージェントが同じリポジトリで作業するときの課題が、多くの記事に共通していたとしている\n\n## エージェントを組み込む\n\n自前のツールにタスクの計画、ツールの呼び出し、ファイルの編集ができるエージェントを組み込む GitHub Copilot SDK と、GitHub Actions でコーディングエージェントを動かし、Issue の仕分けやドキュメントの更新などの定型の作業を任せる GitHub Agentic Workflows を挙げている。\n\n## コーディングエージェントの仕組み\n\n- coding agent、CLI、コードレビューの間で学んだことを共有する、GitHub Copilot のエージェント向けのメモリーの仕組み\n- コーディングの作業を複数のモデルに分担させる方法を試した Project HydraFusion と、そこから生まれた Copilot Fusion。Copilot Fusion は作業の進行に合わせてモデル、ワークフロー、推論の強さを選び、Artificial Analysis Coding Agent Index で1位になったと紹介している\n- 別系統のモデルが最初のモデルの作業をレビューする、GitHub Copilot CLI の Rubber Duck\n- Copilot 自身を使って、エージェントの実行基盤を Rust に移植した記録\n\n## Git とその基盤\n\n- git worktree の使い方の解説や、Git 2.54 の新機能（コミットの文言の変更や分割を行う実験的な方法、各リポジトリの hooks ディレクトリにスクリプトを置かずに Git hooks を設定する方法）の記事\n- 多数のエージェントが同じリポジトリへ push できるようにする、GitHub の新しい Git ストレージの構成の解説\n- 2026 Octoverse のレポートでは、9月30日までの12か月で push が179億回、コミットが343億件に達し、エージェント主導の作業が大きく増えたとしている",
+      "image": "https://blog.github.com/media/blog/coding-agents-automation-and-git-under-the-hood-top-blog-posts-of-2026/header.png",
+      "publishedAt": "2026-12-30"
+    }
+  ]
+}
