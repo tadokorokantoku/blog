@@ -1,0 +1,20 @@
+{
+  "category": "xtrend",
+  "collectedAt": "2027-01-01T07:20",
+  "items": [
+    {
+      "title": "OpenAI、Codexデスクトップが分析オフでもGit差分をサーバーに送っていたバグを認める",
+      "url": "https://x.com/thsottiaux/status/2138705110570336332",
+      "source": "X, @thsottiaux",
+      "summary": "CodexのTibo氏が、6月に出荷したCodexアプリのバグで、分析機能をオフにしてもターン終了後のローカルのGit差分がサーバーへ送られていたと説明した。学習オフの設定はサーバー側で守られていて、送られたデータは使われないとしている。機能は無効化済みで、イベントを破棄するサーバー側の変更も反映したという。分析データの一覧も公開する予定とされている。",
+      "publishedAt": "2026-12-31T18:33:00Z"
+    },
+    {
+      "title": "SpaceXの「SpaceX Super Intelligence」がGrok 5を発表、独自ベンチマークで首位とアピール",
+      "url": "https://x.com/SpaceXSI/status/2138737888007487986",
+      "source": "X, @SpaceXSI",
+      "summary": "SpaceXとTeslaの実務のエンジニアリングベンチマークで他のフロンティアモデルを上回り、Artificial Analysisでは60点でトップクラスになったと投稿している。数字は発表元によるもので、第三者の検証は確認できていない。",
+      "publishedAt": "2026-12-31T20:43:00Z"
+    }
+  ]
+}
