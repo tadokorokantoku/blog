@@ -240,3 +240,43 @@ a {
   margin: 1rem 0;
   border-radius: 6px;
 }
+
+/* スマホ幅（折り畳みを開いた 37.5rem 以上は PC と同じ）。ヘッダーを1行に詰めて、本文を上から始める */
+@media (max-width: 37.49rem) {
+  .site-header {
+    flex-wrap: nowrap;
+    gap: 0.75rem;
+    padding: 0.625rem 0;
+  }
+
+  .site-title {
+    flex: none;
+    gap: 0.375rem;
+    font-size: 1.0625rem;
+  }
+
+  .site-icon {
+    width: 1.375rem;
+    height: 1.375rem;
+  }
+
+  .site-header nav {
+    min-width: 0;
+  }
+
+  .site-header nav a {
+    overflow: hidden;
+    font-size: 0.8125rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .site-header-actions {
+    flex: none;
+    gap: 0.375rem;
+  }
+
+  .site-masthead.is-sticky + main {
+    padding-top: 0.75rem;
+  }
+}

@@ -170,3 +170,33 @@
 .news-item > .news-deep-dive {
   flex-basis: 100%;
 }
+
+/* スマホ幅ではタブを1段にして横に流す。右端を薄く消して、続きがあると分かるようにする */
+@media (max-width: 37.49rem) {
+  .news-tabs {
+    flex-wrap: nowrap;
+    gap: 1rem;
+    margin: 0 -1rem;
+    padding: 0 1rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2rem), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 2rem), transparent);
+  }
+
+  .news-tabs.is-scrolled-end {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .news-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .news-tab {
+    flex: none;
+    padding: 0.25rem 0;
+    font-size: 0.875rem;
+    white-space: nowrap;
+  }
+}

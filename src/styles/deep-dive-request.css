@@ -222,3 +222,10 @@
   opacity: 0.6;
   filter: none;
 }
+
+@media (max-width: 37.49rem) {
+  .dd-request-open {
+    padding: 0.125rem 0.625rem;
+    font-size: 0.75rem;
+  }
+}

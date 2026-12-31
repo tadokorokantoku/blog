@@ -17,3 +17,22 @@ const { active } = Astro.props;
     ))
   }
 </nav>
+
+<script>
+  // スマホ幅でタブが横にはみ出すとき、選択中のタブを見える位置へ寄せる。右端まで来たら端の薄消しを外す
+  const setup = () => {
+    const nav = document.querySelector<HTMLElement>('.news-tabs');
+    if (!nav) return;
+    const updateEnd = () => {
+      nav.classList.toggle('is-scrolled-end', nav.scrollLeft + nav.clientWidth >= nav.scrollWidth - 1);
+    };
+    const current = nav.querySelector<HTMLElement>('[aria-current]');
+    if (current && nav.scrollWidth > nav.clientWidth) {
+      const offset = current.getBoundingClientRect().left - nav.getBoundingClientRect().left + nav.scrollLeft;
+      nav.scrollLeft = offset - (nav.clientWidth - current.offsetWidth) / 2;
+    }
+    updateEnd();
+    nav.addEventListener('scroll', updateEnd, { passive: true });
+  };
+  document.addEventListener('astro:page-load', setup);
+</script>

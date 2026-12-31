@@ -58,6 +58,12 @@
   padding: 1rem 0;
 }
 
+@media (max-width: 37.49rem) {
+  .is-magazine .site-header {
+    padding: 0.625rem 0;
+  }
+}
+
 .is-magazine .site-footer {
   padding-bottom: 2rem;
   color: var(--mg-soft);
