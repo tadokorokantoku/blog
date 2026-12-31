@@ -1,0 +1,96 @@
+{
+  "category": "githubtrend",
+  "collectedAt": "2027-01-01T08:32",
+  "items": [
+    {
+      "title": "0x0funky/agent-sprite-forge",
+      "url": "https://github.com/0x0funky/agent-sprite-forge",
+      "source": "GitHub, Python",
+      "summary": "依頼の内容から 2D ゲームのキャラクター、動作、マップを生成するエージェント向けの skill 集。承認した1枚の静止画から動作ごとに image-to-video の動画を作り、Python のツールで切り抜き、ループ処理、タイミング調整を行ってスプライトとして書き出す。v1.0 では、ブラウザでプレイできる HD-2D のボス戦、横スクロール、見下ろし型マップのゲームを1つの HTML ファイルとして作れるようになった。Claude Code、Codex、Grok、Antigravity に対応する。",
+      "image": "https://opengraph.githubassets.com/1/0x0funky/agent-sprite-forge",
+      "rank": 1,
+      "stars": 1251
+    },
+    {
+      "title": "mattpocock/skills",
+      "url": "https://github.com/mattpocock/skills",
+      "source": "GitHub, Shell",
+      "summary": "Matt Pocock が日常の開発で使っているエージェント用スキル集（MIT ライセンス）。プロセス全体を管理する手法とは異なり、小さく改変しやすく組み合わせて使えるスキルとして作られており、モデルを問わず利用できる。Claude Code や Codex ではプラグインとして、skills.sh 経由では編集可能なファイルとしてプロジェクトに導入できる。",
+      "image": "https://opengraph.githubassets.com/1/mattpocock/skills",
+      "rank": 2,
+      "stars": 1482
+    },
+    {
+      "title": "KeygraphHQ/shannon",
+      "url": "https://github.com/KeygraphHQ/shannon",
+      "source": "GitHub, TypeScript",
+      "summary": "Keygraph が開発する、Web アプリケーションと API 向けの自律型 AI ペネトレーションテスター。ソースコードを解析して攻撃経路を特定し、実際にエクスプロイトを実行して脆弱性を証明する。エクスプロイトが成立しないものは報告しない方針で、`npx @keygraph/shannon@latest` でローカルのコマンドラインから起動でき、GitHub Actions との連携にも対応する。",
+      "image": "https://opengraph.githubassets.com/1/KeygraphHQ/shannon",
+      "rank": 3,
+      "stars": 178
+    },
+    {
+      "title": "opendatalab/MinerU",
+      "url": "https://github.com/opendatalab/MinerU",
+      "source": "GitHub, Python",
+      "summary": "PDF、OFD、画像、Office の文書を、AI が扱いやすい Markdown や構造化データに変換するツール。WPS Office、OpenDocument、Apple iWork の文書も PDF に変換せずに解析でき、RTF、LaTeX、EPUB、Web の文書にも対応する。MinerU 4.5 では極端に縦長・横長の文書や折り込みの文書に対応し、スキャンや写真の傾きと歪みを自動で補正する。",
+      "image": "https://opengraph.githubassets.com/1/opendatalab/MinerU",
+      "rank": 4,
+      "stars": 971
+    },
+    {
+      "title": "soxoj/maigret",
+      "url": "https://github.com/soxoj/maigret",
+      "source": "GitHub, Python",
+      "summary": "ユーザー名から、そのアカウントの持ち主に関する情報を集める OSINT ツール。3万以上のサイトに対応し、既定ではトラフィック上位500サイトを調べ、`-a` で全サイト、`--tags` でカテゴリや国を絞って検索できる。プロフィールページから情報を抽出し、見つかった ID で再帰的に検索するほか、結果をグラフで見られる Web UI と、OpenAI 互換の API で調査結果を要約する `--ai` モードを備える。",
+      "image": "https://opengraph.githubassets.com/1/soxoj/maigret",
+      "rank": 5,
+      "stars": 134
+    },
+    {
+      "title": "firecrawl/firecrawl",
+      "url": "https://github.com/firecrawl/firecrawl",
+      "source": "GitHub, TypeScript",
+      "summary": "エージェントを Web と、Web 以外の情報を集めたライブラリ Alexandria につなぐ知識基盤。手元で1つのバイナリとして動き Markdown 変換、MCP サーバー、localhost の API を提供する Firecrawl Local、検索と Alexandria が加わる Firecrawl Cloud、`apps/api` を自前で動かすセルフホストの3つの使い方があり、このリポジトリには Local とセルフホストのサーバー、SDK が入っている。",
+      "image": "https://opengraph.githubassets.com/1/firecrawl/firecrawl",
+      "rank": 6,
+      "stars": 1192
+    },
+    {
+      "title": "shinyobjectz/raea",
+      "url": "https://github.com/shinyobjectz/raea",
+      "source": "GitHub, TypeScript",
+      "summary": "動画、広告、モーショングラフィックス、ゲームを手元のコンピューターで作るエンジンで、コマンド名は `raea`。編集は AI エージェントが行い、利用者は変更点を指示する。同梱の skill により Claude Code や Codex から使え、`raea serve` で作業をブラウザに表示して、発話に合わせたカットや、画面を指してのコメント、複数の尺やサイズの版の管理ができる。macOS、Linux、Windows に対応する。",
+      "image": "https://opengraph.githubassets.com/1/shinyobjectz/raea",
+      "rank": 7,
+      "stars": 430
+    },
+    {
+      "title": "hatchet-dev/hatchet",
+      "url": "https://github.com/hatchet-dev/hatchet",
+      "source": "GitHub, Go",
+      "summary": "バックグラウンドタスク、AI エージェント、永続的なワークフローを大規模に実行するためのオーケストレーション基盤。Python、TypeScript、Go、Ruby に対応し、Hatchet Cloud として使うほか、セルフホストもできる。リトライのポリシー、cron やスケジュール実行、ワーカーのラベルによるタスクの振り分け、イベントや Webhook によるトリガーなどの機能を持つ。",
+      "image": "https://opengraph.githubassets.com/1/hatchet-dev/hatchet",
+      "rank": 8,
+      "stars": 22
+    },
+    {
+      "title": "bytedance/deer-flow",
+      "url": "https://github.com/bytedance/deer-flow",
+      "source": "GitHub, Python",
+      "summary": "ByteDance が公開する、サブエージェント、メモリー、サンドボックスを組み合わせて調査、コーディング、制作を行うオープンソースのスーパーエージェントのハーネス。数分から数時間かかるタスクを扱う。DeerFlow 2.0 は v1 とコードを共有しない全面的な書き直しで、元の Deep Research のフレームワークは `1.x` ブランチで保守されている。",
+      "image": "https://opengraph.githubassets.com/1/bytedance/deer-flow",
+      "rank": 9,
+      "stars": 403
+    },
+    {
+      "title": "physicsdolphin/nv-uefi-unlocker",
+      "url": "https://github.com/physicsdolphin/nv-uefi-unlocker",
+      "source": "GitHub, Rust",
+      "summary": "NVIDIA の GPU の制限を、ドライバーが読み込まれる前の UEFI の段階で解除するツール。USB メモリーから起動して解除し、そのまま Windows や Linux を起動する。VBIOS は書き換えず、電源を切ると元に戻る。GTX 16、RTX 20、30、40 シリーズで半速に制限された Tensor 演算の解除や無効化された SM の復活などに対応し、FP16、BF16、TF32 の Tensor 演算のスループットが最大で約2.6倍になったとしている。",
+      "image": "https://opengraph.githubassets.com/1/physicsdolphin/nv-uefi-unlocker",
+      "rank": 10,
+      "stars": 1777
+    }
+  ]
+}

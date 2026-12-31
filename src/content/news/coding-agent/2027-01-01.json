@@ -1,0 +1,25 @@
+{
+  "category": "coding-agent",
+  "collectedAt": "2027-01-01T08:32",
+  "items": [
+    {
+      "title": "SpaceXSI、Grok 5 をベータで公開、コーディングとエンジニアリング向けの新しいフロンティアモデル",
+      "url": "https://spacexsi.com/news/grok-5",
+      "source": "SpaceXSI News",
+      "tag": "grok",
+      "summary": "SpaceXSI は12月31日、コーディング、エンジニアリング、知識労働向けの新モデル Grok 5 をベータで公開した。料金は入力100万トークンあたり2ドル、出力6ドルで、ベータ期間中は API の料金が50%引きになる。Grok Build でも試せるとしている。",
+      "detail": "- **新モデル Grok 5 Beta**: コーディング、エンジニアリング、知識労働向けのフロンティアモデル。API のモデル名は `grok-5-beta`\n- **料金**: 入力100万トークンあたり2ドル、出力6ドル、キャッシュ済みの入力0.2ドル。ベータ期間中は API の料金が50%引きで、利用上限も大きく引き上げられている\n- **提供範囲**: ベータ中の API は選ばれた法人のチームに限られ、参加は申し込み制。発表は Grok Build での利用も案内している\n\n## コーディングのベンチマーク\n\n発表に掲載された Grok 5 Beta（max）のスコアは次のとおり。\n\n- CodeBench 4.1: 67.5%（Grok 4.7 xhigh は48.6%、Claude Opus 5.6 max は63.9%、GPT-6.3 Astra max は67.7%）\n- Terminal-Bench 4.1: 67.7%（Claude Opus 5.6 max は73.7%）\n- SWE-Marathon v1.2: 85.0%\n- FrontierSWE V2: 71.9%\n- TeslaBench: 85.3%。Tesla の車両や Optimus の組み込みソフトウェアの大規模なコードベースで作業し、CAN、UDS、Ethernet で通信する複数のマイコン上で動くコードを書いてシミュレーションのテストに通す課題で、最高記録としている\n\nCodeBench 4.1 の1タスクあたりの費用は、Claude Opus 5.6 の15.62ドルに対し4.27ドルとしている。\n\n## API の仕様\n\nドキュメントによると、`grok-5-beta` は次の仕様になっている。\n\n- コンテキストウィンドウは576,000トークン（入力と出力の合計）、出力の上限は既定で128,000トークン（推論とツール呼び出しを含む）\n- 推論の強さは `low`、`medium`（既定）、`high`、`max`\n- Responses API で使え、関数呼び出し、Web 検索、X 検索、コード実行のツールに対応する\n- プロンプトが256kトークン以上の場合は長文脈の料金（入力4ドル、出力12ドル、ベータ中は半額）になる\n- `n > 1` のバッチサンプリングには対応せず、400エラーを返す\n\nベータ期間の後、1Mトークンの長文脈が標準の3倍の料金で提供される予定とされている。\n\n## 学習と推論の基盤\n\n- Grok 5 は1.8兆パラメーターのループ型 Transformer で、100兆トークンで学習した\n- 新しい C++ のスタックを使った最初のモデルで、22万基の NVIDIA GPU で11日間で学習した。NVIDIA GB300 NVL72 向けにアーキテクチャを設計している\n- 推論は自社製の推論エンジンで提供し、GPU あたりのトークン処理量は Grok 4.7 の5倍になった\n- Grok Bot では、1ターンあたりの速度が約25〜40%速くなり、最初の応答が約60%早く届くという初期の結果を示している",
+      "image": "https://spacexsi.com/images/news-covers/cards/grok-5.png",
+      "publishedAt": "2026-12-31"
+    },
+    {
+      "title": "Antigravity CLI（agy）1.6.7 をリリース、会話の一括削除に絞り込みと安全策を追加、ツール承認で制御文字を可視化",
+      "url": "https://antigravity.google/changelog",
+      "source": "Antigravity Changelog",
+      "tag": "gemini",
+      "summary": "Google は12月31日、Antigravity CLI 1.6.7 を公開した。`agy conversations clean` に `--hidden` と `--agent` の絞り込みが加わり、直近10分以内に更新された会話は既定で削除の対象外になった。ツールの承認画面では制御文字などを `\\t` のようなエスケープで表示するようになり、48件の不具合が修正された。",
+      "detail": "<p class=\"release-counts\"><span class=\"breaking\">破壊的変更 <strong>0</strong> 件</span><span>新機能 <strong>1</strong> 件</span><span>不具合修正 <strong>48</strong> 件</span></p>\n\n- **会話の一括削除の絞り込み**: `agy conversations clean` に、会話一覧に出ない会話（ワークフローのワーカーなど）を対象にする `--hidden` と、エージェント名で絞る `--agent` が加わった\n- **削除の安全策**: 絞り込みで削除する場合、直近10分以内に更新された会話を既定で対象外にする。使用中の会話もスキップする\n- **ツール承認の表示**: タブ、制御文字、エスケープシーケンス、不可視の Unicode 文字などを `\\t` や `\\x1b` のように表示する\n\n## 新機能\n\n- `agy conversations clean` の `--hidden` と `--agent`（カンマ区切りまたは複数指定）。`--older-than`、`--keep-recent`、`--min-size` と組み合わせられ、ピン留めやスター付きの会話につながるものは削除しない\n\n## 主な変更と改善\n\n- **削除の既定の変更**: 絞り込みによる `agy conversations clean` は、直近10分以内に更新された会話（つながる親やワーカーを含む）を既定でスキップする。上書きするには `--older-than` に `1m` などの短い値を渡すか、ID を明示する。要約データベースで使用中とされた会話もスキップし、要約データベースを読めない場合は処理を続けずに失敗する\n- **`/swarm` のクォータの扱い**: クォータの残りが少ないときの自動の警告をやめ、クォータや容量が尽きてもメンバーが自分でモデルを切り替えないようにした。切り替えは利用者が指示したときか、実行中のタスクの skill が明示したときだけで、それ以外は使い切ったモデルを報告して待つ\n- **モデルの並び順**: swarm ツールの `models` は、モデルの一覧をアルファベット順ではなくモデル選択画面と同じ順に並べる\n- **Vim モードの Enter**: Insert First がオフの Insert モードで、`/plan` や `/swarm` などプロンプトを受け取るスラッシュコマンドと複数行の入力では、Enter が送信ではなく改行になる\n- **ツール承認の表示**: エスケープを含む対象では、Ctrl+G で開く Expanded Command Viewer が読み取り専用になった\n- **ショートカットの表記**: 表示上のショートカットを `ctrl+c`、`shift+enter`、`esc` のような小文字の表記にそろえた\n- **エラーメッセージ**: コンテンツの安全フィルターで出力がブロックされて再試行を使い切った場合、`The response was blocked by content safety filters.` と表示する\n- **削除時のメモリー使用量**: 閉じた会話を削除するとき、会話の履歴全体ではなく必要なメタデータだけを読み込むようにした\n- **`hooks.json` のエラー**: `agy plugin validate` と `--hub` の Web UI で、`hooks.json` の誤りを具体的に示すようにした\n\n## 注目すべき不具合修正\n\n- 会話やサブエージェントを削除するときの worktree の後始末で、シンボリックリンクや Windows のジャンクションをたどってリンク先のファイルを削除する問題を修正した\n- ルート以外のワークスペースの Auto モードで、既定の確認ルールがワークスペース内のファイル書き込みの許可を覆い隠していた問題を修正した\n- Windows のプロンプトで、Ctrl+V と Alt+V がテキストの貼り付けではなく「No image or video found in the clipboard」と表示される問題を修正した\n- Windows の `cmd.exe` で、引用符で囲まれた引数を複数含む `!` のシェルコマンドの外側の引用符が外れる問題を修正した\n- `subagent: false` のカスタムエージェントが、カスタマイズの20,000トークンの枠を消費していた問題を修正した\n- Caps Lock がオンのときに、1文字のショートカットの大文字と小文字が逆に判定される問題を修正した",
+      "publishedAt": "2026-12-31"
+    }
+  ]
+}
