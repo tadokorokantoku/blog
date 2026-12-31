@@ -1,0 +1,818 @@
+<style>
+.dd-article {
+  color: var(--fg);
+  line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.dd-article h2 {
+  margin-top: 2.2em;
+  margin-bottom: 0.7em;
+  padding-bottom: 0.35em;
+  border-bottom: 2px solid var(--border);
+  font-size: 1.35rem;
+  line-height: 1.35;
+}
+.dd-article h2:first-of-type {
+  margin-top: 0.4em;
+}
+.dd-article h3 {
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+  font-size: 1.08rem;
+  line-height: 1.4;
+}
+.dd-article p {
+  margin: 0.8em 0;
+}
+.dd-article ul,
+.dd-article ol {
+  margin: 0.8em 0;
+  padding-left: 1.4em;
+}
+.dd-article li {
+  margin: 0.35em 0;
+}
+.dd-article code {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.08em 0.32em;
+  font-size: 0.9em;
+}
+.dd-article pre {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.9em 1em;
+  overflow-x: auto;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  margin: 1em 0;
+}
+.dd-article pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: inherit;
+}
+.dd-article details {
+  margin: 0.8em 0 1.2em;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--code-bg);
+  padding: 0.5em 0.9em;
+}
+.dd-article summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+.dd-article details pre {
+  margin: 0.7em 0 0.2em;
+  background: var(--bg);
+}
+.dd-article .dd-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
+  padding: 0.24em 0.5em;
+  border-radius: 999px;
+  vertical-align: middle;
+  margin-right: 0.35em;
+  border: 1px solid transparent;
+}
+.dd-article .dd-tag-obs {
+  color: var(--dd-ok);
+  background: color-mix(in srgb, var(--dd-ok) 14%, transparent);
+  border-color: color-mix(in srgb, var(--dd-ok) 45%, transparent);
+}
+.dd-article .dd-tag-doc {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.dd-article .dd-tag-un {
+  color: var(--dd-warn);
+  background: color-mix(in srgb, var(--dd-warn) 14%, transparent);
+  border-color: color-mix(in srgb, var(--dd-warn) 45%, transparent);
+}
+.dd-article figure {
+  margin: 1.5em 0;
+  padding: 1em;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--code-bg);
+}
+.dd-article figcaption {
+  margin-top: 0.8em;
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.dd-article .dd-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* 図1: ミュータントを1つずつ試す */
+.dd-article .dd-flow-src {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.6em 0.8em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+.dd-article .dd-flow-arrow {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.8rem;
+  margin: 0.5em 0;
+}
+.dd-article .dd-mutants {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6em;
+}
+.dd-article .dd-mutant {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.55em 0.65em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3em;
+  min-width: 0;
+}
+.dd-article .dd-mutant-id {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+.dd-article .dd-mutant-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.76rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.dd-article .dd-mutant-verdict {
+  align-self: flex-start;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.18em 0.55em;
+  border-radius: 999px;
+  opacity: 0;
+}
+.dd-article .dd-killed .dd-mutant-verdict {
+  color: var(--dd-ok);
+  background: color-mix(in srgb, var(--dd-ok) 14%, transparent);
+}
+.dd-article .dd-survived .dd-mutant-verdict {
+  color: var(--dd-ng);
+  background: color-mix(in srgb, var(--dd-ng) 14%, transparent);
+}
+.dd-article .dd-mutant:nth-child(1) { animation: dd-run-1 9s infinite; }
+.dd-article .dd-mutant:nth-child(1) .dd-mutant-verdict { animation: dd-show-1 9s infinite; }
+@keyframes dd-run-1 {
+  0%, 0.00% { box-shadow: none; }
+  4.44% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 45%, transparent); }
+  8.89%, 100% { box-shadow: none; }
+}
+@keyframes dd-show-1 {
+  0%, 6.66% { opacity: 0; }
+  6.67%, 95.56% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.dd-article .dd-mutant:nth-child(2) { animation: dd-run-2 9s infinite; }
+.dd-article .dd-mutant:nth-child(2) .dd-mutant-verdict { animation: dd-show-2 9s infinite; }
+@keyframes dd-run-2 {
+  0%, 11.11% { box-shadow: none; }
+  15.56% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 45%, transparent); }
+  20.00%, 100% { box-shadow: none; }
+}
+@keyframes dd-show-2 {
+  0%, 17.77% { opacity: 0; }
+  17.78%, 95.56% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.dd-article .dd-mutant:nth-child(3) { animation: dd-run-3 9s infinite; }
+.dd-article .dd-mutant:nth-child(3) .dd-mutant-verdict { animation: dd-show-3 9s infinite; }
+@keyframes dd-run-3 {
+  0%, 22.22% { box-shadow: none; }
+  26.67% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 45%, transparent); }
+  31.11%, 100% { box-shadow: none; }
+}
+@keyframes dd-show-3 {
+  0%, 28.88% { opacity: 0; }
+  28.89%, 95.56% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.dd-article .dd-mutant:nth-child(4) { animation: dd-run-4 9s infinite; }
+.dd-article .dd-mutant:nth-child(4) .dd-mutant-verdict { animation: dd-show-4 9s infinite; }
+@keyframes dd-run-4 {
+  0%, 33.33% { box-shadow: none; }
+  37.78% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 45%, transparent); }
+  42.22%, 100% { box-shadow: none; }
+}
+@keyframes dd-show-4 {
+  0%, 39.99% { opacity: 0; }
+  40.00%, 95.56% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.dd-article .dd-mutant:nth-child(5) { animation: dd-run-5 9s infinite; }
+.dd-article .dd-mutant:nth-child(5) .dd-mutant-verdict { animation: dd-show-5 9s infinite; }
+@keyframes dd-run-5 {
+  0%, 44.44% { box-shadow: none; }
+  48.89% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 45%, transparent); }
+  53.33%, 100% { box-shadow: none; }
+}
+@keyframes dd-show-5 {
+  0%, 51.10% { opacity: 0; }
+  51.11%, 95.56% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.dd-article .dd-mutant:nth-child(6) { animation: dd-run-6 9s infinite; }
+.dd-article .dd-mutant:nth-child(6) .dd-mutant-verdict { animation: dd-show-6 9s infinite; }
+@keyframes dd-run-6 {
+  0%, 55.56% { box-shadow: none; }
+  60.00% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 45%, transparent); }
+  64.44%, 100% { box-shadow: none; }
+}
+@keyframes dd-show-6 {
+  0%, 62.21% { opacity: 0; }
+  62.22%, 95.56% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.dd-article .dd-survived {
+  border-style: dashed;
+}
+.dd-article .dd-flow-score {
+  margin-top: 0.8em;
+  font-size: 0.86rem;
+  text-align: center;
+}
+.dd-article .dd-flow-score strong {
+  color: var(--accent);
+}
+
+/* 図2: カバレッジとミューテーションスコア */
+.dd-article .dd-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9em;
+}
+.dd-article .dd-bar-row {
+  display: grid;
+  grid-template-columns: 7.5em minmax(0, 1fr);
+  gap: 0.6em;
+  align-items: center;
+}
+.dd-article .dd-bar-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.dd-article .dd-bar-label small {
+  display: block;
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+.dd-article .dd-bar-pair {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25em;
+}
+.dd-article .dd-bar {
+  position: relative;
+  height: 1.15em;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.dd-article .dd-bar-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 3px 0 0 3px;
+}
+.dd-article .dd-bar-cov .dd-bar-fill {
+  background: color-mix(in srgb, var(--muted) 45%, transparent);
+}
+.dd-article .dd-bar-mut .dd-bar-fill {
+  background: var(--accent);
+}
+.dd-article .dd-bar-text {
+  position: absolute;
+  right: 0.4em;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--fg);
+}
+.dd-article .dd-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1em;
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-bottom: 0.8em;
+}
+.dd-article .dd-legend span::before {
+  content: "";
+  display: inline-block;
+  width: 0.9em;
+  height: 0.9em;
+  border-radius: 2px;
+  margin-right: 0.35em;
+  vertical-align: -0.1em;
+}
+.dd-article .dd-legend .dd-lg-cov::before {
+  background: color-mix(in srgb, var(--muted) 45%, transparent);
+}
+.dd-article .dd-legend .dd-lg-mut::before {
+  background: var(--accent);
+}
+
+/* 図4: マス目 */
+.dd-article .dd-matrix-wrap {
+  overflow-x: auto;
+}
+.dd-article .dd-matrix {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.78rem;
+}
+.dd-article .dd-matrix th,
+.dd-article .dd-matrix td {
+  border: 1px solid var(--border);
+  padding: 0.4em 0.35em;
+  text-align: center;
+  vertical-align: middle;
+}
+.dd-article .dd-matrix th {
+  background: var(--bg);
+  font-weight: 700;
+}
+.dd-article .dd-matrix td.dd-m-name {
+  text-align: left;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  background: var(--bg);
+}
+.dd-article .dd-k {
+  color: var(--dd-ok);
+  background: color-mix(in srgb, var(--dd-ok) 12%, transparent);
+}
+.dd-article .dd-s {
+  color: var(--dd-ng);
+  background: color-mix(in srgb, var(--dd-ng) 14%, transparent);
+  font-weight: 700;
+}
+.dd-article .dd-matrix tfoot td {
+  font-weight: 700;
+  background: var(--bg);
+}
+
+/* 図5: 住み分け */
+.dd-article .dd-map {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7em;
+}
+.dd-article .dd-map-cell {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.75em 0.85em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35em;
+}
+.dd-article .dd-map-main {
+  border: 2px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 6%, var(--bg));
+}
+.dd-article .dd-map-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.dd-article .dd-map-row {
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+.dd-article .dd-map-row b {
+  color: var(--muted);
+  font-weight: 700;
+  margin-right: 0.3em;
+}
+.dd-article .dd-map-wide {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 560px) {
+  .dd-article .dd-matrix {
+    font-size: 0.68rem;
+  }
+  .dd-article .dd-matrix th,
+  .dd-article .dd-matrix td {
+    padding: 0.35em 0.15em;
+  }
+  .dd-article .dd-matrix th {
+    word-break: break-all;
+  }
+  .dd-article .dd-mutants {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dd-article .dd-map {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dd-article .dd-bar-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.3em;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dd-article .dd-mutant,
+  .dd-article .dd-mutant .dd-mutant-verdict {
+    animation: none !important;
+  }
+  .dd-article .dd-mutant .dd-mutant-verdict {
+    opacity: 1 !important;
+  }
+}
+</style>
+
+<h2>これはどういうものか</h2>
+
+<p>ミューテーションテストは、テストのためのテストだ。本体のコードをわざと少しだけ壊し、いまあるテストがそれに気づくかを確かめる。</p>
+
+<p><span class="dd-tag dd-tag-doc">引用</span>Stryker のドキュメントによると、ミューテーションテストはコードに変更を入れ、変更したコードに対してユニットテストを走らせる。テストは落ちるはずで、落ちなければテストがそのコードを十分に確かめていない可能性がある。自動で入れる小さなバグを「ミュータント」と呼ぶ。テストが落ちればそのミュータントは「殺された」、全部のテストが通れば「生き残った」と言う。殺した割合が高いほど、テストは効いている。</p>
+
+<p><span class="dd-tag dd-tag-doc">引用</span>Java 向けの PIT も同じ説明をしている。誤りを自動でコードに入れてテストを走らせ、殺した割合でテストの質を測る。Google の論文「State of Mutation Testing at Google」の要旨も、小さな誤りをプログラムに入れて、テストスイートがそれを見つけられるかでテストの効き目を測るものだと書く。</p>
+
+<p>この記事では、送料を計算する1つの関数を StrykerJS 10.3.0 と vitest 3.2.7 で実際に試した。対象のコードは次のとおりだ。</p>
+
+<pre><code>// 合計 5000 円以上なら送料無料、それ未満は 500 円
+export function shippingFee(total) {
+  if (total &gt;= 5000) {
+    return 0;
+  }
+  return 500;
+}</code></pre>
+
+<p><span class="dd-tag dd-tag-obs">実測</span>Stryker はこの関数から6つのミュータントを作った。関数の中身を空にする、条件を <code>true</code> や <code>false</code> に置き換える、<code>&gt;=</code> を <code>&gt;</code> や <code>&lt;</code> に変える、if の中身を空にする、の6つだ。</p>
+
+<figure>
+  <div class="dd-flow-src">if (total &gt;= 5000) { return 0; } return 500;</div>
+  <div class="dd-flow-arrow">▼ 6つのミュータントを1つずつ有効にして、テストを走らせる</div>
+  <div class="dd-mutants">
+    <div class="dd-mutant dd-killed"><span class="dd-mutant-id">0 BlockStatement</span><span class="dd-mutant-code">関数の中身を {}</span><span class="dd-mutant-verdict">killed</span></div>
+    <div class="dd-mutant dd-killed"><span class="dd-mutant-id">1 ConditionalExpression</span><span class="dd-mutant-code">if (true)</span><span class="dd-mutant-verdict">killed</span></div>
+    <div class="dd-mutant dd-killed"><span class="dd-mutant-id">2 ConditionalExpression</span><span class="dd-mutant-code">if (false)</span><span class="dd-mutant-verdict">killed</span></div>
+    <div class="dd-mutant dd-survived"><span class="dd-mutant-id">3 EqualityOperator</span><span class="dd-mutant-code">total &gt; 5000</span><span class="dd-mutant-verdict">survived</span></div>
+    <div class="dd-mutant dd-killed"><span class="dd-mutant-id">4 EqualityOperator</span><span class="dd-mutant-code">total &lt; 5000</span><span class="dd-mutant-verdict">killed</span></div>
+    <div class="dd-mutant dd-killed"><span class="dd-mutant-id">5 BlockStatement</span><span class="dd-mutant-code">if の中身を {}</span><span class="dd-mutant-verdict">killed</span></div>
+  </div>
+  <div class="dd-flow-score">ミューテーションスコア <strong>83.33%</strong>（6個中5個を殺した）</div>
+  <figcaption>図1　ミューテーションテストの流れ。10000 円と 1000 円の2件だけを確かめるテストで、6つのミュータントを1つずつ試す。左上から1秒ごとに1枚ずつ光り、結果が出る。時間に比例しないステップ表示で、9秒で始めに戻る。破線の枠の 3番だけが生き残った。スコアの数字は最初から出している。</figcaption>
+</figure>
+
+<h2>これが解決する問題</h2>
+
+<p>解決するのは、カバレッジが「実行したか」しか見ないという問題だ。</p>
+
+<p><span class="dd-tag dd-tag-doc">引用</span>PIT のサイトは、行・文・分岐などの従来のカバレッジは、テストがどのコードを実行したかだけを測ると書く。実行したコードの誤りをテストが見つけられるかは確かめない。確実に分かるのは「テストされていないコード」だけだ。極端な例はアサーションの無いテストで、もっと多いのは一部しか確かめていないテストだという。そういうテストでも、全部の分岐を実行できてしまう。</p>
+
+<h3>カバレッジ 100% でも生き残る</h3>
+
+<p><span class="dd-tag dd-tag-obs">実測</span>10000 円なら 0、1000 円なら 500 を確かめる2件のテストを書いた。vitest でカバレッジを取ると、文・分岐・関数・行の全部が 100% になった。</p>
+
+<pre><code>$ npx vitest run --config vitest.weak.config.js --coverage
+ ✓ test-weak/shipping.test.js (2 tests) 1ms
+-------------|---------|----------|---------|---------|-------------------
+File         | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------|---------|----------|---------|---------|-------------------
+All files    |     100 |      100 |     100 |     100 |                   
+ shipping.js |     100 |      100 |     100 |     100 |                   
+-------------|---------|----------|---------|---------|-------------------</code></pre>
+
+<p><span class="dd-tag dd-tag-obs">実測</span>同じテストで Stryker を走らせると、<code>&gt;=</code> を <code>&gt;</code> に変えたミュータントが生き残った。スコアは 83.33% だった。</p>
+
+<pre><code>$ npx stryker run stryker.weak.config.json
+[Survived] EqualityOperator
+src/shipping.js:3:7
+-     if (total &gt;= 5000) {
++     if (total &gt; 5000) {
+Tests ran:
+    高い注文は送料無料
+    安い注文は送料あり
+All files    |  83.33 |   83.33 |        5 |         0 |          1 |        0 |        0 |</code></pre>
+
+<p>10000 と 1000 は、どちらも境目の 5000 から遠い。だから <code>&gt;=</code> でも <code>&gt;</code> でも結果が同じになる。カバレッジは「if の両側を通った」ことしか見ないので、この穴に気づけない。</p>
+
+<figure>
+  <svg class="dd-svg" viewBox="0 0 640 220" role="img" aria-label="0円から10000円の数直線。1000円と10000円にweakのテストの入力、4999円と5000円にstrongで足した入力、5000円に境目">
+    <circle cx="30" cy="24" r="8" fill="var(--accent)"/>
+    <text x="46" y="31" font-size="20" fill="var(--fg)">weak のテストの入力</text>
+    <rect x="330" y="15" width="18" height="18" rx="3" fill="none" stroke="var(--dd-ok)" stroke-width="2.5"/>
+    <text x="358" y="31" font-size="20" fill="var(--fg)">strong で足した入力</text>
+    <text x="320" y="92" font-size="20" fill="var(--dd-warn)" text-anchor="middle">&gt;= と &gt; で結果が違うのは 5000 の1点だけ</text>
+    <line x1="40" y1="135" x2="600" y2="135" stroke="var(--border)" stroke-width="4"/>
+    <line x1="40" y1="125" x2="40" y2="145" stroke="var(--muted)" stroke-width="2"/>
+    <line x1="320" y1="108" x2="320" y2="150" stroke="var(--dd-warn)" stroke-width="2" stroke-dasharray="5 4"/>
+    <line x1="600" y1="125" x2="600" y2="145" stroke="var(--muted)" stroke-width="2"/>
+    <text x="40" y="174" font-size="20" fill="var(--muted)" text-anchor="middle">0</text>
+    <text x="320" y="174" font-size="20" fill="var(--dd-warn)" text-anchor="middle" font-weight="700">5000</text>
+    <text x="600" y="174" font-size="20" fill="var(--muted)" text-anchor="middle">10000</text>
+    <circle cx="96" cy="135" r="10" fill="var(--accent)"/>
+    <circle cx="600" cy="135" r="10" fill="var(--accent)"/>
+    <rect x="309" y="124" width="22" height="22" rx="3" fill="none" stroke="var(--dd-ok)" stroke-width="3"/>
+    <text x="40" y="210" font-size="20" fill="var(--fg)">1000 → 500</text>
+    <text x="305" y="210" font-size="20" fill="var(--dd-ok)" text-anchor="end">4999 → 500</text>
+    <text x="335" y="210" font-size="20" fill="var(--dd-ok)">5000 → 0</text>
+    <text x="630" y="210" font-size="20" fill="var(--fg)" text-anchor="end">10000 → 0</text>
+  </svg>
+  <figcaption>図2　送料の数直線。0〜10000 円を等間隔に描いた。weak のテストの入力は 1000 と 10000 で、どちらも境目の 5000 から遠い。strong で足した 4999 と 5000 は境目のすぐ両側にあり、この2つは図では重なる。</figcaption>
+</figure>
+
+<h3>境目のテストを足すと全部殺せる</h3>
+
+<p><span class="dd-tag dd-tag-obs">実測</span>「ちょうど 5000 円は送料無料」と「4999 円は送料あり」を足して4件にした。スコアは 100% になった。</p>
+
+<pre><code>$ npx stryker run stryker.strong.config.json
+All tests/shipping.test.js
+  ✓ 高い注文は送料無料 [line 4] (killed 4)
+  ✓ 安い注文は送料あり [line 7] (killed 1)
+  ✓ ちょうど 5000 円は送料無料 [line 10] (killed 1)
+  ~ 4999 円は送料あり [line 13] (covered 5)
+All files    | 100.00 |  100.00 |        6 |         0 |          0 |        0 |        0 |</code></pre>
+
+<p>3番を殺したのは「ちょうど 5000 円」のテストだ。4999 円のテストは5つのミュータントを覆ったが、どれも殺していない。<span class="dd-tag dd-tag-doc">引用</span>Stryker はこういうテストを Covering と呼ぶ。<span class="dd-tag dd-tag-un">未確認</span>このテストを消してもスコアが下がらないかは、実行して確かめていない。</p>
+
+<h3>呼んだだけのテスト</h3>
+
+<p><span class="dd-tag dd-tag-obs">実測</span>同じ2つの値で関数を呼び、<code>toBeDefined()</code> だけを確かめるテストも試した。AI が書きがちな「呼んだだけ」の形だ。カバレッジはやはり全部 100% だった。ところがスコアは 16.67% で、6個中5個が生き残った。殺せたのは関数の中身を空にした 0番だけだ。戻り値が undefined になり、<code>toBeDefined()</code> が落ちたからだ。</p>
+
+<pre><code>All files    |  16.67 |   16.67 |        1 |         0 |          5 |        0 |        0 |</code></pre>
+
+<figure>
+  <div class="dd-legend"><span class="dd-lg-cov">行カバレッジ</span><span class="dd-lg-mut">ミューテーションスコア</span></div>
+  <div class="dd-bars">
+    <div class="dd-bar-row">
+      <div class="dd-bar-label">noassert<small>呼んだだけ</small></div>
+      <div class="dd-bar-pair">
+        <div class="dd-bar dd-bar-cov"><div class="dd-bar-fill" style="width:100%"></div><span class="dd-bar-text">100</span></div>
+        <div class="dd-bar dd-bar-mut"><div class="dd-bar-fill" style="width:16.67%"></div><span class="dd-bar-text">16.67</span></div>
+      </div>
+    </div>
+    <div class="dd-bar-row">
+      <div class="dd-bar-label">pbt<small>性質2つ</small></div>
+      <div class="dd-bar-pair">
+        <div class="dd-bar dd-bar-cov"><div class="dd-bar-fill" style="width:100%"></div><span class="dd-bar-text">100</span></div>
+        <div class="dd-bar dd-bar-mut"><div class="dd-bar-fill" style="width:33.33%"></div><span class="dd-bar-text">33.33</span></div>
+      </div>
+    </div>
+    <div class="dd-bar-row">
+      <div class="dd-bar-label">weak<small>例のテスト2件</small></div>
+      <div class="dd-bar-pair">
+        <div class="dd-bar dd-bar-cov"><div class="dd-bar-fill" style="width:100%"></div><span class="dd-bar-text">100</span></div>
+        <div class="dd-bar dd-bar-mut"><div class="dd-bar-fill" style="width:83.33%"></div><span class="dd-bar-text">83.33</span></div>
+      </div>
+    </div>
+    <div class="dd-bar-row">
+      <div class="dd-bar-label">pbt2<small>仕様そのもの</small></div>
+      <div class="dd-bar-pair">
+        <div class="dd-bar dd-bar-cov"><div class="dd-bar-fill" style="width:100%"></div><span class="dd-bar-text">100</span></div>
+        <div class="dd-bar dd-bar-mut"><div class="dd-bar-fill" style="width:83.33%"></div><span class="dd-bar-text">83.33</span></div>
+      </div>
+    </div>
+    <div class="dd-bar-row">
+      <div class="dd-bar-label">strong<small>境目を足した4件</small></div>
+      <div class="dd-bar-pair">
+        <div class="dd-bar dd-bar-cov"><div class="dd-bar-fill" style="width:100%"></div><span class="dd-bar-text">100</span></div>
+        <div class="dd-bar dd-bar-mut"><div class="dd-bar-fill" style="width:100%"></div><span class="dd-bar-text">100</span></div>
+      </div>
+    </div>
+  </div>
+  <figcaption>図3　5通りのテストで測った行カバレッジとミューテーションスコア。棒の長さは値に比例する。灰色のカバレッジはどれも 100% で、差が出るのは色の付いたミューテーションスコアのほうだ。pbt と pbt2 は後の「似た仕組みとの違い」で扱う。</figcaption>
+</figure>
+
+<details><summary>ログ全文（weak の Stryker）</summary>
+<pre><code>$ npx stryker run stryker.weak.config.json
+11:14:47 (16949) INFO ProjectReader Found 1 of 22 file(s) to be mutated.
+11:14:47 (16949) INFO Instrumenter Instrumented 1 source file(s) with 6 mutant(s)
+11:14:47 (16949) INFO ConcurrencyTokenProvider Creating 11 test runner process(es).
+11:14:47 (16949) INFO DryRunExecutor Starting initial test run (vitest test runner with "perTest" coverage analysis). This may take a while.
+11:14:48 (16949) INFO DryRunExecutor Initial test run succeeded. Ran 2 tests in 0 seconds (net 0.6322499999999707 ms, overhead 88.36775000000003 ms).
+
+All tests/shipping.test.js
+  ✓ 高い注文は送料無料 [line 4] (killed 4)
+  ✓ 安い注文は送料あり [line 7] (killed 1)
+
+[Survived] EqualityOperator
+src/shipping.js:3:7
+-     if (total &gt;= 5000) {
++     if (total &gt; 5000) {
+Tests ran:
+    高い注文は送料無料
+    安い注文は送料あり
+
+
+Ran 1.33 tests per mutant on average.
+-------------|------------------|----------|-----------|------------|----------|----------|
+             | % Mutation score |          |           |            |          |          |
+File         |  total | covered | # killed | # timeout | # survived | # no cov | # errors |
+-------------|--------|---------|----------|-----------|------------|----------|----------|
+All files    |  83.33 |   83.33 |        5 |         0 |          1 |        0 |        0 |
+ shipping.js |  83.33 |   83.33 |        5 |         0 |          1 |        0 |        0 |
+-------------|--------|---------|----------|-----------|------------|----------|----------|
+11:14:48 (16949) INFO JsonReporter Your report can be found at: file://&lt;work&gt;/reports/mutation-weak.json
+11:14:48 (16949) INFO MutationTestExecutor Done in 0 seconds.</code></pre>
+</details>
+
+<h2>詳細な仕組み</h2>
+
+<h3>実行の流れ</h3>
+
+<p><span class="dd-tag dd-tag-obs">実測</span>Stryker のログを順に読むと、流れは5段になる。</p>
+
+<ol>
+  <li>変異させるファイルを探す。ログは「Found 1 of 22 file(s) to be mutated.」だった。</li>
+  <li>ミュータントをコードに埋め込む。「Instrumented 1 source file(s) with 6 mutant(s)」と出た。</li>
+  <li>テストランナーのプロセスを作る。この Mac では11個だった。</li>
+  <li>初回のテスト実行、dry run を走らせる。設定の coverageAnalysis を perTest にしたので、ログには「"perTest" coverage analysis」と出る。</li>
+  <li>ミュータントを1つずつ有効にしてテストを走らせ、結果を数える。</li>
+</ol>
+
+<p><span class="dd-tag dd-tag-obs">実測</span>perTest では、ミュータントごとにそれを覆うテストだけが走る。ログの「tests per mutant」は weak で平均 1.33 本、strong で 1.50 本だった。<span class="dd-tag dd-tag-un">未確認</span>どのテストがどのミュータントを覆うかを最初の実行で記録していると読めるが、内部の作りは確かめていない。</p>
+
+<p><span class="dd-tag dd-tag-obs">実測</span>最初の実行でテストが落ちていると、そこで止まる。fast-check の書き方を間違えたとき、Stryker は「There were failed tests in the initial test run.」と出して終わった。</p>
+
+<h3>どう壊すか</h3>
+
+<p><span class="dd-tag dd-tag-doc">引用</span>Stryker の Supported mutators には、壊し方の種類が並ぶ。Equality Operator には <code>a &gt;= b</code> を <code>a &gt; b</code> にする GreaterThanEqualBoundary と、<code>a &lt; b</code> にする GreaterThanEqualNegation がある。境目を1つずらす変更と、向きを反対にする変更だ。Conditional Expression は条件を <code>true</code> や <code>false</code> に置き換える。ほかに Arithmetic Operator、Block Statement、Logical Operator、String Literal などがある。</p>
+
+<h3>状態とスコア</h3>
+
+<p><span class="dd-tag dd-tag-doc">引用</span>Stryker の Mutant states and metrics によると、ミュータントには次の状態がある。</p>
+
+<ul>
+  <li>Killed は、そのミュータントが有効な間に1つ以上のテストが落ちたもの。</li>
+  <li>Survived は、全部のテストが通ったもの。テストが足りない。</li>
+  <li>No coverage は、どのテストにも覆われず、そのまま生き残ったもの。</li>
+  <li>Timeout は、テストが時間切れになったもの。無限ループなどで起き、検出したものに数える。</li>
+  <li>Runtime error は、テストの実行が失敗ではなくエラーになったもの。スコアには入れない。</li>
+  <li>Compile error は、コンパイル言語でミュータントがコンパイルを通らなかったもの。これもスコアには入れない。</li>
+</ul>
+
+<p><span class="dd-tag dd-tag-doc">引用</span>ミューテーションスコアは、検出した数を有効なミュータントの数で割って 100 を掛けたものだ。検出した数は Killed と Timeout の合計、有効な数はそれに Survived と No coverage を足したものになる。<span class="dd-tag dd-tag-obs">実測</span>実験の数字はこの式どおりだった。weak は 6個中5個で 83.33、呼んだだけのテストは 6個中1個で 16.67、strong は 6個中6個で 100 になる。</p>
+
+<figure>
+  <div class="dd-matrix-wrap">
+    <table class="dd-matrix">
+      <thead>
+        <tr><th>ミュータント</th><th>noassert</th><th>pbt</th><th>weak</th><th>pbt2</th><th>strong</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="dd-m-name">0 中身を {}</td><td class="dd-k">K</td><td class="dd-k">K</td><td class="dd-k">K</td><td class="dd-k">K</td><td class="dd-k">K</td></tr>
+        <tr><td class="dd-m-name">1 if (true)</td><td class="dd-s">S</td><td class="dd-s">S</td><td class="dd-k">K</td><td class="dd-k">K</td><td class="dd-k">K</td></tr>
+        <tr><td class="dd-m-name">2 if (false)</td><td class="dd-s">S</td><td class="dd-s">S</td><td class="dd-k">K</td><td class="dd-k">K</td><td class="dd-k">K</td></tr>
+        <tr><td class="dd-m-name">3 total &gt; 5000</td><td class="dd-s">S</td><td class="dd-s">S</td><td class="dd-s">S</td><td class="dd-s">S</td><td class="dd-k">K</td></tr>
+        <tr><td class="dd-m-name">4 total &lt; 5000</td><td class="dd-s">S</td><td class="dd-k">K</td><td class="dd-k">K</td><td class="dd-k">K</td><td class="dd-k">K</td></tr>
+        <tr><td class="dd-m-name">5 if の中身を {}</td><td class="dd-s">S</td><td class="dd-s">S</td><td class="dd-k">K</td><td class="dd-k">K</td><td class="dd-k">K</td></tr>
+      </tbody>
+      <tfoot>
+        <tr><td class="dd-m-name">スコア</td><td>16.67</td><td>33.33</td><td>83.33</td><td>83.33</td><td>100</td></tr>
+      </tfoot>
+    </table>
+  </div>
+  <figcaption>図4　6つのミュータントと5通りのテストの結果。K は Killed、S は Survived。どの列も行カバレッジは 100% だった。3番の境目のずれは、境目の値を書いた strong だけが殺せた。</figcaption>
+</figure>
+
+<h3>どうやっても殺せないミュータント</h3>
+
+<p><span class="dd-tag dd-tag-obs">実測</span>大きいほうを返す <code>return a &gt;= b ? a : b;</code> を、1 と 2、3 と 1、2 と 2 を渡す3つのテストで確かめた。<code>&gt;=</code> を <code>&gt;</code> に変えたミュータントだけが生き残り、スコアは 80.00% だった。</p>
+
+<pre><code>[Survived] EqualityOperator
+src/max.js:2:10
+-     return a &gt;= b ? a : b;
++     return a &gt; b ? a : b;
+All files |  80.00 |   80.00 |        4 |         0 |          1 |        0 |        0 |</code></pre>
+
+<p>a と b が等しいときは、どちらを返しても同じ値になる。だから <code>&gt;</code> に変えても振る舞いは変わらず、テストを足しても殺せない。ここは考えて分かることで、テストを増やして試してはいない。<span class="dd-tag dd-tag-doc">引用</span>Stryker のドキュメントはこれを equivalent mutant、等価ミュータントと呼ぶ。Stryker が確実に見つけて無視する方法は無く、手で探してコードを書き換えるか、100% にならないことを受け入れるしかないという。</p>
+
+<h2>似た仕組みとの違い</h2>
+
+<p>住み分けの軸は2つある。何を変えるかと、何を見つけるかだ。</p>
+
+<ul>
+  <li><span class="dd-tag dd-tag-doc">引用</span>行・分岐カバレッジは何も変えない。テストが実行した場所を記録するだけで、実行したコードの誤りを見つけられるかは測らない。</li>
+  <li><span class="dd-tag dd-tag-doc">引用</span>プロパティベーステストは入力を変える。性質を書き、ランダムに作った入力で何度も確かめる。fast-check の numRuns は既定で 100 回だ。</li>
+  <li><span class="dd-tag dd-tag-doc">引用</span>ファジングも入力を変える。Go のドキュメントは、入力を自動で変え続けてプログラムのバグを探す自動テストだと書く。カバレッジを手がかりにコードを歩き、人が見落とす端のケースに届くので、セキュリティの穴を探すのに向く。Go では 1.18 から標準のツールチェーンに入った。</li>
+  <li><span class="dd-tag dd-tag-doc">引用</span>ミューテーションテストは本体のコードを変える。見つけるのはコードのバグではなく、テストが気づかない変更、つまりテストの穴だ。</li>
+</ul>
+
+<p>入力を変える手法はコードのバグを探し、コードを変える手法はテストの穴を探す。だからミューテーションテストは、ほかの手法で書いたテストの効き目を測る道具として重ねて使える。</p>
+
+<figure>
+  <div class="dd-map">
+    <div class="dd-map-cell">
+      <span class="dd-map-title">行・分岐カバレッジ</span>
+      <span class="dd-map-row"><b>変える</b>何も変えない</span>
+      <span class="dd-map-row"><b>見つける</b>テストが一度も通らないコード</span>
+      <span class="dd-map-row"><b>実験</b>5通りのテスト全部で 100%</span>
+    </div>
+    <div class="dd-map-cell">
+      <span class="dd-map-title">例のテスト</span>
+      <span class="dd-map-row"><b>変える</b>人が選んだ入力</span>
+      <span class="dd-map-row"><b>見つける</b>選んだ入力での誤り</span>
+      <span class="dd-map-row"><b>実験</b>weak 83.33、strong 100、noassert 16.67</span>
+    </div>
+    <div class="dd-map-cell">
+      <span class="dd-map-title">プロパティベーステスト</span>
+      <span class="dd-map-row"><b>変える</b>ランダムに作る入力、既定 100 回</span>
+      <span class="dd-map-row"><b>見つける</b>性質を破る入力</span>
+      <span class="dd-map-row"><b>実験</b>性質2つで 33.33、仕様そのもので 83.33</span>
+    </div>
+    <div class="dd-map-cell">
+      <span class="dd-map-title">ファジング</span>
+      <span class="dd-map-row"><b>変える</b>入力を変え続ける、カバレッジが手がかり</span>
+      <span class="dd-map-row"><b>見つける</b>プログラムのバグ、セキュリティの穴</span>
+      <span class="dd-map-row"><b>実験</b>試していない</span>
+    </div>
+    <div class="dd-map-cell dd-map-main dd-map-wide">
+      <span class="dd-map-title">ミューテーションテスト</span>
+      <span class="dd-map-row"><b>変える</b>本体のコード</span>
+      <span class="dd-map-row"><b>見つける</b>テストが気づかない変更、つまりテストの穴</span>
+      <span class="dd-map-row"><b>実験</b>例のテストとプロパティベーステストで書いた各テストに、スコアを付けた</span>
+    </div>
+  </div>
+  <figcaption>図5　テスト手法の住み分け。上の4つは「何を変えるか」と「何を見つけるか」が違う。太枠のミューテーションテストだけが本体のコードを壊し、テストがそれに気づくかを測る。ファジングの欄は資料の定義だけで、動かしていない。</figcaption>
+</figure>
+
+<h3>プロパティベーステストもミューテーションテストで測れる</h3>
+
+<p><span class="dd-tag dd-tag-obs">実測</span>fast-check 4.11.1 で、0〜100000 の整数を入力に2つの性質を書いた。「送料は 0 か 500 のどちらか」と「金額を増やしても送料は上がらない」だ。カバレッジは 100% だったが、スコアは 33.33% にとどまり、4つが生き残った。そのうち2つは、条件を <code>true</code> や <code>false</code> に置き換えたものだ。送料がいつも 0 かいつも 500 になり、どちらの性質も満たしてしまう。</p>
+
+<p><span class="dd-tag dd-tag-obs">実測</span>次に、仕様そのもの「5000 以上は 0、未満は 500」を性質にした。それでも 3番は生き残った。</p>
+
+<pre><code>All tests/shipping.test.js
+  ✓ 5000 円以上は 0、未満は 500 [line 5] (killed 5)
+[Survived] EqualityOperator
+src/shipping.js:3:7
+-     if (total &gt;= 5000) {
++     if (total &gt; 5000) {
+All files    |  83.33 |   83.33 |        5 |         0 |          1 |        0 |        0 |</code></pre>
+
+<p>0〜100000 の整数を既定の 100 回作っても、ちょうど 5000 には当たらなかった。同じ実行をさらに3回くり返しても、3回とも 83.33% で生き残りは1つだった。ふつうの例のテストで「ちょうど 5000 円」を足した strong は 100% になる。仕様を正しく書いた性質でも、入力の作り方が境目に当たらなければ境目のずれを見逃す。ミューテーションテストは、それも数字で見せた。</p>
+
+<h3>言語ごとのツール</h3>
+
+<p><span class="dd-tag dd-tag-doc">引用</span>JavaScript と TypeScript には StrykerJS がある。Stryker は3つのプラットフォームで同じ考え方の実装を出している。Java と JVM には PIT、Python には mutmut、Rust には cargo-mutants がある。元のニュースで名前が出た mizchi/mutator は、変更したコードだけにミューテーションテストをかけるツールだ。README によると Vitest 4.0.18 から 5.x と Vite+ に対応し、テストごとのカバレッジと結果のキャッシュで再実行を速くする。<span class="dd-tag dd-tag-un">未確認</span>PIT、mutmut、cargo-mutants、mizchi/mutator は動かしていない。</p>
+
+<h2>注意点と今後の展望</h2>
+
+<h3>重い</h3>
+
+<p><span class="dd-tag dd-tag-doc">引用</span>Google の論文の要旨は、ミューテーションテストを、見つける誤りの多さで最も強いテスト基準と広く考えられていると書く。一方で、従来のやり方は計算量が大きすぎて業界標準になりにくかったという。Google は差分ベースのやり方を取り、文カバレッジの無い行と、面白くないと判断した行を外してミュータントを減らした。要旨はこうした行を arid lines と名付けている。結果はコードレビューで見せる。論文の時点で 6,000 人のエンジニアが使い、カバレッジを計算している差分の約 30% を処理していた。</p>
+
+<p><span class="dd-tag dd-tag-obs">実測</span>今回の例はミュータント6個と小さく、Stryker のログは「Done in 0 seconds」がほとんどだった。fast-check 5.0.1 で runner が落ちた回だけは「Done in 2 seconds.」だった。<span class="dd-tag dd-tag-un">未確認</span>大きなプロジェクトでの実行時間は測っていない。</p>
+
+<h3>100% にならないことがある</h3>
+
+<p>等価ミュータントがあると 100% にはできない。生き残ったミュータントはテストが足りない可能性を示すだけで、全部が直すべき穴とは限らない。</p>
+
+<h3>道具の組み合わせで数え方が壊れる</h3>
+
+<p><span class="dd-tag dd-tag-obs">実測</span>fast-check 5.0.1 と StrykerJS 10.3.0 の vitest-runner の組み合わせでは、性質が破れたときに runner が落ちた。ミュータントは RuntimeError になり、スコアは 0.00% と出た。RuntimeError はスコアに入らないので、生き残り1つだけで計算されたからだ。fast-check を 4.11.1 に替えると 83.33% になり、正しく数えられた。<span class="dd-tag dd-tag-un">未確認</span>原因はまだ特定していない。</p>
+
+<pre><code>All files    |   0.00 |    0.00 |        0 |         0 |          1 |        0 |        5 |
+0 RuntimeError Test runner crashed. Tried twice to restart it without any luck. Last time the error message was: Error: TypeError: Cannot convert object to primitive value</code></pre>
+
+<p>スコアだけを見ると、テストが何も殺していないように読める。エラーの欄も合わせて読む必要がある。</p>
+
+<h3>展望</h3>
+
+<p><span class="dd-tag dd-tag-doc">引用</span>StrykerJS はリリースノートの日付で、2026-12-18 に v10.2.0 を出し、BitwiseOperator のミューテーターなどを足した。2026-12-27 には v10.3.0 を出し、typescript-checker が TypeScript 7.1 のネイティブコンパイラ API に対応した。mizchi/mutator は差分だけを測る形を取り、GitHub Action の <code>mizchi/mutator@v0.5.15</code> で PR の差分を測れる。Google の論文も差分ベースだった。</p>
+
+<h2>出典</h2>
+
+<ol>
+  <li><a href="https://stryker-mutator.io/docs/" target="_blank" rel="noopener noreferrer">What is mutation testing? | Stryker Mutator</a></li>
+  <li><a href="https://stryker-mutator.io/docs/mutation-testing-elements/mutant-states-and-metrics/" target="_blank" rel="noopener noreferrer">Mutant states and metrics | Stryker Mutator</a></li>
+  <li><a href="https://stryker-mutator.io/docs/mutation-testing-elements/supported-mutators/" target="_blank" rel="noopener noreferrer">Supported mutators | Stryker Mutator</a></li>
+  <li><a href="https://stryker-mutator.io/docs/mutation-testing-elements/equivalent-mutants/" target="_blank" rel="noopener noreferrer">Equivalent mutants | Stryker Mutator</a></li>
+  <li><a href="https://github.com/stryker-mutator/stryker-js/releases/tag/v10.3.0" target="_blank" rel="noopener noreferrer">StrykerJS v10.3.0 リリース</a></li>
+  <li><a href="https://github.com/stryker-mutator/stryker-js/releases/tag/v10.2.0" target="_blank" rel="noopener noreferrer">StrykerJS v10.2.0 リリース</a></li>
+  <li><a href="https://pitest.org/" target="_blank" rel="noopener noreferrer">PIT Mutation Testing</a></li>
+  <li><a href="https://research.google/pubs/state-of-mutation-testing-at-google/" target="_blank" rel="noopener noreferrer">State of Mutation Testing at Google（Petrovic, Ivankovic, ICSE 2018 SEIP）</a></li>
+  <li><a href="https://github.com/dubzzz/fast-check/blob/main/packages/fast-check/src/check/runner/configuration/Parameters.ts" target="_blank" rel="noopener noreferrer">fast-check Parameters.ts（numRuns の既定値）</a></li>
+  <li><a href="https://go.dev/doc/security/fuzz/" target="_blank" rel="noopener noreferrer">Go Fuzzing</a></li>
+  <li><a href="https://github.com/boxed/mutmut" target="_blank" rel="noopener noreferrer">mutmut（README）</a></li>
+  <li><a href="https://mutants.rs/" target="_blank" rel="noopener noreferrer">cargo-mutants</a></li>
+  <li><a href="https://github.com/mizchi/mutator" target="_blank" rel="noopener noreferrer">mizchi/mutator（README）</a></li>
+</ol>

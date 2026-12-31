@@ -1,0 +1,70 @@
+{
+  "title": "ミューテーションテストはテストの穴を探す。カバレッジ100%でも残った",
+  "term": "Mutation testing（ミューテーションテスト）",
+  "summary": [
+    "コードをわざと壊し、テストが気づくかでテストの効き目を測るのがミューテーションテストだ。",
+    "送料の関数でカバレッジ100%のテストを Stryker にかけると、境目のずれが生き残った。",
+    "カバレッジは実行した場所、PBT とファジングは入力を変えてコードのバグを探す。こちらはテストの穴を探す。"
+  ],
+  "publishedAt": "2026-12-31",
+  "source": {
+    "category": "xtrend",
+    "date": "2026-12-29",
+    "url": "https://x.com/cu30rry_/status/2137521445408264467"
+  },
+  "verification": "tried",
+  "sources": [
+    {
+      "title": "What is mutation testing? | Stryker Mutator",
+      "url": "https://stryker-mutator.io/docs/"
+    },
+    {
+      "title": "Mutant states and metrics | Stryker Mutator",
+      "url": "https://stryker-mutator.io/docs/mutation-testing-elements/mutant-states-and-metrics/"
+    },
+    {
+      "title": "Supported mutators | Stryker Mutator",
+      "url": "https://stryker-mutator.io/docs/mutation-testing-elements/supported-mutators/"
+    },
+    {
+      "title": "Equivalent mutants | Stryker Mutator",
+      "url": "https://stryker-mutator.io/docs/mutation-testing-elements/equivalent-mutants/"
+    },
+    {
+      "title": "StrykerJS v10.3.0 リリース",
+      "url": "https://github.com/stryker-mutator/stryker-js/releases/tag/v10.3.0"
+    },
+    {
+      "title": "StrykerJS v10.2.0 リリース",
+      "url": "https://github.com/stryker-mutator/stryker-js/releases/tag/v10.2.0"
+    },
+    {
+      "title": "PIT Mutation Testing",
+      "url": "https://pitest.org/"
+    },
+    {
+      "title": "State of Mutation Testing at Google（Petrovic, Ivankovic, ICSE 2018 SEIP）",
+      "url": "https://research.google/pubs/state-of-mutation-testing-at-google/"
+    },
+    {
+      "title": "fast-check Parameters.ts（numRuns の既定値）",
+      "url": "https://github.com/dubzzz/fast-check/blob/main/packages/fast-check/src/check/runner/configuration/Parameters.ts"
+    },
+    {
+      "title": "Go Fuzzing",
+      "url": "https://go.dev/doc/security/fuzz/"
+    },
+    {
+      "title": "mutmut（README）",
+      "url": "https://github.com/boxed/mutmut"
+    },
+    {
+      "title": "cargo-mutants",
+      "url": "https://mutants.rs/"
+    },
+    {
+      "title": "mizchi/mutator（README）",
+      "url": "https://github.com/mizchi/mutator"
+    }
+  ]
+}
