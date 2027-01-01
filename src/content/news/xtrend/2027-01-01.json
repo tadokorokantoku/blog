@@ -1,6 +1,6 @@
 {
   "category": "xtrend",
-  "collectedAt": "2027-01-01T07:20",
+  "collectedAt": "2027-01-01T18:20",
   "items": [
     {
       "title": "OpenAI、Codexデスクトップが分析オフでもGit差分をサーバーに送っていたバグを認める",
@@ -15,6 +15,20 @@
       "source": "X, @SpaceXSI",
       "summary": "SpaceXとTeslaの実務のエンジニアリングベンチマークで他のフロンティアモデルを上回り、Artificial Analysisでは60点でトップクラスになったと投稿している。数字は発表元によるもので、第三者の検証は確認できていない。",
       "publishedAt": "2026-12-31T20:43:00Z"
+    },
+    {
+      "title": "Anthropicの開発責任者が2件のプライバシーインシデントで謝罪、外部委託先とデータ収集の監査を約束",
+      "url": "https://x.com/AnthropicAI/status/2138823724597948788",
+      "source": "X, @AnthropicAI",
+      "summary": "エンジニアリング部門を率いるRahul Patil氏が、公式アカウントで個人として謝罪した。不正防止のテストと、チャットタイトルなどが不正防止サービス提供元に誤って共有された件が対象で、すべての外部委託先とデータ収集の監査、プライバシー原則の公表を約束している。Xのコミュニティノートでは、開示が遅れたという説明に異論が付いている。",
+      "publishedAt": "2027-01-01T02:24:00Z"
+    },
+    {
+      "title": "Cloudflare Workersの独自ドメインにWAFを入れても、workers.devのURLが開いたままになりがちという注意喚起",
+      "url": "https://x.com/sora_biz/status/2138818496629010622",
+      "source": "X, @sora_biz",
+      "summary": "初期状態ではworkers.devのURLが有効で、WAFを通らず直接アクセスできてしまう。管理画面で無効にしても設定ファイル側に書かないと次のデプロイで復活するため、wranglerの設定に \"workers_dev\": false を入れておくとよい。Preview URLやVersion URLも別に公開されるので、本番公開前にまとめて閉じるよう勧めている。",
+      "publishedAt": "2027-01-01T02:04:00Z"
     }
   ]
 }
