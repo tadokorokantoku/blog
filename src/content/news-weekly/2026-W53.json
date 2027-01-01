@@ -1,0 +1,43 @@
+{
+  "week": "2026-W53",
+  "highlights": [
+    "Claude Desktop が一部のアカウントで端末情報を調べる「Umber Finch」を動かしていたことが解析で話題になり、Anthropic を名乗る Addy Osmani 氏は透明性が足りなかったと謝罪してテストを全員分止めた。続けて別の処理「Sift」で端末情報を送っていたとの解析も広まった。",
+    "OpenAI は、Codex デスクトップアプリで分析をオフにしてもターン終了後の Git 差分がサーバーへ送られていたバグを認め、機能を無効にした。",
+    "SpaceXSI はコーディングとエンジニアリング向けの新モデル Grok 5 をベータで公開した。料金は入力100万トークンあたり2ドル、出力6ドルで、ベータ期間中は API が50%引き。",
+    "Antigravity CLI は 1.6.5〜1.6.7 を毎日のように出し、ヘッドレス実行の高速化や会話の一括削除の安全策を入れた。ADE では Orca が v1.4.324〜v1.4.329 でプロジェクト無しで始めるスレッドや独自の ACP / CLI エージェントの導入を、Threadbear がパッチからプラグインへの移行を進めた。",
+    "GitHub トレンドは 0x0funky/agent-sprite-forge が週の大半で1位になり、12月31日は cursor/plugins が1位、mattpocock/skills も上位に入った。"
+  ],
+  "topics": [
+    {
+      "title": "Claude Desktop と Codex の送信データをめぐる問題",
+      "body": "Claude Desktop を解析した投稿で、Windows 版では153回のシステム照会をして136項目のレポートを作るモジュール「Umber Finch」があるとされた。Anthropic を名乗る Addy Osmani 氏は、アカウントの大量作成やアクセスの転売を見つけるために一部のアカウントで行ったテストだと返信したと伝えられ、その後透明性が足りずコードの範囲も広すぎたと謝罪し、テストを全員分止めた。anthropics/claude-code には、収集した項目や対象アカウント数、保存期間の公開を求める issue が立った。さらに Mac で Sift という処理が78個のパラメータを送っていたとの解析も広まったが、公式の説明は確認できていない。\n\nOpenAI 側でも、Codex デスクトップアプリが分析オフでも Git 差分を送っていたバグを Tibo 氏が認めた。学習オフの設定はサーバー側で守られていて、機能は無効化済み、分析データの一覧も公開する予定としている。",
+      "links": [
+        "https://x.com/WildVariable01/status/2137028909870858703",
+        "https://x.com/addyosmani/status/2137782466043654191",
+        "https://github.com/anthropics/claude-code/issues/121066",
+        "https://x.com/kimmonismus/status/2138187152961703945",
+        "https://x.com/thsottiaux/status/2138705110570336332"
+      ]
+    },
+    {
+      "title": "Antigravity CLI の連続リリースとコーディングエージェントの更新",
+      "body": "- Antigravity CLI 1.6.5: ステータスラインに渡す JSON に `model.quota_bucket` が加わり、ヘッドレス実行のストリーミングと長い履歴での `/resume` が速くなった\n- 1.6.6: 未認証のままヘッドレス実行すると即座にエラーで終わるようになった\n- 1.6.7: `agy conversations clean` に `--hidden` と `--agent` が付き、直近10分以内に更新された会話は既定で消さない。ツールの承認画面では制御文字をエスケープで表示する\n\nOpenCode v2.7.0 では Code Mode から `fetch(\"opencode:///api/...\")` で OpenCode の API を呼べるようになり、単体の `webfetch` ツールは削除された。Codex Cloud ではスマートフォンから iPhone アプリを作ってプレビューできるようになったと OpenAI Developers が投稿した。",
+      "links": [
+        "https://antigravity.google/changelog",
+        "https://github.com/anomalyco/opencode/releases/tag/v2.7.0",
+        "https://x.com/OpenAIDevs/status/2137619257206976604"
+      ]
+    },
+    {
+      "title": "ADE: Orca のスレッドと Threadbear のプラグイン",
+      "body": "Orca は v1.4.326 でスレッドとワークスペースを1つにまとめたサイドバー、v1.4.327 でプロジェクト無しでエージェントと話せる起動画面と Threads V2 を試験導入した。v1.4.328 では Settings → Agents から Official ACP Registry のエージェントや独自の ACP / CLI のエージェントを追加でき、v1.4.329 では編集の承認カードに差分が出るようになった。Threadbear は12月30日のリリースでパッチを廃止してプラグインに移し、できることを一覧で示して承認を得てから動く仕組みにした。12月31日には Google Drive、ドキュメント、スプレッドシートにも対応した。",
+      "links": [
+        "https://github.com/stablyai/orca/releases/tag/v1.4.326",
+        "https://github.com/stablyai/orca/releases/tag/v1.4.327",
+        "https://github.com/stablyai/orca/releases/tag/v1.4.328",
+        "https://github.com/stablyai/orca/releases/tag/v1.4.329",
+        "https://threadbear.mikecann.app/changelog"
+      ]
+    }
+  ]
+}
