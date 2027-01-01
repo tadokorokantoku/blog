@@ -1,0 +1,12 @@
+{
+  "category": "xtrend",
+  "collectedAt": "2027-01-02T07:20",
+  "items": [
+    {
+      "title": "偽のChrome更新を装うmacOSマルウェア「RPG Stealer」、Claude CodeやCodexなどの認証情報も標的に",
+      "url": "https://x.com/Pirat_Nation/status/2139090785223991710",
+      "source": "X, @Pirat_Nation",
+      "summary": "Jamf Threat Labsが12/29に報告したとされている。偽のChrome更新ページでターミナルにコマンドを貼り付けさせて感染させ、ブラウザのログイン情報や暗号資産ウォレットに加えて、Claude Code、Codex、Gemini、Cursor、GitHub Copilotの認証情報を狙う。Appleは署名用の証明書を取り消したと伝えられている。Chromeは設定のヘルプにある「Google Chromeについて」から更新するよう呼びかけている。"
+    }
+  ]
+}
