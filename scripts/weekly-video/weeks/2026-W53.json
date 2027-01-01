@@ -1,0 +1,186 @@
+{
+  "readings": {
+    "inok.dev": "イノック ドット デブ",
+    "Umber Finch": "アンバー フィンチ",
+    "Addy Osmani": "アディ オスマニ",
+    "Sift": "シフト",
+    "Codex": "コーデックス",
+    "Git": "ギット",
+    "SpaceXSI": "スペースエックス エスアイ",
+    "Grok 5": "グロック ファイブ",
+    "Grok": "グロック",
+    "Opus": "オーパス",
+    "Antigravity": "アンチグラビティ",
+    "agent-sprite-forge": "エージェント スプライト フォージ",
+    "cursor/plugins": "カーソル プラグインズ",
+    "mattpocock/skills": "マット ポーコック スキルズ",
+    "skill": "スキル",
+    "HTML": "エイチティーエムエル",
+    "API": "エーピーアイ",
+    "2D": "ツーディー"
+  },
+  "teaser": [
+    "Claude Desktop と Codex の送信データ問題",
+    "SpaceXSI が Grok 5 をベータ公開",
+    "agent-sprite-forge がトレンド首位"
+  ],
+  "scenes": [
+    {
+      "id": "scene_01_intro",
+      "type": "intro",
+      "badge": "WEEKLY AI DIGEST",
+      "title": "週刊 AI ニュースまとめ",
+      "subtitle": "{week} ({period})",
+      "narration": "{year}年第{weekNo}週のAIニュースダイジェストです。",
+      "subtitles": [
+        "{year}年 第{weekNo}週 AIニュースまとめ"
+      ]
+    },
+    {
+      "id": "scene_02_numbers",
+      "type": "stats",
+      "badge": "DATA OVERVIEW",
+      "title": "今週の数字まとめ",
+      "caption": "{periodLong}の収集データ概要",
+      "stats": [
+        {
+          "category": "coding-agent",
+          "label": "Coding Agent",
+          "unit": "件",
+          "desc": "エージェント新機能・運用"
+        },
+        {
+          "category": "ade",
+          "label": "ADE (開発環境)",
+          "unit": "件",
+          "desc": "開発連携ツール"
+        },
+        {
+          "category": "githubtrend",
+          "label": "GitHub トレンド",
+          "unit": "リポ",
+          "desc": "ランク入りリポジトリ数"
+        },
+        {
+          "category": "xtrend",
+          "label": "X トレンド",
+          "unit": "件",
+          "desc": "注目の技術トピック"
+        }
+      ],
+      "narration": "今週はCoding Agent{coding-agent}件、GitHubトレンドは{githubtrend}リポジトリでした。",
+      "subtitles": [
+        "Coding Agent {coding-agent}件、GitHubトレンド {githubtrend}リポジトリ"
+      ],
+      "note": "ℹ️ 件数は公開日がこの週に入る記事の数。GitHubトレンドは週内にランク入りしたリポジトリ数"
+    },
+    {
+      "id": "scene_03_topic_telemetry",
+      "type": "topic_deepdive",
+      "category": "Coding Agent",
+      "badge": "TOPIC 1",
+      "title": "Claude Desktop と Codex の送信データ問題",
+      "cards": [
+        {
+          "step": "何が起きたか",
+          "heading": "端末を調べるモジュールが見つかる",
+          "detail": "Claude Desktop の「Umber Finch」が一部アカウントで動作。Addy Osmani 氏が謝罪しテストを全員分停止。"
+        },
+        {
+          "step": "なぜ大事か",
+          "heading": "Codex でも意図しない送信",
+          "detail": "分析オフでも Git 差分がサーバーへ送られていたバグを OpenAI が認め、機能を無効化。"
+        },
+        {
+          "step": "次に何を見ておくか",
+          "heading": "送る内容の公開",
+          "detail": "収集項目や保存期間の公開を求める issue。Mac の「Sift」は公式の説明がまだない。"
+        }
+      ],
+      "narration": "Claude Desktopを解析した投稿で、一部のアカウントで端末の情報を調べるモジュール、Umber Finchが動いていたことが話題になりました。Addy Osmani氏は透明性が足りなかったと謝罪し、テストを全員分止めています。OpenAIのCodexでも、分析をオフにしてもGit差分がサーバーへ送られていたバグが見つかり、機能が無効にされました。手元のコードを扱うツールが何を送っているのかが問われているのが大事な点です。収集した項目や保存期間がどこまで公開されるかに注目です。",
+      "subtitles": [
+        "【何が起きたか】Claude Desktop で端末を調べる「Umber Finch」が話題に",
+        "Addy Osmani 氏が透明性不足を謝罪、テストを全員分停止",
+        "Codex でも分析オフで Git 差分が送られるバグ、機能を無効化",
+        "【なぜ大事か】コードを扱うツールが何を送るのかが問われている",
+        "【次に注目】収集項目や保存期間がどこまで公開されるか"
+      ]
+    },
+    {
+      "id": "scene_04_topic_grok",
+      "type": "topic_deepdive",
+      "category": "Coding Agent",
+      "badge": "TOPIC 2",
+      "title": "SpaceXSI が Grok 5 をベータ公開",
+      "cards": [
+        {
+          "step": "何が起きたか",
+          "heading": "コーディング向けの新モデル",
+          "detail": "12月31日にベータ公開。入力100万トークン2ドル、出力6ドル。ベータ中の API は50%引き。"
+        },
+        {
+          "step": "なぜ大事か",
+          "heading": "安さで勝負",
+          "detail": "CodeBench 4.1 の1タスクあたりの費用は Claude Opus 5.6 の15.62ドルに対し4.27ドルとしている。"
+        },
+        {
+          "step": "次に何を見ておくか",
+          "heading": "API の開放範囲",
+          "detail": "ベータ中の API は選ばれた法人チームに限定。一般公開の時期と実際の使い勝手。"
+        }
+      ],
+      "narration": "SpaceXSIは12月31日、コーディングとエンジニアリング向けの新モデル、Grok 5をベータで公開しました。料金は入力100万トークンあたり2ドル、出力6ドルで、ベータ期間中はAPIが半額です。ベンチマークの1タスクあたりの費用をOpusの4分の1ほどとしていて、価格で勝負してきたのが大事な点です。ベータのAPIは選ばれた法人チームに限られるので、いつ広く使えるようになるかに注目です。",
+      "subtitles": [
+        "【何が起きたか】SpaceXSI がコーディング向けの Grok 5 をベータ公開",
+        "入力100万トークン2ドル、出力6ドル、ベータ中の API は半額",
+        "【なぜ大事か】1タスクの費用を Opus の約4分の1とし、価格で勝負",
+        "【次に注目】法人限定のベータ API がいつ広く使えるようになるか"
+      ]
+    },
+    {
+      "id": "scene_05_topic_github",
+      "type": "topic_chart",
+      "category": "GitHub Trending",
+      "badge": "TOPIC 3",
+      "title": "agent-sprite-forge がトレンド首位",
+      "repo": "0x0funky/agent-sprite-forge",
+      "cards": [
+        {
+          "step": "何が起きたか",
+          "heading": "週の大半で1位",
+          "detail": "依頼から 2D ゲームのキャラクター、動作、マップを作るエージェント向けの skill 集。"
+        },
+        {
+          "step": "なぜ大事か",
+          "heading": "ゲームまで1つの HTML に",
+          "detail": "静止画から動作の動画を作ってスプライトに。v1.0 でブラウザで遊べるゲームを書き出せる。"
+        },
+        {
+          "step": "次に何を見ておくか",
+          "heading": "プラグインと skill の広がり",
+          "detail": "12月31日は cursor/plugins が1位、mattpocock/skills も上位に。"
+        }
+      ],
+      "narration": "GitHubトレンドでは、agent-sprite-forgeが週の大半で1位になりました。依頼の内容から2Dゲームのキャラクターや動作、マップを作る、エージェント向けのスキル集です。バージョン1.0では、ブラウザで遊べるゲームを1つのHTMLファイルとして書き出せるようになり、エージェントに渡す道具が画像や動画の制作にまで広がってきたのが大事な点です。cursor/pluginsやmattpocock/skillsも上位に入っていて、プラグインやスキルの配布がどう広がるかに注目です。",
+      "subtitles": [
+        "【何が起きたか】agent-sprite-forge が週の大半でトレンド1位",
+        "依頼から 2D ゲームのキャラクターや動作、マップを作る skill 集",
+        "【なぜ大事か】v1.0 でブラウザで遊べるゲームを1つの HTML に書き出し",
+        "【次に注目】cursor/plugins や mattpocock/skills など配布の広がり"
+      ]
+    },
+    {
+      "id": "scene_06_outro",
+      "type": "outro",
+      "badge": "WEEKLY DIGEST",
+      "title": "今週のまとめ",
+      "subtitle": "各記事の詳細・リンクはブログで公開中",
+      "site": "inok.dev/news/weekly/{week}/",
+      "narration": "以上、今週の注目トピックでした。詳細はブログ inok.dev をご覧ください。",
+      "subtitles": [
+        "以上、今週の注目トピックでした",
+        "詳細はブログ inok.dev/news/weekly/ をチェック！"
+      ]
+    }
+  ]
+}
