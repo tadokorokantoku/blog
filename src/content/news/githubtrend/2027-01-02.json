@@ -1,0 +1,96 @@
+{
+  "category": "githubtrend",
+  "collectedAt": "2027-01-02T08:33",
+  "items": [
+    {
+      "title": "physicsdolphin/nv-uefi-unlocker",
+      "url": "https://github.com/physicsdolphin/nv-uefi-unlocker",
+      "source": "GitHub, Rust",
+      "summary": "NVIDIA の GPU の制限を、ドライバーが読み込まれる前の UEFI の段階で解除するツール。USB メモリーから起動して解除し、そのまま Windows や Linux を起動する。VBIOS は書き換えず、電源を切ると元に戻る。GTX 16、RTX 20、30、40 シリーズにおける Tensor 演算の半速制限の解除や無効化された SM の復活などに対応し、FP16、BF16、TF32 の Tensor 演算のスループットが最大で約2.6倍になったとしている。",
+      "image": "https://opengraph.githubassets.com/1/physicsdolphin/nv-uefi-unlocker",
+      "rank": 1,
+      "stars": 1568
+    },
+    {
+      "title": "mattpocock/skills",
+      "url": "https://github.com/mattpocock/skills",
+      "source": "GitHub, Shell",
+      "summary": "Matt Pocock が日常の開発で使っているエージェント用スキル集（MIT ライセンス）。プロセス全体を管理する手法とは異なり、小さく改変しやすく組み合わせて使えるスキルとして作られており、モデルを問わず利用できる。Claude Code や Codex ではプラグインとして、skills.sh 経由では編集可能なファイルとしてプロジェクトに導入できる。",
+      "image": "https://opengraph.githubassets.com/1/mattpocock/skills",
+      "rank": 2,
+      "stars": 1052
+    },
+    {
+      "title": "firecrawl/firecrawl",
+      "url": "https://github.com/firecrawl/firecrawl",
+      "source": "GitHub, TypeScript",
+      "summary": "エージェントを Web と、Web 以外の情報を集めたライブラリ Alexandria につなぐ知識基盤。手元で1つのバイナリとして動き Markdown 変換・MCP サーバー・localhost の API を提供する Firecrawl Local、検索と Alexandria が加わる Firecrawl Cloud、`apps/api` を自前で動かすセルフホストの3つの利用形態がある。このリポジトリには Local とセルフホストのサーバー、SDK が入っている。",
+      "image": "https://opengraph.githubassets.com/1/firecrawl/firecrawl",
+      "rank": 3,
+      "stars": 912
+    },
+    {
+      "title": "t8y2/motty",
+      "url": "https://github.com/t8y2/motty",
+      "source": "GitHub, Go",
+      "summary": "ターミナル、SFTP のパネル、ポートフォワード、VNC と RDP のリモートデスクトップ、AI アシスタントを1つのウィンドウにまとめたデスクトップの SSH クライアント。ホストはグループやタグで整理でき、OpenSSH の設定や PuTTY、MobaXterm などから取り込める。パスワードは AES-256-GCM の保管庫に保存し、Mosh での接続にも対応する。Docker イメージからブラウザ版を動かすこともできる。",
+      "image": "https://opengraph.githubassets.com/1/t8y2/motty",
+      "rank": 4,
+      "stars": 160
+    },
+    {
+      "title": "AlexsJones/llmfit",
+      "url": "https://github.com/AlexsJones/llmfit",
+      "source": "GitHub, Rust",
+      "summary": "CPU、メモリ、GPU、VRAM を検出し、手元のハードウェアで快適に動かせるオープンソースの LLM と量子化の組み合わせを推奨するツール。品質、速度、収まり具合、コンテキスト長で各モデルを採点し、TUI、CLI、Web ダッシュボード、REST API で使える。Kubernetes や Ray の GPU クラスター向けのクラスターモードも加わった。",
+      "image": "https://opengraph.githubassets.com/1/AlexsJones/llmfit",
+      "rank": 5,
+      "stars": 37
+    },
+    {
+      "title": "OpenBMB/MiniCPM-o",
+      "url": "https://github.com/OpenBMB/MiniCPM-o",
+      "source": "GitHub, Python",
+      "summary": "OpenBMB が2026年12月29日にオープンソースで公開した、35B-A3B の MoE 構成のマルチモーダルモデル MiniCPM-o 5.5 のリポジトリ。映像と音声を受け取り続けながら、話す、推論する、ツールを呼ぶことを同時に行う全二重のエージェントモデルとしている。M4 の iPad で実時間で動き、vLLM、SGLang-Omni、llama.cpp などで動かせる。",
+      "image": "https://opengraph.githubassets.com/1/OpenBMB/MiniCPM-o",
+      "rank": 6,
+      "stars": 365
+    },
+    {
+      "title": "KeygraphHQ/shannon",
+      "url": "https://github.com/KeygraphHQ/shannon",
+      "source": "GitHub, TypeScript",
+      "summary": "Keygraph が開発する、Web アプリケーションと API 向けの自律型 AI ペネトレーションテスター。ソースコードを解析して攻撃経路を特定し、実際にエクスプロイトを実行して脆弱性を証明する。エクスプロイトが成立しないものは報告しない方針で、`npx @keygraph/shannon@latest` でローカルのコマンドラインから起動でき、GitHub Actions との連携にも対応する。",
+      "image": "https://opengraph.githubassets.com/1/KeygraphHQ/shannon",
+      "rank": 7,
+      "stars": 450
+    },
+    {
+      "title": "soxoj/maigret",
+      "url": "https://github.com/soxoj/maigret",
+      "source": "GitHub, Python",
+      "summary": "ユーザー名から、そのアカウントの持ち主に関する情報を集める OSINT ツール。3万以上のサイトに対応し、既定ではトラフィック上位500サイトを調べ、`-a` で全サイト、`--tags` でカテゴリや国を絞って検索できる。プロフィールページから情報を抽出し、見つかった ID で再帰的に検索するほか、結果をグラフで見られる Web UI と、OpenAI 互換の API で調査結果を要約する `--ai` モードを備える。",
+      "image": "https://opengraph.githubassets.com/1/soxoj/maigret",
+      "rank": 8,
+      "stars": 683
+    },
+    {
+      "title": "google/osv-scanner",
+      "url": "https://github.com/google/osv-scanner",
+      "source": "GitHub, Go",
+      "summary": "Google が開発する、プロジェクトの依存関係に含まれる既知の脆弱性を探すスキャナー。脆弱性データベース OSV.dev を使い、C/C++、Go、Java、JavaScript、Python、Rust などの言語と、npm、pip、cargo などのパッケージマネージャー、Linux の OS パッケージ、コンテナイメージに対応する。依存の深さや深刻度に応じて更新すべきバージョンを提案する機能もある。",
+      "image": "https://opengraph.githubassets.com/1/google/osv-scanner",
+      "rank": 9,
+      "stars": 160
+    },
+    {
+      "title": "LadybirdBrowser/ladybird",
+      "url": "https://github.com/LadybirdBrowser/ladybird",
+      "source": "GitHub, Rust",
+      "summary": "Web 標準に基づく独自のエンジンで作られた、独立した Web ブラウザー。現在はアルファ版で、Linux、macOS、Windows 向けに配布されている。画面の描画、ネットワーク、画像のデコードなどを別々のプロセスに分け、サイトごとにサンドボックス化した描画プロセスで動かす。Web の描画エンジンや JavaScript エンジンは SerenityOS から受け継いでいる。",
+      "image": "https://opengraph.githubassets.com/1/LadybirdBrowser/ladybird",
+      "rank": 10,
+      "stars": 168
+    }
+  ]
+}
