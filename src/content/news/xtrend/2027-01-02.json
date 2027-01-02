@@ -1,12 +1,19 @@
 {
   "category": "xtrend",
-  "collectedAt": "2027-01-02T07:20",
+  "collectedAt": "2027-01-02T18:15",
   "items": [
     {
       "title": "偽のChrome更新を装うmacOSマルウェア「RPG Stealer」、Claude CodeやCodexなどの認証情報も標的に",
       "url": "https://x.com/Pirat_Nation/status/2139090785223991710",
       "source": "X, @Pirat_Nation",
       "summary": "Jamf Threat Labsが12/29に報告したとされている。偽のChrome更新ページでターミナルにコマンドを貼り付けさせて感染させ、ブラウザのログイン情報や暗号資産ウォレットに加えて、Claude Code、Codex、Gemini、Cursor、GitHub Copilotの認証情報を狙う。Appleは署名用の証明書を取り消したと伝えられている。Chromeは設定のヘルプにある「Google Chromeについて」から更新するよう呼びかけている。"
+    },
+    {
+      "title": "OpenCodeの2026年の成長、GitHubスター23.9万、月間アクティブユーザー3,900万とされる",
+      "url": "https://x.com/jayair/status/2139202173992911158",
+      "source": "X, @jayair",
+      "summary": "OpenCode側のJay氏が2026年の数字を公開した。GitHubスターは4.5万から23.9万、月間アクティブユーザーは65万から3,900万、年間換算売上高は250万ドルから1億500万ドルに伸びたとしている。いずれも本人の投稿による数字で、第三者の確認は取れていない。",
+      "publishedAt": "2027-01-02T03:28:00Z"
     }
   ]
 }
